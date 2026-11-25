@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow, noarchive">
+    <meta name="color-scheme" content="light dark">
+    <title>LucidRead · 运营工作台</title>
+    <link rel="icon" href="/admin/brand.png" type="image/png">
+    <link rel="stylesheet" href="/admin/admin.css">
+    <script type="module" src="/admin/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到数据内容</a>
+    <section id="login" class="login-shell">
+      <div class="login-content">
+        <div
+          class="brand"><img src="/admin/brand.png" alt="" width="36" height="36"><strong>LucidRead</strong></div>
+        <h1>运营工作台</h1>
+        <p class="muted">管理员登录</p>
+        <form id="login-form">
+        <label for="email">邮箱</label><input id="email" type="email" autocomplete="username" required>
+        <label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required>
+        <button class="primary" id="sign-in" type="submit">登录</button>
+      </form>
+        <form id="mfa-form"
+          hidden><label for="mfa-code">身份验证器验证码</label><input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required><button class="primary" type="submit">验证</button><button id="cancel-mfa" type="button">取消</button></form>
+        <p id="login-status" class="status" role="status"
+          aria-live="polite"></p>
+      </div>
+    </section>
+    <div id="workspace" class="workspace" hidden>
+      <aside class="sidebar" aria-label="运营导航">
+        <div
+          class="brand"><img src="/admin/brand.png" alt="" width="32" height="32"><strong>LucidRead</strong><span>运营</span></div>
+        <nav id="navigation" role="tablist" aria-label="数据视图"
+          aria-orientation="vertical">
+          <button role="tab" id="tab-overview" aria-controls="content"
+            aria-selected="true" data-view="overview">数据概览</button>
+          <button role="tab" id="tab-active" aria-controls="content"
+            aria-selected="false" data-view="active"
+            tabindex="-1">活跃趋势</button>
+          <button role="tab" id="tab-versions" aria-controls="content"
+            aria-selected="false" data-view="versions"
+            tabindex="-1">系统版本</button>
+          <button role="tab" id="tab-screens" aria-controls="content"
+            aria-selected="false" data-view="screens"
+            tabindex="-1">页面分析</button>
+          <button role="tab" id="tab-durations" aria-controls="content"
+            aria-selected="false" data-view="durations"
+            tabindex="-1">阅读与听书</button>
+          <button role="tab" id="tab-features" aria-controls="content"
+            aria-selected="false" data-view="features"
+            tabindex="-1">功能与订阅</button>
+          <button role="tab" id="tab-retention" aria-controls="content"
+            aria-selected="false" data-view="retention"
+            tabindex="-1">留存</button>
+          <button role="tab" id="tab-quality" aria-controls="content"
+            aria-selected="false" data-view="quality"
+            tabindex="-1">数据质量</button>
+          <button role="tab" id="tab-history" aria-controls="content"
+            aria-selected="false" data-view="history"
+            tabindex="-1">历史日汇总</button>
+          <button role="tab" id="tab-settings" aria-controls="content"
+            aria-selected="false" data-view="settings"
+            tabindex="-1">管理设置</button>
+        </nav>
+        <div
+          class="account"><span id="account-email"></span><button id="sign-out" type="button">退出登录</button></div>
+      </aside>
+      <div class="main-column">
+        <header
+          class="page-header"><div><p class="eyebrow">LUCIDREAD / ANALYTICS</p><h1 id="view-title">数据概览</h1></div><button id="refresh" type="button"><img src="/admin/refresh.svg" alt="" width="18" height="18">刷新数据</button></header>
+        <form id="filters" class="filters" aria-label="统计筛选">
+          <div><label for="from">开始日期</label><input type="date" id="from" required></div>
+          <div><label for="to">结束日期</label><input type="date" id="to" required></div>
+          <div><label for="app-version">应用版本</label><select id="app-version"><option value="">全部版本</option></select></div>
+          <div><label for="os-version">iOS 版本</label><select id="os-version"><option value="">全部系统</option></select></div>
+          <button class="primary" type="submit">应用筛选</button>
+        </form>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <main id="content" role="tabpanel" aria-labelledby="tab-overview"
+          tabindex="0"></main>
+        <footer>
+          <p>仅统计已同意并成功上报的设备，不等同于安装量或传书设备数。时区：Asia/Shanghai。</p>
+          <p id="updated">尚未获取数据</p>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>

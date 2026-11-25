@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build-arrow-site.mjs",
-    "test": "node seo.test.mjs && node js/i18n.test.mjs && node privacy-policy.test.mjs && node arrow-site.test.mjs"
+    "build": "node scripts/build-arrow-site.mjs && node scripts/build-admin-config.mjs",
+    "test": "node seo.test.mjs && node js/i18n.test.mjs && node privacy-policy.test.mjs && node arrow-site.test.mjs && node admin/admin.test.mjs"
   },
   "devDependencies": { "marked": "15.0.12" }
 }

@@ -5,3 +5,7 @@ verify_jwt = false
 
 [functions.transfer-cleanup]
 verify_jwt = true
+
+# The analytics handler performs its own separate device/admin/internal checks.
+[functions.analytics]
+verify_jwt = false

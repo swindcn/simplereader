@@ -1,0 +1,185 @@
+export function validateConfig(config) {
+  if (!config.supabaseUrl || !config.publishableKey || !config.analyticsUrl) {
+    return { ready: false };
+  }
+  const supabase = new URL(config.supabaseUrl),
+    analytics = new URL(config.analyticsUrl);
+  if (
+    supabase.protocol !== "https:" || analytics.protocol !== "https:" ||
+    supabase.username || analytics.username || supabase.search ||
+    analytics.search
+  ) throw new Error("invalid_config");
+  if (config.publishableKey.startsWith("sb_secret_")) {
+    throw new Error("secret_key_forbidden");
+  }
+  if (!config.publishableKey.startsWith("sb_publishable_")) {
+    try {
+      const token = config.publishableKey.split(".")[1].replace(/-/g, "+")
+        .replace(/_/g, "/");
+      if (JSON.parse(atob(token)).role !== "anon") throw new Error();
+    } catch {
+      throw new Error("publishable_key_required");
+    }
+  }
+  return { ready: true };
+}
+export class AdminSession {
+  #session = null;
+  #refresh = null;
+  #generation = 0;
+  constructor(config, fetcher = globalThis.fetch.bind(globalThis)) {
+    validateConfig(config);
+    this.config = config;
+    this.fetcher = fetcher;
+  }
+  get user() {
+    return this.#session?.user ?? null;
+  }
+  get expiresAt() {
+    return this.#session?.expires_at ?? null;
+  }
+  get needsMFA() {
+    return Boolean(
+      this.#session?.user?.factors?.some((f) =>
+        f.factor_type === "totp" && f.status === "verified"
+      ) && !this.#session?.mfa,
+    );
+  }
+  async #auth(path, body, token) {
+    const response = await this.fetcher(
+      `${this.config.supabaseUrl.replace(/\/$/, "")}/auth/v1/${path}`,
+      {
+        method: "POST",
+        credentials: "omit",
+        headers: {
+          apikey: this.config.publishableKey,
+          "content-type": "application/json",
+          ...(token ? { authorization: `Bearer ${token}` } : {}),
+        },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(15000),
+      },
+    );
+    if (!response.ok) throw new Error("authentication_failed");
+    return response.status === 204 ? null : response.json();
+  }
+  #save(data) {
+    if (!data?.access_token || !data?.refresh_token) {
+      throw new Error("authentication_failed");
+    }
+    this.#session = {
+      ...data,
+      mfa: this.#session?.mfa ?? false,
+      user: data.user ?? this.#session?.user,
+      expires_at: data.expires_at ??
+        Math.floor(Date.now() / 1000) + data.expires_in,
+    };
+  }
+  async signIn(email, password) {
+    const generation = ++this.#generation;
+    this.#session = null;
+    this.#refresh = null;
+    const data = await this.#auth("token?grant_type=password", {
+      email,
+      password,
+    });
+    if (generation !== this.#generation) throw new Error("session_expired");
+    this.#save(data);
+  }
+  async verifyMFA(code) {
+    const generation = this.#generation;
+    const factor = this.user?.factors?.find((f) =>
+      f.factor_type === "totp" && f.status === "verified"
+    );
+    if (!factor || !/^\d{6}$/.test(code)) throw new Error("invalid_mfa");
+    const challenge = await this.#auth(
+      `factors/${encodeURIComponent(factor.id)}/challenge`,
+      {},
+      this.#session.access_token,
+    );
+    const result = await this.#auth(
+      `factors/${encodeURIComponent(factor.id)}/verify`,
+      { challenge_id: challenge.id, code },
+      this.#session.access_token,
+    );
+    if (generation !== this.#generation) throw new Error("session_expired");
+    this.#save(result);
+    this.#session.mfa = true;
+  }
+  async #accessToken() {
+    if (!this.#session) throw new Error("session_expired");
+    if (this.#session.expires_at * 1000 < Date.now() + 30000) {
+      const generation = this.#generation;
+      if (!this.#refresh) {
+        this.#refresh = this.#auth("token?grant_type=refresh_token", {
+          refresh_token: this.#session.refresh_token,
+        })
+          .then((data) => {
+            if (generation !== this.#generation) {
+              throw new Error("session_expired");
+            }
+            this.#save(data);
+          })
+          .catch(() => {
+            if (generation === this.#generation) this.#session = null;
+            throw new Error("session_expired");
+          })
+          .finally(() => {
+            if (generation === this.#generation) this.#refresh = null;
+          });
+      }
+      await this.#refresh;
+    }
+    if (!this.#session) throw new Error("session_expired");
+    return this.#session.access_token;
+  }
+  async #query(path, filters) {
+    const generation = this.#generation;
+    const token = await this.#accessToken();
+    if (generation !== this.#generation) throw new Error("session_expired");
+    const params = new URLSearchParams({ from: filters.from, to: filters.to });
+    if (filters.appVersion) params.set("app_version", filters.appVersion);
+    if (filters.osVersion) params.set("os_version", filters.osVersion);
+    const response = await this.fetcher(
+      `${this.config.analyticsUrl.replace(/\/$/, "")}/admin/${path}?${params}`,
+      {
+        credentials: "omit",
+        headers: { authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(20000),
+      },
+    );
+    if (generation !== this.#generation) throw new Error("session_expired");
+    if (!response.ok) {
+      let code = "service_unavailable";
+      try {
+        code = (await response.json()).error?.code ?? code;
+      } catch {}
+      if (generation !== this.#generation) throw new Error("session_expired");
+      if (response.status === 401) {
+        this.#session = null;
+        throw new Error("session_expired");
+      }
+      throw new Error(code);
+    }
+    const data = await response.json();
+    if (generation !== this.#generation) throw new Error("session_expired");
+    return data;
+  }
+  summary(filters) {
+    return this.#query("summary", filters);
+  }
+  history(filters) {
+    return this.#query("history", { from: filters.from, to: filters.to });
+  }
+  async signOut() {
+    this.#generation++;
+    const token = this.#session?.access_token;
+    this.#session = null;
+    this.#refresh = null;
+    if (token) {
+      try {
+        await this.#auth("logout?scope=local", {}, token);
+      } catch {}
+    }
+  }
+}
