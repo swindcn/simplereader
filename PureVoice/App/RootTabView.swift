@@ -8,6 +8,8 @@ struct RootTabView: View {
     @State private var restorationNotice: UserFacingError?
     @State private var isPaywallPresented = false
     @State private var hasPresentedLaunchPaywall = false
+    @State private var selectedTab: AppTab = .library
+    @StateObject private var analytics: AnalyticsService
     @StateObject private var preferencesStore: PreferencesStore
     @StateObject private var speechSession: SpeechSessionCoordinator
     @StateObject private var purchaseAccessStore: PurchaseAccessStore
@@ -27,7 +29,8 @@ struct RootTabView: View {
         transferIdentityStore: (any TransferIdentityStoring)? = nil,
         serverGrantEntitlementProvider: (any ServerGrantEntitlementProviding)? = nil,
         libraryRefresh: LibraryRefreshSignal = LibraryRefreshSignal(),
-        appStateRestorer: AppStateRestorer? = nil
+        appStateRestorer: AppStateRestorer? = nil,
+        analytics: AnalyticsService? = nil
     ) {
         self.repository = repository
         self.importCoordinator = importCoordinator
@@ -36,12 +39,15 @@ struct RootTabView: View {
         self.serverGrantEntitlementProvider = serverGrantEntitlementProvider
         self.libraryRefresh = libraryRefresh
         self.appStateRestorer = appStateRestorer
+        let analytics = analytics ?? .disabled()
+        _analytics = StateObject(wrappedValue: analytics)
         let preferencesStore = PreferencesStore(defaults: Self.preferencesDefaults())
         _preferencesStore = StateObject(wrappedValue: preferencesStore)
         _speechSession = StateObject(wrappedValue: SpeechSessionCoordinator(
             repository: repository,
             preferencesStore: preferencesStore,
             appStateRestorer: appStateRestorer,
+            onPlaybackChange: { analytics.setPlaying($0) },
             onProgressSaved: {
                 libraryRefresh.refresh()
             }
@@ -65,15 +71,34 @@ struct RootTabView: View {
     }
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             ForEach(AppTab.allCases, id: \.self) { tab in
                 tabContent(for: tab)
+                    .tag(tab)
                     .tabItem {
                         Label(tab.title(in: appStrings), systemImage: tab.systemImage)
                     }
             }
         }
         .appLanguage(appLanguage)
+        .environment(\.analyticsService, analytics)
+        .onAppear {
+            analytics.setForeground(scenePhase == .active)
+            analytics.setBaseScreen(analyticsTabScreen)
+        }
+        .onChange(of: selectedTab) { _ in analytics.setBaseScreen(analyticsTabScreen) }
+        .fullScreenCover(isPresented: $analytics.requestsConsent, onDismiss: {
+            Task {
+                await restoreLaunchStateIfNeeded()
+                presentLaunchPaywallIfNeeded()
+            }
+        }) {
+            AnalyticsConsentView(service: analytics)
+                .appFontSize(preferencesStore.global.appFontSize)
+                .appLanguage(appLanguage)
+                .analyticsScreen(nil)
+                .environment(\.analyticsService, analytics)
+        }
         .fullScreenCover(item: $readerBook) { book in
             ReaderListeningHost(
                 book: book,
@@ -84,6 +109,7 @@ struct RootTabView: View {
                 requiresPurchase: purchaseAccessStore.requiresPurchase,
                 onPurchaseRequired: { isPaywallPresented = true }
             )
+            .environment(\.analyticsService, analytics)
         }
         .fullScreenCover(isPresented: $isPaywallPresented) {
             PaywallView(
@@ -93,6 +119,8 @@ struct RootTabView: View {
             )
             .appFontSize(preferencesStore.global.appFontSize)
             .appLanguage(appLanguage)
+            .analyticsScreen(.paywall)
+            .environment(\.analyticsService, analytics)
         }
         .fullScreenCover(isPresented: rootListeningPresented) {
             if let viewModel = speechSession.viewModel {
@@ -106,6 +134,8 @@ struct RootTabView: View {
                 }
                 .appFontSize(preferencesStore.global.appFontSize)
                 .appLanguage(appLanguage)
+                .analyticsScreen(.listening)
+                .environment(\.analyticsService, analytics)
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -124,6 +154,8 @@ struct RootTabView: View {
             }
         }
         .onChange(of: scenePhase) { phase in
+            if phase == .active { analytics.setForeground(true) }
+            else if phase == .background { analytics.setForeground(false) }
             guard phase != .active else { return }
             Task { await speechSession.flushProgress() }
         }
@@ -141,7 +173,8 @@ struct RootTabView: View {
             Text(restorationNoticeMessage)
         }
         .task {
-            await restoreLaunchStateIfNeeded()
+            await analytics.start()
+            if !analytics.requestsConsent { await restoreLaunchStateIfNeeded() }
             await purchaseManager.loadProducts()
             await purchaseManager.refreshEntitlements()
             await refreshServerGrantEntitlement()
@@ -159,6 +192,14 @@ struct RootTabView: View {
 
     private var appLanguage: EffectiveAppLanguage {
         preferencesStore.global.appLanguage.effectiveLanguage
+    }
+
+    private var analyticsTabScreen: AnalyticsScreen {
+        switch selectedTab {
+        case .library: .library
+        case .importBooks: .importBooks
+        case .settings: .settings
+        }
     }
 
     private var appStrings: AppStrings {
@@ -251,7 +292,8 @@ struct RootTabView: View {
     }
 
     private func presentLaunchPaywallIfNeeded() {
-        guard !hasPresentedLaunchPaywall, purchaseAccessStore.requiresPurchase else { return }
+        guard analytics.consent != .unknown, !analytics.requestsConsent,
+              restorationNotice == nil, !hasPresentedLaunchPaywall, purchaseAccessStore.requiresPurchase else { return }
         hasPresentedLaunchPaywall = true
         isPaywallPresented = true
     }
@@ -334,6 +376,7 @@ private struct ReaderListeningHost: View {
         )
         .appFontSize(preferencesStore.global.appFontSize)
         .appLanguage(appLanguage)
+        .analyticsScreen(.reader)
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if let viewModel = speechSession.viewModel,
                !speechSession.isListeningPresented {
@@ -370,6 +413,7 @@ private struct ReaderListeningHost: View {
                 }
                 .appFontSize(preferencesStore.global.appFontSize)
                 .appLanguage(appLanguage)
+                .analyticsScreen(.listening)
             }
         }
         .alert(appStrings.listeningNotice, isPresented: sessionErrorPresented) {

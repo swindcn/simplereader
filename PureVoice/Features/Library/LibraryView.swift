@@ -557,6 +557,7 @@ private struct HelpGuideView: View {
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarHidden(true)
+        .analyticsScreen(.help)
     }
 
     private var header: some View {

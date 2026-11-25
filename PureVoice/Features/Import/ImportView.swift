@@ -37,6 +37,7 @@ struct ImportView: View {
             } onCancel: {
                 isPickingDocument = false
             }
+            .analyticsScreen(nil)
         }
     }
 

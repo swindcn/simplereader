@@ -13,6 +13,7 @@ struct SettingsView: View {
     @Environment(\.appStrings) private var strings
     @Environment(\.appLanguage) private var language
     @Environment(\.openURL) private var openURL
+    @Environment(\.analyticsService) private var analytics
     @State private var confirmsReset = false
 
     init(
@@ -155,7 +156,17 @@ struct SettingsView: View {
 
                 Section {
                     legalDocumentButton(.terms)
-                    legalDocumentButton(.privacy)
+                    if let analytics {
+                        NavigationLink {
+                            AnalyticsPrivacyView(service: analytics)
+                        } label: {
+                            Text(strings.privacyPolicy)
+                                .foregroundStyle(DesignTokens.onSurface)
+                        }
+                        .accessibilityIdentifier("settings.legal.privacy")
+                    } else {
+                        legalDocumentButton(.privacy)
+                    }
                     appVersionButton
                 }
             }

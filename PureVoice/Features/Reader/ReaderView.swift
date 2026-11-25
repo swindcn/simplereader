@@ -8,6 +8,7 @@ struct ReaderView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.appStrings) private var strings
+    @Environment(\.analyticsService) private var analytics
     @StateObject private var viewModel: ReaderViewModel
     @StateObject private var commands = EPUBNavigatorCommands()
     @ObservedObject private var preferencesStore: PreferencesStore
@@ -68,6 +69,8 @@ struct ReaderView: View {
         .background(Color(uiColor: readerAppearance.backgroundColor).ignoresSafeArea())
         .preferredColorScheme(preferredColorScheme)
         .task { await viewModel.open() }
+        .onAppear { analytics?.setReadingMode(currentPreferences.layout) }
+        .onChange(of: currentPreferences.layout) { analytics?.setReadingMode($0) }
         .onDisappear { Task { await viewModel.flushProgress() } }
         .onDisappear { cancelChromeAutoHide() }
         .onChange(of: scenePhase) { phase in
@@ -95,6 +98,7 @@ struct ReaderView: View {
         .sheet(isPresented: $viewModel.isTableOfContentsPresented) {
             tableOfContents
                 .appFontSize(preferencesStore.global.appFontSize)
+                .analyticsScreen(nil)
         }
         .sheet(isPresented: $isSettingsPresented) {
             NavigationView {
@@ -102,6 +106,7 @@ struct ReaderView: View {
             }
             .navigationViewStyle(.stack)
             .appFontSize(preferencesStore.global.appFontSize)
+            .analyticsScreen(.settings)
         }
         .alert(strings.readerNotice, isPresented: nonfatalErrorPresented) {
             Button(strings.ok, role: .cancel) { viewModel.dismissError() }

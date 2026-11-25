@@ -101,7 +101,8 @@ private struct AppBootstrapView: View {
                     transferIdentityStore: dependencies.transferIdentityStore,
                     serverGrantEntitlementProvider: dependencies.serverGrantEntitlementProvider,
                     libraryRefresh: dependencies.libraryRefresh,
-                    appStateRestorer: dependencies.appStateRestorer
+                    appStateRestorer: dependencies.appStateRestorer,
+                    analytics: dependencies.analytics
                 )
             } else if let startupError {
                 FatalStartupView(error: startupError)

@@ -18,6 +18,7 @@ struct AppDependencies {
     let serverGrantEntitlementProvider: any ServerGrantEntitlementProviding
     let libraryRefresh: LibraryRefreshSignal
     let appStateRestorer: AppStateRestorer
+    let analytics: AnalyticsService
 
     static func makeProduction() async throws -> AppDependencies {
         let persistence = try await PersistenceController()
@@ -35,7 +36,7 @@ struct AppDependencies {
             base: CoreDataBookRepository(container: persistence.container),
             fileStore: fileStore
         )
-        return make(repository: repository, fileStore: fileStore)
+        return make(repository: repository, fileStore: fileStore, analytics: .production())
     }
 
     static func make(
@@ -43,7 +44,8 @@ struct AppDependencies {
         fileStore: BookFileStore,
         converter: any CanonicalPublicationConverting = ImportPipelineConverter(),
         publicationOpener: any PublicationOpening = PublicationService(),
-        appStateRestorer: AppStateRestorer = AppStateRestorer()
+        appStateRestorer: AppStateRestorer = AppStateRestorer(),
+        analytics: AnalyticsService? = nil
     ) -> AppDependencies {
         let libraryRefresh = LibraryRefreshSignal()
         let coordinator = ImportCoordinator(
@@ -81,7 +83,8 @@ struct AppDependencies {
             transferIdentityStore: transferIdentityStore,
             serverGrantEntitlementProvider: URLSessionServerGrantEntitlementProvider(baseURL: transferBaseURL),
             libraryRefresh: libraryRefresh,
-            appStateRestorer: appStateRestorer
+            appStateRestorer: appStateRestorer,
+            analytics: analytics ?? .disabled()
         )
     }
 

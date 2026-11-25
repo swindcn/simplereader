@@ -7,6 +7,15 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A11000000000000000000081 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000082; };
+		A11000000000000000000061 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000062; };
+		A11000000000000000000071 /* AnalyticsPrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000072; };
+		A11000000000000000000011 /* AnalyticsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000012; };
+		A11000000000000000000021 /* AnalyticsIdentityStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000022; };
+		A11000000000000000000031 /* AnalyticsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000032; };
+		A11000000000000000000041 /* AnalyticsTimeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000042; };
+		A11000000000000000000051 /* AnalyticsTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000052; };
+		A11000000000000000000001 /* AnalyticsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000002 /* AnalyticsTests.swift */; };
 		01E5D1A5C0708BED1B96156C /* CoreDataBookRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67B6C35A7720F74DAEAA69E5 /* CoreDataBookRepositoryTests.swift */; };
 		078EECDA9B24D599D58C5489 /* ListeningViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE4836BB2D2B1747CD73A9B7 /* ListeningViewModel.swift */; };
 		093A406058CEDBEB2A7C78FE /* UserFacingError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26DD026FC9DA0093C0CB9028 /* UserFacingError.swift */; };
@@ -138,6 +147,15 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A11000000000000000000082 = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A11000000000000000000062 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
+		A11000000000000000000072 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsPrivacyView.swift; sourceTree = "<group>"; };
+		A11000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsModels.swift; sourceTree = "<group>"; };
+		A11000000000000000000022 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsIdentityStore.swift; sourceTree = "<group>"; };
+		A11000000000000000000032 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsClient.swift; sourceTree = "<group>"; };
+		A11000000000000000000042 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsTimeline.swift; sourceTree = "<group>"; };
+		A11000000000000000000052 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsTransport.swift; sourceTree = "<group>"; };
+		A11000000000000000000002 /* AnalyticsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsTests.swift; sourceTree = "<group>"; };
 		04FB2966020F360594FB3FBF /* RemoteCommandController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteCommandController.swift; sourceTree = "<group>"; };
 		05641AD1149C3D98463B43A4 /* LibraryAccessibilityUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryAccessibilityUITests.swift; sourceTree = "<group>"; };
 		0695FD82E44D0C56A5DAD98D /* PersistenceController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersistenceController.swift; sourceTree = "<group>"; };
@@ -265,6 +283,12 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A11000000000000000000010 /* Analytics */ = {
+			isa = PBXGroup;
+			children = (A11000000000000000000012, A11000000000000000000022, A11000000000000000000032, A11000000000000000000042, A11000000000000000000052, A11000000000000000000062, A11000000000000000000072);
+			path = Analytics;
+			sourceTree = "<group>";
+		};
 		05F91B2BE4472E2D334F7BBE /* Persistence */ = {
 			isa = PBXGroup;
 			children = (
@@ -280,6 +304,7 @@
 		07042A29A3A55B57AE64469B /* PureVoiceTests */ = {
 			isa = PBXGroup;
 			children = (
+				A11000000000000000000002 /* AnalyticsTests.swift */,
 				C5A1B77A4511F31CC6883810 /* AppDependenciesTests.swift */,
 				490DEEB00E2629252A38F015 /* AppStateRestorerTests.swift */,
 				4F9B0F737EA32A13BDB9A860 /* BookFileStoreTests.swift */,
@@ -382,6 +407,7 @@
 		6006D8BB908E6051D02C293E /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				A11000000000000000000082 /* PrivacyInfo.xcprivacy */,
 				2935B1DC349E1F472A8E9EE3 /* Assets.xcassets */,
 				B00100000000000000000004 /* pg79182-images-3.epub */,
 				4D51D650090A3FA7F449E54B /* Info.plist */,
@@ -447,6 +473,7 @@
 		9E5DDFD394C1C5D5CD5AF202 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				A11000000000000000000010 /* Analytics */,
 				C9CCBB8E774049C6569A06E5 /* Import */,
 				1241F866EA999EADA126A73E /* Library */,
 				2810C0010000000000000001 /* Purchases */,
@@ -682,6 +709,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A11000000000000000000081 /* PrivacyInfo.xcprivacy in Resources */,
 				CE731FF0FCACE630AF77788D /* Assets.xcassets in Resources */,
 				DB3FFE0C499312157B54C4E1 /* Localizable.strings in Resources */,
 				B00100000000000000000002 /* pg79182-images-3.epub in Resources */,
@@ -715,6 +743,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A11000000000000000000001 /* AnalyticsTests.swift in Sources */,
 				0C188DBE898F6E216C10610F /* AppDependenciesTests.swift in Sources */,
 				1B5820744EB5C6E5C9232603 /* AppStateRestorerTests.swift in Sources */,
 				AB4CC60D13C54C51CC63B9C9 /* Book+Fixture.swift in Sources */,
@@ -749,6 +778,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A11000000000000000000011,
+				A11000000000000000000021,
+				A11000000000000000000031,
+				A11000000000000000000041,
+				A11000000000000000000051,
+				A11000000000000000000061,
+				A11000000000000000000071,
 				6071F2D0BDFBFAD331541CBE /* AccessibleIconButton.swift in Sources */,
 				C8E9BE99523AADA4F9B83003 /* AppDependencies.swift in Sources */,
 				5CD8BFB6BF9338A0A74556EE /* AppFontSizeModifier.swift in Sources */,
