@@ -1,5 +1,12 @@
 {
   "outputDirectory": ".",
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "headers": [{
+    "source": "/transfer-test(.*)",
+    "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+      { "key": "Cache-Control", "value": "no-store" }
+    ]
+  }]
 }

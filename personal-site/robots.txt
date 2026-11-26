@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /transfer-test
 Allow: /
 
 Sitemap: https://wildgrassx.com/sitemap.xml
