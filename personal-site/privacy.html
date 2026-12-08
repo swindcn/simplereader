@@ -55,23 +55,26 @@
   <!-- ===================== Policy content ===================== -->
   <main class="prose">
     <h1 data-i18n="privacy.h1">Privacy Policy</h1>
-    <p class="last-updated" data-i18n="privacy.updated">Last Updated: July 2026</p>
+    <p class="last-updated" data-i18n="privacy.updated">Last Updated: December 8, 2026</p>
 
     <p data-i18n="privacy.intro">This Privacy Policy applies to the LucidRead mobile application (the "Application"), developed by WildGrassX Studio ("we", "us", or "our"). LucidRead is an accessibility-first reading tool requiring no user login.</p>
 
     <h2 data-i18n="privacy.s1h">1. Information Collection and Use</h2>
     <p data-i18n="privacy.s1p">We highly value your privacy:</p>
     <ul class="policy-list">
-      <li data-i18n="privacy.s1li1"><strong>No registration, no user accounts.</strong> We do not collect, store or process any personally identifiable information, including your name, email, phone number or IP address.</li>
-      <li data-i18n="privacy.s1li2">All imported books (TXT, EPUB) and reading progress are stored locally on your device or your private iCloud storage. We cannot access your library contents or reading records.</li>
+      <li data-i18n="privacy.s1li1"><strong>No registration, no user accounts.</strong> Reading does not require your name, email or phone number. Optional usage statistics use a separate random identifier that can link events from the same installation; it is not a hardware identifier or transfer code.</li>
+      <li data-i18n="privacy.s1li2">Imported TXT/EPUB books and reading positions are stored on your device or your private iCloud storage where enabled. Statistics never include book content, spoken text, titles, authors, file names or paths.</li>
       <li data-i18n="privacy.s1li3">All in-app subscription transactions and purchase verification are processed exclusively by Apple through StoreKit. We never receive or store your payment, credit card or billing information.</li>
     </ul>
 
     <h2 data-i18n="privacy.s2h">2. Third-Party Services &amp; Analytics</h2>
-    <p data-i18n="privacy.s2p">This Application does not embed any third-party advertising SDK, tracking library or analytics framework. Your reading activity will never be tracked or shared.</p>
+    <p data-i18n="privacy.s2p">Only after you allow it, our first-party statistics service receives page visits, reading/listening duration, app and iOS versions, and bounded feature outcomes such as imports, purchases and system-voice use. We do not use this data for advertising or cross-app tracking. Declining does not limit reading, listening or purchases. You can withdraw permission in Settings; this stops future collection and clears pending events on the device, but does not recall events already received.</p>
+    <p data-i18n="privacy.retention">Raw events are retained for up to 60 days. Daily aggregates and minimal random-identifier metadata are retained for up to two years after their applicable date or last receipt. Administrative access logs are retained for 90 days. For access or deletion requests, contact support@wildgrassx.com; identifying a particular installation may require additional information.</p>
+    <p data-i18n="privacy.providers">Supabase hosts our transfer and statistics services; Vercel hosts this website. These providers process network information, including IP addresses, to deliver and secure their services and may maintain infrastructure logs under their own policies. Our statistics database stores salted rate-limit buckets rather than raw IP addresses. We do not sell usage data or share it for advertising.</p>
+    <p data-i18n="privacy.transfer">Web transfer is optional. If you use it, the selected book file and delivery metadata are temporarily stored in a private Supabase bucket so your device can receive them. Transfer identifiers and codes are separate from statistics identifiers. Local reading and system speech do not upload book content to the statistics service.</p>
 
     <h2 data-i18n="privacy.s3h">3. Data Security</h2>
-    <p data-i18n="privacy.s3p">All your reading data stays on your device or encrypted private iCloud space, protected by the built-in security mechanisms of Apple iOS. We transmit none of your personal content to remote servers.</p>
+    <p data-i18n="privacy.s3p">Local books are protected by iOS storage controls. Network requests use HTTPS, server access is restricted, and statistics fields are limited to a defined allowlist. No online service or storage system can be guaranteed completely secure. Apple processes StoreKit purchases under its own policies.</p>
 
     <h2 data-i18n="privacy.s4h">4. Children's Privacy</h2>
     <p data-i18n="privacy.s4p">Our Application is not intended for users under 13 years of age. We do not knowingly collect personal data from minors.</p>
