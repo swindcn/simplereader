@@ -278,7 +278,8 @@ struct ReaderPreferences: Codable, Equatable, Sendable {
         copy.fontScale = Self.validated(fontScale, fallback: 1, range: 0.8 ... 2)
         copy.lineHeight = Self.validated(lineHeight, fallback: 1.5, range: 1 ... 2.2)
         copy.speechRate = Self.validated(speechRate, fallback: 1, range: 0.5 ... 2)
-        if copy.voiceIdentifier?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == true {
+        if copy.voiceIdentifier?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == true
+            || SystemVoiceMigration.isRetired(copy.voiceIdentifier) {
             copy.voiceIdentifier = nil
         }
         return copy
@@ -350,13 +351,17 @@ struct ReaderPreferencesOverride: Codable, Equatable, Sendable {
 
     func sanitized() -> ReaderPreferencesOverride {
         let resolved = resolving(.defaults)
+        var migratedVoice = voice
+        if case let .identifier(identifier) = voice, SystemVoiceMigration.isRetired(identifier) {
+            migratedVoice = .systemDefault
+        }
         return ReaderPreferencesOverride(
             fontFamily: fontFamily,
             fontScale: fontScale == nil ? nil : resolved.fontScale,
             lineHeight: lineHeight == nil ? nil : resolved.lineHeight,
             theme: theme,
             layout: layout,
-            voice: voice,
+            voice: migratedVoice,
             speechRate: speechRate == nil ? nil : resolved.speechRate
         )
     }

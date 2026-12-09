@@ -7,14 +7,19 @@
 (function () {
   "use strict";
 
+  var pathname = window.location ? window.location.pathname.replace(/\/+$/, "") : "";
+  var testEnvironment = pathname === "/transfer-test" || pathname === "/transfer-test.html"
+    || (document.body && document.body.getAttribute("data-transfer-environment") === "test");
   var CONFIG = {
     useBackend: true,
-    apiBase: "https://nzksxspznpkquybprqms.supabase.co/functions/v1",
+    apiBase: testEnvironment
+      ? "https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1"
+      : "https://nzksxspznpkquybprqms.supabase.co/functions/v1",
     maxFileBytes: 250 * 1024 * 1024,         // 250 MB
     allowedExt: ["txt", "epub"],
     rateLimit: { max: 3, windowMs: 60 * 1000 }, // 3 verifications / minute
-    recentKeyPrefix: "lr_transfer_recent::",
-    rateKey: "lr_transfer_verify_ts"
+    recentKeyPrefix: testEnvironment ? "lr_transfer_test_recent::" : "lr_transfer_recent::",
+    rateKey: testEnvironment ? "lr_transfer_test_verify_ts" : "lr_transfer_verify_ts"
   };
 
   /* ---------- i18n helpers (reads window.I18N set by i18n.js) ---------- */

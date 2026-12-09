@@ -1,13 +1,169 @@
-import enum ReadiumShared.AnyURL
-import struct ReadiumShared.Locator
-import struct ReadiumShared.MediaType
-import ReadiumNavigator
+@preconcurrency import ReadiumShared
+@preconcurrency import ReadiumNavigator
 import UIKit
 import XCTest
+import WebKit
 @testable import PureVoice
 
 @MainActor
 final class ReaderViewModelTests: XCTestCase {
+    func testListenHereFindsVisibleCharacterInsideMultiPageParagraph() async throws {
+        let text = (0..<1200).map { "word\($0)" }.joined(separator: " ") + "."
+        let webView = WKWebView(frame: CGRect(x: 0, y: 0, width: 300, height: 200))
+        let window = UIWindow(frame: webView.frame)
+        window.rootViewController = UIViewController()
+        window.rootViewController?.view.addSubview(webView)
+        window.isHidden = false
+        defer { window.isHidden = true; webView.navigationDelegate = nil }
+        let loaded = expectation(description: "paginated fixture loaded")
+        let observer = VisiblePageNavigationObserver { loaded.fulfill() }
+        webView.navigationDelegate = observer
+        webView.loadHTMLString("""
+        <html><head><meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>html{width:300px;height:200px}body{margin:0;width:300px;height:200px;column-width:300px;column-gap:0;font:20px/24px serif}p{margin:0}</style></head>
+        <body><p id="text">\(text)</p><script>
+        window.readium={findFirstVisibleLocator:()=>({href:'story.xhtml',type:'application/xhtml+xml',locations:{cssSelector:'#text'}})};
+        </script></body></html>
+        """, baseURL: nil)
+        await fulfillment(of: [loaded], timeout: 10)
+        _ = try await webView.evaluateJavaScript("window.scrollTo(900,0)")
+        let scrollX = try await webView.evaluateJavaScript("window.scrollX") as? Double ?? 0
+        XCTAssertGreaterThan(scrollX, 0)
+        let result = try await webView.evaluateJavaScript(VisiblePageSpeechLocator.script)
+        let locator = try XCTUnwrap(try Locator(json: result))
+        XCTAssertFalse(locator.text.before?.isEmpty ?? true)
+        let checkpoint = (locator.text.before ?? "") + (locator.text.highlight ?? "") + (locator.text.after ?? "")
+        XCTAssertTrue(text.contains(checkpoint))
+        let context = SpeechResumeContext()
+        context.arm(locator)
+        let base = locator.copy(text: { $0 = .init(highlight: text) })
+        let content = TextContentElement(locator: base, role: .body, segments: [.init(locator: base, text: text)])
+        let trimmed = try XCTUnwrap(context.trim(content) as? TextContentElement)
+        XCTAssertLessThan(trimmed.segments[0].text.count, text.count)
+        XCTAssertTrue(trimmed.segments[0].text.hasPrefix(locator.text.highlight ?? ""))
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let file = directory.appendingPathComponent("visible.epub")
+        try await EPUBBuilder().build(chapters: [.init(index: 0, title: "Visible", body: text)],
+                                      title: "Visible", language: "en-US", destinationURL: file)
+        let opened = try await PublicationService().open(at: file)
+        let chapter = try XCTUnwrap(opened.chapterIndex.locator(at: 0))
+        let target = locator.copy(href: chapter.href, locations: {
+            $0.otherLocations["cssSelector"] = "body > p:nth-child(2)"
+        })
+        context.arm(target)
+        let iterator = try XCTUnwrap(opened.readiumPublication.content(from: target)?.iterator())
+        let firstElement = try await iterator.next()
+        let first = try XCTUnwrap(firstElement)
+        let tokenized = try ReadiumSpeechService.makeTokenizerFactory(context: context)(nil)(first)
+        let firstText = try XCTUnwrap(tokenized.first as? TextContentElement)
+        XCTAssertTrue(firstText.segments[0].text.hasPrefix(locator.text.highlight ?? ""))
+        XCTAssertLessThan(firstText.segments[0].text.count, text.count)
+        withExtendedLifetime(observer) {}
+    }
+
+    func testBrowsingControlsUseProvidedAssetsAndLocalizedLabels() {
+        XCTAssertNotNil(UIImage(named: "ReturnSpeechPosition"))
+        XCTAssertNotNil(UIImage(named: "ListenFromPage"))
+        XCTAssertEqual(AppStrings(language: .chinese).originalSpeechPosition, "原进度")
+        XCTAssertEqual(AppStrings(language: .chinese).listenFromThisPage, "本页听")
+        XCTAssertEqual(AppStrings(language: .english).listenFromThisPage, "Listen Here")
+    }
+    func testManualBrowsingIsNotPulledBackBySpeechAndCanResumeLatestFollow() async throws {
+        let url = try copyFixture()
+        let book = Book.fixture(canonicalFileURL: url)
+        let model = ReaderViewModel(book: book, repository: InMemoryBookRepository(books: [book]))
+        await model.open()
+        let audio = makeLocator(href: "EPUB/chapter-1.xhtml", progression: 0.2)
+        model.followListening(at: audio)
+        model.beginManualBrowsing()
+        let page = makeLocator(href: "EPUB/chapter-2.xhtml", progression: 0.4)
+        model.receive(locator: page)
+        let newerAudio = makeLocator(href: "EPUB/chapter-1.xhtml", progression: 0.6)
+        model.followListening(at: newerAudio)
+        XCTAssertFalse(model.isFollowingListening)
+        XCTAssertEqual(model.currentLocator, page)
+        XCTAssertNil(model.speechHighlightLocator)
+        model.resumeListeningFollow()
+        XCTAssertTrue(model.isFollowingListening)
+        XCTAssertEqual(model.navigationRequest?.locator, newerAudio)
+        XCTAssertEqual(model.speechHighlightLocator, newerAudio)
+    }
+
+    func testBrowsingDuringSpeechDoesNotPersistASecondProgress() async throws {
+        let url = try copyFixture()
+        let book = Book.fixture(canonicalFileURL: url)
+        let repository = InMemoryBookRepository(books: [book])
+        let model = ReaderViewModel(book: book, repository: repository)
+        await model.open()
+        model.followListening(at: makeLocator(href: "EPUB/chapter-1.xhtml", progression: 0.2))
+        model.beginManualBrowsing()
+        model.receive(locator: makeLocator(href: "EPUB/chapter-2.xhtml", progression: 0.8))
+        _ = await model.flushProgress()
+        let saved = await repository.book(id: book.id)
+        XCTAssertNil(saved?.position)
+    }
+
+    func testDismissedListeningDoesNotCancelManualBrowsingButExplicitListenHereResumesFollow() async throws {
+        let url = try copyFixture()
+        let book = Book.fixture(canonicalFileURL: url)
+        let model = ReaderViewModel(book: book, repository: InMemoryBookRepository(books: [book]))
+        await model.open()
+        let audio = makeLocator(href: "EPUB/chapter-1.xhtml", progression: 0.2)
+        let page = makeLocator(href: "EPUB/chapter-2.xhtml", progression: 0.4)
+        model.followListening(at: audio)
+        model.beginManualBrowsing()
+        model.receive(locator: page)
+        model.returnFromListening(at: audio)
+        XCTAssertEqual(model.currentLocator, page)
+        XCTAssertFalse(model.isFollowingListening)
+        model.followFromVisiblePage(page)
+        XCTAssertTrue(model.isFollowingListening)
+        XCTAssertEqual(model.latestListeningLocator, page)
+        model.finishListeningFollow()
+        XCTAssertNil(model.latestListeningLocator)
+        XCTAssertEqual(model.currentLocator, page)
+    }
+
+    func testTwoFingerStrokeDistinguishesChapterSwipesAndNormalZ() {
+        let z: [CGPoint] = [.init(x: 20, y: 20), .init(x: 80, y: 22), .init(x: 140, y: 20),
+                            .init(x: 80, y: 65), .init(x: 20, y: 110), .init(x: 80, y: 112), .init(x: 140, y: 110)]
+        XCTAssertEqual(ReadingGestureStroke.classify(z), .returnToLibrary)
+        XCTAssertEqual(ReadingGestureStroke.classify(Array(z.reversed())), .returnToLibrary)
+        XCTAssertEqual(ReadingGestureStroke.classify([.init(x: 140, y: 30), .init(x: 90, y: 35), .init(x: 20, y: 30)]), .nextChapter)
+        XCTAssertEqual(ReadingGestureStroke.classify([.init(x: 20, y: 30), .init(x: 90, y: 35), .init(x: 140, y: 30)]), .previousChapter)
+        XCTAssertNil(ReadingGestureStroke.classify([.zero, .init(x: 5, y: 8)]))
+        XCTAssertNil(ReadingGestureStroke.classify([.zero, .init(x: 5, y: 180)]))
+        XCTAssertNil(ReadingGestureStroke.classify([.zero, .init(x: 120, y: 0), .zero]))
+        let mirroredZ = z.map { CGPoint(x: 160 - $0.x, y: $0.y) }
+        XCTAssertNil(ReadingGestureStroke.classify(mirroredZ))
+    }
+
+    func testNonVoiceOverGesturePolicyNeverOverridesVoiceOverOrInactivePage() {
+        XCTAssertTrue(ReadingGesturePolicy.isEnabled(isActive: true, isVoiceOverRunning: false))
+        XCTAssertFalse(ReadingGesturePolicy.isEnabled(isActive: true, isVoiceOverRunning: true))
+        XCTAssertFalse(ReadingGesturePolicy.isEnabled(isActive: false, isVoiceOverRunning: false))
+    }
+
+    func testChapterCandidatesIncludeNestedAnchorsAndDeduplicateContainerTargets() {
+        let entries = ReaderViewModel.flatten([
+            PublicationTOCItem(title: "Book", href: "story.xhtml#one", children: [
+                PublicationTOCItem(title: "Chapter One", href: "story.xhtml#one"),
+                PublicationTOCItem(title: "Chapter Two", href: "story.xhtml#two")
+            ])
+        ])
+        XCTAssertEqual(PublicationReadingFilter.readableTopLevelChapters(in: entries).map(\.title),
+                       ["Chapter One", "Chapter Two"])
+    }
+    func testChapterNavigationKeepsFragmentWhenManifestOnlyListsTheResource() async throws {
+        let epub = try copyFixture()
+        let publication = try await PublicationService().open(at: epub)
+        let href = "EPUB/chapter-1.xhtml#section-1"
+        let request = ReaderNavigationRequest(href: href)
+        XCTAssertEqual(request.resolvedLink(in: publication.readiumPublication)?.href, href)
+        XCTAssertEqual(request.resolvedLink(in: publication.readiumPublication)?.mediaType, .xhtml)
+        XCTAssertTrue(request.reportsFailure)
+    }
     nonisolated(unsafe) private var temporaryDirectory: URL!
 
     override func setUpWithError() throws {
@@ -298,7 +454,7 @@ final class ReaderViewModelTests: XCTestCase {
         viewModel.returnFromListening(at: locator)
 
         XCTAssertEqual(viewModel.navigationRequest?.locator, locator)
-        XCTAssertTrue(viewModel.navigationRequest?.reportsFailure ?? false)
+        XCTAssertFalse(viewModel.navigationRequest?.reportsFailure ?? true)
         XCTAssertEqual(viewModel.currentLocator, locator)
     }
 
@@ -357,8 +513,9 @@ final class ReaderViewModelTests: XCTestCase {
 
         let next = viewModel.navigateAdjacentChapter(.next)
 
-        XCTAssertEqual(next, .moved(title: "第二章 继续"))
-        XCTAssertEqual(viewModel.navigationRequest?.href, "EPUB/chapter-2.xhtml")
+        XCTAssertEqual(next, .moved(title: "第一节"))
+        XCTAssertEqual(viewModel.navigationRequest?.href, "EPUB/chapter-1.xhtml#section-1")
+        XCTAssertNotNil(viewModel.navigationRequest?.locator?.locations.cssSelector)
 
         let previous = viewModel.navigateAdjacentChapter(.previous)
 
@@ -466,6 +623,10 @@ final class ReaderViewModelTests: XCTestCase {
             XCTAssertTrue(gestures.contains(AppStrings(language: language).threeFingerLeftGesture))
             XCTAssertTrue(gestures.contains(AppStrings(language: language).threeFingerRightGesture))
             XCTAssertTrue(gestures.contains(AppStrings(language: language).threeFingerUpDownGesture))
+            let scroll = entries.first { $0.id == "reader-scroll" }
+            XCTAssertEqual(scroll?.title, AppStrings(language: language).verticalScrollHelpTitle)
+            XCTAssertFalse(entries.contains { $0.id == "reader-speech-rate" })
+            XCTAssertNotNil(entries.first { $0.id == "reader-speech-rate-rotor" })
             XCTAssertTrue(gestures.contains(AppStrings(language: language).scrubGesture))
             XCTAssertTrue(entries.allSatisfy { !$0.title.isEmpty && !$0.description.isEmpty })
         }
@@ -496,6 +657,8 @@ final class ReaderViewModelTests: XCTestCase {
         XCTAssertEqual(label.numberOfLines, 1)
         XCTAssertEqual(label.lineBreakMode, .byTruncatingTail)
         XCTAssertEqual(label.textAlignment, .center)
+        XCTAssertEqual(label.backgroundColor, .clear)
+        XCTAssertFalse(label.isOpaque)
     }
 
     private func makeLocator(href: String, progression: Double) -> Locator {
@@ -512,6 +675,13 @@ final class ReaderViewModelTests: XCTestCase {
         try FileManager.default.copyItem(at: source, to: destination)
         return destination
     }
+}
+
+@MainActor
+private final class VisiblePageNavigationObserver: NSObject, WKNavigationDelegate {
+    let onLoad: () -> Void
+    init(onLoad: @escaping () -> Void) { self.onLoad = onLoad }
+    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) { onLoad() }
 }
 
 private actor RecordingBookRepository: BookRepository {

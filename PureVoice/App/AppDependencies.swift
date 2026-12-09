@@ -1,5 +1,34 @@
 import Foundation
 
+enum AppServiceEnvironment: String, Sendable {
+    case test
+    case production
+
+    static var current: Self {
+        resolve(Bundle.main.object(forInfoDictionaryKey: "LucidReadServiceEnvironment") as? String)
+    }
+
+    static func resolve(_ value: String?) -> Self {
+        value == "production" ? .production : .test
+    }
+
+    var projectRef: String {
+        self == .test ? "txjgilxfwoxwplwrtgvj" : "nzksxspznpkquybprqms"
+    }
+    var serviceRoot: URL { URL(string: "https://\(projectRef).supabase.co")! }
+    var transferURL: URL { serviceRoot.appendingPathComponent("functions/v1/transfer") }
+    var analyticsURL: URL { serviceRoot.appendingPathComponent("functions/v1/analytics/events") }
+    var transferPageURL: URL {
+        URL(string: self == .test ? "https://www.wildgrassx.com/transfer-test" : "https://www.wildgrassx.com/transfer")!
+    }
+    var transferKeychainService: String {
+        "com.taotaoxiaoshuo.purevoice.web-transfer" + (self == .test ? ".test" : "")
+    }
+    var analyticsKeychainService: String {
+        "com.simplevoice.reader.analytics" + (self == .test ? ".test" : "")
+    }
+}
+
 @MainActor
 final class LibraryRefreshSignal: ObservableObject {
     @Published private(set) var generation = 0
@@ -47,6 +76,14 @@ struct AppDependencies {
         appStateRestorer: AppStateRestorer = AppStateRestorer(),
         analytics: AnalyticsService? = nil
     ) -> AppDependencies {
+        let analytics = analytics ?? .disabled()
+        if let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
+            let temporaryDirectory = FileManager.default.temporaryDirectory
+            Task.detached(priority: .utility) {
+                try? SystemVoiceMigration.removeRetiredResources(applicationSupport: support,
+                    temporaryDirectory: temporaryDirectory)
+            }
+        }
         let libraryRefresh = LibraryRefreshSignal()
         let coordinator = ImportCoordinator(
             fileStore: fileStore,
@@ -63,18 +100,14 @@ struct AppDependencies {
                 appStateRestorer.recordImport(bookID: bookID, originalFileURL: originalFileURL, state: state)
             }
         )
-        let transferBaseURLString = ProcessInfo.processInfo.environment["PUREVOICE_WEB_TRANSFER_BASE_URL"] ?? ""
-        let transferBaseURL = URL(string: transferBaseURLString)
-            ?? URL(string: "https://nzksxspznpkquybprqms.supabase.co/functions/v1/transfer")!
-        let transferPageURLString = ProcessInfo.processInfo.environment["PUREVOICE_WEB_TRANSFER_PAGE_URL"] ?? ""
-        let transferPageURL = URL(string: transferPageURLString)
-            ?? URL(string: "https://www.wildgrassx.com/transfer")!
-        let transferIdentityStore = KeychainTransferIdentityStore()
+        let environment = AppServiceEnvironment.current
+        let transferBaseURL = environment.transferURL
+        let transferIdentityStore = KeychainTransferIdentityStore(service: environment.transferKeychainService)
         let webTransferViewModel = WebTransferViewModel(
             identityStore: transferIdentityStore,
             client: URLSessionWebTransferClient(baseURL: transferBaseURL),
             importCoordinator: ImportCoordinatorTransferImporter(coordinator: coordinator),
-            webTransferPageURL: transferPageURL
+            webTransferPageURL: environment.transferPageURL
         )
         return AppDependencies(
             repository: repository,
@@ -84,7 +117,7 @@ struct AppDependencies {
             serverGrantEntitlementProvider: URLSessionServerGrantEntitlementProvider(baseURL: transferBaseURL),
             libraryRefresh: libraryRefresh,
             appStateRestorer: appStateRestorer,
-            analytics: analytics ?? .disabled()
+            analytics: analytics
         )
     }
 

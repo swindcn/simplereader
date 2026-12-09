@@ -4,7 +4,7 @@ import vm from "node:vm";
 
 const source = fs.readFileSync(new URL("./transfer.js", import.meta.url), "utf8");
 
-function loadTransferModule() {
+function loadTransferModule(pathname = "/transfer", environment = null) {
   const sandbox = {
     console,
     setTimeout,
@@ -17,10 +17,12 @@ function loadTransferModule() {
     document: {
       readyState: "loading",
       documentElement: { lang: "en" },
+      body: { getAttribute() { return environment; } },
       addEventListener() {},
       getElementById() { return null; },
     },
     window: {
+      location: {pathname, search: "?environment=production"},
       I18N: {
         en: {
           "transfer.verifyFail": "Device not found. Check the code.",
@@ -36,6 +38,16 @@ function loadTransferModule() {
 }
 
 const transfer = loadTransferModule();
+
+assert.equal(transfer.CONFIG.apiBase, "https://nzksxspznpkquybprqms.supabase.co/functions/v1");
+for (const path of ["/transfer-test", "/transfer-test/", "/transfer-test.html"]) {
+  const test = loadTransferModule(path);
+  assert.equal(test.CONFIG.apiBase, "https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1");
+  assert.notEqual(test.CONFIG.recentKeyPrefix, transfer.CONFIG.recentKeyPrefix);
+  assert.notEqual(test.CONFIG.rateKey, transfer.CONFIG.rateKey);
+}
+assert.equal(loadTransferModule("/preview", "test").CONFIG.apiBase,
+  "https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1");
 
 assert.ok(transfer, "transfer internals should be exposed for behavior tests");
 

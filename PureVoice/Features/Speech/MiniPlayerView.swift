@@ -34,11 +34,11 @@ struct MiniPlayerView: View {
                         viewModel.togglePlayback()
                     }
                 } label: {
-                    Image(systemName: viewModel.state.isPlaying ? "pause.fill" : "play.fill")
+                    Image(systemName: viewModel.state.isPlaybackRequested ? "pause.fill" : "play.fill")
                         .font(.system(size: 22, weight: .semibold))
                         .frame(width: 44, height: 44)
                 }
-                .accessibilityLabel(viewModel.state.isPlaying ? strings.pause : strings.play)
+                .accessibilityLabel(viewModel.state.isPlaybackRequested ? strings.pause : strings.play)
                 .accessibilityIdentifier("miniPlayer.playPause")
 
                 Button(action: onClose) {

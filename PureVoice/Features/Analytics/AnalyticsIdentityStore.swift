@@ -3,7 +3,11 @@ import Security
 
 final class KeychainAnalyticsIdentityStore: AnalyticsIdentityStoring, @unchecked Sendable {
     private let lock = NSLock()
-    private let service = "com.simplevoice.reader.analytics"
+    private let service: String
+
+    init(service: String = "com.simplevoice.reader.analytics") {
+        self.service = service
+    }
 
     func identity() throws -> AnalyticsIdentity {
         lock.lock()

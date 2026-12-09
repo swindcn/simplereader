@@ -6,7 +6,11 @@ import UIKit
 
 @MainActor
 final class ListeningViewModel: NSObject, ObservableObject {
-    @Published private(set) var state: SpeechPlaybackState = .stopped
+    private(set) var state: SpeechPlaybackState = .stopped {
+        willSet {
+            if Self.requiresDisplayUpdate(from: state, to: newValue) { objectWillChange.send() }
+        }
+    }
     @Published private(set) var rate: Double
     @Published private(set) var selectedVoiceIdentifier: String?
     @Published private(set) var errorMessage: String?
@@ -16,14 +20,28 @@ final class ListeningViewModel: NSObject, ObservableObject {
     let title: String
     let author: String
     let coverURL: URL?
-    let voices: [SpeechVoice]
+    var voices: [SpeechVoice] { service.voices }
+    func refreshVoices() -> [SpeechVoice] { service.refreshVoices() }
 
     var currentSentence: String { state.utterance?.text ?? "等待播放" }
+    var activeVoiceIdentifier: String? { service.activeVoiceIdentifier }
     var currentLocator: Locator? { lastKnownLocator ?? initialLocator }
+    var nowPlayingMetadata: NowPlayingMetadata {
+        let locator = currentLocator
+        let key = ChapterMetadataKey(href: locator?.href.string, selector: locator?.locations.cssSelector,
+                                     fragments: locator?.locations.fragments ?? [], progression: locator?.locations.progression)
+        if key != chapterMetadataKey {
+            chapterMetadataKey = key
+            cachedPlaybackChapter = publication?.chapterIndex.playbackChapter(for: locator)
+        }
+        return NowPlayingMetadata(title: title, author: author, rate: rate, isPlaying: state.isPlaybackRequested,
+                                  chapterID: cachedPlaybackChapter?.id, chapterTitle: cachedPlaybackChapter?.title,
+                                  chapterPercent: cachedPlaybackChapter?.percent, bookID: bookID, coverURL: coverURL)
+    }
     var isMiniPlayerVisible: Bool {
         switch state {
-        case .playing, .paused: true
-        case .loading, .stopped, .failed: false
+        case .playing, .paused, .loading: true
+        case .stopped, .failed: false
         }
     }
 
@@ -46,8 +64,18 @@ final class ListeningViewModel: NSObject, ObservableObject {
     private var interruptionGeneration = 0
     private var hasStarted = false
     private var isRestoredPausedSession = false
+    private var isSelectingVoice = false
+    private var resumeAfterVoiceSelection = false
     private var globalPreferencesCancellable: AnyCancellable?
     private var overridePreferencesCancellable: AnyCancellable?
+    private struct ChapterMetadataKey: Equatable {
+        let href: String?
+        let selector: String?
+        let fragments: [String]
+        let progression: Double?
+    }
+    private var chapterMetadataKey: ChapterMetadataKey?
+    private var cachedPlaybackChapter: PublicationChapterIndex.PlaybackChapter?
 
     init(
         book: Book,
@@ -82,7 +110,6 @@ final class ListeningViewModel: NSObject, ObservableObject {
         self.persistenceDelay = persistenceDelay
         self.audioSession = audioSession
         lastKnownLocator = initialLocator
-        voices = service.voices
 
         let restoredPreferences = preferencesStore.resolved(for: bookID)
         let restoredRate = restoredPreferences.speechRate
@@ -91,7 +118,7 @@ final class ListeningViewModel: NSObject, ObservableObject {
 
         let restoredVoiceIdentifier = Self.resolvedVoiceIdentifier(
             requested: restoredPreferences.voiceIdentifier,
-            voices: voices
+            voices: service.voices
         )
         selectedVoiceIdentifier = restoredVoiceIdentifier
         service.selectedVoiceIdentifier = restoredVoiceIdentifier
@@ -139,6 +166,7 @@ final class ListeningViewModel: NSObject, ObservableObject {
     }
 
     func pause(announces: Bool = true) {
+        resumeAfterVoiceSelection = false
         invalidateInterruptionRecovery()
         service.pause()
         if announces { announce("已暂停") }
@@ -146,6 +174,7 @@ final class ListeningViewModel: NSObject, ObservableObject {
     }
 
     func resume(announces: Bool = true) {
+        resumeAfterVoiceSelection = false
         invalidateInterruptionRecovery()
         if isRestoredPausedSession {
             startPlayback(from: pendingLocator ?? currentLocator, announces: announces)
@@ -168,11 +197,12 @@ final class ListeningViewModel: NSObject, ObservableObject {
             hasStarted = false
             startPlayback(from: pendingLocator ?? initialLocator, announces: announces)
         case .loading:
-            break
+            pause(announces: announces)
         }
     }
 
     func stop(announces: Bool = true) {
+        resumeAfterVoiceSelection = false
         invalidateInterruptionRecovery()
         service.stop()
         if announces { announce("已停止") }
@@ -182,6 +212,24 @@ final class ListeningViewModel: NSObject, ObservableObject {
     func teardown() {
         stop(announces: false)
         onNowPlayingChange = nil
+    }
+
+    func beginVoiceSelection() {
+        guard !isSelectingVoice else { return }
+        let wasRequested = state.isPlaybackRequested
+        if wasRequested { pause(announces: false) }
+        isSelectingVoice = true
+        resumeAfterVoiceSelection = wasRequested
+    }
+
+    func endVoiceSelection() {
+        guard isSelectingVoice else { return }
+        let shouldResume = resumeAfterVoiceSelection
+        isSelectingVoice = false
+        resumeAfterVoiceSelection = false
+        guard shouldResume, !state.isPlaying else { return }
+        if case .failed = state { return }
+        resume(announces: false)
     }
 
     func previousSentence(announces: Bool = true) {
@@ -226,18 +274,29 @@ final class ListeningViewModel: NSObject, ObservableObject {
         setRate(Self.steppedRate(rate - 0.1))
     }
 
+    func adjustRateFromRotor(increases: Bool, strings: AppStrings) {
+        let previousRate = rate
+        let nextRate = Self.clampedRate(Self.steppedRate(rate + (increases ? 0.1 : -0.1)))
+        if nextRate != previousRate { setRate(nextRate, announces: false) }
+        AccessibilityFeedback.impact(nextRate == previousRate ? .medium : .light)
+        announce(strings.listeningRateAnnouncement(rate))
+    }
+
+    func canNavigateChapter(_ direction: ReaderChapterDirection) -> Bool {
+        guard let index = publication?.chapterIndex, !index.entries.isEmpty else { return false }
+        return index.targetIndex(for: direction, locator: currentLocator ?? index.locator(at: 0)) != nil
+    }
+
     func navigateChapterForAccessibility(_ direction: ReaderChapterDirection) -> ReaderChapterNavigationOutcome {
         guard let publication else {
             return .unavailable(message: "没有可用章节")
         }
-        let chapters = PublicationReadingFilter.readableTopLevelChapters(
-            in: ReaderViewModel.flatten(publication.tableOfContents)
-        )
+        let index = publication.chapterIndex
+        let chapters = index.entries
         guard !chapters.isEmpty else {
             return .unavailable(message: "没有可用章节")
         }
 
-        let currentResource = currentLocator?.href.string.resourceHREF
         let boundaryMessage: String
 
         switch direction {
@@ -247,10 +306,9 @@ final class ListeningViewModel: NSObject, ObservableObject {
             boundaryMessage = "已经是最后一章"
         }
 
-        guard let targetIndex = PublicationReadingFilter.targetChapterIndex(
+        guard let targetIndex = index.targetIndex(
             for: direction,
-            currentResource: currentResource,
-            in: chapters
+            locator: currentLocator ?? index.locator(at: 0)
         ) else {
             return .boundary(message: boundaryMessage)
         }
@@ -259,7 +317,7 @@ final class ListeningViewModel: NSObject, ObservableObject {
         }
 
         let entry = chapters[targetIndex]
-        guard let locator = chapterLocator(for: entry, in: publication) else {
+        guard let locator = index.locator(at: targetIndex) else {
             return .unavailable(message: "无法定位章节")
         }
         lastKnownLocator = locator
@@ -289,20 +347,6 @@ final class ListeningViewModel: NSObject, ObservableObject {
         }
     }
 
-    private func chapterLocator(for entry: ReaderTOCEntry, in publication: OpenedPublication) -> Locator? {
-        let matchingLink = publication.readiumPublication.readingOrder.first { link in
-            PublicationReadingFilter.resourceHREFsMatch(link.href, entry.href)
-        }
-        let resolvedHREF = matchingLink?.href ?? entry.href.resourceHREF
-        guard let href = AnyURL(string: resolvedHREF) else { return nil }
-        return Locator(
-            href: href,
-            mediaType: matchingLink?.mediaType ?? .xhtml,
-            title: entry.title,
-            locations: .init(progression: 0)
-        )
-    }
-
     func selectVoice(identifier: String?, announces: Bool = true) {
         guard identifier == nil || voices.contains(where: { $0.identifier == identifier }) else { return }
         if var override = preferencesStore.override(for: bookID) {
@@ -325,6 +369,20 @@ final class ListeningViewModel: NSObject, ObservableObject {
 
     func dismissError() { errorMessage = nil }
 
+    @discardableResult
+    func restartFromPage(_ locator: Locator) -> Bool {
+        guard publication?.readiumPublication.linkWithHREF(locator.href) != nil else { return false }
+        invalidateInterruptionRecovery()
+        resumeAfterVoiceSelection = false
+        isRestoredPausedSession = false
+        lastKnownLocator = locator
+        pendingLocator = locator
+        service.stop()
+        hasStarted = false
+        startPlayback(from: locator, announces: false)
+        return state.isPlaybackRequested
+    }
+
     func restorePaused(at locator: Locator) {
         isRestoredPausedSession = true
         hasStarted = false
@@ -335,8 +393,9 @@ final class ListeningViewModel: NSObject, ObservableObject {
     }
 
     func handleInterruptionBegan() {
+        resumeAfterVoiceSelection = false
         invalidateInterruptionRecovery()
-        wasPlayingBeforeInterruption = state.isPlaying
+        wasPlayingBeforeInterruption = state.isPlaybackRequested
         if wasPlayingBeforeInterruption { service.pause() }
     }
 
@@ -404,6 +463,16 @@ final class ListeningViewModel: NSObject, ObservableObject {
             Task { await flushProgress() }
         }
         onNowPlayingChange?()
+    }
+
+    private static func requiresDisplayUpdate(from old: SpeechPlaybackState, to new: SpeechPlaybackState) -> Bool {
+        if case let .playing(previous) = old, case let .playing(current) = new {
+            return previous.text != current.text
+                || previous.locator.href != current.locator.href
+                || previous.locator.locations.cssSelector != current.locator.locations.cssSelector
+                || previous.locator.locations.fragments != current.locator.locations.fragments
+        }
+        return old != new
     }
 
     private func schedulePersistence() {
@@ -519,9 +588,10 @@ final class ListeningViewModel: NSObject, ObservableObject {
             service.rate = preferences.speechRate
             changed = true
         }
+        let availableVoices = preferences.voiceIdentifier != selectedVoiceIdentifier ? service.refreshVoices() : voices
         let voiceIdentifier = Self.resolvedVoiceIdentifier(
             requested: preferences.voiceIdentifier,
-            voices: voices
+            voices: availableVoices
         )
         if selectedVoiceIdentifier != voiceIdentifier {
             selectedVoiceIdentifier = voiceIdentifier
@@ -539,7 +609,7 @@ final class ListeningViewModel: NSObject, ObservableObject {
     }
 
     private static func resolvedVoiceIdentifier(requested: String?, voices: [SpeechVoice]) -> String? {
-        guard let requested else { return nil }
+        guard let requested, !SystemVoiceMigration.isRetired(requested) else { return nil }
         return voices.first { $0.identifier == requested }?.identifier ?? voices.first?.identifier
     }
 
@@ -579,9 +649,10 @@ final class ListeningViewModel: NSObject, ObservableObject {
 
     @objc private func audioRouteChanged(_ notification: Notification) {
         guard let value = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
-              AVAudioSession.RouteChangeReason(rawValue: value) == .oldDeviceUnavailable,
-              state.isPlaying
+              AVAudioSession.RouteChangeReason(rawValue: value) == .oldDeviceUnavailable
         else { return }
+        resumeAfterVoiceSelection = false
+        guard state.isPlaybackRequested else { return }
         pause(announces: false)
     }
 }

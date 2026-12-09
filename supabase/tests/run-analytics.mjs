@@ -47,15 +47,28 @@ try {
   sql(
     `DO $$ BEGIN IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='anon') THEN CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS; END IF; END $$;`,
   );
-  const filename = readdirSync(new URL("../migrations/", import.meta.url)).find(
-    (x) => x.endsWith("_analytics_foundation.sql"),
-  );
-  if (!filename) throw new Error("Analytics migration missing");
-  sql(
-    readFileSync(new URL(`../migrations/${filename}`, import.meta.url), "utf8"),
-  );
+  const filenames = readdirSync(new URL("../migrations/", import.meta.url))
+    .filter(
+      (x) =>
+        x.endsWith("_analytics_foundation.sql") ||
+        x.endsWith("_offline_voice_analytics.sql"),
+    ).sort();
+  if (!filenames.some((x) => x.endsWith("_analytics_foundation.sql"))) {
+    throw new Error("Analytics migration missing");
+  }
+  for (const filename of filenames) {
+    sql(
+      readFileSync(
+        new URL(`../migrations/${filename}`, import.meta.url),
+        "utf8",
+      ),
+    );
+  }
   console.log(
     sql(readFileSync(new URL("./analytics.sql", import.meta.url), "utf8")),
+  );
+  console.log(
+    sql(readFileSync(new URL("./voice-analytics.sql", import.meta.url), "utf8")),
   );
   console.log("Analytics SQL integration checks passed");
 } catch (error) {

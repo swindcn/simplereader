@@ -44,7 +44,63 @@ export function featureRows(features) {
       : "—",
   }));
 }
+const voiceIDs = new Set([
+  "system",
+  "af",
+  "af_bella",
+  "af_nicole",
+  "af_sarah",
+  "af_sky",
+  "am_adam",
+  "am_michael",
+  "bf_emma",
+  "bf_isabella",
+  "bm_george",
+  "bm_lewis",
+]);
+const voiceMetrics = [
+  "selections",
+  "previews",
+  "preview_successes",
+  "downloads_started",
+  "download_successes",
+  "download_failures",
+  "deletions",
+  "playback_starts",
+  "listening_seconds",
+  "devices",
+];
+export function voiceRows(voices) {
+  return (voices ?? []).filter((row) => voiceIDs.has(row.voice_id)).map((
+    row,
+  ) => ({
+    voice_id: row.voice_id,
+    ...Object.fromEntries(
+      voiceMetrics.map((
+        key,
+      ) => [
+        key,
+        Number.isFinite(Number(row[key])) && Number(row[key]) >= 0
+          ? Number(row[key])
+          : 0,
+      ]),
+    ),
+  }));
+}
 export const labels = {
+  voices: "音色管理",
+  system: "系统语音",
+  af: "默认女声",
+  af_bella: "Bella",
+  af_nicole: "Nicole",
+  af_sarah: "Sarah",
+  af_sky: "Sky",
+  am_adam: "Adam",
+  am_michael: "Michael",
+  bf_emma: "Emma",
+  bf_isabella: "Isabella",
+  bm_george: "George",
+  bm_lewis: "Lewis",
   app_open: "应用打开",
   app_foreground_duration: "前台使用",
   reading_duration: "阅读",

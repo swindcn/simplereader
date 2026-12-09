@@ -1,6 +1,198 @@
-# LucidRead 1.0.0 版本交付与记忆沉淀文档
+# LucidRead 项目基线与版本交付记忆
 
-本文档记录 LucidRead / 简声 iOS 1.0.0 阶段的核心产出、技术决策、踩坑结论与后续开发红线。后续任何开发、重构、提审或修复都必须先阅读本文件，并以这里沉淀的约束为准。
+后续任何开发、重构、构建、部署或提审必须先阅读本文件。顶部为当前基线，后文保留历史交付记忆与不可回退约束；发布状态以顶部明确记录为准，历史测试通过不等于全部真机场景已验收。
+
+## V1.1.0 已发布基线（2026-12-09）
+
+### 正式发布与仓库交付（2026-12-09）
+
+- 用户于 2026-12-09 明确确认 1.1.0 已正式发布。本地最近正式归档及已上传构建为 `1.1.0 (2026120802)`；本次未重新上传、未代为提审或查询 Apple 发布状态，发布确认来源为用户。
+- 正式 Supabase 控制台：`https://supabase.com/dashboard/project/nzksxspznpkquybprqms`，仅有权限的项目成员可访问；正式传书页：`https://www.wildgrassx.com/transfer`。
+- 正式统计管理 API 基址：`https://nzksxspznpkquybprqms.supabase.co/functions/v1/analytics/admin`。接口已部署，但尚无生产管理员白名单；本次未登录汇总请求返回 401，不是面向运营的已开通网页。
+- 现有 `https://www.wildgrassx.com/admin` 仍为测试后台，线上公开配置实际指向 `txjgilxfwoxwplwrtgvj`。正式运营后台网页/管理员尚未开通；不得给用户一个虚构的正式登录地址或悄悄将测试后台切换到生产。
+- 用户授权提交并推送当前 1.1.0 开发分支到 GitHub；不代表授权合并 main、删除分支或改动生产后台。后续正式维护需保留已发布行为，并继续遵守测试/正式隔离、系统语音唯一及共享章节/进度约束。
+
+### 正式环境与生产统计启用（2026-12-08）
+
+- 正式环境包 `1.1.0 (2026120802)` 已于 2026-12-08 23:12 上传 App Store Connect，工具返回 `Upload succeeded` / `EXPORT SUCCEEDED`。归档 `build/LucidRead-1.1.0-production-2026120802.xcarchive` 通过 production/system-only、框架最低版本、签名与隐私清单检查。29 项统计回归、2 项产物校验脚本测试通过；未监控后续 Apple 处理、未提交审核，此构建号不可复用。
+- 用户已明确授权正式环境构建并启用生产统计，覆盖历史“所有包默认 test / 生产统计关闭”约束。Debug 保留 test，Release 现为 production；缺失/未知环境仍回退 test，任何环境均从 `AppServiceEnvironment` 统一派生端点。
+- 正式 Supabase `nzksxspznpkquybprqms` 已新增两项统计迁移、`analytics` 函数、8 张启用 RLS 的私有表及每 15 分钟维护任务；已有传书/福利服务未改写。安全 advisors 无问题，服务端写入/去重/字段白名单事务验证通过且回滚，正式统计表仍为 0 条验证数据。未授权 events/admin 请求均返回 401。
+- 生产统计仅用户同意后启用；正式 consent 使用 `analytics.consent.production.v1`，不继承旧测试授权。随机身份、缓存目录、密钥链与待传队列仍按环境隔离。生产管理接口未分配管理员，保持关闭；测试后台 `/admin` 仍连接测试服务，不能声称它展示正式数据。
+- 生产部署后本机 Supabase CLI 默认链接已恢复至测试项目；后续生产操作必须显式核对目标，不得把开发迁移直接推入生产。App Release 的 production 配置与 CLI 默认链接相互独立。
+- 中英文隐私政策已通过独立网站提交 `9e7ee47340b792e5800384db3b9b75cb2a659429` 发布，只有 3 个政策相关文件进入 main，没有合并 App/后台/数据库开发分支。已线上确认日期、同意规则、保留期限及中文内容。欢迎说明不再把可关联随机身份称为完全匿名；隐私清单补充购买结果与可选传书内容。上传时未代填或核对 App Store Connect 实际隐私问卷；用户后续确认发布不等于本代理已验证问卷内容，不能仅凭包内清单声称核对完成。
+- `validate-system-speech-app.mjs` / `validate-archive.mjs` 默认仍校验 test；正式包须显式传第二个参数 `production`，未知环境及不匹配均拒绝。系统语音唯一和框架最低版本检查不能关闭。
+
+### 设置确认与欢迎授权布局（2026-12-08，已上传 2026120801）
+
+- 测试环境包 `1.1.0 (2026120801)` 已于 2026-12-08 22:26 上传 App Store Connect，工具返回 `Upload succeeded` / `EXPORT SUCCEEDED`。归档 `build/LucidRead-1.1.0-test-2026120801.xcarchive` 通过 test/system-only、框架最低版本与签名预检。未监控后续 Apple 处理，未提交审核；此构建号不可复用。
+
+- 设置页恢复默认使用系统 `alert` 二次确认，包含取消与破坏性确认，不能恢复为依赖滚动位置的锚点菜单。仅恢复全局及单书偏好，不删除书籍、阅读进度或购买记录。
+- 欢迎授权弹窗仅中间说明正文纵向滚动，最大高度 320 pt；品牌标题、并排的隐私/服务条款及同意/暂不允许按钮位于滚动区外。弹窗高度受可用空间约束，短屏使用紧凑间距；保留中英文、深浅色及 VoiceOver 标签/焦点，不因布局调整修改统计授权规则。
+- 相关定向检查共 54 项通过（含中英文最大应用字号的按钮可见性、条款横向布局、重置取消/确认及 Analytics/Preferences 回归），无失败或跳过；Release 模拟器构建及 test/system-only 产物校验通过。现已包含在上述 Connect 测试包；真机 VoiceOver 仍由后续验收确认。
+
+- 2026-12-02 测试环境包 `1.1.0 (2026120202)` 已上传 App Store Connect，18:02 上传工具返回 `Upload succeeded` / `EXPORT SUCCEEDED`。包含锁屏封面/章节百分比、串行播放状态与旧回调隔离、“本页听”可见字符定位及长段落匹配优化。归档 `build/LucidRead-1.1.0-test-2026120202.xcarchive` 已通过 test/system-only/框架最低版本预检；本次源码已有 353 项 Debug 单元测试通过（2 项 opt-in 跳过）、5 项 Address Sanitizer 检查通过及 Release 模拟器构建通过。按用户要求未监控 Apple 后续处理、未提交审核；不代表原始用户堆损坏已完全复现定位或真机长期听书已验收。
+
+### 播放状态与可见文字起播加固（2026-12-02，已上传 2026120202）
+
+- 用户 16:31:46 的模拟器报告为 malloc freelist SIGTRAP，栈经 `MediaType.string` / `Locator` / `PublicationSpeechSynthesizer.State` 比较进入 `ReadiumSpeechService`。不是上一项封面 MainActor 断言，也不能仅凭这份栈把原始堆破坏位置断言为已证实。Readium 3.8.0 播放调度的后台可变 state 与主线程比较存在并发风险；不得再从应用逐词读取它做完整相等比较。
+- `ReadiumSpeechService` 现以 `SerializedPublicationSpeechPlayer` 管理 MainActor 上的会话局部 iterator/cursor、请求代次和句子代次；继续复用 Readium 的内容提取和默认分句，分句在可取消后台任务完成，不另造 EPUB/TXT 解析器。语音调用使用 `NativeSystemSpeechEngine` 包装 Apple `AVSpeechSynthesizer`，不再依赖 `PublicationSpeechSynthesizer` 的可变播放状态。Readium 依赖仍固定 3.8.0，未修改第三方 checkout、未升级 alpha、未恢复任何 ONNX。
+- `NativeSystemSpeechEngine` 的状态/continuation/队列只在 MainActor 改动；原始 AV delegate 明确 nonisolated，只发送不可变 UUID/NSRange 事件回主线程。停止/重启/暂停使旧请求与旧句子回调失效，禁止旧回调回写进度；NSRange 必须在当前字符串中安全转换，不能跨不同字符串直接复用 String.Index。队列有界，只保留当前与最新待播；iOS 15 必须等 didStart 后才取消、等 didFinish/didCancel 后才提交下一项，continuation 只完成一次。
+- 原有语速映射、设备系统声音与语言回退、暂停字级检查点、后台 AudioSession、远程控制、购买门槛及共用 ReadingPosition 不变。兼容的 Readium engine factory / RateApplyingAVDelegate 仍需保持 nonisolated/线程安全，不能借此把后台入口加回 MainActor。章节控制继续走共享 chapterIndex，句子级兼容方法不能被接为章节按钮。
+- 当前用户模拟器设置为 paginated，无单书布局覆盖。分页 `currentLocation` 是版面比例，不是 TTS 内容元素比例，不能直接作为“本页听”起点；仅 firstVisibleElement 也会退到跨页长段落开头。现在点击时读取实时 DOM 可见字符、CSS 和短上下文，通过同一 EPUB 内容/分句链路起播；异步返回后若翻页、布局变化或弹窗打开则丢弃。失败提示重试，不退回粗略 locator 开始朗读。连续滚动仍按已定义的可见段落起播，此次没有宣称它具备段内像素定位。
+- `SpeechResumeContext` 只比较所需的前后上下文，先做短窗口筛选；不得为每个候选字符复制整段文本。已有歧义时保持不裁剪，不能随意选中重复文字中的第一次出现。
+- 验证：353 项 Debug 单元测试通过、2 项 opt-in 跳过；5 项 Address Sanitizer 检查通过，包含真实 Apple 语音连续 20 次重启、字级暂停恢复、迟到回调隔离、长段落定位及 WebKit → EPUB iterator → tokenizer 端到端链路；Release 模拟器构建和 test/system-only 产品校验通过。普通非 Sanitizer Debug 包已覆盖安装并启动，未重置数据。现已包含在 `2026120202` Connect 测试包；原始用户崩溃仍需同书复测确认，真机 30 分钟后台/VoiceOver/耗电验收未完成。
+
+### 锁屏封面与章节信息（2026-12-02，已上传 2026120202）
+
+- Now Playing 保留书名作为 title，副标题优先显示当前逻辑章节名和正文定位百分比；作者保留在 album artist 元数据。最终行数/排版由 iOS 决定，不承诺自定义系统面板。无可靠章节百分比时省略，不能把整资源进度当成同文件子章节进度；不写虚假的 elapsed/duration 秒数，不启用拖动定位。
+- `PublicationChapterIndex.playbackChapter` 复用已有章节/DOM 索引：独立无锚点章节沿用 Readium progression，同文件多章节按正文块与锚点边界计算近似文字进度。不得为锁屏重新解析整本书。听书模型缓存正文块快照，`RemoteCommandController` 相同内容去重且仅进度变化最多每 3 秒写入一次；切章、播放状态和调速立即同步，不新增后台计时器。
+- `NowPlayingArtworkCache` 只读取本地封面，ImageIO 在后台生成最长边 512 像素缩略图；按书籍/URL 缓存，无封面或失败时使用生成书封。停止/换书取消任务并拒绝迟到结果；系统图片请求只返回已有不可变图片，不能在回调解码/绘制。
+- **MediaPlayer artwork request handler 绝对不能继承 MainActor。** 开发回归曾在 `*/accessQueue` 触发 Swift 隔离断言，崩溃栈明确指向 `MPRemoteCommandAdapter.publishMetadata` 内部闭包；现经 `NowPlayingArtworkProvider.imageRequestHandler` 的 nonisolated Sendable 只读桥接创建。必须保留后台调用回归，不能改回主线程方法内临时闭包。
+- 验证：该阶段 349 项 Debug 单元测试通过、2 项 opt-in 诊断跳过，Release 模拟器构建通过；后续播放加固后的最新验证见顶部。真实锁屏/控制中心排版、后台连续播放和耗电仍待真机验收。改动现已包含在 `2026120202` Connect 测试包。
+
+- 2026-12-02 测试环境包 `1.1.0 (2026120201)` 已上传 App Store Connect，14:51 上传工具返回 `Upload succeeded` / `EXPORT SUCCEEDED`。包含大 TXT/EPUB 索引回归修复、听书时自由浏览与“原进度 / 本页听”、旁白垂直滚动修正及听书语速转子。归档 `build/LucidRead-1.1.0-test-2026120201.xcarchive` 已通过 test 环境、系统语音唯一及框架最低版本预检；完整单元测试 340 通过、2 项 opt-in 诊断跳过。按用户要求上传成功后结束，未监控 Apple 后续处理、未提交审核，也未宣称真机旁白已验收。
+
+### 旁白垂直滚动优先（2026-12-02，已上传 2026120201）
+
+- 取消听书页三指上下滑动调整语速的历史映射；这两个方向必须用于页面滚动，不调整语速或音量。听书页将垂直 accessibility scroll 指令转发至原生 UIScrollView，不能只在外层 handler 空处理而吞掉滚动。语速继续通过减速/加速按钮和 adjustable 滑块调整；三指左右切章、Magic Tap 与 Scrub 不变。帮助页中英文说明同步遵循此规则，历史矩阵中的三指上下调速已废弃。
+- 用户确认新增“听书语速 / Listening Speed”自定义转子。仅阅读页当前书有听书会话及听书页安装；两指旋转选中后，单指上滑（rotor previous）加 0.1，下滑（next）减 0.1，范围 0.5–2.0。经 `ListeningViewModel.adjustRateFromRotor` 复用偏好持久化及播放意图，保留触感与中英文倍速 announcement；不修改 VoiceOver 自身语速、不添加原始触摸识别器。`SpeechRateRotorController` 只增删自己的 rotor，保留其他 rotor 和当前焦点，弹窗/失活时禁用，拆除后旧搜索闭包不得继续调速。UIKit 自定义 rotor 是搜索协议，真实旁白发现与重复滑动行为仍需真机验收，不能仅凭单元测试宣称已验证。
+
+### 听书时自由浏览（2026-12-02，已上传 2026120201）
+
+- 阅读页手动翻页/滚动、目录选择或切章后暂停自动跟随，音频继续；不得再被每个 TTS locator 拉回。`ReaderViewModel.latestListeningLocator` 只是实时音频检查点，`currentLocator` 可临时表示浏览页；听书活跃时浏览回调不写持久进度，仍由听书会话保存同一份 `ReadingPosition`，不是增加两套持久进度。
+- 翻离后浮层显示“原进度 / 本页听”（英文 Follow / Listen Here）。原进度恢复到最新音频点并重新跟随；本页听经原付费门槛调用 `SpeechSessionCoordinator.playFromPage` / `ListeningViewModel.restartFromPage`，不得用已有同书 begin/toggle 逻辑忽略新 locator 或误暂停。复用当前声音与语速、不弹听书面板。停止/结束听书清除跟随状态，不强制挪动正在浏览的页面。
+- 分页位置用 Readium 当前 locator；上下滚动取最上方可见段落及其结构化 CSS，不能再把预加载章节 onAppear 当作用户浏览进度。XML 段落选择器必须与正文一一对应，段落惰性显示；跟随高亮不改变段落左右间距。手动交互取消旧的自动导航任务，恢复跟随不能误判为手动翻页。
+- 两个用户 SVG 分别为 `ReturnSpeechPosition` / `ListenFromPage` 模板资产。按钮是正文上的浮层，不挤压正文，不被听书时正文 accessibilityHidden 规则隐藏，且排除非旁白盲操识别以免按钮触摸误触播放手势。保留中英文及完整旁白操作标签。
+
+### TXT / EPUB 大目录回归（2026-12-02，已上传 2026120201）
+
+- 重点支持 TXT 与 EPUB：TXT 仍先转换为规范 EPUB，不另造阅读器。禁止章节索引的 TOC × spine 全量扫描、逐条向后扫描去重、为每个滚动章节重新 flatten 整份目录。现使用反向 Set 去重、按规范资源路径分组与 `PublicationResourceLookup`；当前章、跳章 locator、滚动标题均复用索引。相对路径需保留实际后缀匹配关系，不能把不同文件夹的同名文件误合并；歧义别名不能任意选择正文。导航资源判断只要求是否有正文匹配，不因别名歧义误排除正文。
+- 回归证据：旧 1,200 章索引准备约 2.67 秒，新版约 0.022 秒；13,100 章合成目录覆盖准备、定位及滚动标题。用户本地约 67 MB TXT 经原转换器生成 12,999 章，转换约 7.14 秒、打开约 0.98 秒，首/中/末章正文读取及位置恢复通过；这些是模拟器测量，不代表真机耗时或已取得真机崩溃日志。主线程平方级阻塞与用户症状一致，但不能伪称已确认具体 watchdog/jetsam 终止类型。
+- 完整单元回归 332 通过、1 本地 EPUB 诊断跳过；随后单独启用真实单文件/91 锚点 EPUB 诊断并通过。Release 模拟器构建及系统语音/测试环境产品校验通过。原 TXT、现有书架及书籍文件未改写，私有小说未加入 Git；诊断副本和开关已清理。修复已包含在 `2026120201` 测试包，最新上传记录见顶部。
+
+### 共用逻辑章节索引（2026-12-01）
+
+- 阅读与听书的上一章/下一章统一使用 `OpenedPublication.chapterIndex`（`PublicationService.swift` 中的 `PublicationChapterIndex`），禁止再按 reading-order 文件数或仅顶层 TOC 条目判断章节。
+- 必须展开嵌套 TOC、保留同一 XHTML 内的不同锚点；同一目标去重，独立目标的序章、卷首等父条目不能仅因有子条目而删除。
+- 章节跳转 locator 必须保留 fragment，并带可供 Readium HTML iterator 使用的 CSS selector；不能只传资源 href 后将 progression 重置为 0。当前章优先按正文 CSS 的 DOM 顺序判断，不能对相同资源使用 lastIndex。
+- 同文件多章节的 DOM 索引在打开时准备一次，结构化 selector 查表，旧 selector 使用有界缓存。单资源最多 4 MiB、每本最多 16 MiB 输入、100,000 元素、128 层；超限/不可解析资源使用原生锚点选择器，不改写 EPUB。缺失已解析锚点不能静默跳到文件开头。
+- 导航条目与正文共用资源时，仅排除导航条目，不能把整个正文资源加入目录排除表。本次未引入导入转换、未修改原书文件。
+- 听书页首章禁用上一章、末章禁用下一章，单章书两者均禁用；按钮可用性直接来自共用章节索引。阅读/听书手势触及边界时显示 2.5 秒中英文提示，并保留旁白 announcement 和警示触感；提示不可拦截触摸或新增旁白焦点，也不能导致播放重启。
+- 用户已确认非旁白模式的四项操作：双指双击播放/暂停、双指左滑下一章、双指右滑上一章、双指正常 Z 字返回书架。识别仅限阅读/听书页，旁白开启时立即禁用自定义识别，保留系统旁白机制；按钮、阅读工具栏及听书设置区域不参与。`ReadingGestureControls.swift` 使用屏幕所属控制器的识别器，不得改成全 App/window 全局拦截或覆盖正文的透明触摸层。Z 与左右滑必须完成后互斥分类，不能画 Z 到一半就切章。
+
+### 版本与分支状态
+
+- 2026-12-01 测试环境包 `1.1.0 (2026120102)` 已上传 App Store Connect，23:40 工具返回 `Upload succeeded` / `EXPORT SUCCEEDED`。包含下述听书页卡顿与音色跨页跳动修复；归档为 `build/LucidRead-1.1.0-test-2026120102.xcarchive`，已通过测试环境、退役资源与框架最低版本预检。按用户要求不监控后续 Apple 处理，未提交审核。
+
+- 听书页卡顿修复已包含在 `2026120102` 测试包：`ListeningViewModel.state` 仍逐词更新真实状态/定位，但只有句子、正文节点或播放阶段改变才通知整页重绘；不可为流畅度丢掉逐词进度/跟随回调。系统声音按实例缓存，通过 `refreshVoices()` 在初次显示、前台返回及声音偏好变更时显式刷新，禁止每次 body/单词回调枚举系统语音，也不能永远冻结启动快照。锁屏相同命令状态/元数据去重；封面按 URL 加载一次；手势安装不再挂在每次布局回调。音色块按声音 ID 标识，页码只初次对齐选中项，之后不能被选中值或前台刷新自动拉走，只允许显式翻页或目录缩减后的范围修正。
+
+- 2026-12-01 测试环境包 `1.1.0 (2026120101)` 已上传 App Store Connect，21:53 上传工具返回 `Upload succeeded` / `EXPORT SUCCEEDED`。包含共用章节索引、边界反馈、非旁白四手势、标题透明背景、听书声音块/语速按钮及按词暂停恢复；不含已退役 ONNX 方案。归档 `build/LucidRead-1.1.0-test-2026120101.xcarchive` 已通过测试环境、退役资源和框架最低版本预检。按用户要求上传确认后结束，未监控后续处理、未提交审核。
+
+- 2026-12-01 听书控制更新：语速条两侧为减速/加速按钮，0.1 倍步进；听书页直接显示每批四个音色块（女声粉色、男声蓝色、名字首字与系统人物图标），右侧循环下一批，保留系统默认选项；“＋”打开系统下载指引。设置页继续使用 `VoiceSelectionView` 列表，不得将系统语音下载伪装为 App 内自行下载。整块音色是单一旁白焦点，切换后按应用语言播报当前声音。
+- 暂停恢复不能直接调用 Readium 默认 `synthesizer.resume()`，该实现会重播整句。当前通过非 MainActor 的 `makeTokenizerFactory` 与锁保护 `SpeechResumeContext`，在原生按句分词后按 word locator 的 before/highlight/after 唯一定位并截取当前句前缀，保留后续句与定位上下文。先取消旧任务再设置一次性恢复点；换书/跳章/停止不得残留旧点。继续使用 AVTTSEngine 与线程安全 `RateApplyingAVDelegate`，不修改依赖源码或恢复退役引擎。系统 willSpeak 回调不能提供采样级位置，允许重复当前未完整读完的词，不可为跳过该词而漏读；无可靠唯一匹配时保留原文，不能猜测位置。此改动不声称实现跨进程逐词恢复。
+
+- V1.1.0 开发中，尚未完成真机及正式发布验收。2026-11-26 已成功上传测试环境包 `1.1.0 (2026112602)` 至 App Store Connect；上传工具返回成功并进入 Apple 处理，不代表已提审或正式发布。
+- 2026-11-27 已上传包含离线连续播放优化的测试环境包 `1.1.0 (2026112701)`，11:09 上传工具返回 `Upload succeeded`；按用户要求未继续监控 Apple 后续处理，也未提交审核。归档保存在 `build/LucidRead-1.1.0-test-2026112701.xcarchive`。上游 SherpaOnnxC / onnxruntime 缺失匹配 dSYM 的非阻塞警告仍存在。
+- 当前开发分支为 `codex/v1.1.0-offline-tts`，承接 `codex/v1.1.0-analytics-backend`。未获明确指示，不得将整个开发分支合并 main。
+- 用户单独授权发布了测试传书网页：main 上提交 `fe98f0a80bcecf2c939756ff4861edf24d906166` 只含 10 个网站文件，不包含 V1.1.0 App、统计后台或数据库改动。后续合并要保留这次网页发布，不能覆盖回旧页面。
+- 2026-11-27 用户授权发布测试统计后台，main 上提交 `037343a8613a00a20cd666b787377718dbb1dcb6` 仅包含 14 个后台/网站构建配置文件；已由 Vercel 上线并验证，不包含 App、服务端源码或数据库迁移。后续合并必须保留这次独立网站发布。
+- App 标识继续使用 `com.simplevoice.reader`，产品为 LucidRead / 简声。代码中方法名 `production()` 表示真实依赖构造，不代表当前连接生产服务；环境以 `AppServiceEnvironment` 为准。
+- 本地 Info.plist 已递增为版本 `1.1.0`、build `2026120802`，此正式环境构建号已上传，不可复用。每次 Connect 上传前仍须核对远端已用 build 并递增。`2026112601` 曾在 Apple 分析阶段因 ONNX 框架元数据不一致被拒绝。
+
+### 环境与构建默认值
+
+- 用户于 2026-12-08 明确要求正式构建：Debug 模拟器默认 test，Release / Connect 默认 production；以后测试包仍须显式指定 test，不得混用两套服务。
+- Debug 设置 `LUCIDREAD_SERVICE_ENVIRONMENT=test`，Release 设置 production。该切换来自用户明确授权，不是仅因 Archive/Release 自动推断；未知值继续安全回退 test。
+- 构建设置通过 Info.plist 的 `LucidReadServiceEnvironment` 进入 `PureVoice/App/AppDependencies.swift` 中的 `AppServiceEnvironment`。只有显式字符串 `production` 选择生产；缺失、未知值均选择 test。
+- 端点必须从统一环境派生，禁止分别硬编码或恢复旧的进程环境变量覆盖，造成一个包同时连接两套后端。`LucidReadAnalyticsEndpoint` 和 `LUCIDREAD_VOICE_BASE_URL` 不再是当前配置入口。
+- StoreKit 交易环境由 Apple 决定；切换 Supabase 测试服务不等于替换 StoreKit 商品或购买验证。
+- 用户已授权当前模拟器使用本地免费测试开关 `debug.simulatorFreeAccess`。实现位于 `PurchaseAccessStore.swift`，仅编译于 `#if DEBUG && targetEnvironment(simulator)`，并再次要求服务环境为 test；默认关闭，不写入 StoreKit/福利授权缓存，不延长试用日期。Release / TestFlight / Connect 不得包含此放行逻辑。
+- 为模拟器启用/关闭：`xcrun simctl spawn <UDID> defaults write com.simplevoice.reader debug.simulatorFreeAccess -bool YES`（关闭用 `NO`），随后完全重启 App。此时设置页仍可显示“未订阅”，不等于授权失败。测试命令须显式使用 `-configuration Debug`，避免条件编译测试未运行；核对 xcresult 实际测试数，不能只看退出码。
+
+| 项目 | 测试环境 | 正式环境 |
+| --- | --- | --- |
+| Supabase ref | `txjgilxfwoxwplwrtgvj` | `nzksxspznpkquybprqms` |
+| Supabase 根地址 | `https://txjgilxfwoxwplwrtgvj.supabase.co` | `https://nzksxspznpkquybprqms.supabase.co` |
+| 传书网页 | `https://www.wildgrassx.com/transfer-test` | `https://www.wildgrassx.com/transfer` |
+| 传书 API | `https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/transfer` | `https://nzksxspznpkquybprqms.supabase.co/functions/v1/transfer` |
+| 福利授权查询 | 传书 API 下的 `/entitlement` | 传书 API 下的 `/entitlement` |
+| 统计上报 | `https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/analytics/events` | `https://nzksxspznpkquybprqms.supabase.co/functions/v1/analytics/events`，2026-12-08 已部署；同意后启用 |
+| 统计管理 API | `https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/analytics/admin/summary`，另有 `/admin/history` | 同路径已部署，但无生产管理员白名单，保持拒绝访问 |
+| 已退役音色资源（客户端不再使用） | 测试 voice-assets bucket 保留旧客户端/历史资源，未删除 | 未发布验收；当前客户端不连接音色下载服务 |
+
+### 测试隔离与部署边界
+
+- 测试与正式传书 Keychain service 分别为 `com.taotaoxiaoshuo.purevoice.web-transfer.test` 和无 `.test` 后缀的原 service。环境切换会使用独立身份和独立固定码，不改写正式身份；同一环境内不能反复换码。
+- 统计 Keychain service 分别为 `com.simplevoice.reader.analytics.test` 和 `com.simplevoice.reader.analytics`。测试待上传队列为 Application Support 下 `LucidRead/Analytics-test`，生产为 `LucidRead/Analytics`，不得跨环境发送旧队列。
+- 福利授权缓存分别为 `purchase.serverGrantEntitlement.test` 与 `purchase.serverGrantEntitlement`。测试福利不能继承到生产，反向也不可以。
+- 本地书架、导入文件、阅读/听书进度、已校验下载音色不随环境切换清空。
+- 网站由现有 Vercel 自动部署，不需要新增域名。测试页固定连接测试 API，正式页固定连接生产 API；禁止通过查询参数或用户输入任意切换 API。
+- 测试页由 `personal-site/scripts/build-test-transfer-page.mjs` 从正式模板生成；公共上传逻辑在 `personal-site/js/transfer.js`。修改模板后需重建并运行环境隔离测试。
+- 测试页显示中英文测试标识，不加入公共导航或 sitemap；保留 robots、HTML 与响应头的 noindex。隐藏路径不是认证机制，不能因此降低接口校验、RLS 或防刷要求。
+- 两网页的浏览器上传历史与验证限流缓存分别存储；上传成功不能清空已输入的传书码。不要把 Supabase `/transfer/web` 当作正式网页地址：已实际验证网关将 HTML 改为 `text/plain`。
+- 测试项目已部署 transfer、analytics，建立传书私有 bucket、福利表和音色 bucket。六张 public 传书/福利相关表均已开启 RLS；统计表另在独立 schema 管理。此前生产未改动，2026-12-08 统计部署例外见顶部记录。
+- 运营后台源码在 `personal-site/admin/`，测试后台已上线：`https://www.wildgrassx.com/admin`。2026-11-27 已验证浏览器管理员登录、真实汇总加载、音色视图及退出；390px 宽度无页面横向溢出、无 JS 错误。页面显式标注测试环境，默认公开连接配置在 `test-deployment-config.js`，仅含测试 URL 与 publishable/anon key，不是私密凭证；构建脚本拒绝切换到其他项目。仍不在官网公共导航或 sitemap 展示，保留 noindex/no-store、CSP、服务端管理员校验。
+- 测试统计 CORS 白名单已增加 `https://www.wildgrassx.com`，保留本机 4173/4174；未允许泛域名或 `*`，未改动生产。真实管理员账号仍为 `admin@lucidread.test`，密码沿用本机受限凭据文件，不提交 Git。
+- 管理员密码、服务角色密钥和部署凭证不能写进本文件或 Git。测试管理员凭证仅在本机 `~/.config/lucidread/test-admin-txjgilxfwoxwplwrtgvj.json` 等受限配置中，保持 `0600`；不得把这些本机路径当成 CI 可用配置。
+
+### 本阶段核心产出
+
+- 用户统计：客户端同意/拒绝、独立随机身份、持久队列、批量上报、页面与阅读/听书计时；服务端字段白名单、限流、去重、日汇总、保留与维护；后台聚合视图及音色统计源码。
+- 欢迎授权弹窗：品牌 Logo、系统中英文、深浅色与 VoiceOver；按钮为“同意并继续 / 暂不允许”，英文为 `Allow & Continue / Not Now`。拒绝仅阻止统计，不退出 App，不影响阅读、听书或购买。欢迎语不能替代清晰的可选统计说明。
+- 听书仅保留 Apple 系统语音；英文离线方案于 2026-12-01 按用户最终决定移除，历史开发/测试包不代表现有能力。
+- 声音选择统一为 `VoiceSelectionView.swift`，设置和听书共用。保留 Moira、Samantha、Tessa、Daniel、Fred、Rishi，按实际可用情况取最高质量；UI 白名单不限制底层语言匹配。
+- 2026-11-30 修正系统质量映射：使用 Apple SDK `.default`/`.enhanced`/iOS 16+ `.premium`，对应内部 medium/high/higher；禁止恢复错误的 0 起始数字映射。系统行展示中英文“标准/增强/高品质”，并与名称合并为单一 VoiceOver 焦点；未知质量不伪造标签，System Default 不宣称 Premium。系统声音下载由 iOS 管理，应用仅提供说明与 Apple 链接，不使用私有设置 URL；返回前台重查声音列表，不自动修改当前选择，服务/听书 VM 不能再使用初始化时的过期声音快照阻止刚下载的音色。
+- 手势帮助已采用用户确认的 A 高对比手部插画，七类 PNG 在 `Assets.xcassets/Help*` 中；中指略长、手指数和箭头方向必须正确，Scrub 保持正常 Z 字方向。图示放大展示，不能替代原有的中英文文字及合并旁白描述。
+- 测试环境联调：音色下载、统计接收/去重/汇总、设备注册、固定传书码、网页验码、收件箱、福利查询均已验证。线上测试页已实际上传合成 TXT，测试数据库存在对应待接收记录，上传后保留传书码；不等于所有真实书籍和真机流程均已验收。
+
+### 系统语音唯一方案（2026-12-01 最终决定）
+
+- 用户明确终止 ONNX / Kokoro / sherpa-onnx 路线；覆盖此前共享模型随包、四内置/七下载音色、固定推理版本、预缓存与性能实验的全部约束。不能依据历史文档重新引入。
+- 仅保留 Apple AVSpeechSynthesizer，经 Readium AVTTSEngine 播放。删除混合引擎、离线下载/试听/实验入口、CPU/XNNPACK 实验工厂、大模型、音色包、两个本地 Swift Package 和原生框架；不改成云端 TTS 或其他第三方模型。
+- 原 Packages/OfflineVoiceKit、Packages/OfflineVoiceRuntime、PureVoice/Resources/OfflineSpeech、prototypes/OfflineSpeechLab 和资源准备脚本已移至本机废纸篓供人工恢复历史，不再构建或打包。已有历史归档不改写。
+- 系统选择器为 PureVoice/Features/Speech/VoiceSelectionView.swift，设置/听书共用。保留 System Default、六命名声音按设备可用性取最高质量、Standard/Enhanced/Premium 标识、下载指引、返回前台刷新和整行 VoiceOver。底层自动语言匹配不受 UI 白名单限制，不能破坏中文。
+- SystemVoiceMigration.swift、ReaderPreferences.sanitized、PreferencesStore 只把 lucidread.kokoro. 前缀的全局/单书旧选择迁为系统默认并持久化；不重置语速、书籍、进度、语言/字体和其他偏好，Apple voice identifier 不改写。
+- 启动后台清理 Application Support/LucidRead/OfflineVoices 和严格匹配原 UUID 命名的临时 speaker bank/provider config；失败不阻断启动，下次重试。不得删除 Books、Analytics、传书身份或整个 Application Support/tmp。
+- 声音弹层关闭后恢复原播放意图；原先暂停、期间手动停止/暂停、系统中断或耳机拔出不能误恢复。系统语速变化不人为暂停。章节走可读章节导航、跳过目录，共享进度不变。
+- AV factory 和 RateApplyingAVDelegate 继续 nonisolated/线程安全，不得重新引入 MainActor 崩溃。
+- 2026-12-01 大 XHTML 首次听书加速：ReadiumContainer 通过 Readium ContentService 扩展处理 256 KiB–4 MiB、段落型 HTML，使用已锁定的 SwiftSoup 2.13.6 线性构造结构 CSS selector，不再逐节点扫描同级元素。解析在可取消 detached task 中；上限 20,000 段 / 100,000 节点 / 深度 64，保留语言、旧 CSS/锚点恢复和共享 locator。复杂结构、段外正文、段内语言变化、非法 selector、未知长度等回退 Readium 原解析器，不改 EPUB、书籍路径或导航/TTS 引擎，不引入第三方语音模型。恢复/跟随听书位置的自动导航不报“所选章节”错误；异步失败仅对仍为最新的手动请求上报。真实本地样本的首次正文提取由约 45.75 秒降到约 0.16 秒（Debug 模拟器，不是实际首声/真机保证）。详细计划见 docs/superpowers/plans/2026-12-01-large-epub-speech-startup.md。
+- 新音色统计只使用 system；历史枚举仅用于旧队列/后台解码，不创建离线下载/试听事件。不回滚数据库、不清理服务器 bucket 或历史统计，旧 TestFlight 客户端可能仍使用它们；外部删除须另获授权。
+- 产品预检：node tools/validate-system-speech-app.mjs <app>；归档预检：node tools/validate-archive.mjs <archive>。必须无 ONNX / Sherpa / Kokoro 模型、框架或链接，环境仍 test。旧 tools/voices 命令退役。
+- 目录导航必须保留完整 HREF 的 fragment：Readium 的 linkWithHREF 可能只返回去掉锚点的资源链接，不能直接拿它替代原选章地址。ReaderNavigationRequest.resolvedLink 在验证资源后恢复完整请求 HREF，支持同一 XHTML 内的章节锚点。
+- 旧资源/性能/许可/dSYM 文档已标注历史退役。当前计划：docs/superpowers/plans/2026-12-01-retire-onnx-voices.md。
+
+### 统计契约与隐私红线
+
+- 客户端入口为 `PureVoice/Features/Analytics/`；服务端为 `supabase/functions/analytics/`，迁移为 `20261125151659_analytics_foundation.sql` 和 `20261126034824_offline_voice_analytics.sql`。客户端枚举、服务端 schema、数据库约束和后台汇总必须同步演进。
+- 用户同意前不生成统计身份、不记录、不上报；拒绝或撤回不限制任何核心/付费功能。撤回清空待传队列并取消在途请求，但不能声称撤回了已送达数据。
+- 统计身份独立于传书身份；不上传正文、朗读内容、书名、作者、文件名/路径、传书码、硬件号、设备原始语音 ID、原始异常或 VoiceOver 状态。持久随机身份仍可关联统计，不能宣称其完全不可关联。
+- 音色事件固定为 `voice_selected`、`voice_preview_result`、`voice_download_started`、`voice_download_result`、`voice_deleted`、`voice_playback_started`、`voice_usage_duration`，仅固定音色 ID、操作 UUID、枚举结果/错误与有界秒数。系统音色统一为 `system`。
+- 异步音色操作携带 consent epoch；撤回后或重新同意后，旧任务不得补发。缓冲不累计时长或重复播放开始；音色时长是既有听书时长的拆分，不再次加进总时长。
+- App 端采用 uptime 差值计时，服务端按北京时间自然日汇总；日期字段保持 UTC ISO 8601。暂停/加载/失败不计听书，后台实际播放不计阅读页面时长。
+- 本地队列上限为 2,000 条、2 MiB、7 天，每批最多 50 条；原始事件最多 60 天，日汇总与最小身份元数据最多 2 年。修改保留期限须同步维护任务、披露与测试。
+- 生产统计于 2026-12-08 获用户明确授权启用，官网政策、欢迎文案与包内隐私清单已同步；App Store 隐私问卷仍待正式提审前核对。以后修改采集字段须继续同步所有披露与服务端白名单，不能只改 URL 或客户端。
+
+### 验证基线与未完成项
+
+- 2026-12-01 大 EPUB 首次听书与导航反馈修复后：308 项单元测试通过、1 项本地 opt-in 诊断跳过，无失败；真实本地书籍诊断另已通过，含 CSS 定位恢复。Debug/Release 模拟器构建及系统语音唯一产物检查通过，仍为 test。详情见大 EPUB 启动计划；未上传 Connect，未替代真机/手动 VoiceOver/实际首声验收。
+
+- 2026-12-01 移除第三方离线语音后：304 项 Debug 主应用单元测试通过，无跳过/失败；全新目录的 Debug/Release 模拟器构建均通过且为 test，产物检查无 ONNX/Sherpa/Kokoro 资源、框架或链接，Release 符号检查亦无原生推理符号。Node 防回退测试通过；已安装启动模拟器且未卸载/重置数据。未上传 Connect，未做真机/手动 VoiceOver/后台验收。旧测试数和旧模型包仅为历史，不能当作当前功能。证据见移除计划。
+
+- 2026-11-30 朗读加固：主应用单元测试 308 通过、1 项可选网络测试跳过；另增真实资源缺失回调测试 1 项通过；OfflineVoiceKit 14 项通过；Debug 模拟器构建通过。未重跑完整 UI，先前 7 项 UI 失败仍待处理。当前改动未上传 Connect。记录见 `docs/superpowers/plans/2026-11-30-offline-speech-stabilization.md`，候选评估见 `docs/version-planning/V1.1.0-speech-engine-evaluation.md`。
+- 2026-11-30 系统声音质量展示后，主应用单元测试更新为 314 通过、1 项可选网络测试跳过；Debug 模拟器构建通过。真实标准声音错误映射有红绿测试证据，新增三级映射/排序/中英文标签/动态声音可选且不改旧偏好测试。真机下载及 UI/VoiceOver 完整验收仍待用户复测，不因这些单元结果宣称 Premium 已安装或所有音色都提供高品质。
+
+- 本阶段记录过主应用 290 项测试通过、OfflineVoiceKit 9 项通过、服务端 schema 19 项通过；后续欢迎页/环境切换另跑针对性测试。以上是对应时间点的证据，不能替代下一次代码变更后的验证。
+- 2026-11-30 按秒缓存及播放意图改动后，Debug 主应用单元测试 319 通过、1 项网络测试跳过，OfflineVoiceKit 18 通过；显式 Debug 模拟器构建通过并安装，环境仍为 test。实际离线 fixture 验证上下章、调速、换音色自动延续和跨章顺序；未做手动 VoiceOver/UI 或真机验收。完整证据及归一化合成耗时见 `docs/superpowers/plans/2026-11-30-duration-buffer-and-playback-intent.md` 和 `docs/version-planning/V1.1.0-speech-engine-evaluation.md`。
+- Debug 与 Release 模拟器构建均已通过，包内 `LucidReadServiceEnvironment` 验证为 `test`。线上正式页仍连接生产，测试页连接测试，已检查中英文、深浅色与手机无横向溢出。
+- 真机门槛仍未完成：至少 30 分钟锁屏连续听书、低配设备首句延迟/内存/耗电/发热、长文本后段暂停恢复、音频中断及 VoiceOver 全流程。不得宣称已具备正式发布验收。
+- 后台 UI 独立部署、统计流程覆盖/披露审查、生产资源与许可验收仍需按各详细计划推进，不能把整个 V1.1.0 标记完成。
+- 当前路径含冒号，会影响 Swift 依赖 `.d` 文件解析；可同步源文件、项目及 Packages 到纯 ASCII 临时路径构建，不移动用户仓库，也不把临时绝对路径写入项目。最近验证使用 `/tmp/lucidread-v110-main-check` 和 `/tmp/lucidread-v110-main-derived`。
+- 最近测试设备为 iPhone 17 Pro / iOS 26.5。多 runtime 情况下显式指定 OS；本机 Xcode 27.2 通过 Device Hub 管理模拟器，不能假定 `Simulator.app` 路径仍存在。
+- 详细记录：`docs/version-planning/V1.1.0-service-environments.md`、`V1.1.0-offline-voices-delivery.md`、`V1.1.0-analytics-deployment.md`；后两者也在同一目录。早期规划中“统计未接入/离线 TTS 未实现”等状态已过时，须以当前代码、部署验证和本节为准。
+
+## V1.0.0 历史基线
+
+以下保留 LucidRead / 简声 iOS 1.0.0 阶段的核心产出、技术决策、踩坑结论与后续开发红线。历史版本号和交付结果仅用于追溯，当前环境及 1.1.0 交付状态以上文为准。
 
 ## 核心功能产出
 

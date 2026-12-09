@@ -6,7 +6,10 @@ struct ListeningView: View {
     @ObservedObject var viewModel: ListeningViewModel
     let onBack: () -> Void
     let onEscapeToLibrary: () -> Void
-    @State private var isSelectingVoice = false
+    @State private var isManagingVoices = false
+    @State private var chapterNotice: TransientNotice?
+    @State private var coverImage: UIImage?
+    @State private var accessibilityScroller = ListeningAccessibilityScroller()
 
     init(
         viewModel: ListeningViewModel,
@@ -26,27 +29,41 @@ struct ListeningView: View {
                     bookIdentity
                     currentSentence
                     primaryControls
+                        .excludingReadingGestures()
                     settings
+                        .excludingReadingGestures()
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 24)
                 .frame(maxWidth: 620)
                 .frame(maxWidth: .infinity)
+                .background(ListeningScrollViewProbe(scroller: accessibilityScroller))
             }
         }
         .background(DesignTokens.background.ignoresSafeArea())
+        .readingGestures(isActive: !isManagingVoices && viewModel.errorMessage == nil,
+                         action: handleReadingGesture)
+        .transientNotice($chapterNotice)
+        .speechRateRotor(title: strings.listeningRateRotor,
+                         isActive: !isManagingVoices && viewModel.errorMessage == nil) {
+            viewModel.adjustRateFromRotor(increases: $0, strings: strings)
+        }
         .onAppear { viewModel.ensureStarted() }
+        .task(id: viewModel.coverURL) {
+            coverImage = viewModel.coverURL.flatMap { UIImage(contentsOfFile: $0.path) }
+        }
         .onDisappear { Task { await viewModel.flushProgress() } }
-        .confirmationDialog(strings.chooseVoice, isPresented: $isSelectingVoice, titleVisibility: .visible) {
-            Button(strings.systemDefault) {
-                viewModel.selectVoice(identifier: nil, announces: false)
+        .sheet(isPresented: $isManagingVoices) {
+            NavigationView {
+                SystemVoiceDownloadGuide()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(strings.close) { isManagingVoices = false }
+                        }
+                    }
             }
-            ForEach(viewModel.voices) { voice in
-                Button(voice.displayName) {
-                    viewModel.selectVoice(identifier: voice.identifier, announces: false)
-                }
-            }
-            Button(strings.cancel, role: .cancel) {}
+            .navigationViewStyle(.stack)
+            .appLanguage(strings.language)
         }
         .alert(strings.listeningNotice, isPresented: errorPresented) {
             Button(strings.retry) {
@@ -55,7 +72,7 @@ struct ListeningView: View {
             }
             Button(strings.close, role: .cancel) { viewModel.dismissError() }
         } message: {
-            Text(viewModel.errorMessage ?? strings.unknownError)
+            Text(localizedErrorMessage)
         }
         .accessibilityAction(.magicTap) {
             AccessibilityFeedback.doubleLightPulse()
@@ -73,11 +90,9 @@ struct ListeningView: View {
             case .trailing:
                 handleChapterNavigation(.previous)
             case .top:
-                AccessibilityFeedback.impact(.light)
-                viewModel.increaseRateForAccessibility()
+                accessibilityScroller.scroll(.up)
             case .bottom:
-                AccessibilityFeedback.impact(.light)
-                viewModel.decreaseRateForAccessibility()
+                accessibilityScroller.scroll(.down)
             }
         }
     }
@@ -101,6 +116,7 @@ struct ListeningView: View {
         }
         .padding(.horizontal, 12)
         .background(DesignTokens.surfaceElevated.opacity(0.94))
+        .excludingReadingGestures()
     }
 
     private var bookIdentity: some View {
@@ -121,8 +137,7 @@ struct ListeningView: View {
 
     @ViewBuilder
     private var cover: some View {
-        if let url = viewModel.coverURL,
-           let image = UIImage(contentsOfFile: url.path) {
+        if let image = coverImage {
             Image(uiImage: image)
                 .resizable()
                 .scaledToFill()
@@ -163,9 +178,10 @@ struct ListeningView: View {
                 identifier: "listening.previousChapter",
                 action: { handleChapterNavigation(.previous) }
             )
+            .disabled(!viewModel.canNavigateChapter(.previous))
             controlButton(
-                systemName: viewModel.state.isPlaying ? "pause.fill" : "play.fill",
-                label: viewModel.state.isPlaying ? strings.pause : strings.play,
+                systemName: viewModel.state.isPlaybackRequested ? "pause.fill" : "play.fill",
+                label: viewModel.state.isPlaybackRequested ? strings.pause : strings.play,
                 identifier: "listening.playPause",
                 action: { viewModel.togglePlayback() }
             )
@@ -175,6 +191,7 @@ struct ListeningView: View {
                 identifier: "listening.nextChapter",
                 action: { handleChapterNavigation(.next) }
             )
+            .disabled(!viewModel.canNavigateChapter(.next))
         }
         .frame(maxWidth: .infinity)
     }
@@ -209,52 +226,53 @@ struct ListeningView: View {
                 HStack {
                     Text(strings.speechRate)
                     Spacer()
-                    Text(ListeningViewModel.rateLabel(viewModel.rate))
+                    Text(strings.speechRateValue(viewModel.rate))
                         .foregroundStyle(DesignTokens.onSurfaceVariant)
                 }
-                Slider(
-                    value: Binding(
-                        get: { viewModel.rate },
-                        set: { viewModel.setRate($0, announces: false) }
-                    ),
-                    in: 0.5 ... 2,
-                    step: 0.25
-                )
-                .accessibilityLabel(strings.speechRate)
-                .accessibilityValue(ListeningViewModel.rateLabel(viewModel.rate))
-                .accessibilityIdentifier("listening.rate")
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                Button {
-                    isSelectingVoice = true
-                } label: {
-                    HStack {
-                        Text(strings.voice)
-                            .foregroundStyle(DesignTokens.onSurface)
-                        Spacer()
-                        Text(selectedVoiceName)
-                            .foregroundStyle(DesignTokens.onSurfaceVariant)
-                            .lineLimit(1)
-                        Image(systemName: "chevron.up.chevron.down")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(DesignTokens.onSurfaceVariant)
+                HStack(spacing: 8) {
+                    Button { adjustRate(-0.1) } label: {
+                        Image(systemName: "tortoise.fill").font(.title3)
+                            .frame(width: 44, height: 44)
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .contentShape(Rectangle())
+                    .disabled(viewModel.rate <= 0.5)
+                    .accessibilityLabel(strings.slowerSpeech)
+                    .accessibilityIdentifier("listening.rate.decrease")
+                    Slider(
+                        value: Binding(
+                            get: { viewModel.rate },
+                            set: { viewModel.setRate($0, announces: false) }
+                        ),
+                        in: 0.5 ... 2,
+                        step: 0.1
+                    )
+                    .accessibilityLabel(strings.speechRate)
+                    .accessibilityValue(strings.speechRateValue(viewModel.rate))
+                    .accessibilityIdentifier("listening.rate")
+                    Button { adjustRate(0.1) } label: {
+                        Image(systemName: "hare.fill").font(.title3)
+                            .frame(width: 44, height: 44)
+                    }
+                    .disabled(viewModel.rate >= 2)
+                    .accessibilityLabel(strings.fasterSpeech)
+                    .accessibilityIdentifier("listening.rate.increase")
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(strings.voice)
-                .accessibilityValue(selectedVoiceName)
-                .accessibilityIdentifier("listening.voice")
+                .padding(.horizontal, 8)
+                .background(DesignTokens.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
             }
+
+            InlineVoicePicker(voices: viewModel.voices, selectedVoiceIdentifier: viewModel.selectedVoiceIdentifier,
+                refreshVoices: { viewModel.refreshVoices() },
+                onSelect: { viewModel.selectVoice(identifier: $0, announces: false) },
+                onDownloadGuide: { isManagingVoices = true })
+                .accessibilityIdentifier("listening.voice")
         }
     }
 
-    private var selectedVoiceName: String {
-        guard let identifier = viewModel.selectedVoiceIdentifier else { return strings.systemDefault }
-        return viewModel.voices.first { $0.identifier == identifier }?.displayName ?? strings.unavailableVoice
+    private func adjustRate(_ delta: Double) {
+        viewModel.setRate(viewModel.rate + delta, announces: false)
+        AccessibilityFeedback.impact(.light)
+        AccessibilityFeedback.announce(strings.speechRate + ", " + strings.speechRateValue(viewModel.rate))
     }
 
     private var errorPresented: Binding<Bool> {
@@ -264,10 +282,15 @@ struct ListeningView: View {
             )
     }
 
+    private var localizedErrorMessage: String {
+        SpeechFailureNotice.localized(viewModel.errorMessage ?? strings.unknownError, language: strings.language)
+    }
+
     private func handleChapterNavigation(_ direction: ReaderChapterDirection) {
         let outcome = viewModel.navigateChapterForAccessibility(direction)
         switch outcome {
         case let .moved(title):
+            chapterNotice = nil
             AccessibilityFeedback.impact(.heavy)
             switch direction {
             case .previous:
@@ -276,8 +299,78 @@ struct ListeningView: View {
                 AccessibilityFeedback.announce(strings.nextChapterAnnouncement(title))
             }
         case let .boundary(message), let .unavailable(message):
+            let localized = strings.chapterNavigationNotice(message)
+            chapterNotice = TransientNotice(message: localized)
             AccessibilityFeedback.notification(.warning)
-            AccessibilityFeedback.announce(message)
+            AccessibilityFeedback.announce(localized)
+        }
+    }
+
+    private func handleReadingGesture(_ action: ReadingGestureAction) {
+        switch action {
+        case .togglePlayback:
+            AccessibilityFeedback.doubleLightPulse()
+            viewModel.togglePlayback()
+        case .nextChapter: handleChapterNavigation(.next)
+        case .previousChapter: handleChapterNavigation(.previous)
+        case .returnToLibrary:
+            AccessibilityFeedback.impact(.medium)
+            AccessibilityFeedback.announce(strings.savedAndReturnedToLibrary)
+            onEscapeToLibrary()
+        }
+    }
+}
+
+// Forward vertical VoiceOver commands to the native scroll view instead of
+// treating them as playback commands on the containing screen.
+@MainActor
+final class ListeningAccessibilityScroller {
+    weak var scrollView: UIScrollView?
+
+    func scroll(_ direction: UIAccessibilityScrollDirection) {
+        guard direction == .up || direction == .down else { return }
+        _ = scrollView?.accessibilityScroll(direction)
+    }
+}
+
+private struct ListeningScrollViewProbe: UIViewRepresentable {
+    let scroller: ListeningAccessibilityScroller
+
+    func makeUIView(context: Context) -> Probe {
+        let view = Probe()
+        view.isUserInteractionEnabled = false
+        view.isAccessibilityElement = false
+        view.scroller = scroller
+        return view
+    }
+
+    func updateUIView(_ view: Probe, context: Context) {
+        view.scroller = scroller
+        view.resolveScrollView()
+    }
+
+    final class Probe: UIView {
+        weak var scroller: ListeningAccessibilityScroller?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            resolveScrollView()
+        }
+
+        override func didMoveToSuperview() {
+            super.didMoveToSuperview()
+            resolveScrollView()
+        }
+
+        func resolveScrollView() {
+            var ancestor = superview
+            while let view = ancestor {
+                if let scrollView = view as? UIScrollView {
+                    scroller?.scrollView = scrollView
+                    return
+                }
+                ancestor = view.superview
+            }
         }
     }
 }

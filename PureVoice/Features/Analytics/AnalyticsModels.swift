@@ -7,13 +7,36 @@ enum AnalyticsConsent: String, Sendable {
 enum AnalyticsScreen: String, Codable, Sendable {
     case library, reader, listening
     case importBooks = "import"
-    case settings, paywall, help
+    case settings, paywall, help, voices
     case webTransfer = "web_transfer"
 }
 
 enum AnalyticsReadingMode: String, Codable, Sendable {
     case verticalScroll = "vertical_scroll"
     case horizontalPagination = "horizontal_pagination"
+}
+
+// Retired voice IDs remain decodable for existing queues and historical reports only.
+enum AnalyticsVoiceID: String, Codable, CaseIterable, Sendable {
+    case system, af
+    case afBella = "af_bella"
+    case afNicole = "af_nicole"
+    case afSarah = "af_sarah"
+    case afSky = "af_sky"
+    case amAdam = "am_adam"
+    case amMichael = "am_michael"
+    case bfEmma = "bf_emma"
+    case bfIsabella = "bf_isabella"
+    case bmGeorge = "bm_george"
+    case bmLewis = "bm_lewis"
+}
+
+enum AnalyticsVoiceResult: String, Codable, Sendable { case success, failure, cancelled }
+
+enum AnalyticsVoiceError: String, Codable, Sendable {
+    case none, network, checksum, synthesis, unknown
+    case voiceResources = "voice_resources"
+    case downloadUnavailable = "download_unavailable"
 }
 
 enum AnalyticsEventName: String, Codable, Sendable {
@@ -23,6 +46,13 @@ enum AnalyticsEventName: String, Codable, Sendable {
     case screenDuration = "screen_duration"
     case readingDuration = "reading_duration"
     case listeningDuration = "listening_duration"
+    case voiceSelected = "voice_selected"
+    case voicePreviewResult = "voice_preview_result"
+    case voiceDownloadStarted = "voice_download_started"
+    case voiceDownloadResult = "voice_download_result"
+    case voiceDeleted = "voice_deleted"
+    case voicePlaybackStarted = "voice_playback_started"
+    case voiceUsageDuration = "voice_usage_duration"
 }
 
 // No arbitrary dictionary or text properties are accepted at the business boundary.
@@ -32,6 +62,10 @@ struct AnalyticsPayload: Codable, Equatable, Sendable {
     let durationSeconds: Double?
     let readingMode: AnalyticsReadingMode?
     let appState: AppState?
+    let voiceID: AnalyticsVoiceID?
+    let operationID: UUID?
+    let result: AnalyticsVoiceResult?
+    let errorCode: AnalyticsVoiceError?
 
     enum AppState: String, Codable, Sendable { case foreground, background }
     enum CodingKeys: String, CodingKey {
@@ -39,15 +73,25 @@ struct AnalyticsPayload: Codable, Equatable, Sendable {
         case durationSeconds = "duration_seconds"
         case readingMode = "reading_mode"
         case appState = "app_state"
+        case voiceID = "voice_id"
+        case operationID = "operation_id"
+        case result
+        case errorCode = "error_code"
     }
 
     private init(_ name: AnalyticsEventName, screen: AnalyticsScreen? = nil, seconds: Double? = nil,
-                 mode: AnalyticsReadingMode? = nil, state: AppState? = nil) {
+                 mode: AnalyticsReadingMode? = nil, state: AppState? = nil,
+                 voice: AnalyticsVoiceID? = nil, operation: UUID? = nil,
+                 result: AnalyticsVoiceResult? = nil, error: AnalyticsVoiceError? = nil) {
         self.name = name
         self.screen = screen
         durationSeconds = seconds
         readingMode = mode
         appState = state
+        voiceID = voice
+        operationID = operation
+        self.result = result
+        errorCode = error
     }
 
     static let appOpen = Self(.appOpen)
@@ -57,6 +101,21 @@ struct AnalyticsPayload: Codable, Equatable, Sendable {
     static func reading(_ mode: AnalyticsReadingMode, seconds: Double) -> Self { Self(.readingDuration, seconds: seconds, mode: mode) }
     static func listening(background: Bool, seconds: Double) -> Self {
         Self(.listeningDuration, seconds: seconds, state: background ? .background : .foreground)
+    }
+    static func voiceSelected(_ voice: AnalyticsVoiceID) -> Self { Self(.voiceSelected, voice: voice) }
+    static func voicePreviewResult(_ voice: AnalyticsVoiceID, result: AnalyticsVoiceResult, error: AnalyticsVoiceError? = nil) -> Self {
+        Self(.voicePreviewResult, voice: voice, result: result, error: error)
+    }
+    static func voiceDownloadStarted(_ voice: AnalyticsVoiceID, operationID: UUID) -> Self {
+        Self(.voiceDownloadStarted, voice: voice, operation: operationID)
+    }
+    static func voiceDownloadResult(_ voice: AnalyticsVoiceID, operationID: UUID, result: AnalyticsVoiceResult, error: AnalyticsVoiceError? = nil) -> Self {
+        Self(.voiceDownloadResult, voice: voice, operation: operationID, result: result, error: error)
+    }
+    static func voiceDeleted(_ voice: AnalyticsVoiceID) -> Self { Self(.voiceDeleted, voice: voice) }
+    static func voicePlaybackStarted(_ voice: AnalyticsVoiceID) -> Self { Self(.voicePlaybackStarted, voice: voice) }
+    static func voiceUsage(_ voice: AnalyticsVoiceID, background: Bool, seconds: Double) -> Self {
+        Self(.voiceUsageDuration, seconds: seconds, state: background ? .background : .foreground, voice: voice)
     }
 }
 

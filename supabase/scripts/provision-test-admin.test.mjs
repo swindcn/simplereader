@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { validateTarget, selectKeys, generatePassword } from './provision-test-admin.mjs';
+assert.equal(validateTarget('txjgilxfwoxwplwrtgvj'),'txjgilxfwoxwplwrtgvj');
+assert.throws(()=>validateTarget('nzksxspznpkquybprqms'));
+assert.throws(()=>selectKeys({api_keys:[]}));
+const keys=selectKeys({api_keys:[{name:'anon',api_key:'public-test'},{name:'service_role',api_key:'private-test'}]});
+assert.deepEqual(keys,{publicKey:'public-test',serviceKey:'private-test'});
+const password=generatePassword();
+assert.ok(password.length>=32 && /[A-Z]/.test(password) && /[a-z]/.test(password) && /\d/.test(password) && /[!_-]/.test(password));
+assert.notEqual(password,generatePassword());
+console.log('Test administrator provisioning guards passed');

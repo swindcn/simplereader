@@ -1,15 +1,238 @@
-import enum ReadiumShared.AnyURL
-import enum ReadiumShared.AssetRetrieveURLError
-import struct ReadiumShared.ContentProtectionSchemeNotSupportedError
-import struct ReadiumShared.Locator
-import struct ReadiumShared.MediaType
-import class ReadiumShared.Publication
+@preconcurrency import ReadiumShared
 import enum ReadiumStreamer.PublicationOpenError
 import XCTest
 @testable import PureVoice
 
 @MainActor
 final class PublicationServiceTests: XCTestCase {
+    func testContinuousParagraphTargetsStartSpeechAtSelectedParagraph() async throws {
+        let url = temporaryDirectory.appendingPathComponent("paragraphs.epub")
+        try await EPUBBuilder().build(chapters: [.init(index: 0, title: "One", body: "First paragraph.\nSecond paragraph.")],
+                                      title: "Positions", language: "en-US", destinationURL: url)
+        let publication = try await PublicationService().open(at: url)
+        let reference = try XCTUnwrap(publication.continuousChapterReferences().first)
+        let chapter = try await publication.continuousChapter(for: reference)
+        XCTAssertEqual(chapter.paragraphSelectors, ["body > p:nth-child(2)", "body > p:nth-child(3)"])
+        let locator = Locator(href: AnyURL(string: reference.href)!, mediaType: .xhtml,
+                              locations: .init(otherLocations: ["cssSelector": chapter.paragraphSelectors[1]]),
+                              text: .init(highlight: chapter.paragraphs[1]))
+        let iterator = try XCTUnwrap(publication.readiumPublication.content(from: locator)?.iterator())
+        let element = try await iterator.next()
+        XCTAssertEqual(element?.locator.text.highlight, "Second paragraph.")
+    }
+    func testResourceLookupKeepsRelativeAliasesWithoutMixingDifferentFolders() {
+        var lookup = PublicationResourceLookup<Int>()
+        lookup.insert(1, for: "EPUB/one/chapter.xhtml")
+        XCTAssertEqual(lookup.value(for: "one/chapter.xhtml#title"), 1)
+        XCTAssertNil(lookup.value(for: "two/chapter.xhtml"))
+        lookup.insert(2, for: "EPUB/two/chapter.xhtml")
+        XCTAssertNil(lookup.value(for: "chapter.xhtml"))
+        XCTAssertTrue(lookup.containsMatch(for: "chapter.xhtml"))
+        XCTAssertEqual(lookup.value(for: "EPUB/two/chapter.xhtml"), 2)
+        var short = PublicationResourceLookup<Int>()
+        short.insert(3, for: "chapter.xhtml")
+        XCTAssertEqual(short.value(for: "EPUB/chapter.xhtml"), 3)
+    }
+
+    func testIndexMergesRelativeAndCanonicalTargetsForOneResource() async throws {
+        let index = PublicationChapterIndex(entries: ReaderViewModel.flatten([
+            PublicationTOCItem(title: "One", href: "story.xhtml#one"),
+            PublicationTOCItem(title: "Two", href: "EPUB/story.xhtml#two")
+        ]))
+        await index.prepare(in: Publication(manifest: Manifest(readingOrder: [Link(href: "EPUB/story.xhtml", mediaType: .xhtml)])))
+        try index.installHTML(Data("<html><body><h1 id='one'>One</h1><p>First.</p><h1 id='two'>Two</h1></body></html>".utf8), resource: "EPUB/story.xhtml")
+        XCTAssertEqual(index.currentIndex(for: index.locator(at: 0)), 0)
+        XCTAssertEqual(index.currentIndex(for: index.locator(at: 1)), 1)
+    }
+
+    func testThirteenThousandChapterIndexAndScrollReferencesRemainBounded() async throws {
+        let toc = (0..<13_100).map {
+            PublicationTOCItem(title: "Chapter \($0)", href: "EPUB/chapter-\($0).xhtml")
+        }
+        let publication = Publication(manifest: Manifest(readingOrder: toc.map { Link(href: $0.href, mediaType: .xhtml) }))
+        let start = ProcessInfo.processInfo.systemUptime
+        let opened = OpenedPublication(publication: publication, title: "Large fixture", author: nil, coverURL: nil, tableOfContents: toc)
+        await opened.chapterIndex.prepare(in: publication)
+        let references = opened.continuousChapterReferences()
+        XCTAssertEqual(references.count, toc.count)
+        for index in [0, 6_500, 13_099] {
+            let locator = try XCTUnwrap(opened.chapterIndex.locator(at: index))
+            XCTAssertEqual(opened.chapterIndex.currentIndex(for: locator), index)
+            XCTAssertEqual(references[index].title, toc[index].title)
+        }
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime - start, 3)
+    }
+
+    func testOptInLargeTXTConversionAndOpening() async throws {
+        guard let name = UserDefaults(suiteName: "com.lucidread.import-diagnostics")?.string(forKey: "fileName"),
+              name == URL(fileURLWithPath: name).lastPathComponent else { throw XCTSkip("Opt-in local large TXT diagnostic") }
+        let source = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Inbox").appendingPathComponent(name)
+        let output = temporaryDirectory.appendingPathComponent("diagnostic.epub")
+        let start = ProcessInfo.processInfo.systemUptime
+        try await Task.detached(priority: .userInitiated) {
+            try await TXTCanonicalPublicationConverter().convert(originalURL: source, format: .txt,
+                suggestedTitle: "Local TXT diagnostic", destinationURL: output)
+        }.value
+        let converted = ProcessInfo.processInfo.systemUptime
+        let conversion = XCTAttachment(string: "conversionSeconds=\(converted - start)")
+        conversion.lifetime = .keepAlways
+        add(conversion)
+        let publication = try await PublicationService().open(at: output)
+        let opened = ProcessInfo.processInfo.systemUptime
+        XCTAssertGreaterThan(publication.chapterIndex.entries.count, 10_000)
+        let scrollStart = ProcessInfo.processInfo.systemUptime
+        XCTAssertEqual(publication.continuousChapterReferences().count, publication.readiumPublication.readingOrder.count)
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime - scrollStart, 3)
+        for index in [0, publication.chapterIndex.entries.count / 2, publication.chapterIndex.entries.count - 1] {
+            let locator = try XCTUnwrap(publication.chapterIndex.locator(at: index))
+            XCTAssertEqual(publication.chapterIndex.currentIndex(for: locator), index)
+            let iterator = try XCTUnwrap(publication.readiumPublication.content(from: locator)?.iterator())
+            let content = try await iterator.next()
+            XCTAssertNotNil(content)
+            let position = try publication.readingPosition(from: locator)
+            let restored = try await publication.locator(from: position)
+            XCTAssertEqual(restored.href, locator.href)
+        }
+        let timing = XCTAttachment(string: "openSeconds=\(opened - converted) chapterCount=\(publication.chapterIndex.entries.count)")
+        timing.lifetime = .keepAlways
+        add(timing)
+        XCTAssertLessThan(opened - converted, 10)
+    }
+
+    func testManySeparateChapterResourcesPrepareWithoutQuadraticScans() async throws {
+        let entries = (0..<1_200).map {
+            ReaderTOCEntry(id: "\($0)", title: "Chapter \($0)", href: "chapter-\($0).xhtml", level: 0)
+        }
+        let publication = Publication(manifest: Manifest(readingOrder: entries.map {
+            Link(href: "EPUB/\($0.href)", mediaType: .xhtml)
+        }))
+        let start = ProcessInfo.processInfo.systemUptime
+        let index = PublicationChapterIndex(entries: entries)
+        await index.prepare(in: publication)
+        let elapsed = ProcessInfo.processInfo.systemUptime - start
+        XCTAssertEqual(index.entries.count, 1_200)
+        XCTAssertLessThan(elapsed, 2, "Opening chapter-per-file publications must not scan every TOC entry for every resource")
+        let timing = XCTAttachment(string: "chapterCount=1200 indexSeconds=\(elapsed)")
+        timing.lifetime = .keepAlways
+        add(timing)
+    }
+
+    func testLogicalChaptersResolveNestedSameResourceAnchorsAndBodySelectors() throws {
+        let index = PublicationChapterIndex(entries: ReaderViewModel.flatten([
+            PublicationTOCItem(title: "Book", href: "story.xhtml#one", children: [
+                PublicationTOCItem(title: "One", href: "story.xhtml#one"),
+                PublicationTOCItem(title: "Two", href: "story.xhtml#two"),
+                PublicationTOCItem(title: "Three", href: "story.xhtml#three")
+            ])
+        ]))
+        try index.installHTML(Data("<html><body><h1 id='one'>One</h1><p>First.</p><h1 id='two'>Two</h1><p>Second.</p><h1 id='three'>Three</h1><p>Third.</p></body></html>".utf8), resource: "story.xhtml")
+        XCTAssertEqual(index.entries.map(\.title), ["One", "Two", "Three"])
+        let body = Locator(href: AnyURL(string: "story.xhtml")!, mediaType: .xhtml,
+                           locations: .init(otherLocations: ["cssSelector": "body > p:nth-child(4)"]))
+        XCTAssertEqual(index.currentIndex(for: body), 1)
+        XCTAssertEqual(index.targetIndex(for: .next, locator: body), 2)
+        XCTAssertEqual(index.targetIndex(for: .previous, locator: body), 0)
+        let target = try XCTUnwrap(index.locator(at: 2))
+        XCTAssertEqual(target.locations.cssSelector, "body > h1:nth-child(5)")
+        XCTAssertEqual(target.locations.fragments, ["three"])
+        XCTAssertEqual(index.currentIndex(for: target), 2)
+        XCTAssertNil(index.targetIndex(for: .next, locator: target))
+    }
+
+    func testLockScreenChapterProgressUsesLogicalBoundariesNotWholeResourceProgress() throws {
+        let index = PublicationChapterIndex(entries: ReaderViewModel.flatten([
+            PublicationTOCItem(title: "One", href: "story.xhtml#one"),
+            PublicationTOCItem(title: "Two", href: "story.xhtml#two")
+        ]))
+        let body = Locator(href: AnyURL(string: "story.xhtml")!, mediaType: .xhtml,
+                           locations: .init(progression: 0.9, otherLocations: ["cssSelector": "body > p:nth-child(4)"]))
+        XCTAssertNil(index.playbackChapter(for: body)?.percent)
+        try index.installHTML(Data("<html><body><h1 id='one'>One</h1><p>A.</p><h1 id='two'>Two</h1><p>B.</p></body></html>".utf8), resource: "story.xhtml")
+        let progress = try XCTUnwrap(index.playbackChapter(for: body))
+        XCTAssertEqual(progress.title, "Two")
+        XCTAssertEqual(progress.percent, 50)
+        let start = try XCTUnwrap(index.locator(at: 1))
+        XCTAssertEqual(index.playbackChapter(for: start)?.percent, 0)
+        XCTAssertNil(index.playbackChapter(for: nil))
+    }
+
+    func testSingleResourceChapterProgressRejectsInvalidValues() throws {
+        let index = PublicationChapterIndex(entries: ReaderViewModel.flatten([
+            PublicationTOCItem(title: "One", href: "one.xhtml"),
+            PublicationTOCItem(title: "Two", href: "two.xhtml")
+        ]))
+        var locator = try XCTUnwrap(index.locator(at: 0))
+        locator.locations.progression = 0.359
+        XCTAssertEqual(index.playbackChapter(for: locator)?.percent, 35)
+        locator.locations.progression = .nan
+        XCTAssertNil(index.playbackChapter(for: locator)?.percent)
+    }
+
+    func testChapterIndexPreservesParentTextAndRejectsMissingAnchor() throws {
+        let index = PublicationChapterIndex(entries: ReaderViewModel.flatten([
+            PublicationTOCItem(title: "Prologue", href: "story.xhtml", children: [
+                PublicationTOCItem(title: "One", href: "story.xhtml#one"),
+                PublicationTOCItem(title: "Broken", href: "story.xhtml#missing")
+            ])
+        ]))
+        try index.installHTML(Data("<html><body><p>Introduction.</p><h1 id='one'>One</h1><p>Body.</p></body></html>".utf8), resource: "story.xhtml")
+        XCTAssertEqual(index.entries.map(\.title), ["Prologue", "One", "Broken"])
+        XCTAssertNil(index.locator(at: 2))
+        let first = try XCTUnwrap(index.locator(at: 0))
+        XCTAssertEqual(index.currentIndex(for: first), 0)
+        let body = Locator(href: AnyURL(string: "story.xhtml")!, mediaType: .xhtml,
+                           locations: .init(otherLocations: ["cssSelector": "body > p:nth-child(3)"]))
+        XCTAssertEqual(index.currentIndex(for: body), 1)
+    }
+
+    func testNavigationAnchorDoesNotExcludeSharedBodyResource() {
+        let entries = ReaderViewModel.flatten([
+            PublicationTOCItem(title: "Contents", href: "story.xhtml#toc"),
+            PublicationTOCItem(title: "One", href: "story.xhtml#one")
+        ])
+        XCTAssertTrue(PublicationReadingFilter.navigationResourceHREFs(in: entries).isEmpty)
+        XCTAssertEqual(PublicationReadingFilter.readableTopLevelChapters(in: entries).map(\.title), ["One"])
+    }
+
+    func testChapterAnchorInsideHeadingMatchesParagraphLevelSpeechPosition() throws {
+        let index = PublicationChapterIndex(entries: ReaderViewModel.flatten([
+            PublicationTOCItem(title: "One", href: "story.xhtml#one"),
+            PublicationTOCItem(title: "Two", href: "story.xhtml#two")
+        ]))
+        try index.installHTML(Data("<html><body><h1 id='one'>One</h1><p>Body.</p><h1><span id='two'>Two</span></h1><p>Second.</p></body></html>".utf8), resource: "story.xhtml")
+        let locator = Locator(href: AnyURL(string: "story.xhtml")!, mediaType: .xhtml,
+                              locations: .init(otherLocations: ["cssSelector": "body > h1:nth-child(3)"]))
+        XCTAssertEqual(index.currentIndex(for: locator), 1)
+    }
+
+    func testFastSpeechTextResolvesLegacySelectorsAndPreservesParagraphOrder() throws {
+        let html = "<html><body><div id='story'><p class='para'>First <em>sentence.</em></p><!-- comment --><p class='para'>Second sentence.</p></div></body></html>"
+        let parsed = try XCTUnwrap(FastSpeechText.parse(Data(html.utf8),
+            selector: "#story > p.para:nth-child(2)", fragment: nil))
+        XCTAssertEqual(parsed.records.map(\.text), ["First sentence.", "Second sentence."])
+        XCTAssertEqual(parsed.startIndex, 1)
+        XCTAssertEqual(parsed.records[1].selector, "body > div:nth-child(1) > p:nth-child(2)")
+    }
+
+    func testFastSpeechTextKeepsAnchorsAndFallsBackForUnsupportedContent() throws {
+        let html = "<html><body><h1 id='chapter-two'>Chapter Two</h1><p>Body.</p></body></html>"
+        let parsed = try XCTUnwrap(FastSpeechText.parse(Data(html.utf8), selector: nil, fragment: "chapter-two"))
+        XCTAssertEqual(parsed.startIndex, 0)
+        XCTAssertEqual(parsed.records.map(\.text), ["Chapter Two", "Body."])
+        XCTAssertNil(try FastSpeechText.parse(Data("<html><body><div>Unwrapped text</div></body></html>".utf8), selector: nil, fragment: nil))
+        XCTAssertNil(try FastSpeechText.parse(Data("<html><body><p>Hello <span lang='fr'>bonjour</span></p></body></html>".utf8), selector: nil, fragment: nil))
+        XCTAssertNil(try FastSpeechText.parse(Data(html.utf8), selector: "#missing", fragment: nil))
+    }
+
+    func testFastSpeechTextHandlesManySiblingsWithoutGeneratingExpensiveSelectors() throws {
+        let html = "<html><body><div>" + (0..<8_000).map { "<p>Sentence \($0).</p>" }.joined() + "</div></body></html>"
+        let start = ProcessInfo.processInfo.systemUptime
+        let parsed = try XCTUnwrap(FastSpeechText.parse(Data(html.utf8), selector: nil, fragment: nil))
+        XCTAssertEqual(parsed.records.count, 8_000)
+        XCTAssertEqual(parsed.records.last?.text, "Sentence 7999.")
+        XCTAssertLessThan(ProcessInfo.processInfo.systemUptime - start, 5)
+    }
     nonisolated(unsafe) private var temporaryDirectory: URL!
 
     override func setUpWithError() throws {

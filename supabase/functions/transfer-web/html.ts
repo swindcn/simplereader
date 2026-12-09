@@ -909,7 +909,9 @@ export const webTransferPageHtml = String.raw`<!doctype html>
   </footer>
 
   <script>
-    const apiBase = "https://nzksxspznpkquybprqms.supabase.co/functions/v1/transfer";
+    const apiBase = location.hostname === "txjgilxfwoxwplwrtgvj.supabase.co"
+      ? "https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/transfer"
+      : "https://nzksxspznpkquybprqms.supabase.co/functions/v1/transfer";
     const maxUploadBytes = 262144000;
     const historyKey = "purevoice.webTransfer.history";
     const verifyThrottleKey = "purevoice.webTransfer.verifyThrottle";

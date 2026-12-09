@@ -93,8 +93,14 @@ struct AppStrings {
     var helpTitle: String { language == .chinese ? "手势帮助" : "Gesture Help" }
     var helpIntro: String {
         language == .chinese
-            ? "这些手势主要面向开启旁白后的盲操使用。每次操作都会尽量提供语音与触感反馈。"
-            : "These gestures are designed for VoiceOver-first use. Actions provide speech and haptic feedback whenever possible."
+            ? "下方图示为旁白开启时的系统手势。关闭旁白后，可在阅读与听书页使用下面四项双指手势，按钮和设置区域除外。"
+            : "The illustrations show system VoiceOver gestures. With VoiceOver off, these four two-finger gestures work in reading and listening pages, outside buttons and settings."
+    }
+    var nonVoiceOverGesturesTitle: String { language == .chinese ? "旁白关闭时" : "With VoiceOver Off" }
+    var nonVoiceOverGesturesDescription: String {
+        language == .chinese
+            ? "双指双击：播放或暂停\n双指左滑：下一章\n双指右滑：上一章\n双指 Z 字划动：返回书架。按正常 Z 字从左上向右、斜向左下、再向右划动。"
+            : "Two-finger double tap: play or pause\nTwo-finger swipe left: next chapter\nTwo-finger swipe right: previous chapter\nTwo-finger Z: return to library. Draw right across the top, diagonally down-left, then right across the bottom."
     }
     var libraryGesturesSection: String { language == .chinese ? "书架" : "Library" }
     var readerGesturesSection: String { language == .chinese ? "阅读与听书" : "Reading and Listening" }
@@ -141,11 +147,21 @@ struct AppStrings {
             ? "在阅读页或听书页三指右滑，跳到上一章。"
             : "Swipe right with three fingers in the reader or listening view to move to the previous chapter."
     }
-    var speechRateHelpTitle: String { language == .chinese ? "调整语速" : "Adjust speech speed" }
-    var speechRateHelpDescription: String {
+    var verticalScrollHelpTitle: String { language == .chinese ? "滚动页面" : "Scroll the page" }
+    var listeningRateRotor: String { language == .chinese ? "听书语速" : "Listening Speed" }
+    var rateRotorGesture: String { language == .chinese ? "两指旋转，再单指上下滑动" : "Rotate two fingers, then swipe up or down" }
+    var rateRotorHelpDescription: String {
         language == .chinese
-            ? "在听书页三指上滑提高语速，三指下滑降低语速。"
-            : "In the listening view, swipe up with three fingers to speed up, or down to slow down."
+            ? "听书时两指旋转选择“听书语速”，再单指上滑加快、下滑减慢，每次调整 0.1 倍。这只改变听书语速，不改变旁白语速。"
+            : "While listening, rotate two fingers to select Listening Speed. Swipe up with one finger to speed up or down to slow down, in steps of 0.1×. This changes book playback, not VoiceOver's speaking rate."
+    }
+    func listeningRateAnnouncement(_ rate: Double) -> String {
+        listeningRateRotor + " " + speechRateValue(rate)
+    }
+    var verticalScrollHelpDescription: String {
+        language == .chinese
+            ? "三指上下滑动用于系统页面滚动，不改变语速或音量。调整语速请使用听书页的减速、加速按钮或语速滑块。"
+            : "Swipe up or down with three fingers to scroll, not to change speed or volume. Adjust speech speed using the slower and faster buttons or the speed slider in the listening view."
     }
     var escapeHelpTitle: String { language == .chinese ? "返回书架" : "Return to library" }
     var escapeHelpDescription: String {
@@ -214,10 +230,42 @@ struct AppStrings {
     var listeningSection: String { language == .chinese ? "听书" : "Listen" }
     var defaultVoice: String { language == .chinese ? "默认声音" : "Default Voice" }
     var systemDefault: String { language == .chinese ? "系统默认" : "System Default" }
+    var systemVoicesTitle: String { language == .chinese ? "系统声音" : "System Voices" }
+    func systemVoiceQualityLabel(_ quality: SpeechVoice.Quality?) -> String? {
+        switch quality {
+        case .medium: language == .chinese ? "标准" : "Standard"
+        case .high: language == .chinese ? "增强" : "Enhanced"
+        case .higher: language == .chinese ? "高品质" : "Premium"
+        default: nil
+        }
+    }
+    var systemVoiceQualityNote: String {
+        language == .chinese ? "同名声音显示设备当前可用的最高质量版本；系统默认由 iOS 选择。"
+            : "Each name shows the highest quality available on this device. System Default is chosen by iOS."
+    }
+    var systemVoiceDownloadTitle: String { language == .chinese ? "系统声音下载说明" : "System Voice Downloads" }
+    var systemVoiceDownloadPath: String {
+        language == .chinese ? "打开 iOS 设置，前往辅助功能、旁白、语音，再选择所需语言和声音。"
+            : "Open iOS Settings, then Accessibility, VoiceOver, and Speech. Choose a language and voice."
+    }
+    var systemVoiceDownloadDetails: String {
+        language == .chinese ? "连接 Wi-Fi，下载可用的增强或高品质版本，无需开启旁白。下载完成后返回本应用，重新打开声音选择页。"
+            : "On Wi-Fi, download an available Enhanced or Premium version. You do not need to turn on VoiceOver. Return here and reopen the voice list after downloading."
+    }
+    var systemVoiceAvailabilityNote: String {
+        language == .chinese ? "可用音色和质量因设备及系统版本而异。本应用仅列出支持的系统声音，不会代替 iOS 下载。"
+            : "Availability varies by device and iOS version. Only supported system voices are listed here; iOS manages their downloads."
+    }
+    var appleVoiceDownloadGuide: String { language == .chinese ? "Apple 下载说明" : "Apple Download Guide" }
+    var systemVoiceSupportURL: URL { URL(string: language == .chinese ? "https://support.apple.com/zh-cn/111798" : "https://support.apple.com/en-us/111798")! }
     var speechRate: String { language == .chinese ? "语速" : "Speed" }
     var resetDefaults: String { language == .chinese ? "恢复默认设置" : "Reset Defaults" }
     var resetAllDefaultsTitle: String { language == .chinese ? "恢复所有默认设置？" : "Reset all settings?" }
     var resetDefaultConfirm: String { language == .chinese ? "恢复默认" : "Reset" }
+    var resetDefaultsMessage: String {
+        language == .chinese ? "将恢复应用及单本书的显示、阅读和听书设置。书籍、阅读进度和购买记录不会被删除。"
+            : "Restore app and per-book display, reading, and listening settings. Books, reading progress, and purchases will not be deleted."
+    }
     var bookSettingsTitle: String { language == .chinese ? "本书设置" : "Book Settings" }
     var savedVoice: String { language == .chinese ? "已保存的声音" : "Saved Voice" }
     var appVersion: String { language == .chinese ? "版本号" : "Version" }
@@ -253,9 +301,27 @@ struct AppStrings {
         language == .chinese ? "上一章，\(title)" : "Previous chapter, \(title)"
     }
     var tableOfContents: String { language == .chinese ? "目录" : "Table of Contents" }
+    func chapterNavigationNotice(_ message: String) -> String {
+        guard language == .english else { return message }
+        switch message {
+        case "已经是第一章": return "Already at the first chapter"
+        case "已经是最后一章": return "Already at the last chapter"
+        case "没有可用章节": return "No chapters available"
+        case "无法定位章节": return "Unable to locate this chapter"
+        default: return message
+        }
+    }
     var cannotOpenBook: String { language == .chinese ? "无法打开这本书" : "Unable to Open This Book" }
     var backToLibrary: String { language == .chinese ? "返回书架" : "Back to Library" }
     var listen: String { language == .chinese ? "听书" : "Listen" }
+    var originalSpeechPosition: String { language == .chinese ? "原进度" : "Follow" }
+    var listenFromThisPage: String { language == .chinese ? "本页听" : "Listen Here" }
+    var cannotStartFromVisiblePage: String {
+        language == .chinese ? "暂时无法定位本页文字，请等翻页完成后重试。"
+            : "Unable to locate the visible text. Wait for the page to finish turning and try again."
+    }
+    var resumeSpeechFollowLabel: String { language == .chinese ? "返回当前朗读位置并恢复跟随" : "Return to the current audio position and follow along" }
+    var listenFromPageLabel: String { language == .chinese ? "从当前浏览位置开始朗读" : "Start listening from the current reading position" }
     var readerSettings: String { language == .chinese ? "设置" : "Settings" }
 
     var backToReading: String { language == .chinese ? "返回阅读" : "Back to Reading" }
@@ -267,6 +333,25 @@ struct AppStrings {
     var nextSentence: String { language == .chinese ? "下一句" : "Next" }
     var nextChapterControl: String { language == .chinese ? "下一章" : "Next Chapter" }
     var voice: String { language == .chinese ? "声音" : "Voice" }
+    var slowerSpeech: String { language == .chinese ? "减慢语速" : "Speak slower" }
+    var fasterSpeech: String { language == .chinese ? "加快语速" : "Speak faster" }
+    var nextVoicePage: String { language == .chinese ? "下一批声音" : "Next voices" }
+    func voicePage(_ page: Int, total: Int) -> String {
+        language == .chinese ? "第 \(page) 批，共 \(total) 批" : "Page \(page) of \(total)"
+    }
+    func currentVoiceAnnouncement(_ name: String) -> String {
+        language == .chinese ? "当前声音：\(name)" : "Current voice: \(name)"
+    }
+    func voiceTileLabel(_ name: String, gender: SpeechVoice.Gender) -> String {
+        switch gender {
+        case .female: language == .chinese ? "\(name)，女声" : "\(name), female voice"
+        case .male: language == .chinese ? "\(name)，男声" : "\(name), male voice"
+        case .unspecified: name
+        }
+    }
+    func speechRateValue(_ rate: Double) -> String {
+        rate.formatted(.number.precision(.fractionLength(1...2))) + (language == .chinese ? " 倍" : "×")
+    }
     var chooseVoice: String { language == .chinese ? "选择声音" : "Choose Voice" }
     var unavailableVoice: String { language == .chinese ? "无可用声音" : "No Available Voice" }
     var listeningNotice: String { language == .chinese ? "听书提示" : "Listening Notice" }

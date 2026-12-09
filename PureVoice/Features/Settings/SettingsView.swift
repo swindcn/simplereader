@@ -1,4 +1,3 @@
-import AVFoundation
 import SwiftUI
 
 struct SettingsView: View {
@@ -8,6 +7,8 @@ struct SettingsView: View {
     let subscriptionStatus: PurchaseSubscriptionStatus
     let appVersionInfo: AppVersionInfo
     let onSubscriptionTapped: () -> Void
+    let onVoiceSelectionOpened: () -> Void
+    let onVoiceSelectionClosed: () -> Void
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.appStrings) private var strings
@@ -15,6 +16,7 @@ struct SettingsView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.analyticsService) private var analytics
     @State private var confirmsReset = false
+    @State private var isSelectingVoice = false
 
     init(
         store: PreferencesStore,
@@ -22,7 +24,9 @@ struct SettingsView: View {
         showsCloseButton: Bool = false,
         subscriptionStatus: PurchaseSubscriptionStatus = .notSubscribed,
         appVersionInfo: AppVersionInfo = .current(),
-        onSubscriptionTapped: @escaping () -> Void = {}
+        onSubscriptionTapped: @escaping () -> Void = {},
+        onVoiceSelectionOpened: @escaping () -> Void = {},
+        onVoiceSelectionClosed: @escaping () -> Void = {}
     ) {
         self.store = store
         self.bookID = bookID
@@ -30,6 +34,8 @@ struct SettingsView: View {
         self.subscriptionStatus = subscriptionStatus
         self.appVersionInfo = appVersionInfo
         self.onSubscriptionTapped = onSubscriptionTapped
+        self.onVoiceSelectionOpened = onVoiceSelectionOpened
+        self.onVoiceSelectionClosed = onVoiceSelectionClosed
     }
 
     var body: some View {
@@ -130,12 +136,18 @@ struct SettingsView: View {
 
             if bookID == nil {
                 Section(strings.listeningSection) {
-                    Picker(strings.defaultVoice, selection: voiceBinding) {
-                        Text(strings.systemDefault).tag("")
-                        ForEach(deviceVoices) { voice in
-                            Text(voice.title).tag(voice.identifier)
+                    Button {
+                        onVoiceSelectionOpened()
+                        isSelectingVoice = true
+                    } label: {
+                        HStack {
+                            Text(strings.defaultVoice)
+                            Spacer(minLength: 16)
+                            Text(selectedVoiceTitle).foregroundStyle(DesignTokens.onSurfaceVariant)
+                                .multilineTextAlignment(.trailing)
                         }
                     }
+                    .accessibilityElement(children: .ignore)
                     .accessibilityLabel(strings.defaultVoice)
                     .accessibilityValue(selectedVoiceTitle)
                     .accessibilityIdentifier("settings.voice")
@@ -185,10 +197,17 @@ struct SettingsView: View {
                 }
             }
         }
-        .confirmationDialog(strings.resetAllDefaultsTitle, isPresented: $confirmsReset) {
+        .sheet(isPresented: $isSelectingVoice, onDismiss: onVoiceSelectionClosed) {
+            VoiceSelectionView(voices: deviceVoices, selectedVoiceIdentifier: store.global.voiceIdentifier,
+                refreshVoices: { deviceVoices }) { voiceBinding.wrappedValue = $0 ?? "" }
+                .appLanguage(language)
+        }
+        .alert(strings.resetAllDefaultsTitle, isPresented: $confirmsReset) {
             Button(strings.resetDefaultConfirm, role: .destructive) { store.resetDefaults() }
                 .accessibilityIdentifier("settings.reset.confirm")
             Button(strings.cancel, role: .cancel) {}
+        } message: {
+            Text(strings.resetDefaultsMessage)
         }
     }
 
@@ -348,25 +367,12 @@ struct SettingsView: View {
         value.formatted(.number.precision(.fractionLength(value == value.rounded() ? 1 : 2)))
     }
 
-    private var deviceVoices: [DeviceVoice] {
-        let voices = AVSpeechSynthesisVoice.speechVoices().map {
-            DeviceVoice(identifier: $0.identifier, title: "\($0.name)，\($0.language)")
-        }
-        if let saved = store.global.voiceIdentifier,
-           !voices.contains(where: { $0.identifier == saved }) {
-            return [DeviceVoice(identifier: saved, title: strings.savedVoice)] + voices
-        }
-        return voices.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+    private var deviceVoices: [SpeechVoice] {
+        ReadiumSpeechService.deviceVoices(preferredLanguage: nil)
     }
 
     private var selectedVoiceTitle: String {
         guard let identifier = store.global.voiceIdentifier else { return strings.systemDefault }
-        return deviceVoices.first { $0.identifier == identifier }?.title ?? strings.savedVoice
+        return deviceVoices.first { $0.identifier == identifier }?.name ?? strings.systemDefault
     }
-}
-
-private struct DeviceVoice: Identifiable {
-    let identifier: String
-    let title: String
-    var id: String { identifier }
 }

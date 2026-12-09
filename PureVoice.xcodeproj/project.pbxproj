@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+        A11400000000000000000001 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = A11400000000000000000002; };
+		A11100000000000000000001 /* SystemVoiceMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11100000000000000000002; };
+		A11100000000000000000003 /* VoiceSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11100000000000000000004; };
 		A11000000000000000000081 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000082; };
 		A11000000000000000000061 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000062; };
 		A11000000000000000000071 /* AnalyticsPrivacyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11000000000000000000072; };
@@ -116,6 +119,7 @@
 		DBB0B07083A0F35C7537B94C /* ReaderAccessibilityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 685499A927ECE6D2E0E18CDF /* ReaderAccessibilityUITests.swift */; };
 		E092A4A82699165C00465733 /* ImportCoordinatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A54AC730902F511B7B6BA0C /* ImportCoordinatorTests.swift */; };
 		E991454E60833B506AFAB9E0 /* DesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28C7ADD515B41FC0DF988BB2 /* DesignTokens.swift */; };
+		A81201000000000000000001 /* ReadingGestureControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = A81201000000000000000002 /* ReadingGestureControls.swift */; };
 		EEBD03C7462E9E7E1D81D223 /* TXTDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B85BC707A24188233CC6204 /* TXTDecoder.swift */; };
 		F094E409435F0C7D66B3248B /* ReadiumStreamer in Frameworks */ = {isa = PBXBuildFile; productRef = 493F4F402A81CBF0E56BAAE7 /* ReadiumStreamer */; };
 		F1498E36BFAAB60AB180D71C /* LibraryViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79C751CA4B40005532664CE8 /* LibraryViewModelTests.swift */; };
@@ -147,6 +151,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		A11100000000000000000002 /* SystemVoiceMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemVoiceMigration.swift; sourceTree = "<group>"; };
+		A11100000000000000000004 /* VoiceSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSelectionView.swift; sourceTree = "<group>"; };
 		A11000000000000000000082 = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A11000000000000000000062 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
 		A11000000000000000000072 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsPrivacyView.swift; sourceTree = "<group>"; };
@@ -173,6 +179,7 @@
 		26DD026FC9DA0093C0CB9028 /* UserFacingError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFacingError.swift; sourceTree = "<group>"; };
 		285C5742795A160617C9D995 /* WebTransferModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebTransferModels.swift; sourceTree = "<group>"; };
 		28C7ADD515B41FC0DF988BB2 /* DesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignTokens.swift; sourceTree = "<group>"; };
+		A81201000000000000000002 /* ReadingGestureControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadingGestureControls.swift; sourceTree = "<group>"; };
 		2935B1DC349E1F472A8E9EE3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2DA2209A99103072CA22F081 /* ContinueReadingSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContinueReadingSection.swift; sourceTree = "<group>"; };
 		354E1AEC4FAFD7E4DE85CC1C /* EPUBBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EPUBBuilder.swift; sourceTree = "<group>"; };
@@ -274,6 +281,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				127FD13EA9FAA94EBED4DF45 /* ReadiumShared in Frameworks */,
+                A11400000000000000000001 /* SwiftSoup in Frameworks */,
 				F094E409435F0C7D66B3248B /* ReadiumStreamer in Frameworks */,
 				B436499082AEB5C11A2CC7E7 /* ReadiumNavigator in Frameworks */,
 				F625251C7725D735B8D4F798 /* ReadiumZIPFoundation in Frameworks */,
@@ -390,6 +398,7 @@
 				ADE8A4C689E8B676410F69FE /* AccessibleIconButton.swift */,
 				B2C1BE6CF4FB95E62BA97B4C /* AppFontSizeModifier.swift */,
 				28C7ADD515B41FC0DF988BB2 /* DesignTokens.swift */,
+				A81201000000000000000002 /* ReadingGestureControls.swift */,
 			);
 			path = DesignSystem;
 			sourceTree = "<group>";
@@ -497,6 +506,8 @@
 		B365E2207756E84C3AD7D1F3 /* Speech */ = {
 			isa = PBXGroup;
 			children = (
+				A11100000000000000000002 /* SystemVoiceMigration.swift */,
+				A11100000000000000000004 /* VoiceSelectionView.swift */,
 				70A541EA742A8D0C158665AA /* ListeningView.swift */,
 				DE4836BB2D2B1747CD73A9B7 /* ListeningViewModel.swift */,
 				B4C542DDA5492D0CEFDB5B16 /* MiniPlayerView.swift */,
@@ -617,6 +628,7 @@
 			);
 			name = PureVoice;
 			packageProductDependencies = (
+                A11400000000000000000002 /* SwiftSoup */,
 				36F09C703D66AC7B4F8BDC8B /* ReadiumShared */,
 				493F4F402A81CBF0E56BAAE7 /* ReadiumStreamer */,
 				2F4B84C5552249F413E0DB2F /* ReadiumNavigator */,
@@ -689,6 +701,7 @@
 			mainGroup = E64F9AAAC65EE7120D431F5D;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+                A11400000000000000000003 /* SwiftSoup */,
 				831243CA705B2F21B9918598 /* XCRemoteSwiftPackageReference "swift-toolkit" */,
 				E493B7D4BF13F5096385B1B5 /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
 			);
@@ -778,6 +791,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A11100000000000000000001,
+				A11100000000000000000003,
 				A11000000000000000000011,
 				A11000000000000000000021,
 				A11000000000000000000031,
@@ -803,6 +818,7 @@
 				8A60C3C9C22877BF69D4FA7D /* ContinueReadingSection.swift in Sources */,
 				8C8D147FDF84497DD0091985 /* CoreDataBookRepository.swift in Sources */,
 				E991454E60833B506AFAB9E0 /* DesignTokens.swift in Sources */,
+				A81201000000000000000001 /* ReadingGestureControls.swift in Sources */,
 				357AF65B5283E457247E6C6D /* DocumentPicker.swift in Sources */,
 				12B148CFE842D781993A22CB /* EPUBBuilder.swift in Sources */,
 				2ACF8948FDFC92742C69A40B /* EPUBNavigatorController.swift in Sources */,
@@ -925,6 +941,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = 76BHMG6ZQS;
 				INFOPLIST_FILE = PureVoice/Resources/Info.plist;
+				LUCIDREAD_SERVICE_ENVIRONMENT = test;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1035,6 +1052,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				DEVELOPMENT_TEAM = 76BHMG6ZQS;
 				INFOPLIST_FILE = PureVoice/Resources/Info.plist;
+				LUCIDREAD_SERVICE_ENVIRONMENT = production;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1150,7 +1168,14 @@
 		};
 /* End XCConfigurationList section */
 
+
+
 /* Begin XCRemoteSwiftPackageReference section */
+        A11400000000000000000003 /* SwiftSoup */ = {
+            isa = XCRemoteSwiftPackageReference;
+            repositoryURL = "https://github.com/scinfu/SwiftSoup.git";
+            requirement = {kind = exactVersion; version = 2.13.6; };
+        };
 		831243CA705B2F21B9918598 /* XCRemoteSwiftPackageReference "swift-toolkit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/readium/swift-toolkit.git";
@@ -1170,6 +1195,11 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+        A11400000000000000000002 /* SwiftSoup */ = {
+            isa = XCSwiftPackageProductDependency;
+            package = A11400000000000000000003;
+            productName = SwiftSoup;
+        };
 		01A5DF0FE938A5E4FA221F7A /* ReadiumZIPFoundation */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = E493B7D4BF13F5096385B1B5 /* XCRemoteSwiftPackageReference "ZIPFoundation" */;

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow, noarchive">
     <meta name="color-scheme" content="light dark">
-    <title>LucidRead · 运营工作台</title>
+    <title>LucidRead · 测试运营工作台</title>
     <link rel="icon" href="/admin/brand.png" type="image/png">
     <link rel="stylesheet" href="/admin/admin.css">
     <script type="module" src="/admin/app.js"></script>
@@ -17,7 +17,7 @@
         <div
           class="brand"><img src="/admin/brand.png" alt="" width="36" height="36"><strong>LucidRead</strong></div>
         <h1>运营工作台</h1>
-        <p class="muted">管理员登录</p>
+        <p class="muted">测试环境 · 管理员登录</p>
         <form id="login-form">
         <label for="email">邮箱</label><input id="email" type="email" autocomplete="username" required>
         <label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required>
@@ -32,7 +32,7 @@
     <div id="workspace" class="workspace" hidden>
       <aside class="sidebar" aria-label="运营导航">
         <div
-          class="brand"><img src="/admin/brand.png" alt="" width="32" height="32"><strong>LucidRead</strong><span>运营</span></div>
+          class="brand"><img src="/admin/brand.png" alt="" width="32" height="32"><strong>LucidRead</strong><span>测试环境</span></div>
         <nav id="navigation" role="tablist" aria-label="数据视图"
           aria-orientation="vertical">
           <button role="tab" id="tab-overview" aria-controls="content"
@@ -49,6 +49,8 @@
           <button role="tab" id="tab-durations" aria-controls="content"
             aria-selected="false" data-view="durations"
             tabindex="-1">阅读与听书</button>
+          <button role="tab" id="tab-voices" aria-controls="content"
+            aria-selected="false" tabindex="-1" data-view="voices">音色使用</button>
           <button role="tab" id="tab-features" aria-controls="content"
             aria-selected="false" data-view="features"
             tabindex="-1">功能与订阅</button>
@@ -70,7 +72,7 @@
       </aside>
       <div class="main-column">
         <header
-          class="page-header"><div><p class="eyebrow">LUCIDREAD / ANALYTICS</p><h1 id="view-title">数据概览</h1></div><button id="refresh" type="button"><img src="/admin/refresh.svg" alt="" width="18" height="18">刷新数据</button></header>
+          class="page-header"><div><p class="eyebrow">LUCIDREAD / TEST ANALYTICS</p><h1 id="view-title">数据概览</h1></div><button id="refresh" type="button"><img src="/admin/refresh.svg" alt="" width="18" height="18">刷新数据</button></header>
         <form id="filters" class="filters" aria-label="统计筛选">
           <div><label for="from">开始日期</label><input type="date" id="from" required></div>
           <div><label for="to">结束日期</label><input type="date" id="to" required></div>

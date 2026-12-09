@@ -17,6 +17,7 @@ final class PreferencesStore: ObservableObject {
                let payload = try? JSONDecoder().decode(Payload.self, from: data) {
                 global = payload.global.sanitized()
                 overrides = payload.overrides.mapValues { $0.sanitized() }
+                if global != payload.global || overrides != payload.overrides { persist() }
             } else {
                 global = .defaults
                 overrides = [:]

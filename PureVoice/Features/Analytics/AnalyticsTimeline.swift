@@ -5,6 +5,8 @@ struct AnalyticsContext: Equatable, Sendable {
     var screen: AnalyticsScreen?
     var playing: Bool = false
     var readingMode: AnalyticsReadingMode = .horizontalPagination
+    var voiceID: AnalyticsVoiceID = .system
+    var buffering: Bool = false
 }
 
 struct AnalyticsTimedPayload: Sendable {
@@ -14,6 +16,7 @@ struct AnalyticsTimedPayload: Sendable {
 }
 
 struct AnalyticsTimeline {
+    private var playbackVoice: AnalyticsVoiceID?
     private var context: AnalyticsContext?
     private var anchor: Date?
     private var uptime: TimeInterval?
@@ -27,6 +30,11 @@ struct AnalyticsTimeline {
            context?.foreground != true || context?.screen != screen {
             events.append(.init(payload: .screenView(screen), at: date))
         }
+        if next.playing, playbackVoice != next.voiceID {
+            events.append(.init(payload: .voicePlaybackStarted(next.voiceID), at: date))
+            playbackVoice = next.voiceID
+        }
+        if !next.playing && !next.buffering { playbackVoice = nil }
         context = next
         anchor = date
         self.uptime = uptime
@@ -58,6 +66,7 @@ struct AnalyticsTimeline {
             }
             if context.playing {
                 events.append(.init(payload: .listening(background: !context.foreground, seconds: seconds), at: cursor))
+                events.append(.init(payload: .voiceUsage(context.voiceID, background: !context.foreground, seconds: seconds), at: cursor))
             }
             cursor = segmentEnd
         }

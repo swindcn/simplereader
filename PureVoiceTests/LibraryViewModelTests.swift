@@ -4,6 +4,15 @@ import UIKit
 
 @MainActor
 final class LibraryViewModelTests: XCTestCase {
+    func testEveryGestureIllustrationHasItsGeneratedBitmap() throws {
+        XCTAssertEqual(Set(HelpGuideEntry.Illustration.allCases.map(\.assetName)).count, 7)
+        for illustration in HelpGuideEntry.Illustration.allCases {
+            let image = try XCTUnwrap(UIImage(named: illustration.assetName))
+            XCTAssertGreaterThan(image.size.width, 300)
+            XCTAssertGreaterThan(image.size.height, 300)
+        }
+    }
+
     func testLoadSeparatesContinueReadingFromThreeRecentBooks() async throws {
         let books = Self.books
         let repository = InMemoryBookRepository(books: books)

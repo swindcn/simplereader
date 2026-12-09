@@ -47,12 +47,14 @@ struct RootTabView: View {
             repository: repository,
             preferencesStore: preferencesStore,
             appStateRestorer: appStateRestorer,
-            onPlaybackChange: { analytics.setPlaying($0) },
+            onVoiceChange: { _ in analytics.setVoice(.system) },
+            onPlaybackStateChange: { analytics.setPlayback(playing: $0.isPlaying, buffering: $0 == .loading) },
             onProgressSaved: {
                 libraryRefresh.refresh()
             }
         ))
-        let purchaseAccessStore = PurchaseAccessStore()
+        let purchaseAccessStore = PurchaseAccessStore(serverGrantCacheKey:
+            PurchaseAccessStore.serverGrantEntitlementKey + (AppServiceEnvironment.current == .test ? ".test" : ""))
         _purchaseAccessStore = StateObject(wrappedValue: purchaseAccessStore)
         _purchaseManager = StateObject(wrappedValue: StoreKitPurchaseManager(accessStore: purchaseAccessStore))
     }
@@ -95,7 +97,7 @@ struct RootTabView: View {
         }) {
             AnalyticsConsentView(service: analytics)
                 .appFontSize(preferencesStore.global.appFontSize)
-                .appLanguage(appLanguage)
+                .appLanguage(AppLanguage.system.effectiveLanguage)
                 .analyticsScreen(nil)
                 .environment(\.analyticsService, analytics)
         }
@@ -247,7 +249,9 @@ struct RootTabView: View {
                 SettingsView(
                     store: preferencesStore,
                     subscriptionStatus: purchaseManager.subscriptionStatus,
-                    onSubscriptionTapped: { isPaywallPresented = true }
+                    onSubscriptionTapped: { isPaywallPresented = true },
+                    onVoiceSelectionOpened: { speechSession.viewModel?.beginVoiceSelection() },
+                    onVoiceSelectionClosed: { speechSession.viewModel?.endVoiceSelection() }
                 )
                     .appFontSize(preferencesStore.global.appFontSize)
                     .appLanguage(appLanguage)
@@ -363,6 +367,10 @@ private struct ReaderListeningHost: View {
                     }
                 }
             },
+            onListenFromPage: { publication, locator in
+                guard !requiresPurchase else { onPurchaseRequired(); return false }
+                return speechSession.playFromPage(book: book, publication: publication, locator: locator)
+            },
             onEscape: {
                 if isListeningCurrentBook {
                     _ = speechSession.endSession()
@@ -371,12 +379,16 @@ private struct ReaderListeningHost: View {
                 }
             },
             listeningReturnLocator: listeningReturnLocator,
-            activeListeningLocator: isListeningCurrentBook ? speechSession.currentLocator : nil,
-            isListeningActive: isListeningCurrentBook && speechSession.viewModel != nil
+            activeListeningLocator: isListeningCurrentBook && speechSession.viewModel?.isMiniPlayerVisible == true ? speechSession.currentLocator : nil,
+            isListeningActive: isListeningCurrentBook && speechSession.viewModel?.isMiniPlayerVisible == true
         )
         .appFontSize(preferencesStore.global.appFontSize)
         .appLanguage(appLanguage)
         .analyticsScreen(.reader)
+        .speechRateRotor(title: appStrings.listeningRateRotor,
+                         isActive: isListeningCurrentBook && speechSession.viewModel?.isMiniPlayerVisible == true) {
+            speechSession.viewModel?.adjustRateFromRotor(increases: $0, strings: appStrings)
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if let viewModel = speechSession.viewModel,
                !speechSession.isListeningPresented {

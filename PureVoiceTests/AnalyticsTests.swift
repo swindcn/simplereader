@@ -2,6 +2,155 @@ import XCTest
 @testable import PureVoice
 
 final class AnalyticsTests: XCTestCase {
+    @MainActor
+    func testProductionConsentDoesNotInheritTestPermission() throws {
+        let suite = "ProductionConsentTests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set(AnalyticsConsent.granted.rawValue, forKey: AnalyticsService.consentKey)
+        let client = AnalyticsClient(directory: FileManager.default.temporaryDirectory.appendingPathComponent(suite),
+                                     identityStore: KeychainAnalyticsIdentityStore())
+        let key = AnalyticsService.consentStorageKey(for: .production)
+        let service = AnalyticsService(defaults: defaults, client: client, consentStorageKey: key)
+        XCTAssertEqual(service.consent, .unknown)
+        XCTAssertTrue(service.requestsConsent)
+        XCTAssertNotEqual(key, AnalyticsService.consentStorageKey(for: .test))
+    }
+    func testServiceEnvironmentDefaultsToTestAndKeepsEndpointsTogether() {
+        XCTAssertEqual(AppServiceEnvironment.resolve(nil), .test)
+        XCTAssertEqual(AppServiceEnvironment.resolve("Release"), .test)
+        XCTAssertEqual(AppServiceEnvironment.resolve("test"), .test)
+        XCTAssertEqual(AppServiceEnvironment.resolve("production"), .production)
+        for environment in [AppServiceEnvironment.test, .production] {
+            let host = "\(environment.projectRef).supabase.co"
+            XCTAssertEqual(environment.transferURL.host, host)
+            XCTAssertEqual(environment.analyticsURL.host, host)
+        }
+        XCTAssertNotEqual(AppServiceEnvironment.test.transferKeychainService, AppServiceEnvironment.production.transferKeychainService)
+        XCTAssertNotEqual(AppServiceEnvironment.test.analyticsKeychainService, AppServiceEnvironment.production.analyticsKeychainService)
+        XCTAssertEqual(AppServiceEnvironment.test.transferPageURL.absoluteString, "https://www.wildgrassx.com/transfer-test")
+    }
+    func testWelcomeConsentCopyKeepsShortActionsAndExplainsOptionalStatistics() {
+        let chinese = AnalyticsCopy(chinese: true)
+        XCTAssertEqual(chinese.welcomeTitle, "欢迎使用简声")
+        XCTAssertEqual(chinese.agree, "同意并继续")
+        XCTAssertEqual(chinese.decline, "暂不允许")
+        XCTAssertTrue(chinese.consentSummary.contains("使用情况统计"))
+        XCTAssertTrue(chinese.consentSummary.contains("独立随机标识关联"))
+        XCTAssertTrue(chinese.choiceNote.contains("不会影响阅读"))
+        let english = AnalyticsCopy(chinese: false)
+        XCTAssertEqual(english.welcomeTitle, "Welcome to LucidRead")
+        XCTAssertEqual(english.agree, "Allow & Continue")
+        XCTAssertEqual(english.decline, "Not Now")
+        XCTAssertTrue(english.consentSummary.contains("allowing usage statistics"))
+        XCTAssertTrue(english.consentSummary.contains("linked using a separate random identifier"))
+        XCTAssertTrue(english.choiceNote.contains("does not affect"))
+    }
+    func testVoiceBufferingPausesDurationWithoutCountingAnotherPlaybackStart() {
+        var timeline = AnalyticsTimeline()
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        _ = timeline.update(.init(foreground: true, screen: .listening, playing: false, voiceID: .afBella, buffering: true), at: date, uptime: 0)
+        let first = timeline.update(.init(foreground: true, screen: .listening, playing: true, voiceID: .afBella), at: date.addingTimeInterval(2), uptime: 2)
+        XCTAssertEqual(first.filter { $0.payload.name == .voicePlaybackStarted }.count, 1)
+        _ = timeline.update(.init(foreground: true, screen: .listening, playing: false, voiceID: .afBella, buffering: true), at: date.addingTimeInterval(5), uptime: 5)
+        let resumed = timeline.update(.init(foreground: true, screen: .listening, playing: true, voiceID: .afBella), at: date.addingTimeInterval(8), uptime: 8)
+        XCTAssertFalse(resumed.contains { $0.payload.name == .voicePlaybackStarted || $0.payload.name == .voiceUsageDuration })
+        let playing = timeline.checkpoint(at: date.addingTimeInterval(10), uptime: 10)
+        XCTAssertEqual(playing.filter { $0.payload.name == .voiceUsageDuration }.map(\.seconds), [2])
+    }
+    func testVoicePayloadsSerializeOnlyCatalogAndWhitelistedFields() throws {
+        let operation = UUID()
+        let cases: [(AnalyticsPayload, Set<String>)] = [
+            (.voiceSelected(.system), ["name", "voice_id"]),
+            (.voicePreviewResult(.afBella, result: .success), ["name", "voice_id", "result"]),
+            (.voicePreviewResult(.afNicole, result: .failure, error: .synthesis), ["name", "voice_id", "result", "error_code"]),
+            (.voiceDownloadStarted(.bmLewis, operationID: operation), ["name", "voice_id", "operation_id"]),
+            (.voiceDownloadResult(.bfEmma, operationID: operation, result: .cancelled), ["name", "voice_id", "operation_id", "result"]),
+            (.voiceDeleted(.amAdam), ["name", "voice_id"]),
+            (.voicePlaybackStarted(.af), ["name", "voice_id"]),
+            (.voiceUsage(.afSky, background: true, seconds: 12), ["name", "voice_id", "duration_seconds", "app_state"]),
+            (.screenView(.voices), ["name", "screen"]),
+        ]
+        for (payload, keys) in cases {
+            let data = try JSONEncoder().encode(payload)
+            let object = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            XCTAssertEqual(Set(object.keys), keys)
+            XCTAssertEqual(try JSONDecoder().decode(AnalyticsPayload.self, from: data), payload)
+        }
+        XCTAssertEqual(Set(AnalyticsVoiceID.allCases.map(\.rawValue)), ["system", "af", "af_bella", "af_nicole", "af_sarah", "af_sky", "am_adam", "am_michael", "bf_emma", "bf_isabella", "bm_george", "bm_lewis"])
+        XCTAssertThrowsError(try JSONDecoder().decode(AnalyticsVoiceID.self, from: Data("\"private system identifier\"".utf8)))
+    }
+
+    func testVoiceSwitchPartitionsListeningAndPausesDoNotCount() {
+        var timeline = AnalyticsTimeline()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        var context = AnalyticsContext(foreground: true, screen: .listening, playing: true, voiceID: .afBella)
+        let first = timeline.update(context, at: start, uptime: 0)
+        XCTAssertEqual(first.filter { $0.payload.name == .voicePlaybackStarted }.map { $0.payload.voiceID }, [.afBella])
+        let unchanged = timeline.update(context, at: start.addingTimeInterval(5), uptime: 5)
+        XCTAssertFalse(unchanged.contains { $0.payload.name == .voicePlaybackStarted })
+        context.voiceID = .bmLewis
+        let switched = timeline.update(context, at: start.addingTimeInterval(10), uptime: 10)
+        XCTAssertEqual(switched.filter { $0.payload.name == .voiceUsageDuration }.map { $0.payload.voiceID }, [.afBella])
+        XCTAssertEqual(switched.filter { $0.payload.name == .voicePlaybackStarted }.map { $0.payload.voiceID }, [.bmLewis])
+        context.playing = false
+        let paused = timeline.update(context, at: start.addingTimeInterval(20), uptime: 20)
+        XCTAssertEqual(paused.filter { $0.payload.name == .voiceUsageDuration }.map(\.seconds), [10])
+        XCTAssertEqual(paused.filter { $0.payload.name == .voiceUsageDuration }.map { $0.payload.voiceID }, [.bmLewis])
+        let silence = timeline.checkpoint(at: start.addingTimeInterval(40), uptime: 40)
+        XCTAssertFalse(silence.contains { $0.payload.name == .voiceUsageDuration || $0.payload.name == .listeningDuration })
+        let all = first + unchanged + switched + paused + silence
+        XCTAssertEqual(all.filter { $0.payload.name == .listeningDuration }.reduce(0) { $0 + $1.seconds }, 20)
+        XCTAssertEqual(all.filter { $0.payload.name == .voiceUsageDuration }.reduce(0) { $0 + $1.seconds }, 20)
+    }
+
+    func testVoiceDurationUsesIdenticalMidnightSegments() {
+        var timeline = AnalyticsTimeline()
+        let start = ISO8601DateFormatter().date(from: "2026-11-25T15:59:50Z")!
+        _ = timeline.update(.init(foreground: false, screen: .listening, playing: true, voiceID: .af), at: start, uptime: 0)
+        let events = timeline.checkpoint(at: start.addingTimeInterval(20), uptime: 20)
+        let overall = events.filter { $0.payload.name == .listeningDuration }
+        let voices = events.filter { $0.payload.name == .voiceUsageDuration }
+        XCTAssertEqual(voices.map(\.seconds), [10, 10])
+        XCTAssertEqual(voices.map(\.at), overall.map(\.at))
+        XCTAssertTrue(voices.allSatisfy { $0.payload.appState == .background && $0.payload.voiceID == .af })
+    }
+
+    @MainActor
+    func testVoiceEventsRequireStartedGrantedConsentAndCurrentEpoch() async {
+        let identity = CountingAnalyticsIdentity()
+        let client = AnalyticsClient(directory: temporaryDirectory(), identityStore: identity)
+        let service = AnalyticsService(defaults: nil, client: client)
+        XCTAssertNil(service.voiceOperationEpoch)
+        service.recordVoice(.voiceSelected(.af), epoch: nil)
+        service.setVoice(.af)
+        service.setPlaying(true)
+        await service.start()
+        service.recordVoice(.voicePreviewResult(.af, result: .success), epoch: service.voiceOperationEpoch)
+        await service.drain()
+        let unknownEvents = await client.pendingEvents()
+        XCTAssertTrue(unknownEvents.isEmpty)
+        XCTAssertEqual(identity.calls, 0)
+        await service.chooseConsent(.granted)
+        let old = service.voiceOperationEpoch
+        XCTAssertNotNil(old)
+        service.recordVoice(.voiceSelected(.afBella), epoch: old)
+        await service.drain()
+        let granted = await client.pendingEvents()
+        XCTAssertTrue(granted.contains { $0.payload == .voiceSelected(.afBella) })
+        await service.chooseConsent(.declined)
+        XCTAssertNil(service.voiceOperationEpoch)
+        await service.chooseConsent(.granted)
+        XCTAssertNotEqual(service.voiceOperationEpoch, old)
+        service.recordVoice(.voicePreviewResult(.af, result: .success), epoch: old)
+        service.recordVoice(.voiceDownloadResult(.afSky, operationID: UUID(), result: .success), epoch: old)
+        service.recordVoice(.voiceDeleted(.afSky), epoch: nil)
+        await service.drain()
+        let current = await client.pendingEvents()
+        XCTAssertFalse(current.contains { [.voicePreviewResult, .voiceDownloadResult, .voiceDeleted].contains($0.payload.name) })
+        await service.chooseConsent(.declined)
+    }
+
     func testClientInitializationDoesNotTouchQueueFilesOnCallingThread() throws {
         let directory = temporaryDirectory()
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

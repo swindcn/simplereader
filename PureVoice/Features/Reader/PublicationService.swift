@@ -1,4 +1,5 @@
 import Foundation
+import SwiftSoup
 @preconcurrency import ReadiumShared
 @preconcurrency import ReadiumStreamer
 
@@ -50,8 +51,266 @@ struct ContinuousReaderChapter: Equatable, Identifiable, Sendable {
     let title: String
     let href: String
     let paragraphs: [String]
+    var paragraphSelectors: [String] = []
 
     var id: String { href }
+}
+
+/// Resolves exact and unambiguous relative resource paths without scanning the publication.
+struct PublicationResourceLookup<Value> {
+    private var exact: [String: Value] = [:]
+    private var aliases: [String: String] = [:]
+    private var ambiguous = Set<String>()
+
+    mutating func insert(_ value: Value, for href: String) {
+        let key = PublicationReadingFilter.normalizedResourceHREF(href)
+        guard !key.isEmpty else { return }
+        let isNew = exact[key] == nil
+        exact[key] = value
+        guard isNew else { return }
+        for suffix in Self.suffixes(key) {
+            if let previous = aliases[suffix], previous != key { ambiguous.insert(suffix) }
+            else { aliases[suffix] = key }
+        }
+    }
+
+    func value(for href: String) -> Value? {
+        let key = PublicationReadingFilter.normalizedResourceHREF(href)
+        if let value = exact[key] { return value }
+        if !ambiguous.contains(key), let canonical = aliases[key] { return exact[canonical] }
+        // Only accept actual suffix relationships, never two different folders with the same filename.
+        for suffix in Self.suffixes(key).dropFirst() {
+            if let value = exact[suffix] { return value }
+        }
+        return nil
+    }
+
+    func containsMatch(for href: String) -> Bool {
+        let key = PublicationReadingFilter.normalizedResourceHREF(href)
+        return exact[key] != nil || aliases[key] != nil
+            || Self.suffixes(key).dropFirst().contains { exact[$0] != nil }
+    }
+
+    private static func suffixes(_ key: String) -> [String] {
+        let components = key.split(separator: "/")
+        return components.indices.map { components[$0...].joined(separator: "/") }
+    }
+}
+
+@MainActor
+final class PublicationChapterIndex {
+    struct PlaybackChapter: Equatable {
+        let id: String
+        let title: String
+        let percent: Int?
+    }
+    let entries: [ReaderTOCEntry]
+    private var documents = PublicationResourceLookup<ChapterDocument>()
+    private var resourceLinks = PublicationResourceLookup<Link>()
+    private var resourceChapters = PublicationResourceLookup<[Int]>()
+
+    init(entries: [ReaderTOCEntry]) {
+        self.entries = PublicationReadingFilter.readableTopLevelChapters(in: entries)
+        rebuildResourceGroups()
+    }
+
+    private func rebuildResourceGroups() {
+        var groups: [String: [Int]] = [:]
+        for (index, entry) in entries.enumerated() {
+            let resource = resourceLinks.value(for: entry.href)?.href ?? entry.href
+            groups[PublicationReadingFilter.normalizedResourceHREF(resource), default: []].append(index)
+        }
+        resourceChapters = PublicationResourceLookup<[Int]>()
+        for (href, indices) in groups { resourceChapters.insert(indices, for: href) }
+    }
+
+    func prepare(in publication: Publication) async {
+        for link in publication.readingOrder { resourceLinks.insert(link, for: link.href) }
+        rebuildResourceGroups()
+        var remaining = 16 * 1_024 * 1_024
+        for link in publication.readingOrder {
+            let matching = resourceChapters.value(for: link.href) ?? []
+            guard matching.count > 1, matching.contains(where: { entries[$0].href.contains("#") }),
+                  let resource = publication.get(link), remaining > 0 else { continue }
+            do {
+                try Task.checkCancellation()
+                let limit = min(4 * 1_024 * 1_024, remaining)
+                let data = try await resource.read(range: 0..<UInt64(limit + 1)).get()
+                guard data.count <= limit else { continue }
+                remaining -= data.count
+                try installHTML(data, resource: link.href)
+            } catch is CancellationError { break }
+            catch { continue }
+        }
+    }
+
+    func installHTML(_ data: Data, resource: String) throws {
+        guard data.count <= 4 * 1_024 * 1_024, let html = String(data: data, encoding: .utf8) else { return }
+        documents.insert(try ChapterDocument(html: html), for: resource)
+    }
+
+    private func document(for href: String) -> ChapterDocument? {
+        documents.value(for: href)
+    }
+
+    func currentIndex(for locator: Locator?) -> Int? {
+        guard let locator else { return nil }
+        let candidates = resourceChapters.value(for: locator.href.string) ?? []
+        guard !candidates.isEmpty else { return nil }
+        if let document = document(for: locator.href.string),
+           let ordinal = document.ordinal(selector: locator.locations.cssSelector,
+                                          fragment: locator.locations.fragments.first ?? Self.fragment(locator.href.string)) {
+            return candidates.last { index in
+                guard let fragment = Self.fragment(entries[index].href) else { return true }
+                guard let start = document.ordinal(selector: nil, fragment: fragment) else { return false }
+                return start <= ordinal
+            }
+        }
+        if let fragment = locator.locations.fragments.first ?? Self.fragment(locator.href.string),
+           let exact = candidates.first(where: { Self.fragment(entries[$0].href) == fragment }) { return exact }
+        return candidates.first
+    }
+
+    func targetIndex(for direction: ReaderChapterDirection, locator: Locator?) -> Int? {
+        guard !entries.isEmpty else { return nil }
+        guard let current = currentIndex(for: locator) else { return direction == .next ? 0 : nil }
+        let target = current + (direction == .next ? 1 : -1)
+        return entries.indices.contains(target) ? target : nil
+    }
+
+    func playbackChapter(for locator: Locator?) -> PlaybackChapter? {
+        guard let locator, let index = currentIndex(for: locator) else { return nil }
+        let entry = entries[index]
+        let candidates = resourceChapters.value(for: locator.href.string) ?? []
+        let progress: Double?
+        if candidates.count == 1, Self.fragment(entry.href) == nil {
+            progress = locator.locations.progression
+        } else if let document = document(for: locator.href.string),
+                  let position = document.ordinal(selector: locator.locations.cssSelector,
+                      fragment: locator.locations.fragments.first ?? Self.fragment(locator.href.string)),
+                  let start = document.ordinal(selector: nil, fragment: Self.fragment(entry.href))
+                    ?? (Self.fragment(entry.href) == nil ? 0 : nil) {
+            let next = candidates.first { $0 > index }
+            let end: Int?
+            if let next, let fragment = Self.fragment(entries[next].href) {
+                end = document.ordinal(selector: nil, fragment: fragment)
+            } else { end = next == nil ? document.elementCount : nil }
+            progress = end.flatMap { document.progress(at: position, from: start, to: $0) }
+        } else { progress = nil }
+        let percent = progress.flatMap { value -> Int? in
+            guard value.isFinite, (0...1).contains(value) else { return nil }
+            return min(100, Int((value * 100 + 1e-9).rounded(.down)))
+        }
+        return PlaybackChapter(id: entry.href, title: entry.title, percent: percent)
+    }
+
+    func locator(at index: Int) -> Locator? {
+        guard entries.indices.contains(index) else { return nil }
+        let entry = entries[index]
+        let link = resourceLinks.value(for: entry.href)
+        let resource = link?.href.resourceHREF ?? entry.href.resourceHREF
+        let fragment = Self.fragment(entry.href)
+        guard let href = AnyURL(string: resource) else { return nil }
+        var locations = Locator.Locations(progression: fragment == nil ? 0 : nil)
+        if let fragment {
+            locations.fragments = [fragment]
+            if let document = document(for: resource) {
+                guard let selector = document.selector(for: fragment) else { return nil }
+                locations.otherLocations["cssSelector"] = selector
+            } else {
+                // The native HTML iterator consumes CSS selectors, not href fragments.
+                let escaped = fragment.replacingOccurrences(of: "\\", with: "\\\\")
+                    .replacingOccurrences(of: "\"", with: "\\\"")
+                locations.otherLocations["cssSelector"] = "[id=\"\(escaped)\"]"
+            }
+        }
+        return Locator(href: href, mediaType: link?.mediaType ?? .xhtml, title: entry.title, locations: locations)
+    }
+
+    private static func fragment(_ href: String) -> String? {
+        guard let value = href.split(separator: "#", maxSplits: 1).dropFirst().first else { return nil }
+        return String(value).removingPercentEncoding ?? String(value)
+    }
+
+    func title(forResource href: String) -> String? {
+        guard let indices = resourceChapters.value(for: href) else { return nil }
+        return indices.first(where: { !entries[$0].href.contains("#") }).map { entries[$0].title }
+            ?? indices.first.map { entries[$0].title }
+    }
+
+    private final class ChapterDocument: NodeVisitor {
+        let document: Document
+        private var frames: [(path: String, children: Int, blockOrdinal: Int?)] = []
+        private var paths: [String: Int] = [:]
+        private var elements: [ObjectIdentifier: Int] = [:]
+        private var anchors: [String: (ordinal: Int, selector: String)] = [:]
+        private var selectorCache: [String: Int] = [:]
+        private var count = 0
+        private var textBlockOrdinals: [Int] = []
+        var elementCount: Int { count }
+
+        init(html: String) throws {
+            document = try SwiftSoup.parse(html)
+            if let body = document.body() { try NodeTraversor(self).traverse(body) }
+        }
+
+        func head(_ node: Node, _ depth: Int) throws {
+            guard let element = node as? Element else { return }
+            if count % 256 == 0 { try Task.checkCancellation() }
+            guard count < 100_000, depth < 128 else { throw PublicationServiceError.invalidPublication }
+            let path: String
+            if frames.isEmpty { path = "body" }
+            else {
+                frames[frames.count - 1].children += 1
+                path = frames[frames.count - 1].path + " > \(element.tagNameNormal()):nth-child(\(frames[frames.count - 1].children))"
+            }
+            let tag = element.tagNameNormal()
+            let isTextBlock = ["p", "h1", "h2", "h3", "h4", "h5", "h6"].contains(tag)
+            if isTextBlock { textBlockOrdinals.append(count) }
+            let blockOrdinal = isTextBlock ? count : frames.last?.blockOrdinal
+            frames.append((path, 0, blockOrdinal))
+            paths[path] = count
+            elements[ObjectIdentifier(element)] = count
+            let id = try element.attr("id")
+            if !id.isEmpty, anchors[id] == nil { anchors[id] = (blockOrdinal ?? count, path) }
+            count += 1
+        }
+
+        func tail(_ node: Node, _ depth: Int) throws {
+            if node is Element { frames.removeLast() }
+        }
+
+        func selector(for fragment: String) -> String? { anchors[fragment]?.selector }
+
+        func progress(at position: Int, from start: Int, to end: Int) -> Double? {
+            func lowerBound(_ ordinal: Int) -> Int {
+                var lower = 0, upper = textBlockOrdinals.count
+                while lower < upper {
+                    let middle = (lower + upper) / 2
+                    if textBlockOrdinals[middle] < ordinal { lower = middle + 1 }
+                    else { upper = middle }
+                }
+                return lower
+            }
+            let first = lowerBound(start), last = lowerBound(end)
+            guard last > first, position >= start, position < end else { return nil }
+            let block = max(first, lowerBound(position + 1) - 1)
+            return Double(min(last, block) - first) / Double(last - first)
+        }
+
+        func ordinal(selector: String?, fragment: String?) -> Int? {
+            if let selector {
+                if let ordinal = paths[selector] ?? selectorCache[selector] { return ordinal }
+                if let element = try? document.select(selector).first(),
+                   let ordinal = elements[ObjectIdentifier(element)] {
+                    if selectorCache.count >= 512 { selectorCache.removeAll(keepingCapacity: true) }
+                    selectorCache[selector] = ordinal
+                    return ordinal
+                }
+            }
+            return fragment.flatMap { anchors[$0]?.ordinal }
+        }
+    }
 }
 
 @MainActor
@@ -61,6 +320,7 @@ final class OpenedPublication {
     let coverURL: URL?
     let tableOfContents: [PublicationTOCItem]
     let readiumPublication: Publication
+    let chapterIndex: PublicationChapterIndex
 
     init(
         publication: Publication,
@@ -74,6 +334,7 @@ final class OpenedPublication {
         self.author = author
         self.coverURL = coverURL
         self.tableOfContents = tableOfContents
+        chapterIndex = PublicationChapterIndex(entries: ReaderViewModel.flatten(tableOfContents))
     }
 
     func readingPosition(from locator: Locator) throws -> ReadingPosition {
@@ -129,7 +390,7 @@ final class OpenedPublication {
         readiumPublication.readingOrder.enumerated().map { index, link in
             ContinuousReaderChapterReference(
                 index: index,
-                title: chapterTitle(for: link.href) ?? link.title?.trimmedNonEmpty ?? "第 \(index + 1) 章",
+                title: chapterIndex.title(forResource: link.href) ?? link.title?.trimmedNonEmpty ?? "第 \(index + 1) 章",
                 href: link.href
             )
         }
@@ -157,18 +418,11 @@ final class OpenedPublication {
             index: reference.index,
             title: title,
             href: reference.href,
-            paragraphs: paragraphs
+            paragraphs: paragraphs,
+            paragraphSelectors: extracted.paragraphSelectors
         )
     }
 
-    private func chapterTitle(for href: String) -> String? {
-        let resource = href.resourceHREF
-        return tableOfContents.flattened().first { item in
-            item.href.resourceHREF == resource && !item.href.contains("#")
-        }?.title ?? tableOfContents.flattened().first { item in
-            item.href.resourceHREF == resource
-        }?.title
-    }
 }
 
 @MainActor
@@ -208,13 +462,15 @@ final class PublicationService: PublicationOpening {
             throw PublicationServiceError.invalidPublication
         }
 
-        return OpenedPublication(
+        let opened = OpenedPublication(
             publication: publication,
             title: title,
             author: author,
             coverURL: existingCoverURL(beside: fileURL),
             tableOfContents: tocLinks.map(PublicationTOCItem.init(link:))
         )
+        await opened.chapterIndex.prepare(in: publication)
+        return opened
     }
 
     func openPublication(at canonicalURL: URL) async throws -> PublicationMetadata {
@@ -334,6 +590,7 @@ extension String {
 private struct XHTMLBodyTextExtractor {
     let title: String?
     let paragraphs: [String]
+    let paragraphSelectors: [String]
 
     static func extract(from data: Data) -> XHTMLBodyTextExtractor {
         let parser = XMLParser(data: data)
@@ -342,7 +599,8 @@ private struct XHTMLBodyTextExtractor {
         parser.parse()
         return XHTMLBodyTextExtractor(
             title: delegate.heading.trimmedNonEmpty ?? delegate.documentTitle.trimmedNonEmpty,
-            paragraphs: delegate.paragraphs
+            paragraphs: delegate.paragraphs,
+            paragraphSelectors: delegate.paragraphSelectors
         )
     }
 
@@ -350,6 +608,9 @@ private struct XHTMLBodyTextExtractor {
         var documentTitle = ""
         var heading = ""
         var paragraphs: [String] = []
+        var paragraphSelectors: [String] = []
+        private var frames: [(path: String, children: Int)] = []
+        private var paragraphSelector = ""
 
         private var isInBody = false
         private var captureTitle = false
@@ -364,6 +625,15 @@ private struct XHTMLBodyTextExtractor {
             qualifiedName qName: String?,
             attributes attributeDict: [String: String] = [:]
         ) {
+            let tag = elementName.lowercased()
+            let path: String
+            if tag == "body" { path = "body" }
+            else if frames.isEmpty { path = tag }
+            else {
+                frames[frames.count - 1].children += 1
+                path = frames[frames.count - 1].path + " > \(tag):nth-child(\(frames[frames.count - 1].children))"
+            }
+            frames.append((path, 0))
             switch elementName.lowercased() {
             case "body":
                 isInBody = true
@@ -377,6 +647,7 @@ private struct XHTMLBodyTextExtractor {
             case "p", "li", "blockquote":
                 guard isInBody else { return }
                 captureParagraph = true
+                paragraphSelector = path
                 buffer = ""
             default:
                 break
@@ -394,6 +665,7 @@ private struct XHTMLBodyTextExtractor {
             namespaceURI: String?,
             qualifiedName qName: String?
         ) {
+            defer { if !frames.isEmpty { frames.removeLast() } }
             switch elementName.lowercased() {
             case "body":
                 isInBody = false
@@ -415,6 +687,7 @@ private struct XHTMLBodyTextExtractor {
                 if captureParagraph {
                     if let paragraph = normalized(buffer).trimmedNonEmpty {
                         paragraphs.append(paragraph)
+                        paragraphSelectors.append(paragraphSelector)
                     }
                     captureParagraph = false
                     buffer = ""

@@ -442,7 +442,7 @@ struct HelpGuideEntry: Equatable, Identifiable {
         case reader
     }
 
-    enum Illustration: Equatable {
+    enum Illustration: Equatable, CaseIterable {
         case doubleTap
         case oneFingerDoubleTap
         case verticalSwipe
@@ -450,6 +450,18 @@ struct HelpGuideEntry: Equatable, Identifiable {
         case rightSwipe
         case speed
         case scrub
+
+        var assetName: String {
+            switch self {
+            case .doubleTap: "HelpTwoFingerDoubleTap"
+            case .oneFingerDoubleTap: "HelpOneFingerDoubleTap"
+            case .verticalSwipe: "HelpOneFingerVertical"
+            case .leftSwipe: "HelpThreeFingerLeft"
+            case .rightSwipe: "HelpThreeFingerRight"
+            case .speed: "HelpThreeFingerVertical"
+            case .scrub: "HelpTwoFingerScrub"
+            }
+        }
     }
 
     let id: String
@@ -512,12 +524,20 @@ enum HelpGestureGuide {
                 illustration: .rightSwipe
             ),
             HelpGuideEntry(
-                id: "reader-speech-rate",
+                id: "reader-scroll",
                 section: .reader,
                 gesture: strings.threeFingerUpDownGesture,
-                title: strings.speechRateHelpTitle,
-                description: strings.speechRateHelpDescription,
+                title: strings.verticalScrollHelpTitle,
+                description: strings.verticalScrollHelpDescription,
                 illustration: .speed
+            ),
+            HelpGuideEntry(
+                id: "reader-speech-rate-rotor",
+                section: .reader,
+                gesture: strings.rateRotorGesture,
+                title: strings.listeningRateRotor,
+                description: strings.rateRotorHelpDescription,
+                illustration: .verticalSwipe
             ),
             HelpGuideEntry(
                 id: "reader-escape",
@@ -545,6 +565,15 @@ private struct HelpGuideView: View {
                         .foregroundStyle(DesignTokens.onSurfaceVariant)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("help.intro")
+
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(strings.nonVoiceOverGesturesTitle)
+                            .font(.title3.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text(strings.nonVoiceOverGesturesDescription)
+                            .font(.body)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
 
                     helpSection(.library, title: strings.libraryGesturesSection)
                     helpSection(.reader, title: strings.readerGesturesSection)
@@ -609,9 +638,10 @@ private struct HelpGestureCard: View {
     let entry: HelpGuideEntry
 
     var body: some View {
-        HStack(alignment: .center, spacing: 14) {
+        VStack(alignment: .leading, spacing: 14) {
             GestureIllustration(kind: entry.illustration)
-                .frame(width: 78, height: 78)
+                .frame(maxWidth: .infinity)
+                .frame(height: 200)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 5) {
@@ -647,95 +677,11 @@ private struct GestureIllustration: View {
     let kind: HelpGuideEntry.Illustration
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(DesignTokens.fieldBackground)
-            illustration
-                .padding(10)
-        }
-    }
-
-    @ViewBuilder
-    private var illustration: some View {
-        switch kind {
-        case .doubleTap:
-            FingerDots(count: 2)
-            TapPulse()
-        case .oneFingerDoubleTap:
-            FingerDots(count: 1)
-            TapPulse()
-        case .verticalSwipe:
-            FingerDots(count: 1)
-            ArrowGlyph(systemName: "arrow.up.and.down")
-        case .leftSwipe:
-            FingerDots(count: 3)
-            ArrowGlyph(systemName: "arrow.left")
-        case .rightSwipe:
-            FingerDots(count: 3)
-            ArrowGlyph(systemName: "arrow.right")
-        case .speed:
-            FingerDots(count: 3)
-            ArrowGlyph(systemName: "arrow.up.arrow.down")
-        case .scrub:
-            FingerDots(count: 2)
-            ScrubPath()
-        }
-    }
-}
-
-private struct FingerDots: View {
-    let count: Int
-
-    var body: some View {
-        HStack(spacing: 5) {
-            ForEach(0..<count, id: \.self) { _ in
-                Capsule()
-                    .fill(DesignTokens.onSurface)
-                    .frame(width: 9, height: 20)
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-}
-
-private struct ArrowGlyph: View {
-    let systemName: String
-
-    var body: some View {
-        Image(systemName: systemName)
-            .font(.system(size: 28, weight: .bold))
-            .foregroundStyle(DesignTokens.primary)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-    }
-}
-
-private struct TapPulse: View {
-    var body: some View {
-        ZStack {
-            Circle()
-                .stroke(DesignTokens.primary.opacity(0.45), lineWidth: 3)
-                .frame(width: 38, height: 38)
-            Circle()
-                .fill(DesignTokens.primary)
-                .frame(width: 12, height: 12)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-    }
-}
-
-private struct ScrubPath: View {
-    var body: some View {
-        Path { path in
-            path.move(to: CGPoint(x: 18, y: 18))
-            path.addLine(to: CGPoint(x: 44, y: 18))
-            path.addLine(to: CGPoint(x: 18, y: 44))
-            path.addLine(to: CGPoint(x: 44, y: 44))
-        }
-        .stroke(
-            DesignTokens.primary,
-            style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round)
-        )
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+        Image(kind.assetName)
+            .resizable()
+            .scaledToFit()
+            .background(Color.white)
+            .clipShape(RoundedRectangle(cornerRadius: DesignTokens.cardRadius))
     }
 }
 

@@ -5,3 +5,5 @@ supabase/.temp/
 build/
 .playwright-cli/
 output/playwright/
+output/voice-resources/
+tencentcloudkeys/

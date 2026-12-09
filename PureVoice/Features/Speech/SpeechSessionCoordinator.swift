@@ -18,6 +18,8 @@ final class SpeechSessionCoordinator: ObservableObject {
     private let audioSessionFactory: @MainActor () -> any AudioSessionActivating
     private let onProgressSaved: @MainActor () -> Void
     private let onPlaybackChange: @MainActor (Bool) -> Void
+    private let onVoiceChange: @MainActor (String?) -> Void
+    private let onPlaybackStateChange: @MainActor (SpeechPlaybackState) -> Void
     private let finalizations = ProgressFinalizationQueue()
     private var remoteCommands: RemoteCommandController?
 
@@ -28,8 +30,10 @@ final class SpeechSessionCoordinator: ObservableObject {
         preferencesStore: PreferencesStore? = nil,
         appStateRestorer: AppStateRestorer? = nil,
         publicationService: PublicationService = PublicationService(),
-        serviceFactory: @MainActor @escaping (OpenedPublication) -> (any SpeechService)? = SpeechSessionCoordinator.makeService,
+        serviceFactory: (@MainActor (OpenedPublication) -> (any SpeechService)?)? = nil,
         audioSessionFactory: @MainActor @escaping () -> any AudioSessionActivating = { SystemAudioSessionActivator() },
+        onVoiceChange: @escaping @MainActor (String?) -> Void = { _ in },
+        onPlaybackStateChange: @escaping @MainActor (SpeechPlaybackState) -> Void = { _ in },
         onPlaybackChange: @escaping @MainActor (Bool) -> Void = { _ in },
         onProgressSaved: @escaping @MainActor () -> Void = {}
     ) {
@@ -37,10 +41,12 @@ final class SpeechSessionCoordinator: ObservableObject {
         self.preferencesStore = preferencesStore ?? PreferencesStore()
         self.appStateRestorer = appStateRestorer
         self.publicationService = publicationService
-        self.serviceFactory = serviceFactory
+        self.serviceFactory = serviceFactory ?? { Self.makeService(publication: $0) }
         self.audioSessionFactory = audioSessionFactory
         self.onProgressSaved = onProgressSaved
         self.onPlaybackChange = onPlaybackChange
+        self.onVoiceChange = onVoiceChange
+        self.onPlaybackStateChange = onPlaybackStateChange
         finalizations.onFailure = { [weak self] in
             self?.errorMessage = "无法保存听书进度，请重试。"
         }
@@ -125,6 +131,16 @@ final class SpeechSessionCoordinator: ObservableObject {
         }
     }
 
+    @discardableResult
+    func playFromPage(book: Book, publication: OpenedPublication, locator: Locator) -> Bool {
+        if let viewModel, viewModel.bookID == book.id {
+            return viewModel.restartFromPage(locator)
+        }
+        begin(book: book, publication: publication, locator: locator, startsPlayback: true)
+        isListeningPresented = false
+        return viewModel?.state.isPlaybackRequested == true
+    }
+
     func restorePausedSession(book: Book, position: ReadingPosition, presentsListening: Bool = true) async {
         endSession()
 
@@ -169,19 +185,18 @@ final class SpeechSessionCoordinator: ObservableObject {
         viewModel.onNowPlayingChange = { [weak self, weak viewModel] in
             guard let viewModel else { return }
             self?.currentLocator = viewModel.currentLocator
+            self?.onVoiceChange(viewModel.activeVoiceIdentifier)
+            self?.onPlaybackStateChange(viewModel.state)
             self?.onPlaybackChange(viewModel.state.isPlaying)
             remoteCommands.update(
                 state: viewModel.state,
-                metadata: .init(
-                    title: viewModel.title,
-                    author: viewModel.author,
-                    rate: viewModel.rate,
-                    isPlaying: viewModel.state.isPlaying
-                )
+                metadata: viewModel.nowPlayingMetadata
             )
         }
         self.remoteCommands = remoteCommands
         self.viewModel = viewModel
+        onVoiceChange(viewModel.activeVoiceIdentifier)
+        onPlaybackStateChange(viewModel.state)
         onPlaybackChange(viewModel.state.isPlaying)
     }
 
@@ -199,6 +214,7 @@ final class SpeechSessionCoordinator: ObservableObject {
 
     @discardableResult
     func endSession() -> Locator? {
+        onPlaybackStateChange(.stopped)
         onPlaybackChange(false)
         let endingViewModel = viewModel
         let finalLocator = endingViewModel?.currentLocator ?? currentLocator

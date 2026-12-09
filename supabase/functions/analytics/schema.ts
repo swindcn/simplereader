@@ -15,6 +15,21 @@ const screens = [
   "web_transfer",
   "paywall",
   "help",
+  "voices",
+];
+const voices = [
+  "system",
+  "af",
+  "af_bella",
+  "af_nicole",
+  "af_sarah",
+  "af_sky",
+  "am_adam",
+  "am_michael",
+  "bf_emma",
+  "bf_isabella",
+  "bm_george",
+  "bm_lewis",
 ];
 type ObjectValue = Record<string, unknown>;
 export interface Event {
@@ -70,6 +85,38 @@ function validPayload(value: unknown): value is ObjectValue & { name: string } {
     Number.isFinite(value.duration_seconds) && value.duration_seconds > 0 &&
     value.duration_seconds <= 86_400;
   switch (value.name) {
+    case "voice_selected":
+    case "voice_deleted":
+    case "voice_playback_started":
+      return keys(value, ["name", "voice_id"]) &&
+        enumeration(value.voice_id, voices);
+    case "voice_preview_result":
+    case "voice_download_started":
+    case "voice_download_result": {
+      const download = value.name !== "voice_preview_result";
+      const result = value.name !== "voice_download_started";
+      return keys(value, [
+        "name",
+        "voice_id",
+        ...(download ? ["operation_id"] : []),
+        ...(result ? ["result"] : []),
+      ], result ? ["error_code"] : []) &&
+        enumeration(value.voice_id, voices) &&
+        (!download ||
+          (typeof value.operation_id === "string" &&
+            UUID.test(value.operation_id))) &&
+        (!result ||
+          (enumeration(value.result, ["success", "failure", "cancelled"]) &&
+            validErrorCode(value.error_code)));
+    }
+    case "voice_usage_duration":
+      return keys(value, [
+        "name",
+        "voice_id",
+        "duration_seconds",
+        "app_state",
+      ]) && enumeration(value.voice_id, voices) && seconds &&
+        enumeration(value.app_state, ["foreground", "background"]);
     case "app_open":
       return keys(value, ["name"]);
     case "screen_view":
@@ -162,6 +209,10 @@ function validErrorCode(value: unknown) {
       "purchase_unavailable",
       "verification",
       "unknown",
+      "voice_resources",
+      "checksum",
+      "synthesis",
+      "download_unavailable",
     ]);
 }
 function normalizeEvent(

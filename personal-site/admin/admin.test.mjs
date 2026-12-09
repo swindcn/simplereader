@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { AdminSession, validateConfig } from "./api.js";
-import { featureRows, formatDuration } from "./model.js";
+import { featureRows, formatDuration, voiceRows } from "./model.js";
 
 assert.equal(validateConfig({}).ready, false);
 assert.throws(() =>
@@ -192,7 +194,46 @@ const rows = featureRows([{
 }]);
 assert.equal(rows[0].rate, "75.0%");
 const html = fs.readFileSync(new URL("./index.html", import.meta.url), "utf8");
+assert.deepEqual(
+  voiceRows([{
+    voice_id: "af",
+    selections: 2,
+    listening_seconds: 45,
+    devices: 1,
+    book_title: "private",
+    url: "https://private.test",
+  }, { voice_id: "private name", selections: 10 }]),
+  [{
+    voice_id: "af",
+    selections: 2,
+    previews: 0,
+    preview_successes: 0,
+    downloads_started: 0,
+    download_successes: 0,
+    download_failures: 0,
+    deletions: 0,
+    playback_starts: 0,
+    listening_seconds: 45,
+    devices: 1,
+  }],
+);
+assert.deepEqual(voiceRows(undefined), []);
+assert.match(html, /role="tab" id="tab-voices"[^>]*data-view="voices"/);
 assert.match(html, /noindex/);
+assert.match(html, /测试环境/);
+const deployment = await import("./test-deployment-config.js");
+assert.equal(deployment.config.supabaseUrl, "https://txjgilxfwoxwplwrtgvj.supabase.co");
+assert.equal(deployment.config.analyticsUrl, "https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/analytics");
+assert.equal(validateConfig(deployment.config).ready, true);
+const rejectedBuild = spawnSync(process.execPath, [fileURLToPath(new URL("../scripts/build-admin-config.mjs", import.meta.url))], {
+  encoding: "utf8",
+  env: { ...process.env,
+    LUCIDREAD_ADMIN_SUPABASE_URL: "https://other.supabase.co",
+    LUCIDREAD_ADMIN_PUBLISHABLE_KEY: "sb_publishable_test",
+    LUCIDREAD_ADMIN_ANALYTICS_URL: "https://other.supabase.co/functions/v1/analytics" },
+});
+assert.notEqual(rejectedBuild.status, 0);
+assert.match(rejectedBuild.stderr, /restricted to the test project/);
 assert.match(html, /<label[^>]*for="email"/);
 assert.match(html, /aria-live="polite"/);
 assert.match(html, /<main/);
@@ -212,4 +253,7 @@ assert.ok(
     x.source === "/admin" && x.destination === "/admin/index.html"
   ),
 );
+const adminHeaders = vercel.headers.find((x) => x.source === "/admin(.*)").headers;
+assert.match(adminHeaders.find((x) => x.key === "Content-Security-Policy").value,
+  /connect-src 'self' https:\/\/txjgilxfwoxwplwrtgvj.supabase.co;/);
 console.log("Admin auth, metrics and route tests passed");

@@ -1,6 +1,6 @@
 import { config } from "./runtime-config.js";
 import { AdminSession, validateConfig } from "./api.js";
-import { featureRows, formatDuration, label } from "./model.js";
+import { featureRows, formatDuration, label, voiceRows } from "./model.js";
 
 const $ = (id) => document.getElementById(id);
 const number = (value) =>
@@ -23,6 +23,7 @@ const names = {
   versions: "系统版本",
   screens: "页面分析",
   durations: "阅读与听书",
+  voices: "音色使用",
   features: "功能与订阅",
   retention: "留存",
   quality: "数据质量",
@@ -211,6 +212,36 @@ function render() {
     );
     note(
       "听书以实际播放状态计算，暂停、加载和失败不计时；按事件上报时的系统版本筛选时长。",
+    );
+  } else if (view === "voices") {
+    table(
+      "音色使用汇总",
+      [
+        "音色",
+        "选择",
+        "试听",
+        "试听成功",
+        "开始下载",
+        "下载成功",
+        "下载失败",
+        "删除",
+        "播放开始",
+        "听书时长",
+        "设备",
+      ],
+      voiceRows(snapshot.voices).map((v) => [
+        label(v.voice_id),
+        number(v.selections),
+        number(v.previews),
+        number(v.preview_successes),
+        number(v.downloads_started),
+        number(v.download_successes),
+        number(v.download_failures),
+        number(v.deletions),
+        number(v.playback_starts),
+        formatDuration(v.listening_seconds),
+        number(v.devices),
+      ]),
     );
   } else if (view === "features") {
     table(

@@ -31,6 +31,132 @@ Deno.test("client envelope accepted without extra business fields", () => {
   const result = parseBatch({ events: [event()] }, id, now);
   assert(result.events.length === 1 && result.rejected.length === 0);
 });
+Deno.test("voice events accept only the fixed catalog and precise payloads", () => {
+  const voices = [
+    "system",
+    "af",
+    "af_bella",
+    "af_nicole",
+    "af_sarah",
+    "af_sky",
+    "am_adam",
+    "am_michael",
+    "bf_emma",
+    "bf_isabella",
+    "bm_george",
+    "bm_lewis",
+  ];
+  for (const voice_id of voices) {
+    for (
+      const payload of [
+        { name: "voice_selected", voice_id },
+        { name: "voice_deleted", voice_id },
+        { name: "voice_playback_started", voice_id },
+        { name: "voice_preview_result", voice_id, result: "success" },
+        { name: "voice_download_started", voice_id, operation_id: eventID },
+        {
+          name: "voice_download_result",
+          voice_id,
+          operation_id: eventID,
+          result: "cancelled",
+        },
+        {
+          name: "voice_usage_duration",
+          voice_id,
+          duration_seconds: 30,
+          app_state: "background",
+        },
+      ]
+    ) {
+      assert(
+        parseBatch({ events: [event({ payload })] }, id, now).events.length ===
+          1,
+        JSON.stringify(payload),
+      );
+    }
+  }
+  for (
+    const error_code of [
+      "network",
+      "voice_resources",
+      "checksum",
+      "synthesis",
+      "download_unavailable",
+    ]
+  ) {
+    assert(
+      parseBatch(
+        {
+          events: [
+            event({
+              payload: {
+                name: "voice_preview_result",
+                voice_id: "af",
+                result: "failure",
+                error_code,
+              },
+            }),
+          ],
+        },
+        id,
+        now,
+      ).events.length === 1,
+    );
+  }
+  assert(
+    parseBatch(
+      {
+        events: [event({ payload: { name: "screen_view", screen: "voices" } })],
+      },
+      id,
+      now,
+    ).events.length === 1,
+  );
+});
+Deno.test("voice payloads reject private text, arbitrary identifiers and invalid fields", () => {
+  for (
+    const payload of [
+      { name: "voice_selected", voice_id: "com.apple.ttsbundle.private" },
+      { name: "voice_selected", voice_id: "my custom voice" },
+      { name: "voice_selected", voice_id: "AF" },
+      { name: "voice_selected", voice_id: null },
+      { name: "voice_selected", voice_id: "af", voice_name: "Private" },
+      {
+        name: "voice_preview_result",
+        voice_id: "af",
+        result: "failure",
+        error_code: "https://private.test",
+      },
+      { name: "voice_preview_result", voice_id: "af", result: "pending" },
+      { name: "voice_download_started", voice_id: "af" },
+      {
+        name: "voice_download_result",
+        voice_id: "af",
+        operation_id: "private",
+        result: "success",
+      },
+      {
+        name: "voice_usage_duration",
+        voice_id: "af",
+        duration_seconds: 0,
+        app_state: "background",
+      },
+      {
+        name: "voice_usage_duration",
+        voice_id: "af",
+        duration_seconds: 30,
+        app_state: "unknown",
+      },
+      { name: "voice_playback_started", voice_id: "af", text: "Book contents" },
+      { name: "voice_deleted", voice_id: "af", url: "https://private.test" },
+    ]
+  ) {
+    assert(
+      parseBatch({ events: [event({ payload })] }, id, now).events.length === 0,
+      JSON.stringify(payload),
+    );
+  }
+});
 Deno.test("business text, unsupported names and extra version fields are permanently rejected", () => {
   for (
     const item of [

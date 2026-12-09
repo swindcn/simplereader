@@ -3,6 +3,26 @@ import ReadiumShared
 @testable import PureVoice
 
 final class SpeechSessionCoordinatorTests: XCTestCase {
+    @MainActor
+    func testListenFromPageRestartsExistingSessionWithoutOpeningListeningScreen() async throws {
+        let fixture = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "minimal", withExtension: "epub"))
+        let publication = try await PublicationService().open(at: fixture)
+        let service = CoordinatorSpeechService()
+        let coordinator = SpeechSessionCoordinator(repository: InMemoryBookRepository(), serviceFactory: { _ in service },
+            audioSessionFactory: { CoordinatorControlledAudioSessionActivator(waitsForManualCompletion: false) })
+        let book = Book.fixture()
+        coordinator.begin(book: book, publication: publication, locator: nil)
+        let previous = coordinator.viewModel
+        coordinator.dismissListening(flushesProgress: false)
+        let page = Locator(href: AnyURL(string: "EPUB/chapter-2.xhtml")!, mediaType: .xhtml,
+                           locations: .init(progression: 0.4, otherLocations: ["cssSelector": "body > p:nth-child(2)"]))
+        XCTAssertTrue(coordinator.playFromPage(book: book, publication: publication, locator: page))
+        XCTAssertTrue(coordinator.viewModel === previous)
+        XCTAssertEqual(service.startedLocator, page)
+        XCTAssertEqual(coordinator.currentLocator, page)
+        XCTAssertFalse(coordinator.isListeningPresented)
+        coordinator.endSession()
+    }
     func testOnlyActiveMatchingBookSessionIsReusable() {
         let bookID = UUID()
         let otherBookID = UUID()

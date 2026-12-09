@@ -53,6 +53,17 @@ private struct ServerGrantEntitlementResponse: Decodable {
     let entitlement: ServerGrantEntitlement?
 }
 
+#if DEBUG && targetEnvironment(simulator)
+@MainActor
+enum SimulatorTestAccess {
+    static let defaultsKey = "debug.simulatorFreeAccess"
+
+    static func isEnabled(defaults: UserDefaults, environment: AppServiceEnvironment = .current) -> Bool {
+        environment == .test && defaults.bool(forKey: defaultsKey)
+    }
+}
+#endif
+
 @MainActor
 final class PurchaseAccessStore: ObservableObject {
     static let trialDuration: TimeInterval = 3 * 24 * 60 * 60
@@ -66,10 +77,13 @@ final class PurchaseAccessStore: ObservableObject {
 
     private let defaults: UserDefaults
     private let now: () -> Date
+    private let serverGrantCacheKey: String
 
-    init(defaults: UserDefaults = .standard, now: @escaping () -> Date = Date.init) {
+    init(defaults: UserDefaults = .standard, now: @escaping () -> Date = Date.init,
+         serverGrantCacheKey: String = PurchaseAccessStore.serverGrantEntitlementKey) {
         self.defaults = defaults
         self.now = now
+        self.serverGrantCacheKey = serverGrantCacheKey
         if let storedDate = defaults.object(forKey: Self.installDateKey) as? Date {
             installDate = storedDate
         } else {
@@ -78,7 +92,7 @@ final class PurchaseAccessStore: ObservableObject {
             defaults.set(currentDate, forKey: Self.installDateKey)
         }
         storeKitEntitled = defaults.bool(forKey: Self.entitlementKey)
-        if let rawEntitlement = defaults.string(forKey: Self.serverGrantEntitlementKey) {
+        if let rawEntitlement = defaults.string(forKey: serverGrantCacheKey) {
             serverGrantEntitlement = ServerGrantEntitlement(rawValue: rawEntitlement)
         } else {
             serverGrantEntitlement = nil
@@ -90,7 +104,10 @@ final class PurchaseAccessStore: ObservableObject {
     }
 
     var requiresPurchase: Bool {
-        !isEntitled && now() >= trialExpirationDate
+#if DEBUG && targetEnvironment(simulator)
+        if SimulatorTestAccess.isEnabled(defaults: defaults) { return false }
+#endif
+        return !isEntitled && now() >= trialExpirationDate
     }
 
     var remainingTrialDays: Int {
@@ -112,9 +129,9 @@ final class PurchaseAccessStore: ObservableObject {
     func updateServerGrantEntitlement(_ entitlement: ServerGrantEntitlement?) {
         serverGrantEntitlement = entitlement
         if let entitlement {
-            defaults.set(entitlement.rawValue, forKey: Self.serverGrantEntitlementKey)
+            defaults.set(entitlement.rawValue, forKey: serverGrantCacheKey)
         } else {
-            defaults.removeObject(forKey: Self.serverGrantEntitlementKey)
+            defaults.removeObject(forKey: serverGrantCacheKey)
         }
     }
 }

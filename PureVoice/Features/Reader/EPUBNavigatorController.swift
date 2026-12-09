@@ -65,6 +65,55 @@ final class EPUBNavigatorCommands: ObservableObject {
     func nextPage() {
         Task { await navigator?.goForward() }
     }
+
+    func visibleSpeechLocator() async -> Locator? {
+        guard let navigator, let base = await navigator.firstVisibleElementLocator() else { return nil }
+        guard case let .success(json) = await navigator.evaluateJavaScript(VisiblePageSpeechLocator.script),
+              let locator = try? Locator(json: json) else { return nil }
+        return locator.copy(href: base.href, mediaType: base.mediaType, title: base.title)
+    }
+}
+
+enum VisiblePageSpeechLocator {
+    static let script = #"""
+    (() => {
+      const locator = readium.findFirstVisibleLocator();
+      const root = document.querySelector(locator.locations.cssSelector);
+      if (!root) return null;
+      const vertical = document.documentElement.scrollHeight > window.innerHeight + 2;
+      const rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      let node, visited = 0;
+      while ((node = walker.nextNode()) && ++visited < 4096) {
+        if (!node.textContent.trim()) continue;
+        const range = document.createRange();
+        const rectAt = index => {
+          range.setStart(node, index);
+          range.setEnd(node, Math.min(node.length, index + 1));
+          return range.getBoundingClientRect();
+        };
+        const past = rect => vertical ? rect.bottom <= 0 : (rtl ? rect.left >= innerWidth : rect.right <= 0);
+        let low = 0, high = node.length;
+        while (low < high) {
+          const mid = Math.floor((low + high) / 2);
+          if (past(rectAt(mid))) low = mid + 1; else high = mid;
+        }
+        while (low < node.length && /\s/.test(node.textContent[low])) low++;
+        if (low >= node.length) continue;
+        const rect = rectAt(low);
+        if (rect.bottom <= 0 || rect.top >= innerHeight || rect.right <= 0 || rect.left >= innerWidth) continue;
+        const text = node.textContent;
+        const character = Array.from(text.slice(low))[0];
+        locator.text = {
+          before: Array.from(text.slice(0, low).replace(/\s+/g, ' ')).slice(-24).join(''),
+          highlight: character,
+          after: Array.from(text.slice(low + character.length).replace(/\s+/g, ' ')).slice(0, 24).join('')
+        };
+        return locator;
+      }
+      return null;
+    })()
+    """#
 }
 
 struct EPUBNavigatorController: UIViewControllerRepresentable {
@@ -75,12 +124,14 @@ struct EPUBNavigatorController: UIViewControllerRepresentable {
     let speechHighlightLocator: Locator?
     let commands: EPUBNavigatorCommands
     let onLocationChange: (Locator) -> Void
+    var onUserNavigation: () -> Void = {}
     let onNavigationFailure: () -> Void
     let onError: () -> Void
 
     func makeCoordinator() -> Coordinator {
         Coordinator(
             onLocationChange: onLocationChange,
+            onUserNavigation: onUserNavigation,
             onNavigationFailure: onNavigationFailure,
             onError: onError
         )
@@ -114,40 +165,50 @@ struct EPUBNavigatorController: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ uiViewController: UIViewController, context: Context) {
+        context.coordinator.onUserNavigation = onUserNavigation
         if context.coordinator.preferencesDecision.shouldSubmit(preferences) {
             context.coordinator.navigator?.submitPreferences(preferences)
         }
         context.coordinator.isScrollLayout = preferences.scroll == true
         context.coordinator.refreshScrollObservers(in: uiViewController.view)
         context.coordinator.applySpeechHighlight(locator: speechHighlightLocator)
+        if navigationRequest == nil { context.coordinator.navigationTask?.cancel() }
         guard let request = navigationRequest,
               request.id != context.coordinator.lastNavigationRequestID,
               let navigator = context.coordinator.navigator
         else { return }
         context.coordinator.lastNavigationRequestID = request.id
+        let coordinator = context.coordinator
 
         if let locator = request.locator {
-            Task {
-                if !(await navigator.go(to: locator)), request.reportsFailure {
+            coordinator.navigationTask?.cancel()
+            coordinator.navigationTask = Task {
+                if !(await navigator.go(to: locator)), !Task.isCancelled, request.reportsFailure,
+                   coordinator.lastNavigationRequestID == request.id {
                     onNavigationFailure()
                 }
             }
             return
         }
 
-        guard let href = AnyURL(string: request.href),
-              let link = publication.readiumPublication.linkWithHREF(href)
+        guard let link = request.resolvedLink(in: publication.readiumPublication)
         else {
             if request.reportsFailure {
                 onNavigationFailure()
             }
             return
         }
-        Task {
-            if !(await navigator.go(to: link)), request.reportsFailure {
+        coordinator.navigationTask?.cancel()
+        coordinator.navigationTask = Task {
+            if !(await navigator.go(to: link)), !Task.isCancelled, request.reportsFailure,
+               coordinator.lastNavigationRequestID == request.id {
                 onNavigationFailure()
             }
         }
+    }
+
+    static func dismantleUIViewController(_ uiViewController: UIViewController, coordinator: Coordinator) {
+        coordinator.teardown()
     }
 
     final class Coordinator: NSObject, EPUBNavigatorDelegate {
@@ -155,6 +216,9 @@ struct EPUBNavigatorController: UIViewControllerRepresentable {
         var lastNavigationRequestID: UUID?
         var preferencesDecision = PreferenceSubmissionDecision<EPUBPreferences>()
         var isScrollLayout = false
+        var navigationTask: Task<Void, Never>?
+        var onUserNavigation: () -> Void
+        private var trackedScrollViews: [ObjectIdentifier: WeakScrollView] = [:]
         private var lastSpeechHighlightLocator: Locator?
         private var observedScrollViews: [ObjectIdentifier: NSKeyValueObservation] = [:]
         private var autoAdvancePolicy = EPUBScrollAutoAdvancePolicy()
@@ -165,10 +229,12 @@ struct EPUBNavigatorController: UIViewControllerRepresentable {
 
         init(
             onLocationChange: @escaping (Locator) -> Void,
+            onUserNavigation: @escaping () -> Void = {},
             onNavigationFailure: @escaping () -> Void,
             onError: @escaping () -> Void
         ) {
             self.onLocationChange = onLocationChange
+            self.onUserNavigation = onUserNavigation
             self.onNavigationFailure = onNavigationFailure
             self.onError = onError
         }
@@ -185,11 +251,17 @@ struct EPUBNavigatorController: UIViewControllerRepresentable {
             let scrollViews = view.descendantScrollViews()
                 .filter { $0.contentSize.height > 0 || !$0.bounds.isEmpty }
             let currentIDs = Set(scrollViews.map(ObjectIdentifier.init))
+            for (id, tracked) in trackedScrollViews where !currentIDs.contains(id) {
+                tracked.view?.panGestureRecognizer.removeTarget(self, action: #selector(userPanned(_:)))
+            }
+            trackedScrollViews = trackedScrollViews.filter { currentIDs.contains($0.key) }
             observedScrollViews = observedScrollViews.filter { currentIDs.contains($0.key) }
 
             for scrollView in scrollViews {
                 let id = ObjectIdentifier(scrollView)
                 guard observedScrollViews[id] == nil else { continue }
+                scrollView.panGestureRecognizer.addTarget(self, action: #selector(userPanned(_:)))
+                trackedScrollViews[id] = WeakScrollView(scrollView)
                 observedScrollViews[id] = scrollView.observe(\.contentOffset, options: [.new]) { [weak self, weak scrollView] _, _ in
                     Task { @MainActor in
                         guard let self, let scrollView else { return }
@@ -197,6 +269,31 @@ struct EPUBNavigatorController: UIViewControllerRepresentable {
                     }
                 }
             }
+        }
+
+        @objc private func userPanned(_ recognizer: UIPanGestureRecognizer) {
+            guard recognizer.state == .began else { return }
+            navigationTask?.cancel()
+            onUserNavigation()
+        }
+
+        func navigator(_ navigator: VisualNavigator, shouldNavigateToLink link: ReadiumShared.Link) -> Bool {
+            onUserNavigation()
+            return true
+        }
+
+        func teardown() {
+            navigationTask?.cancel()
+            for tracked in trackedScrollViews.values {
+                tracked.view?.panGestureRecognizer.removeTarget(self, action: #selector(userPanned(_:)))
+            }
+            trackedScrollViews.removeAll()
+            observedScrollViews.removeAll()
+        }
+
+        private final class WeakScrollView {
+            weak var view: UIScrollView?
+            init(_ view: UIScrollView) { self.view = view }
         }
 
         private func handleScrollOffsetChange(_ scrollView: UIScrollView) {

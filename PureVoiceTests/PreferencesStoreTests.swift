@@ -4,6 +4,63 @@ import XCTest
 
 @MainActor
 final class PreferencesStoreTests: XCTestCase {
+    func testRetiredOfflineVoicePreferencesMigrateWithoutResettingOtherSettings() throws {
+        struct LegacyPayload: Codable {
+            let version: Int
+            let global: ReaderPreferences
+            let overrides: [UUID: ReaderPreferencesOverride]
+        }
+        let bookID = UUID()
+        var global = ReaderPreferences.defaults
+        global.voiceIdentifier = "lucidread.kokoro.af_bella"
+        global.speechRate = 1.4
+        global.fontScale = 1.3
+        let payload = LegacyPayload(version: 1, global: global,
+            overrides: [bookID: .init(voice: .identifier("lucidread.kokoro.bm_george"), speechRate: 1.6)])
+        defaults.set(try JSONEncoder().encode(payload), forKey: PreferencesStore.storageKey)
+        let store = PreferencesStore(defaults: defaults)
+        XCTAssertNil(store.global.voiceIdentifier)
+        XCTAssertEqual(store.global.speechRate, 1.4)
+        XCTAssertEqual(store.global.fontScale, 1.3)
+        XCTAssertEqual(store.override(for: bookID)?.voice, .systemDefault)
+        XCTAssertEqual(store.resolved(for: bookID).speechRate, 1.6)
+        let saved = try JSONDecoder().decode(LegacyPayload.self,
+            from: XCTUnwrap(defaults.data(forKey: PreferencesStore.storageKey)))
+        XCTAssertNil(saved.global.voiceIdentifier)
+        XCTAssertEqual(saved.overrides[bookID]?.voice, .systemDefault)
+    }
+
+    func testRetiredVoiceCleanupOnlyRemovesItsOwnResources() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("voice-retirement-\(UUID())")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let voices = root.appendingPathComponent("LucidRead/OfflineVoices")
+        let books = root.appendingPathComponent("LucidRead/Books")
+        try FileManager.default.createDirectory(at: voices, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: books, withIntermediateDirectories: true)
+        try Data("voice".utf8).write(to: voices.appendingPathComponent("voice.bin"))
+        let book = books.appendingPathComponent("book.epub")
+        try Data("book".utf8).write(to: book)
+        let temporary = root.appendingPathComponent("tmp")
+        try FileManager.default.createDirectory(at: temporary, withIntermediateDirectories: true)
+        let bank = temporary.appendingPathComponent("kokoro-bank-\(UUID()).bin")
+        try Data("bank".utf8).write(to: bank)
+        let unrelated = temporary.appendingPathComponent("book.epub")
+        try Data("book".utf8).write(to: unrelated)
+        try SystemVoiceMigration.removeRetiredResources(applicationSupport: root, temporaryDirectory: temporary)
+        try SystemVoiceMigration.removeRetiredResources(applicationSupport: root, temporaryDirectory: temporary)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: voices.path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: bank.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: unrelated.path))
+        XCTAssertEqual(try Data(contentsOf: book), Data("book".utf8))
+    }
+
+    func testSystemVoicePreferenceIsNotChangedByRetirement() {
+        var preferences = ReaderPreferences.defaults
+        preferences.voiceIdentifier = "com.apple.voice.compact.en-US.Samantha"
+        XCTAssertEqual(preferences.sanitized().voiceIdentifier, preferences.voiceIdentifier)
+        XCTAssertEqual(ReaderPreferencesOverride(voice: .identifier(preferences.voiceIdentifier!)).sanitized().voice,
+                       .identifier(preferences.voiceIdentifier!))
+    }
     private var defaults: UserDefaults!
     private var suiteName: String!
 

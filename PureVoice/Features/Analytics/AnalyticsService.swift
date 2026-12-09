@@ -4,10 +4,14 @@ import SwiftUI
 @MainActor
 final class AnalyticsService: ObservableObject {
     static let consentKey = "analytics.consent.v1"
+    static func consentStorageKey(for environment: AppServiceEnvironment) -> String {
+        environment == .test ? consentKey : "analytics.consent.production.v1"
+    }
     @Published private(set) var consent: AnalyticsConsent
     @Published private(set) var isChangingConsent = false
     @Published var requestsConsent: Bool
     private let defaults: UserDefaults?
+    private let consentStorageKey: String
     private let client: AnalyticsClient
     private var epoch: UUID
     private var timeline = AnalyticsTimeline()
@@ -20,12 +24,13 @@ final class AnalyticsService: ObservableObject {
     private var heartbeat: Task<Void, Never>?
 
     init(defaults: UserDefaults?, client: AnalyticsClient, epoch: UUID = UUID(), initialConsent: AnalyticsConsent? = nil,
-         checkpointIntervalNanoseconds: UInt64 = 30_000_000_000) {
+         checkpointIntervalNanoseconds: UInt64 = 30_000_000_000, consentStorageKey: String = AnalyticsService.consentKey) {
         self.defaults = defaults
+        self.consentStorageKey = consentStorageKey
         self.client = client
         self.epoch = epoch
         self.checkpointIntervalNanoseconds = max(1_000_000, checkpointIntervalNanoseconds)
-        let saved = initialConsent ?? defaults?.string(forKey: Self.consentKey).flatMap(AnalyticsConsent.init(rawValue:)) ?? .unknown
+        let saved = initialConsent ?? defaults?.string(forKey: consentStorageKey).flatMap(AnalyticsConsent.init(rawValue:)) ?? .unknown
         consent = saved
         requestsConsent = saved == .unknown
     }
@@ -35,17 +40,15 @@ final class AnalyticsService: ObservableObject {
     static func production() -> AnalyticsService {
         let defaults = UserDefaults.standard
         let epoch = UUID()
-        let enabled = defaults.string(forKey: consentKey) == AnalyticsConsent.granted.rawValue
+        let environment = AppServiceEnvironment.current
+        let storageKey = consentStorageKey(for: environment)
+        let enabled = defaults.string(forKey: storageKey) == AnalyticsConsent.granted.rawValue
         let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("LucidRead/Analytics", isDirectory: true)
-        // Fail closed until the new service is deployed and privacy disclosure is verified.
-        let endpoint = Bundle.main.object(forInfoDictionaryKey: "LucidReadAnalyticsEndpoint") as? String
-        let transport: URLSessionAnalyticsTransport? = endpoint.flatMap(URL.init(string:)).flatMap {
-            $0.scheme == "https" ? URLSessionAnalyticsTransport(endpoint: $0) : nil
-        }
-        let client = AnalyticsClient(directory: directory, identityStore: KeychainAnalyticsIdentityStore(),
+            .appendingPathComponent(environment == .test ? "LucidRead/Analytics-test" : "LucidRead/Analytics", isDirectory: true)
+        let transport = URLSessionAnalyticsTransport(endpoint: environment.analyticsURL)
+        let client = AnalyticsClient(directory: directory, identityStore: KeychainAnalyticsIdentityStore(service: environment.analyticsKeychainService),
                                      transport: transport, enabled: enabled, epoch: epoch)
-        return AnalyticsService(defaults: defaults, client: client, epoch: epoch)
+        return AnalyticsService(defaults: defaults, client: client, epoch: epoch, consentStorageKey: storageKey)
     }
 
     static func disabled() -> AnalyticsService {
@@ -69,7 +72,7 @@ final class AnalyticsService: ObservableObject {
         heartbeat?.cancel()
         heartbeat = nil
         consent = value
-        defaults?.set(value.rawValue, forKey: Self.consentKey)
+        defaults?.set(value.rawValue, forKey: consentStorageKey)
         epoch = UUID()
         timeline = AnalyticsTimeline()
         pendingWork?.cancel()
@@ -104,8 +107,34 @@ final class AnalyticsService: ObservableObject {
     }
 
     func setPlaying(_ playing: Bool) {
-        guard context.playing != playing else { return }
+        setPlayback(playing: playing, buffering: false)
+    }
+
+    func setPlayback(playing: Bool, buffering: Bool) {
+        guard context.playing != playing || context.buffering != buffering else { return }
         context.playing = playing
+        context.buffering = buffering
+        updateTimeline()
+    }
+
+    var voiceOperationEpoch: UUID? {
+        hasStarted && consent == .granted && !isChangingConsent ? epoch : nil
+    }
+
+    func recordVoice(_ payload: AnalyticsPayload, epoch operationEpoch: UUID?) {
+        guard let operationEpoch, operationEpoch == voiceOperationEpoch else { return }
+        switch payload.name {
+        case .voiceSelected, .voicePreviewResult, .voiceDownloadStarted, .voiceDownloadResult,
+             .voiceDeleted, .voicePlaybackStarted, .voiceUsageDuration:
+            emit([.init(payload: payload, at: Date())])
+        default:
+            return
+        }
+    }
+
+    func setVoice(_ voice: AnalyticsVoiceID) {
+        guard context.voiceID != voice else { return }
+        context.voiceID = voice
         updateTimeline()
     }
 

@@ -7,6 +7,29 @@ final class PurchaseAccessStoreTests: XCTestCase {
     private var suiteName: String!
     private var now: Date!
 
+#if DEBUG && targetEnvironment(simulator)
+    func testSimulatorAccessFlagDoesNotApplyToProductionEnvironment() {
+        defaults.set(true, forKey: SimulatorTestAccess.defaultsKey)
+        XCTAssertTrue(SimulatorTestAccess.isEnabled(defaults: defaults, environment: .test))
+        XCTAssertFalse(SimulatorTestAccess.isEnabled(defaults: defaults, environment: .production))
+    }
+
+    func testLocalSimulatorAccessDoesNotRequirePurchaseOrFakeEntitlements() {
+        defaults.set(true, forKey: "debug.simulatorFreeAccess")
+        let store = makeStore()
+        now = now.addingTimeInterval(30 * 24 * 60 * 60)
+        store.updateEntitlement(isEntitled: false)
+        store.updateServerGrantEntitlement(nil)
+
+        XCTAssertFalse(store.requiresPurchase)
+        XCTAssertFalse(store.isEntitled)
+        XCTAssertFalse(store.storeKitEntitled)
+        XCTAssertNil(store.serverGrantEntitlement)
+        XCTAssertFalse(defaults.bool(forKey: PurchaseAccessStore.entitlementKey))
+        XCTAssertNil(defaults.string(forKey: PurchaseAccessStore.serverGrantEntitlementKey))
+    }
+#endif
+
     override func setUp() {
         super.setUp()
         suiteName = "PurchaseAccessStoreTests-\(UUID().uuidString)"
@@ -27,6 +50,18 @@ final class PurchaseAccessStoreTests: XCTestCase {
 
         XCTAssertFalse(store.requiresPurchase)
         XCTAssertEqual(store.remainingTrialDays, 3)
+    }
+
+    func testServerGrantCacheIsIsolatedBetweenTestAndProduction() {
+        let production = PurchaseAccessStore(defaults: defaults)
+        production.updateServerGrantEntitlement(.lifetimeFree)
+        let testKey = PurchaseAccessStore.serverGrantEntitlementKey + ".test"
+        let test = PurchaseAccessStore(defaults: defaults, serverGrantCacheKey: testKey)
+        XCTAssertNil(test.serverGrantEntitlement)
+        test.updateServerGrantEntitlement(.lifetimeFree)
+        test.updateServerGrantEntitlement(nil)
+        XCTAssertEqual(PurchaseAccessStore(defaults: defaults).serverGrantEntitlement, .lifetimeFree)
+        XCTAssertNil(PurchaseAccessStore(defaults: defaults, serverGrantCacheKey: testKey).serverGrantEntitlement)
     }
 
     func testTrialExpiresAfterThreeDaysWithoutPurchase() {
