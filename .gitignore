@@ -6,4 +6,5 @@ build/
 .playwright-cli/
 output/playwright/
 output/voice-resources/
+personal-site/admin-production/
 tencentcloudkeys/

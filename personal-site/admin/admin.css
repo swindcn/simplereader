@@ -12,6 +12,14 @@
   --danger: #b52f36;
   --shadow: 0 8px 32px #18262308;
 }
+#mfa-qr {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #fff;
+  border: 12px solid #fff;
+  margin: 16px 0;
+}
 * {
   box-sizing: border-box;
   letter-spacing: 0;

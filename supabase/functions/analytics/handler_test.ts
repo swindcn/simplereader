@@ -68,6 +68,31 @@ Deno.test("administrator query audited and only aggregate backend called", async
   );
   assert(calls.join(",") === "audit,summary");
 });
+Deno.test("production MFA gate rejects password-only administrator before data access", async () => {
+  let reads = 0;
+  const handler = createHandler({
+    adminID: id,
+    rateSalt: "s".repeat(32),
+    requireMFA: true,
+    origins: ["https://www.wildgrassx.com"],
+    backend: {
+      verifyUser: () => Promise.resolve({id, aal: "aal1"}),
+      ingest: () => Promise.resolve({results: []}),
+      summary: () => { reads++; return Promise.resolve({}); },
+      history: () => { reads++; return Promise.resolve([]); },
+      audit: () => { reads++; return Promise.resolve(); },
+      maintenance: () => Promise.resolve({}),
+    },
+  });
+  for (const path of ["summary", "history"]) {
+    const response = await handler(new Request(`https://local/analytics/admin/${path}`, {
+      headers: {authorization: "Bearer password-only"},
+    }));
+    assert(response.status === 403);
+    assert((await response.json()).error.code === "mfa_required");
+  }
+  assert(reads === 0);
+});
 Deno.test("foreign origins rejected and responses do not enable wildcard CORS", async () => {
   const result = await setup()(
     new Request("https://local/analytics/admin/summary", {

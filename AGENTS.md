@@ -4,12 +4,22 @@
 
 ## V1.1.0 已发布基线（2026-12-09）
 
+### 正式运营后台（2026-12-09，已上线，等待用户绑定 MFA）
+
+- 用户确认部署独立正式后台：`https://www.wildgrassx.com/admin-production`。现有 `/admin` 保持测试环境，不通过查询参数切换项目。正式页显式标识正式环境，构建产物从共用后台源码生成；`admin-production/` 不手工维护或提交生成副本。
+- 生产管理员为 `admin@wildgrassx.com`，服务端只接受独立管理员 UUID 白名单且强制 `aal2`。随机密码仅保存在本机 `~/.config/lucidread/production-admin-nzksxspznpkquybprqms.json`（0600），不进入聊天、网页或 Git。不得复用测试账号/密码或重置不属于本脚本管理的已有用户。
+- 生产 Auth 已关闭公开注册，JWT 有效期为 300 秒，TOTP enroll/verify 均启用；只更新这四项配置，未轮换签名密钥、未改动 App 的传书身份/功能或测试 Auth。短会话在 MFA 验证前和查询时按需刷新，不新增后台轮询。
+- 首次生产登录展示验证器绑定二维码，后续登录只验证六位码。二维码、token、会话仅驻留页面内存；退出清空二维码及数据，取消只清理本流程的未验证因子，禁止删除已验证因子。迟到绑定/验证结果不能恢复退出的会话。
+- 独立网站 main 提交 `3e0daae` 与 `3220042b67f41c1e90bd6835d569241750300c94` 只发布后台/网站配置，保留隐私政策及测试页；未合并 App 或 V1.2.0 开发。正式 CSP 只允许正式 Supabase，测试 CSP 仍只允许测试 Supabase；两者 noindex/no-store，正式二维码仅额外允许 img data URI，不允许内联脚本。
+- 验证：网站构建/测试、MFA/环境隔离及 20 项 Deno 检查通过；线上未登录 401、密码单因子 403/mfa_required、认证角色直接 RPC 被拒绝，公开注册已关闭，配置文件 0600。390px 浏览器验证登录/扫码表单/模拟验证/退出，无横向溢出；这些 UI 自动化使用拦截 fixture，无模拟数据写入正式库。
+- **尚未完成：** 用户亲自扫描真实二维码并完成 TOTP；真实 AAL2 会话下的正式汇总/历史读取及退出仍待此步骤后验收。不能仅凭模拟验证码或密码验证宣称管理员开通已全部完成。操作说明：`docs/version-planning/production-admin-runbook.md`。
+
 ### 正式发布与仓库交付（2026-12-09）
 
 - 用户于 2026-12-09 明确确认 1.1.0 已正式发布。本地最近正式归档及已上传构建为 `1.1.0 (2026120802)`；本次未重新上传、未代为提审或查询 Apple 发布状态，发布确认来源为用户。
 - 正式 Supabase 控制台：`https://supabase.com/dashboard/project/nzksxspznpkquybprqms`，仅有权限的项目成员可访问；正式传书页：`https://www.wildgrassx.com/transfer`。
-- 正式统计管理 API 基址：`https://nzksxspznpkquybprqms.supabase.co/functions/v1/analytics/admin`。接口已部署，但尚无生产管理员白名单；本次未登录汇总请求返回 401，不是面向运营的已开通网页。
-- 现有 `https://www.wildgrassx.com/admin` 仍为测试后台，线上公开配置实际指向 `txjgilxfwoxwplwrtgvj`。正式运营后台网页/管理员尚未开通；不得给用户一个虚构的正式登录地址或悄悄将测试后台切换到生产。
+- 正式统计管理 API 基址：`https://nzksxspznpkquybprqms.supabase.co/functions/v1/analytics/admin`。当时接口已部署但未配置管理员；后续正式后台部署与 MFA 状态见顶部，不可将未登录返回 401 误认为服务未部署。
+- 现有 `https://www.wildgrassx.com/admin` 仍为测试后台，线上公开配置实际指向 `txjgilxfwoxwplwrtgvj`。本次后续独立上线 `/admin-production`，没有将测试后台改为正式服务。
 - 用户授权提交并推送当前 1.1.0 开发分支到 GitHub；不代表授权合并 main、删除分支或改动生产后台。后续正式维护需保留已发布行为，并继续遵守测试/正式隔离、系统语音唯一及共享章节/进度约束。
 
 ### 正式环境与生产统计启用（2026-12-08）
@@ -117,7 +127,8 @@
 | 传书 API | `https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/transfer` | `https://nzksxspznpkquybprqms.supabase.co/functions/v1/transfer` |
 | 福利授权查询 | 传书 API 下的 `/entitlement` | 传书 API 下的 `/entitlement` |
 | 统计上报 | `https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/analytics/events` | `https://nzksxspznpkquybprqms.supabase.co/functions/v1/analytics/events`，2026-12-08 已部署；同意后启用 |
-| 统计管理 API | `https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/analytics/admin/summary`，另有 `/admin/history` | 同路径已部署，但无生产管理员白名单，保持拒绝访问 |
+| 统计管理 API | `https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/analytics/admin/summary`，另有 `/admin/history` | 同路径已部署，独立生产管理员白名单及 MFA；真实绑定验收状态见顶部 |
+| 运营后台网页 | `https://www.wildgrassx.com/admin` | `https://www.wildgrassx.com/admin-production`，必须完成 TOTP 后读取数据 |
 | 已退役音色资源（客户端不再使用） | 测试 voice-assets bucket 保留旧客户端/历史资源，未删除 | 未发布验收；当前客户端不连接音色下载服务 |
 
 ### 测试隔离与部署边界

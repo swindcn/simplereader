@@ -363,6 +363,7 @@ const messages = {
   mfa_required: "此账号需要完成双重认证。",
   authentication_failed: "登录或验证码验证失败。",
   invalid_mfa: "请输入六位验证码。",
+  invalid_mfa_setup: "验证器绑定暂不可用，请退出后重新登录。",
   session_expired: "会话已过期，请重新登录。",
   invalid_query: "请选择有效的日期和版本范围。",
   service_unavailable: "统计服务暂不可用。",
@@ -379,8 +380,12 @@ function resetLogin() {
   $("login").hidden = false;
   $("login-form").hidden = false;
   $("mfa-form").hidden = true;
+  $("mfa-setup").hidden = true;
+  $("mfa-qr").removeAttribute("src");
   $("mfa-code").value = "";
   $("password").value = "";
+  $("sign-in").disabled = false;
+  $("mfa-form").querySelector("[type=submit]").disabled = false;
 }
 async function loadData(initial = false) {
   const epoch = uiEpoch;
@@ -497,37 +502,57 @@ $("navigation").addEventListener("keydown", (event) => {
   selectView(tabs[n].dataset.view);
 });
 $("login-form").addEventListener("submit", async (event) => {
-  uiEpoch++;
+  const epoch = ++uiEpoch;
   event.preventDefault();
   $("sign-in").disabled = true;
   status("login-status", "正在登录…");
   try {
     await session.signIn($("email").value.trim(), $("password").value);
-    if (session.needsMFA) {
+    if (epoch !== uiEpoch) return;
+    if (session.needsEnrollment || session.needsMFA) {
       $("login-form").hidden = true;
+      if (session.needsEnrollment) {
+        const enrollment = await session.enrollMFA();
+        if (epoch !== uiEpoch) return;
+        $("mfa-qr").src = enrollment.qrImageURL;
+        $("mfa-setup").hidden = false;
+      }
       $("mfa-form").hidden = false;
       status("login-status", "");
       $("mfa-code").focus();
     } else await loadData(true);
   } catch (error) {
+    if (epoch !== uiEpoch) return;
+    await session.signOut();
+    if (epoch !== uiEpoch) return;
+    resetLogin();
     status("login-status", errorMessage(error), true);
   } finally {
-    $("password").value = "";
-    $("sign-in").disabled = false;
+    if (epoch === uiEpoch) {
+      $("password").value = "";
+      $("sign-in").disabled = false;
+    }
   }
 });
 $("mfa-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const epoch = uiEpoch;
   const button = $("mfa-form").querySelector("[type=submit]");
   button.disabled = true;
   try {
     await session.verifyMFA($("mfa-code").value.trim());
+    if (epoch !== uiEpoch) return;
+    $("mfa-setup").hidden = true;
+    $("mfa-qr").removeAttribute("src");
     await loadData(true);
   } catch (error) {
+    if (epoch !== uiEpoch) return;
     status("login-status", errorMessage(error), true);
   } finally {
-    button.disabled = false;
-    $("mfa-code").value = "";
+    if (epoch === uiEpoch) {
+      button.disabled = false;
+      $("mfa-code").value = "";
+    }
   }
 });
 async function logout() {

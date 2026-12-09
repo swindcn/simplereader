@@ -23,6 +23,11 @@
         <label for="password">密码</label><input id="password" type="password" autocomplete="current-password" required>
         <button class="primary" id="sign-in" type="submit">登录</button>
       </form>
+        <div id="mfa-setup" hidden>
+          <h2>绑定身份验证器</h2>
+          <p class="muted">使用身份验证器扫描二维码，再输入六位验证码。</p>
+          <img id="mfa-qr" alt="身份验证器绑定二维码，请使用手机验证器扫描" width="240" height="240">
+        </div>
         <form id="mfa-form"
           hidden><label for="mfa-code">身份验证器验证码</label><input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required><button class="primary" type="submit">验证</button><button id="cancel-mfa" type="button">取消</button></form>
         <p id="login-status" class="status" role="status"

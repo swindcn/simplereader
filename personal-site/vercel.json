@@ -2,7 +2,10 @@
   "outputDirectory": ".",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [{ "source": "/admin", "destination": "/admin/index.html" }],
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin-production", "destination": "/admin-production/index.html" }
+  ],
   "headers": [{
     "source": "/transfer-test(.*)",
     "headers": [
@@ -10,13 +13,22 @@
       { "key": "Cache-Control", "value": "no-store" }
     ]
   }, {
-    "source": "/admin(.*)",
+    "source": "/admin/:path*",
     "headers": [
       { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
       { "key": "Cache-Control", "value": "no-store" },
       { "key": "Referrer-Policy", "value": "no-referrer" },
       { "key": "X-Content-Type-Options", "value": "nosniff" },
       { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self' https://txjgilxfwoxwplwrtgvj.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" }
+    ]
+  }, {
+    "source": "/admin-production/:path*",
+    "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
+      { "key": "Cache-Control", "value": "no-store" },
+      { "key": "Referrer-Policy", "value": "no-referrer" },
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://nzksxspznpkquybprqms.supabase.co; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" }
     ]
   }]
 }

@@ -9,6 +9,10 @@ export function validateConfig(config) {
     supabase.username || analytics.username || supabase.search ||
     analytics.search
   ) throw new Error("invalid_config");
+  if (config.environment === "production" &&
+      (supabase.origin !== "https://nzksxspznpkquybprqms.supabase.co" ||
+       analytics.href !== "https://nzksxspznpkquybprqms.supabase.co/functions/v1/analytics" ||
+       config.requireMFA !== true)) throw new Error("invalid_production_config");
   if (config.publishableKey.startsWith("sb_secret_")) {
     throw new Error("secret_key_forbidden");
   }
@@ -23,10 +27,17 @@ export function validateConfig(config) {
   }
   return { ready: true };
 }
+export function totpQRImageURL(svg) {
+  if (typeof svg !== "string" || svg.length > 200000 || !svg.trim().startsWith("<svg")) {
+    throw new Error("invalid_mfa_setup");
+  }
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
 export class AdminSession {
   #session = null;
   #refresh = null;
   #generation = 0;
+  #pendingFactorID = null;
   constructor(config, fetcher = globalThis.fetch.bind(globalThis)) {
     validateConfig(config);
     this.config = config;
@@ -45,18 +56,22 @@ export class AdminSession {
       ) && !this.#session?.mfa,
     );
   }
-  async #auth(path, body, token) {
+  get needsEnrollment() {
+    return Boolean(this.#session && this.config.requireMFA && !this.#session.mfa &&
+      !this.user?.factors?.some(f => f.factor_type === "totp" && f.status === "verified"));
+  }
+  async #auth(path, body, token, method = "POST") {
     const response = await this.fetcher(
       `${this.config.supabaseUrl.replace(/\/$/, "")}/auth/v1/${path}`,
       {
-        method: "POST",
+        method,
         credentials: "omit",
         headers: {
           apikey: this.config.publishableKey,
           "content-type": "application/json",
           ...(token ? { authorization: `Bearer ${token}` } : {}),
         },
-        body: JSON.stringify(body),
+        body: body === undefined ? undefined : JSON.stringify(body),
         signal: AbortSignal.timeout(15000),
       },
     );
@@ -79,6 +94,7 @@ export class AdminSession {
     const generation = ++this.#generation;
     this.#session = null;
     this.#refresh = null;
+    this.#pendingFactorID = null;
     const data = await this.#auth("token?grant_type=password", {
       email,
       password,
@@ -86,25 +102,52 @@ export class AdminSession {
     if (generation !== this.#generation) throw new Error("session_expired");
     this.#save(data);
   }
+  async enrollMFA() {
+    if (!this.needsEnrollment) throw new Error("invalid_mfa_setup");
+    const generation = this.#generation;
+    const token = await this.#accessToken();
+    if (generation !== this.#generation) throw new Error("session_expired");
+    for (const factor of this.user?.factors ?? []) {
+      if (factor.factor_type === "totp" && factor.status === "unverified" &&
+          factor.friendly_name === "LucidRead production admin") {
+        await this.#auth(`factors/${encodeURIComponent(factor.id)}`, undefined, token, "DELETE");
+        if (generation !== this.#generation) throw new Error("session_expired");
+      }
+    }
+    const data = await this.#auth("factors", {factor_type: "totp", friendly_name: "LucidRead production admin", issuer: "LucidRead"}, token);
+    if (generation !== this.#generation) {
+      if (typeof data?.id === "string") {
+        try { await this.#auth(`factors/${encodeURIComponent(data.id)}`, undefined, token, "DELETE"); } catch {}
+      }
+      throw new Error("session_expired");
+    }
+    if (data?.type !== "totp" || typeof data.id !== "string") throw new Error("invalid_mfa_setup");
+    this.#pendingFactorID = data.id;
+    return {qrImageURL: totpQRImageURL(data.totp?.qr_code)};
+  }
   async verifyMFA(code) {
     const generation = this.#generation;
-    const factor = this.user?.factors?.find((f) =>
+    const factorID = this.#pendingFactorID ?? this.user?.factors?.find((f) =>
       f.factor_type === "totp" && f.status === "verified"
-    );
-    if (!factor || !/^\d{6}$/.test(code)) throw new Error("invalid_mfa");
+    )?.id;
+    if (!factorID || !/^\d{6}$/.test(code)) throw new Error("invalid_mfa");
+    const token = await this.#accessToken();
+    if (generation !== this.#generation) throw new Error("session_expired");
     const challenge = await this.#auth(
-      `factors/${encodeURIComponent(factor.id)}/challenge`,
+      `factors/${encodeURIComponent(factorID)}/challenge`,
       {},
-      this.#session.access_token,
+      token,
     );
+    if (generation !== this.#generation) throw new Error("session_expired");
     const result = await this.#auth(
-      `factors/${encodeURIComponent(factor.id)}/verify`,
+      `factors/${encodeURIComponent(factorID)}/verify`,
       { challenge_id: challenge.id, code },
-      this.#session.access_token,
+      token,
     );
     if (generation !== this.#generation) throw new Error("session_expired");
     this.#save(result);
     this.#session.mfa = true;
+    this.#pendingFactorID = null;
   }
   async #accessToken() {
     if (!this.#session) throw new Error("session_expired");
@@ -134,6 +177,7 @@ export class AdminSession {
     return this.#session.access_token;
   }
   async #query(path, filters) {
+    if (this.config.requireMFA && this.#session && !this.#session.mfa) throw new Error("mfa_required");
     const generation = this.#generation;
     const token = await this.#accessToken();
     if (generation !== this.#generation) throw new Error("session_expired");
@@ -174,9 +218,14 @@ export class AdminSession {
   async signOut() {
     this.#generation++;
     const token = this.#session?.access_token;
+    const pendingFactor = this.#pendingFactorID;
     this.#session = null;
     this.#refresh = null;
+    this.#pendingFactorID = null;
     if (token) {
+      if (pendingFactor) {
+        try { await this.#auth(`factors/${encodeURIComponent(pendingFactor)}`, undefined, token, "DELETE"); } catch {}
+      }
       try {
         await this.#auth("logout?scope=local", {}, token);
       } catch {}
