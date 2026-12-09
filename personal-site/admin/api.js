@@ -131,16 +131,18 @@ export class AdminSession {
       f.factor_type === "totp" && f.status === "verified"
     )?.id;
     if (!factorID || !/^\d{6}$/.test(code)) throw new Error("invalid_mfa");
+    const token = await this.#accessToken();
+    if (generation !== this.#generation) throw new Error("session_expired");
     const challenge = await this.#auth(
       `factors/${encodeURIComponent(factorID)}/challenge`,
       {},
-      this.#session.access_token,
+      token,
     );
     if (generation !== this.#generation) throw new Error("session_expired");
     const result = await this.#auth(
       `factors/${encodeURIComponent(factorID)}/verify`,
       { challenge_id: challenge.id, code },
-      this.#session.access_token,
+      token,
     );
     if (generation !== this.#generation) throw new Error("session_expired");
     this.#save(result);

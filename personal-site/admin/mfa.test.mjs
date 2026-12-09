@@ -52,3 +52,18 @@ releaseEnrollment();
 await assert.rejects(() => pending, /session_expired/);
 assert.equal(late.user, null);
 console.log('Production MFA enrollment, gating, verification and stale-session checks passed');
+
+const expiredCalls = [];
+const expired = new AdminSession(config, async url => {
+  expiredCalls.push(url);
+  if (url.includes('grant_type=password')) return Response.json({...token(true), access_token: 'expired', expires_in: 0});
+  if (url.includes('grant_type=refresh_token')) return Response.json({...token(), access_token: 'refreshed'});
+  if (url.endsWith('/challenge')) return Response.json({id: 'challenge'});
+  if (url.endsWith('/verify')) return Response.json(token(true));
+  return new Response(null, {status: 204});
+});
+await expired.signIn('fixture@example.test', 'fixture');
+await expired.verifyMFA('123456');
+assert.ok(expiredCalls.some(url => url.includes('grant_type=refresh_token')));
+assert.equal(expired.needsMFA, false);
+await expired.signOut();
