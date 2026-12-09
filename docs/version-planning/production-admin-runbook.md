@@ -47,3 +47,4 @@ node supabase/scripts/verify-production-admin.mjs nzksxspznpkquybprqms
 - main：`3e0daae`（独立正式页及 MFA 绑定），`3220042`（短会话在 MFA 前刷新）。
 - 不合并 App 或 V1.2.0 开发；正式页从 `admin/` 共用源码经 `scripts/build-production-admin.mjs` 生成，生成目录不提交。
 - 网站与 20 项 Deno 测试通过；浏览器 fixture 流程未向生产写入模拟数据。
+- 2026-12-09 修复真实 Supabase TOTP SVG 的 XML 声明及约 283 KB 大小兼容问题（`7cb7b55`）。二维码接收上限为 1 MiB，仍拒绝外部 URL、非 SVG 和超限内容；通过 img data URI 显示，不使用 HTML 注入。真实接口验证只检查安全元数据和前端处理结果，不记录秘密或代替用户验证六位码。

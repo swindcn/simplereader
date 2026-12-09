@@ -8,7 +8,13 @@ const config = {
 };
 assert.throws(() => validateConfig({...config, supabaseUrl: 'https://txjgilxfwoxwplwrtgvj.supabase.co'}));
 assert.match(totpQRImageURL('<svg xmlns="http://www.w3.org/2000/svg"></svg>'), /^data:image\/svg\+xml/);
+const actualShapeFixture = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+  '<svg xmlns="http://www.w3.org/2000/svg">' + '<path d="M0 0h1v1z"/>'.repeat(15000) + '</svg>';
+assert.ok(actualShapeFixture.length > 200000);
+assert.match(totpQRImageURL(actualShapeFixture), /^data:image\/svg\+xml/);
 assert.throws(() => totpQRImageURL('https://untrusted.example/qr'));
+assert.throws(() => totpQRImageURL('<?xml version="1.0"?><html></html>'));
+assert.throws(() => totpQRImageURL('<svg>' + 'x'.repeat(1048576) + '</svg>'));
 
 const calls = [];
 const token = (mfa = false) => ({access_token: mfa ? 'aal2' : 'aal1', refresh_token: 'refresh', expires_in: 3600,
