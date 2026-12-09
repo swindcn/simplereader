@@ -28,9 +28,14 @@ export function validateConfig(config) {
   return { ready: true };
 }
 export function totpQRImageURL(svg) {
-  if (typeof svg !== "string" || svg.length > 200000 || !svg.trim().startsWith("<svg")) {
+  if (typeof svg !== "string" || svg.length > 1048576) {
     throw new Error("invalid_mfa_setup");
   }
+  // Supabase's raw TOTP SVG can include an XML prolog and exceed 200 KB.
+  const prefix = svg.trimStart().slice(0, 2048);
+  const hasSVGRoot = /^<svg(?:\s|>)/.test(prefix) ||
+    (/^<\?xml(?:\s|\?)/.test(prefix) && /<svg(?:\s|>)/.test(prefix));
+  if (!hasSVGRoot) throw new Error("invalid_mfa_setup");
   return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
 }
 export class AdminSession {
