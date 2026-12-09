@@ -1,9 +1,7 @@
 name: Deploy Web Transfer Page
 
 on:
-  push:
-    branches:
-      - main
+  # The live website is deployed by Vercel; Pages is a manual legacy fallback.
   workflow_dispatch:
 
 permissions:
