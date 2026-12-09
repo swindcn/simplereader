@@ -253,7 +253,7 @@ assert.ok(
     x.source === "/admin" && x.destination === "/admin/index.html"
   ),
 );
-const adminHeaders = vercel.headers.find((x) => x.source === "/admin(.*)").headers;
+const adminHeaders = vercel.headers.find((x) => x.source === "/admin/:path*").headers;
 assert.match(adminHeaders.find((x) => x.key === "Content-Security-Policy").value,
   /connect-src 'self' https:\/\/txjgilxfwoxwplwrtgvj.supabase.co;/);
 console.log("Admin auth, metrics and route tests passed");
