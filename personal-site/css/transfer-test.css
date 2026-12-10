@@ -1,0 +1,13 @@
+.transfer-test-banner {
+  background: #fff0c2;
+  border-bottom: 1px solid #b78b21;
+  color: #473400;
+  padding: 16px 0;
+}
+.transfer-test-banner strong { font-size: 18px; }
+.transfer-test-banner p { margin: 6px 0 0; }
+[data-theme="dark"] .transfer-test-banner {
+  background: #352c15;
+  border-color: #a88b43;
+  color: #ffe8a3;
+}

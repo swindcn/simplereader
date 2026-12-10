@@ -1,4 +1,8 @@
 .DS_Store
+personal-site/admin-production/
 .superpowers/
 .worktrees/
 supabase/.temp/
+build/
+.playwright-cli/
+output/playwright/
