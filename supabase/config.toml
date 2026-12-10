@@ -9,3 +9,7 @@ verify_jwt = true
 # The analytics handler performs its own separate device/admin/internal checks.
 [functions.analytics]
 verify_jwt = false
+
+# Bookstore verifies the per-device secret before every private operation.
+[functions.bookstore]
+verify_jwt = false

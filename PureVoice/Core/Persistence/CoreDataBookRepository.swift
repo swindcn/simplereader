@@ -37,6 +37,12 @@ final class CoreDataBookRepository: BookRepository, @unchecked Sendable {
         let context = container.newBackgroundContext()
         context.mergePolicy = NSMergePolicy(merge: .mergeByPropertyObjectTrumpMergePolicyType)
         try await context.perform {
+            try Self.write(book, in: context)
+            try context.save()
+        }
+    }
+
+    static func write(_ book: Book, in context: NSManagedObjectContext) throws {
             let request = NSFetchRequest<NSManagedObject>(entityName: "BookEntity")
             request.predicate = NSPredicate(format: "id == %@", book.id as NSUUID)
             request.fetchLimit = 1
@@ -53,8 +59,6 @@ final class CoreDataBookRepository: BookRepository, @unchecked Sendable {
             object.setValue(try Self.encodePosition(book.position), forKey: "position")
             object.setValue(book.lastOpenedAt, forKey: "lastOpenedAt")
             object.setValue(book.createdAt, forKey: "createdAt")
-            try context.save()
-        }
     }
 
     func updatePosition(id: UUID, position: ReadingPosition?) async throws {
@@ -70,16 +74,24 @@ final class CoreDataBookRepository: BookRepository, @unchecked Sendable {
     }
 
     func delete(id: UUID) async throws {
-        let context = container.newBackgroundContext()
+        let context = container.viewContext
         try await context.perform {
+          do {
             let request = NSFetchRequest<NSManagedObject>(entityName: "BookEntity")
             request.predicate = NSPredicate(format: "id == %@", id as NSUUID)
             for object in try context.fetch(request) {
                 context.delete(object)
             }
+            for entity in ["CatalogBindingEntity", "CatalogDownloadTaskEntity"]
+                where context.persistentStoreCoordinator?.managedObjectModel.entitiesByName[entity] != nil {
+                let related = NSFetchRequest<NSManagedObject>(entityName: entity)
+                related.predicate = NSPredicate(format: "localBookID == %@", id as NSUUID)
+                for object in try context.fetch(related) { context.delete(object) }
+            }
             if context.hasChanges {
                 try context.save()
             }
+          } catch { context.rollback(); throw error }
         }
     }
 

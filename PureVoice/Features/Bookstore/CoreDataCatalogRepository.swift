@@ -1,0 +1,141 @@
+import CoreData
+import Foundation
+
+final class CoreDataCatalogRepository: CatalogRepository, @unchecked Sendable {
+    private let context: NSManagedObjectContext
+
+    init(container: NSPersistentContainer) { context = container.viewContext }
+
+    func enqueue(_ record: CatalogDownloadRecord) async throws -> CatalogDownloadRecord {
+        try record.validate()
+        return try await context.perform { [self] in
+            do {
+                let object = try find("CatalogDownloadTaskEntity", environment: record.environment, book: record.catalogBookID)
+                if let object {
+                    var existing: CatalogDownloadRecord = try decode(object)
+                    if [.cancelled, .failed, .interrupted].contains(existing.phase) {
+                        guard existing.generation < Int64.max else { throw CatalogRepositoryError.invalidRecord }
+                        existing.generation += 1
+                        existing.phase = .queued
+                        existing.receivedBytes = 0
+                        existing.backgroundTaskID = nil
+                        existing.stagingRelativePath = nil
+                        existing.serverReservationID = nil
+                        try write(existing, to: object)
+                        try context.save()
+                    }
+                    return existing
+                }
+                guard record.phase == .queued, record.generation == 0 else { throw CatalogRepositoryError.invalidRecord }
+                let inserted = NSEntityDescription.insertNewObject(forEntityName: "CatalogDownloadTaskEntity", into: context)
+                try write(record, to: inserted)
+                try context.save()
+                return record
+            } catch { context.rollback(); throw error }
+        }
+    }
+
+    func allTasks(environment: String) async throws -> [CatalogDownloadRecord] {
+        try validateEnvironment(environment)
+        return try await context.perform { [self] in
+            let request = NSFetchRequest<NSManagedObject>(entityName: "CatalogDownloadTaskEntity")
+            request.predicate = NSPredicate(format: "environment == %@", environment)
+            return try context.fetch(request).map { try decode($0) as CatalogDownloadRecord }
+                .sorted { $0.createdAt == $1.createdAt ? $0.localBookID.uuidString < $1.localBookID.uuidString : $0.createdAt > $1.createdAt }
+        }
+    }
+
+    func binding(environment: String, catalogBookID: String) async throws -> CatalogBinding? {
+        try validateEnvironment(environment)
+        return try await context.perform { [self] in
+            try find("CatalogBindingEntity", environment: environment, book: catalogBookID).map { try decode($0) }
+        }
+    }
+
+    func transition(_ record: CatalogDownloadRecord, expectedGeneration: Int64) async throws -> Bool {
+        try record.validate()
+        return try await context.perform { [self] in
+            guard let object = try find("CatalogDownloadTaskEntity", environment: record.environment, book: record.catalogBookID) else { return false }
+            let current: CatalogDownloadRecord = try decode(object)
+            guard matches(current, record, generation: expectedGeneration),
+                  ![.ready, .cancelled].contains(current.phase),
+                  ![.ready, .cancelled].contains(record.phase) else { return false }
+            do { try write(record, to: object); try context.save(); return true }
+            catch { context.rollback(); throw error }
+        }
+    }
+
+    func cancel(environment: String, catalogBookID: String) async throws -> CatalogDownloadRecord? {
+        try validateEnvironment(environment)
+        return try await context.perform { [self] in
+            guard let object = try find("CatalogDownloadTaskEntity", environment: environment, book: catalogBookID) else { return nil }
+            var current: CatalogDownloadRecord = try decode(object)
+            guard current.phase != .ready else { return nil }
+            if current.phase == .cancelled { return current }
+            guard current.generation < Int64.max else { throw CatalogRepositoryError.invalidRecord }
+            current.generation += 1
+            current.phase = .cancelled
+            do { try write(current, to: object); try context.save(); return current }
+            catch { context.rollback(); throw error }
+        }
+    }
+
+    func commit(book: Book, record: CatalogDownloadRecord, expectedGeneration: Int64) async throws -> Bool {
+        try record.validate()
+        return try await context.perform { [self] in
+            guard book.id == record.localBookID,
+                  let object = try find("CatalogDownloadTaskEntity", environment: record.environment, book: record.catalogBookID) else { return false }
+            var current: CatalogDownloadRecord = try decode(object)
+            guard matches(current, record, generation: expectedGeneration), ![.ready, .cancelled].contains(current.phase),
+                  try find("CatalogBindingEntity", environment: record.environment, book: record.catalogBookID) == nil else { return false }
+            let existingBook = NSFetchRequest<NSManagedObject>(entityName: "BookEntity")
+            existingBook.predicate = NSPredicate(format: "id == %@", book.id as NSUUID)
+            guard try context.count(for: existingBook) == 0 else { return false }
+            do {
+                try CoreDataBookRepository.write(book, in: context)
+                let binding = CatalogBinding(environment: record.environment, catalogBookID: record.catalogBookID,
+                    localBookID: book.id, editionVersion: record.editionVersion, actualSHA256: record.expectedSHA256)
+                let relation = NSEntityDescription.insertNewObject(forEntityName: "CatalogBindingEntity", into: context)
+                try write(binding, to: relation)
+                current.phase = .ready
+                current.receivedBytes = current.expectedBytes
+                current.backgroundTaskID = nil
+                current.stagingRelativePath = nil
+                try write(current, to: object)
+                try context.save()
+                return true
+            } catch { context.rollback(); throw error }
+        }
+    }
+
+    private func matches(_ current: CatalogDownloadRecord, _ candidate: CatalogDownloadRecord, generation: Int64) -> Bool {
+        current.generation == generation && candidate.generation == generation && current.localBookID == candidate.localBookID &&
+        current.editionVersion == candidate.editionVersion && current.expectedSHA256 == candidate.expectedSHA256 &&
+        current.expectedBytes == candidate.expectedBytes && current.createdAt == candidate.createdAt
+    }
+    private func validateEnvironment(_ value: String) throws {
+        guard ["test", "production"].contains(value) else { throw CatalogRepositoryError.invalidRecord }
+    }
+    private func find(_ entity: String, environment: String, book: String) throws -> NSManagedObject? {
+        let request = NSFetchRequest<NSManagedObject>(entityName: entity)
+        request.predicate = NSPredicate(format: "environment == %@ AND catalogBookID == %@", environment, book)
+        request.fetchLimit = 1
+        return try context.fetch(request).first
+    }
+    private func decode<T: Decodable>(_ object: NSManagedObject) throws -> T {
+        guard let data = object.value(forKey: "payload") as? Data else { throw CatalogRepositoryError.invalidStoredData }
+        return try JSONDecoder().decode(T.self, from: data)
+    }
+    private func write<T: Encodable>(_ value: T, to object: NSManagedObject) throws {
+        object.setValue(try JSONEncoder().encode(value), forKey: "payload")
+        if let record = value as? CatalogDownloadRecord {
+            object.setValue(record.environment, forKey: "environment")
+            object.setValue(record.catalogBookID, forKey: "catalogBookID")
+            object.setValue(record.localBookID, forKey: "localBookID")
+        } else if let binding = value as? CatalogBinding {
+            object.setValue(binding.environment, forKey: "environment")
+            object.setValue(binding.catalogBookID, forKey: "catalogBookID")
+            object.setValue(binding.localBookID, forKey: "localBookID")
+        }
+    }
+}

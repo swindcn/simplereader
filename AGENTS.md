@@ -2,6 +2,30 @@
 
 后续任何开发、重构、构建、部署或提审必须先阅读本文件。顶部为当前基线，后文保留历史交付记忆与不可回退约束；发布状态以顶部明确记录为准，历史测试通过不等于全部真机场景已验收。
 
+## V1.2.0 第一批底层开发（2026-12-10）
+
+- `codex/v1.2.0` 已新增运行时目录导出/客户端 DTO、独立任务/目录关联 Core Data 实体、已知旧 SQLite 显式推断迁移和 Book+binding+ready 原子提交。阅读位置继续仅存 Book.position，不把占位伪装成可读 Book；原书架布局未改，书城页面及后台下载队列尚未接入。
+- 原 ImportCoordinator 共用出版物准备逻辑，书城传入预定 ID 且不改动本机导入状态/恢复记录。下载校验使用后台分块 SHA，取消/失败只清理本次未提交书籍文件；已保存书必须保留。NSManagedObject 仅在 context.perform 内访问，迟到 generation 不得创建书籍。
+- 新 bookstore 函数/迁移仅在本地实现并验证，**没有部署**。下载权限在授权事务记入 catalog_download_grants；完成/取消传输票据不删除作品权限，覆盖旧“成功后扣次/取消返还”设计。私有 EPUB bucket、设备 secret 校验和 service-only RPC 不得改为公开链接或客户端 bool 放行。
+- 用户尚未创建 In-App Purchase API 密钥，真实 Apple 交易校验留待配置，当前服务器无 verifier 时不能放行付费第六本。书目授权账本必须与 analytics 隔离，上线前补隐私说明、地域/许可审核及访问限流。
+- 验证：372 项 Debug 单元测试通过、2 项诊断跳过；34 项书库工具、13 项书城接口、7 项隔离 PostgreSQL 并发/权限检查、20 项既有统计回归通过。未做后台下载/整版 UI/真机 VoiceOver 验收。详情及剩余任务见 `docs/version-planning/V1.2.0-development-status.md`。
+
+## V1.2.0 书库素材 F 基线（2026-12-09）
+
+- 当前开发分支为 `codex/v1.2.0`，承接完整 1.1.0 开发交付；不合并 main。用户已授权按书城计划开始开发。原书架布局不改，只增加原封面上的下载状态与必要操作。
+- 下载授权最终规则：累计获得 5 本不同书城书籍下载权限免费，第 6 本需有效订阅、永久买断或 lifetime-free；授权后失败/取消/删除均保留同书重试权限，不重复计数，也不返还为其他书名的额度。本地导入与传书不计入。覆盖早期成功入库才扣次/取消返还方案。服务端设备身份额度与可选统计分开；原子授予作品权限与短期传输票据，完成/取消票据不删除作品权限；私有 EPUB 短期下载，不信任客户端订阅 bool。原 3 天读听试用保持不变。
+
+- 用户已确认把 English V2 五张效果图并入书城需求清单；当前视觉参考见 `docs/version-planning/V1.2.0-bookstore-requirements.md` 第 9 节，图像随文档保存在 `docs/version-planning/assets/v1.2.0-bookstore-v2/`。第一版中文图仅作历史；尚未实施 App。
+
+- 书城视觉后续补充：英文为主要设计/验收语言，主标签 Library/Bookstore/Import/Settings；详情页隐藏四个底部标签，顶部左封面右书籍资料，简介完整展开、可滚动和逐段 VoiceOver 聚焦。保留中文本地化和用户既有语言偏好；当前仅效果图/需求，不是已实现的无障碍行为。
+
+- V1.2.0 书城功能需求已整理至 `docs/version-planning/V1.2.0-bookstore-requirements.md`，App 尚未实施。用户确认底部四标签为书架/书城/导入/设置；加入立即创建下载占位，整本下载、校验和入库前禁止阅读/朗读；目录书籍与本地书唯一关联，共享原 ReadingPosition，在书城展示已加入和阅读进度，不新增一套持久阅读位置。
+
+- 用户确认五本 F 样书为 EPUB 优化基线，并授权应用到全部 120 本。当前素材在 `output/book-catalog-v1.2.0/books/<id>/`：`book.epub` 为当前优化版；原 EPUB、旧封面、OPF、记录/原校验报告保存在同书 `original/`，不得覆盖这些来源备份。
+- 保留作品正文/诗歌/序言/注释和正文插图；紧凑排版，安全合并纯卷名页，删除插图索引，Colophon/Uncopyright 合并为书末简短来源许可。新 AI 封面按作品采用不同风格，EPUB 内嵌 JPEG 与 `cover-master.jpg` 一致；书城使用 `cover.jpg` / `cover-thumb.jpg`。
+- 各书保存英文简介、`metadata.json`、完整许可、AI 素材/生成记录和当前校验结果；目录仍为 draft、无线上下载 URL，美国优先。内容免费，阅读/听书仍共用现有 3 天试用及订阅，不重置试用，不改变系统语音唯一方案。
+- 当前目录 `docs/book-catalog/catalog-us-120.json` 指向 F 版并保留原版索引；原始打包脚本不能覆盖当前优化目录。规则/工具见 `docs/book-catalog/epub-f-baseline.md`，交付见 `docs/book-catalog/optimization-f-report.md`。本阶段不包含 App 书城实现、生产发布或全库真机/VoiceOver 验收。
+
 ## V1.1.0 已发布基线（2026-12-09）
 
 ### 正式运营后台（2026-12-09，已上线并完成真实 MFA 验收）

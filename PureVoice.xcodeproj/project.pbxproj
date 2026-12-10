@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B1200300000000000000000B = {isa = PBXBuildFile; fileRef = B1200300000000000000000C; };
+		B1200300000000000000000D = {isa = PBXBuildFile; fileRef = B1200300000000000000000E; };
+		B12003000000000000000001 = {isa = PBXBuildFile; fileRef = B12003000000000000000002; };
+		B12003000000000000000003 = {isa = PBXBuildFile; fileRef = B12003000000000000000004; };
+		B12003000000000000000005 = {isa = PBXBuildFile; fileRef = B12003000000000000000006; };
+		B12003000000000000000007 = {isa = PBXBuildFile; fileRef = B12003000000000000000008; };
+		B12003000000000000000009 = {isa = PBXBuildFile; fileRef = B1200300000000000000000A; };
+		B12002000000000000000001 /* CatalogRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12002000000000000000002; };
         A11400000000000000000001 /* SwiftSoup in Frameworks */ = {isa = PBXBuildFile; productRef = A11400000000000000000002; };
 		A11100000000000000000001 /* SystemVoiceMigration.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11100000000000000000002; };
 		A11100000000000000000003 /* VoiceSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11100000000000000000004; };
@@ -151,6 +159,14 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		B1200300000000000000000C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogFileValidator.swift; sourceTree = SOURCE_ROOT; };
+		B1200300000000000000000E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogImportCoordinator.swift; sourceTree = SOURCE_ROOT; };
+		B12003000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogModels.swift; sourceTree = SOURCE_ROOT; };
+		B12003000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogDownloadRecord.swift; sourceTree = SOURCE_ROOT; };
+		B12003000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogRepository.swift; sourceTree = SOURCE_ROOT; };
+		B12003000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CoreDataCatalogRepository.swift; sourceTree = SOURCE_ROOT; };
+		B1200300000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogModelsTests.swift; sourceTree = "<group>"; };
+		B12002000000000000000002 /* CatalogRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogRepositoryTests.swift; sourceTree = "<group>"; };
 		A11100000000000000000002 /* SystemVoiceMigration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemVoiceMigration.swift; sourceTree = "<group>"; };
 		A11100000000000000000004 /* VoiceSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSelectionView.swift; sourceTree = "<group>"; };
 		A11000000000000000000082 = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -312,6 +328,8 @@
 		07042A29A3A55B57AE64469B /* PureVoiceTests */ = {
 			isa = PBXGroup;
 			children = (
+				B1200300000000000000000A /* CatalogModelsTests.swift */,
+				B12002000000000000000002 /* CatalogRepositoryTests.swift */,
 				A11000000000000000000002 /* AnalyticsTests.swift */,
 				C5A1B77A4511F31CC6883810 /* AppDependenciesTests.swift */,
 				490DEEB00E2629252A38F015 /* AppStateRestorerTests.swift */,
@@ -482,6 +500,12 @@
 		9E5DDFD394C1C5D5CD5AF202 /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				B1200300000000000000000C /* CatalogFileValidator.swift */,
+				B1200300000000000000000E /* CatalogImportCoordinator.swift */,
+				B12003000000000000000002 /* CatalogModels.swift */,
+				B12003000000000000000004 /* CatalogDownloadRecord.swift */,
+				B12003000000000000000006 /* CatalogRepository.swift */,
+				B12003000000000000000008 /* CoreDataCatalogRepository.swift */,
 				A11000000000000000000010 /* Analytics */,
 				C9CCBB8E774049C6569A06E5 /* Import */,
 				1241F866EA999EADA126A73E /* Library */,
@@ -756,6 +780,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B12003000000000000000009 /* CatalogModelsTests.swift in Sources */,
+				B12002000000000000000001 /* CatalogRepositoryTests.swift in Sources */,
 				A11000000000000000000001 /* AnalyticsTests.swift in Sources */,
 				0C188DBE898F6E216C10610F /* AppDependenciesTests.swift in Sources */,
 				1B5820744EB5C6E5C9232603 /* AppStateRestorerTests.swift in Sources */,
@@ -791,6 +817,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B1200300000000000000000B /* CatalogFileValidator.swift in Sources */,
+				B1200300000000000000000D /* CatalogImportCoordinator.swift in Sources */,
+				B12003000000000000000001 /* CatalogModels.swift in Sources */,
+				B12003000000000000000003 /* CatalogDownloadRecord.swift in Sources */,
+				B12003000000000000000005 /* CatalogRepository.swift in Sources */,
+				B12003000000000000000007 /* CoreDataCatalogRepository.swift in Sources */,
 				A11100000000000000000001,
 				A11100000000000000000003,
 				A11000000000000000000011,
