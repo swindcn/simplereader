@@ -1,0 +1,60 @@
+@charset "utf-8";
+@namespace epub "http://www.idpf.org/2007/ops";
+/* D: extend compact typography to front matter without changing text or fonts. */
+body[epub|type~="frontmatter"] { margin: 0; padding: 0; }
+body[epub|type~="frontmatter"] section[epub|type~="epigraph"] {
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0.35em 0 !important;
+    text-align: start !important;
+    max-width: 100% !important;
+    box-sizing: border-box;
+}
+body[epub|type~="frontmatter"] section[epub|type~="epigraph"] > * {
+    display: block !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: start !important;
+}
+body[epub|type~="frontmatter"] blockquote {
+    margin: 0.5em 0.25em !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+}
+body[epub|type~="frontmatter"] p {
+    margin-top: 0.25em !important;
+    margin-bottom: 0.4em !important;
+    line-height: inherit !important;
+}
+body[epub|type~="frontmatter"] [epub|type~="z3998:poem"] p,
+body[epub|type~="frontmatter"] [epub|type~="z3998:verse"] p {
+    text-align: start !important;
+    text-indent: 0 !important;
+    margin: 0 0 0.65em !important;
+    line-height: inherit !important;
+    white-space: normal !important;
+    break-inside: auto !important;
+    orphans: 2;
+    widows: 2;
+}
+body[epub|type~="frontmatter"] [epub|type~="z3998:poem"] .i1,
+body[epub|type~="frontmatter"] [epub|type~="z3998:verse"] .i1 {
+    text-indent: 0.6em !important;
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+}
+.lr-publication-notes section[epub|type~="imprint"],
+.lr-publication-notes #imprint { width: auto !important; max-width: 100% !important; margin: 0.65em 0 !important; padding: 0 !important; }
+.lr-publication-notes #imprint p {
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0.3em 0 !important;
+    text-align: start !important;
+    text-indent: 0 !important;
+    line-height: inherit !important;
+    overflow-wrap: anywhere;
+}

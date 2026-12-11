@@ -4,7 +4,8 @@ interface Configuration {
   root: string;
   serviceKey: string;
   fetcher?: typeof fetch;
-  verifyApplePurchase?: (transactionID: string) => Promise<boolean>;
+  appleEntitlementsEnabled?: boolean;
+  appleEnvironments?: ("Sandbox" | "Production")[];
   now?: () => number;
 }
 const roots = [
@@ -17,6 +18,7 @@ const errors = [
   "reservation_not_found",
   "reservation_inactive",
   "invalid_device_auth",
+  "rate_limited",
 ];
 export function createBookstoreBackend(
   config: Configuration,
@@ -60,6 +62,9 @@ export function createBookstoreBackend(
     return request(`/rest/v1/rpc/${name}`, body);
   }
   return {
+    async checkRateLimit(deviceID) {
+      await rpc("check_catalog_rate_limit", { p_device_id: deviceID });
+    },
     async authenticate(deviceID, secret) {
       const hash = await crypto.subtle.digest(
         "SHA-256",
@@ -75,7 +80,7 @@ export function createBookstoreBackend(
         }&secret_hash=eq.${hex}&disabled_at=is.null&limit=1`,
       )).length === 1;
     },
-    async isEntitled(deviceID, transactionID) {
+    async isEntitled(deviceID) {
       const grants = await rows(
         `server_grant_entitlements?select=entitlement&device_id=eq.${
           encodeURIComponent(deviceID)
@@ -84,11 +89,17 @@ export function createBookstoreBackend(
       if (grants.some((grant) => grant.entitlement === "lifetime-free")) {
         return true;
       }
-      if (!transactionID) return false;
-      if (!config.verifyApplePurchase) {
-        throw new Error("purchase_verification_unavailable");
-      }
-      return await config.verifyApplePurchase(transactionID);
+      if (!config.appleEntitlementsEnabled) return false;
+      const environments = config.appleEnvironments ?? [];
+      if (
+        !environments.length ||
+        environments.some((v) => v !== "Sandbox" && v !== "Production")
+      ) throw new Error("server_not_configured");
+      const verified = await rpc("apple_device_entitlement", {
+        p_device_id: deviceID,
+        p_environments: environments,
+      }) as { active?: unknown } | null;
+      return verified?.active === true;
     },
     async quota(deviceID) {
       return await rpc("catalog_download_quota", { p_device_id: deviceID });

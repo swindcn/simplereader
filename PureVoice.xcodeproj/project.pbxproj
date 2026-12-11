@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B1200500000000000000000D = {isa = PBXBuildFile; fileRef = B1200500000000000000000E; };
+		B1200500000000000000000F = {isa = PBXBuildFile; fileRef = B12005000000000000000010; };
+		B1200500000000000000000B = {isa = PBXBuildFile; fileRef = B1200500000000000000000C; };
+		B12005000000000000000009 = {isa = PBXBuildFile; fileRef = B1200500000000000000000A; };
+		B12005000000000000000005 = {isa = PBXBuildFile; fileRef = B12005000000000000000006; };
+		B12005000000000000000007 = {isa = PBXBuildFile; fileRef = B12005000000000000000008; };
+		B12005000000000000000001 = {isa = PBXBuildFile; fileRef = B12005000000000000000002; };
+		B12005000000000000000003 = {isa = PBXBuildFile; fileRef = B12005000000000000000004; };
 		B1200300000000000000000B = {isa = PBXBuildFile; fileRef = B1200300000000000000000C; };
 		B1200300000000000000000D = {isa = PBXBuildFile; fileRef = B1200300000000000000000E; };
 		B12003000000000000000001 = {isa = PBXBuildFile; fileRef = B12003000000000000000002; };
@@ -92,6 +100,8 @@
 		9810C0010000000000000001 /* PurchaseAccessStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9810C0010000000000000002 /* PurchaseAccessStoreTests.swift */; };
 		9810C0010000000000000003 /* PurchaseAccessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9810C0010000000000000004 /* PurchaseAccessStore.swift */; };
 		9810C0010000000000000005 /* StoreKitPurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9810C0010000000000000006 /* StoreKitPurchaseManager.swift */; };
+		B12004000000000000000001 /* AppleEntitlementSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12004000000000000000002; };
+		B12004000000000000000003 /* AppleEntitlementSyncTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12004000000000000000004; };
 		9810C0010000000000000007 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9810C0010000000000000008 /* PaywallView.swift */; };
 		9BD5298EF362DEA9782AB744 /* ImportPipelineConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FF712F1A45A59CDEAB6E81A /* ImportPipelineConverter.swift */; };
 		A63DB4CA9C966E8343CBF2EC /* ListeningViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E55D4564078D98F8BFAD5E1 /* ListeningViewModelTests.swift */; };
@@ -159,6 +169,14 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		B1200500000000000000000E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/BookstoreView.swift; sourceTree = SOURCE_ROOT; };
+		B12005000000000000000010 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogBookCover.swift; sourceTree = SOURCE_ROOT; };
+		B1200500000000000000000C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/BookstoreViewModel.swift; sourceTree = SOURCE_ROOT; };
+		B1200500000000000000000A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogLibraryProjection.swift; sourceTree = SOURCE_ROOT; };
+		B12005000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/BackgroundCatalogDownloader.swift; sourceTree = SOURCE_ROOT; };
+		B12005000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogDownloadCoordinator.swift; sourceTree = SOURCE_ROOT; };
+		B12005000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogCache.swift; sourceTree = SOURCE_ROOT; };
+		B12005000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogClient.swift; sourceTree = SOURCE_ROOT; };
 		B1200300000000000000000C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogFileValidator.swift; sourceTree = SOURCE_ROOT; };
 		B1200300000000000000000E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogImportCoordinator.swift; sourceTree = SOURCE_ROOT; };
 		B12003000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogModels.swift; sourceTree = SOURCE_ROOT; };
@@ -241,6 +259,8 @@
 		9810C0010000000000000002 /* PurchaseAccessStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseAccessStoreTests.swift; sourceTree = "<group>"; };
 		9810C0010000000000000004 /* PurchaseAccessStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseAccessStore.swift; sourceTree = "<group>"; };
 		9810C0010000000000000006 /* StoreKitPurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreKitPurchaseManager.swift; sourceTree = "<group>"; };
+		B12004000000000000000002 /* AppleEntitlementSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleEntitlementSync.swift; sourceTree = "<group>"; };
+		B12004000000000000000004 /* AppleEntitlementSyncTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleEntitlementSyncTests.swift; sourceTree = "<group>"; };
 		9810C0010000000000000008 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		9810C001000000000000000A /* LegalDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalDocument.swift; sourceTree = "<group>"; };
 		98F943AA79DBD848EAF1FAA7 /* BookRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookRow.swift; sourceTree = "<group>"; };
@@ -347,6 +367,7 @@
 				0E55D4564078D98F8BFAD5E1 /* ListeningViewModelTests.swift */,
 				A95539E428C14E72CD29CFFB /* PreferencesStoreTests.swift */,
 				9810C0010000000000000002 /* PurchaseAccessStoreTests.swift */,
+				B12004000000000000000004 /* AppleEntitlementSyncTests.swift */,
 				D656EAE5C8A86A97797894F7 /* ProjectSmokeTests.swift */,
 				AF12B7704F62F50904C8A945 /* PublicationServiceTests.swift */,
 				4A0FC77ABF16EAB3B7DAD8F2 /* ReaderViewModelTests.swift */,
@@ -406,6 +427,7 @@
 				9810C0010000000000000008 /* PaywallView.swift */,
 				9810C0010000000000000004 /* PurchaseAccessStore.swift */,
 				9810C0010000000000000006 /* StoreKitPurchaseManager.swift */,
+				B12004000000000000000002 /* AppleEntitlementSync.swift */,
 			);
 			path = Purchases;
 			sourceTree = "<group>";
@@ -503,6 +525,14 @@
 				B1200300000000000000000C /* CatalogFileValidator.swift */,
 				B1200300000000000000000E /* CatalogImportCoordinator.swift */,
 				B12003000000000000000002 /* CatalogModels.swift */,
+				B12005000000000000000002 /* CatalogCache.swift */,
+				B12005000000000000000004 /* CatalogClient.swift */,
+				B12005000000000000000006 /* BackgroundCatalogDownloader.swift */,
+				B12005000000000000000008 /* CatalogDownloadCoordinator.swift */,
+				B1200500000000000000000A /* CatalogLibraryProjection.swift */,
+				B1200500000000000000000C /* BookstoreViewModel.swift */,
+				B1200500000000000000000E /* BookstoreView.swift */,
+				B12005000000000000000010 /* CatalogBookCover.swift */,
 				B12003000000000000000004 /* CatalogDownloadRecord.swift */,
 				B12003000000000000000006 /* CatalogRepository.swift */,
 				B12003000000000000000008 /* CoreDataCatalogRepository.swift */,
@@ -800,6 +830,7 @@
 				A63DB4CA9C966E8343CBF2EC /* ListeningViewModelTests.swift in Sources */,
 				9732A3B50EAB905EE838C55A /* PreferencesStoreTests.swift in Sources */,
 				9810C0010000000000000001 /* PurchaseAccessStoreTests.swift in Sources */,
+				B12004000000000000000003 /* AppleEntitlementSyncTests.swift in Sources */,
 				2AAEE1EE5882194C610F114D /* ProjectSmokeTests.swift in Sources */,
 				B197925E0CF40B72789A8A9B /* PublicationServiceTests.swift in Sources */,
 				C04243DEB0CF2EE76C15E6C8 /* ReaderViewModelTests.swift in Sources */,
@@ -820,6 +851,14 @@
 				B1200300000000000000000B /* CatalogFileValidator.swift in Sources */,
 				B1200300000000000000000D /* CatalogImportCoordinator.swift in Sources */,
 				B12003000000000000000001 /* CatalogModels.swift in Sources */,
+				B12005000000000000000001 /* CatalogCache.swift in Sources */,
+				B12005000000000000000003 /* CatalogClient.swift in Sources */,
+				B12005000000000000000005 /* BackgroundCatalogDownloader.swift in Sources */,
+				B12005000000000000000007 /* CatalogDownloadCoordinator.swift in Sources */,
+				B12005000000000000000009 /* CatalogLibraryProjection.swift in Sources */,
+				B1200500000000000000000B /* BookstoreViewModel.swift in Sources */,
+				B1200500000000000000000D /* BookstoreView.swift in Sources */,
+				B1200500000000000000000F /* CatalogBookCover.swift in Sources */,
 				B12003000000000000000003 /* CatalogDownloadRecord.swift in Sources */,
 				B12003000000000000000005 /* CatalogRepository.swift in Sources */,
 				B12003000000000000000007 /* CoreDataCatalogRepository.swift in Sources */,
@@ -888,6 +927,7 @@
 				6C735891E58182149C4B4097 /* SpeechService.swift in Sources */,
 				1AE3C45974D37EBBCF943516 /* SpeechSessionCoordinator.swift in Sources */,
 				9810C0010000000000000005 /* StoreKitPurchaseManager.swift in Sources */,
+				B12004000000000000000001 /* AppleEntitlementSync.swift in Sources */,
 				FE241E7C19C1FB1B18898F14 /* TXTCanonicalPublicationConverter.swift in Sources */,
 				EEBD03C7462E9E7E1D81D223 /* TXTDecoder.swift in Sources */,
 				B86C063870E6633A9F669611 /* TransferIdentity.swift in Sources */,

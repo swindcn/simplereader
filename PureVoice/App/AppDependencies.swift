@@ -17,6 +17,9 @@ enum AppServiceEnvironment: String, Sendable {
     }
     var serviceRoot: URL { URL(string: "https://\(projectRef).supabase.co")! }
     var transferURL: URL { serviceRoot.appendingPathComponent("functions/v1/transfer") }
+    var purchaseSyncURL: URL { serviceRoot.appendingPathComponent("functions/v1/purchase-sync") }
+    var catalogAssetsURL: URL { serviceRoot.appendingPathComponent("storage/v1/object/public/book-catalog-assets") }
+    var catalogURL: URL { catalogAssetsURL.appendingPathComponent("catalog/current.json") }
     var analyticsURL: URL { serviceRoot.appendingPathComponent("functions/v1/analytics/events") }
     var transferPageURL: URL {
         URL(string: self == .test ? "https://www.wildgrassx.com/transfer-test" : "https://www.wildgrassx.com/transfer")!
@@ -48,12 +51,14 @@ struct AppDependencies {
     let libraryRefresh: LibraryRefreshSignal
     let appStateRestorer: AppStateRestorer
     let analytics: AnalyticsService
+    let bookstore: BookstoreViewModel?
 
     static func makeProduction() async throws -> AppDependencies {
         let persistence = try await PersistenceController()
         let fileStore = try BookFileStore()
         let dependencies = production(persistence: persistence, fileStore: fileStore)
         await dependencies.installBundledReviewBookIfNeeded()
+        await dependencies.bookstore?.start()
         return dependencies
     }
 
@@ -65,7 +70,8 @@ struct AppDependencies {
             base: CoreDataBookRepository(container: persistence.container),
             fileStore: fileStore
         )
-        return make(repository: repository, fileStore: fileStore, analytics: .production())
+        return make(repository: repository, fileStore: fileStore, analytics: .production(),
+            catalogRepository: CoreDataCatalogRepository(container: persistence.container))
     }
 
     static func make(
@@ -74,7 +80,9 @@ struct AppDependencies {
         converter: any CanonicalPublicationConverting = ImportPipelineConverter(),
         publicationOpener: any PublicationOpening = PublicationService(),
         appStateRestorer: AppStateRestorer = AppStateRestorer(),
-        analytics: AnalyticsService? = nil
+        analytics: AnalyticsService? = nil,
+        catalogRepository: (any CatalogRepository)? = nil,
+        transferIdentityOverride: (any TransferIdentityStoring)? = nil
     ) -> AppDependencies {
         let analytics = analytics ?? .disabled()
         if let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first {
@@ -102,13 +110,31 @@ struct AppDependencies {
         )
         let environment = AppServiceEnvironment.current
         let transferBaseURL = environment.transferURL
-        let transferIdentityStore = KeychainTransferIdentityStore(service: environment.transferKeychainService)
+        let transferIdentityStore: any TransferIdentityStoring = transferIdentityOverride ?? KeychainTransferIdentityStore(service: environment.transferKeychainService)
         let webTransferViewModel = WebTransferViewModel(
             identityStore: transferIdentityStore,
             client: URLSessionWebTransferClient(baseURL: transferBaseURL),
             importCoordinator: ImportCoordinatorTransferImporter(coordinator: coordinator),
             webTransferPageURL: environment.transferPageURL
         )
+        let bookstore: BookstoreViewModel?
+        if let catalogRepository {
+            let directory = fileStore.booksRoot.deletingLastPathComponent().appendingPathComponent("Bookstore-\(environment.rawValue)")
+            let staging = directory.appendingPathComponent("staging")
+            let importer = CatalogImportCoordinator(repository: catalogRepository,
+                prepare: { try await coordinator.prepareCatalogBook(from: $0, bookID: $1) },
+                discard: { try await coordinator.discardPreparedCatalogBook(bookID: $0) })
+            let downloads = CatalogDownloadCoordinator(environment: environment, repository: catalogRepository,
+                downloader: BackgroundCatalogDownloader(environment: environment, stagingRoot: staging),
+                authorizer: CatalogServiceClient(environment: environment, identityStore: transferIdentityStore,
+                    registrationClient: URLSessionWebTransferClient(baseURL: transferBaseURL)),
+                importer: importer, stagingRoot: staging)
+            downloads.onLibraryChanged = { libraryRefresh.refresh() }
+            bookstore = BookstoreViewModel(environment: environment,
+                client: CatalogClient(url: environment.catalogURL, cache: CatalogCache(directory: directory)),
+                repository: repository, catalogRepository: catalogRepository, downloads: downloads,
+                libraryRefresh: libraryRefresh)
+        } else { bookstore = nil }
         return AppDependencies(
             repository: repository,
             importCoordinator: coordinator,
@@ -117,7 +143,8 @@ struct AppDependencies {
             serverGrantEntitlementProvider: URLSessionServerGrantEntitlementProvider(baseURL: transferBaseURL),
             libraryRefresh: libraryRefresh,
             appStateRestorer: appStateRestorer,
-            analytics: analytics
+            analytics: analytics,
+            bookstore: bookstore
         )
     }
 

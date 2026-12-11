@@ -1,10 +1,20 @@
 -- Functional download authorization only; never join this ledger to analytics.
+-- First deployment follows the Apple migration; the earlier local-only timestamp was never deployed.
 insert into storage.buckets(id, name, public, file_size_limit, allowed_mime_types)
 values ('book-catalog', 'book-catalog', false, 262144000, array['application/epub+zip'])
 on conflict (id) do nothing;
 do $$ begin
   if exists(select 1 from storage.buckets where id='book-catalog' and public) then
     raise exception 'catalog_bucket_must_be_private';
+  end if;
+end $$;
+
+insert into storage.buckets(id, name, public, file_size_limit, allowed_mime_types)
+values ('book-catalog-assets', 'book-catalog-assets', true, 5242880,
+  array['application/json','image/jpeg','image/png']) on conflict (id) do nothing;
+do $$ begin
+  if exists(select 1 from storage.buckets where id='book-catalog-assets' and not public) then
+    raise exception 'catalog_assets_bucket_configuration_conflict';
   end if;
 end $$;
 

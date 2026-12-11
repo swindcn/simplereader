@@ -89,10 +89,25 @@ final class StoreKitPurchaseManager: ObservableObject {
     @Published var errorMessage: String?
 
     private let accessStore: PurchaseAccessStore
+    private let entitlementSync: AppleEntitlementSyncQueue?
+    private var transactionUpdates: Task<Void, Never>?
 
-    init(accessStore: PurchaseAccessStore) {
+    init(accessStore: PurchaseAccessStore, entitlementSync: (any AppleEntitlementSynchronizing)? = nil) {
         self.accessStore = accessStore
+        self.entitlementSync = entitlementSync.map { AppleEntitlementSyncQueue(client: $0) }
+        transactionUpdates = Task { [weak self] in
+            for await result in Transaction.updates {
+                guard !Task.isCancelled, let self else { return }
+                guard case let .verified(transaction) = result,
+                      PurchaseProductKind(rawValue: transaction.productID) != nil else { continue }
+                self.entitlementSync?.submit([ApplePurchaseProof(productID: transaction.productID, jws: result.jwsRepresentation)])
+                await transaction.finish()
+                await self.refreshEntitlements()
+            }
+        }
     }
+
+    deinit { transactionUpdates?.cancel() }
 
     func loadProducts() async {
         guard !isLoading else { return }
@@ -114,19 +129,22 @@ final class StoreKitPurchaseManager: ObservableObject {
     @discardableResult
     func refreshEntitlements() async -> Bool {
         var activeStatus: PurchaseSubscriptionStatus?
+        var proofs: [ApplePurchaseProof] = []
         for await result in Transaction.currentEntitlements {
             guard case let .verified(transaction) = result,
-                  let kind = PurchaseProductKind(rawValue: transaction.productID),
-                  transaction.revocationDate == nil
+                  let kind = PurchaseProductKind(rawValue: transaction.productID)
             else { continue }
-            activeStatus = PurchaseSubscriptionStatus(kind: kind, expirationDate: transaction.expirationDate)
-            accessStore.updateEntitlement(isEntitled: true)
-            subscriptionStatus = activeStatus ?? .notSubscribed
-            return true
+            proofs.append(ApplePurchaseProof(productID: transaction.productID, jws: result.jwsRepresentation))
+            guard transaction.revocationDate == nil, !transaction.isUpgraded else { continue }
+            if activeStatus == nil || kind == .lifetime ||
+                (activeStatus?.kind != .lifetime && (transaction.expirationDate ?? .distantPast) > (activeStatus?.expirationDate ?? .distantPast)) {
+                activeStatus = PurchaseSubscriptionStatus(kind: kind, expirationDate: transaction.expirationDate)
+            }
         }
-        accessStore.updateEntitlement(isEntitled: false)
-        subscriptionStatus = .notSubscribed
-        return false
+        entitlementSync?.submit(proofs)
+        accessStore.updateEntitlement(isEntitled: activeStatus != nil)
+        subscriptionStatus = activeStatus ?? .notSubscribed
+        return activeStatus != nil
     }
 
     @discardableResult
@@ -145,6 +163,7 @@ final class StoreKitPurchaseManager: ObservableObject {
                 accessStore.updateEntitlement(isEntitled: true)
                 if let kind = PurchaseProductKind(rawValue: transaction.productID) {
                     subscriptionStatus = PurchaseSubscriptionStatus(kind: kind, expirationDate: transaction.expirationDate)
+                    entitlementSync?.submit([ApplePurchaseProof(productID: transaction.productID, jws: verification.jwsRepresentation)])
                 }
                 return true
             case .pending:

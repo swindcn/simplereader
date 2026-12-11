@@ -16,7 +16,7 @@ final class AnalyticsService: ObservableObject {
     private var epoch: UUID
     private var timeline = AnalyticsTimeline()
     private var context = AnalyticsContext(foreground: true, screen: .library)
-    private var baseScreen: AnalyticsScreen = .library
+    private var baseScreen: AnalyticsScreen? = .library
     private var overlays: [(UUID, AnalyticsScreen?)] = []
     private var pendingWork: Task<Void, Never>?
     private var hasStarted = false
@@ -90,7 +90,7 @@ final class AnalyticsService: ObservableObject {
         if !foreground { flush() }
     }
 
-    func setBaseScreen(_ screen: AnalyticsScreen) {
+    func setBaseScreen(_ screen: AnalyticsScreen?) {
         baseScreen = screen
         refreshScreen()
     }

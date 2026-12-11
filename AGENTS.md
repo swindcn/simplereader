@@ -2,12 +2,63 @@
 
 后续任何开发、重构、构建、部署或提审必须先阅读本文件。顶部为当前基线，后文保留历史交付记忆与不可回退约束；发布状态以顶部明确记录为准，历史测试通过不等于全部真机场景已验收。
 
+## V1.2.0 完整书城执行中（2026-12-11，尚未最终验收）
+
+- 用户要求按计划全部开发并验收，当前继续在 `codex/v1.2.0` 实施，不合并 main、不擅自发布生产书城。已接入四标签、首页/分类/搜索、独立全屏详情、完整分段简介、原书架三列下载占位、后台 URLSession 调度、目录/封面缓存、精确 SHA 旧书关联及共用 ReadingPosition 投影。源码接入不等于整版完成；具体剩余验收见开发进度顶部。
+- 新增实现集中于 `PureVoice/Features/Bookstore/`：CatalogCache/CatalogClient、BackgroundCatalogDownloader/CatalogDownloadCoordinator、CatalogLibraryProjection、BookstoreViewModel/BookstoreView/CatalogBookCover。AppDependencies 只建一套协调器；未完成任务不进入可读 Book 仓储、Magic Tap 或读听恢复候选。
+- 测试库迁移前核对：现有传书/福利依赖列匹配、catalog 对象为 0、迁移历史仅 Apple 一条，旧历史仍未伪登记。隔离目录 dry-run 只列出两条新增迁移；已应用 `20261211003000_bookstore_catalog_download_quota.sql` 与 `20261211003100_bookstore_limits_maintenance.sql`，部署测试 bookstore，未重跑旧业务迁移。原本地未部署的 20261209154757 迁移已改为新时间戳，不能再用旧路径。CLI 迁移后 pg-delta 快照缓存报缺失 CA 文件警告，但迁移返回成功且远端三条历史已核对；未禁用 TLS。
+- EPUB bucket `book-catalog` 私有；`book-catalog-assets` 仅公开 JSON/JPEG/PNG。四张 catalog 表 RLS 开启，anon/authenticated 直接 SELECT 均拒绝。每设备 5 分钟 120 次有效请求限流；每小时清理过期票据/30 天旧票据和一天未用限流记录，绝不删除作品下载权。
+- 已通过明确测试草稿审核标志全量发布 120 本测试书籍（8 类、20 精选，EPUB 279,752,048 bytes），上传后逐文件回读 SHA；目录为 `https://txjgilxfwoxwplwrtgvj.supabase.co/storage/v1/object/public/book-catalog-assets/catalog/current.json`，版本 `2026-12-09-f1-120-test`。源文件/原备份未改。发布工具 `tools/book-catalog/publish_catalog.mjs` 默认 dry-run、显式匹配 ref/environment、拒绝同版本覆盖；生产仍需单独审批与地域/许可落实。
+- 隔离 PostgreSQL 9 项权限/并发/额度/限流/保留检查、15 项 bookstore Deno 接口检查、3 项发布工具检查通过。阶段 App 定向 28 项通过。首轮完整 Debug：386 通过、2 跳过、1 失败（仅旧三标签断言，已按确认需求更新四标签，仍需重跑）。不能把首次失败记录当成最终通过。
+- UI E 三项真实测试通过：中英文四档字号与系统最大辅助字号的八组组合、搜索/详情/返回保留搜索，以及下载入库/详情状态更新/重启保留书籍。模态页显式 appFontSize/appLanguage 修正已复验；下载完成详情更新依赖模型订阅 LibraryRefreshSignal 及直接观察下载协调器，不能恢复为 plain let 的 onChange。UIKit 保留底层隐藏 tabBar 的 AX 节点，无底栏检查不可点击/实际截图，不能要求 `.exists == false`。首轮并发中断和第二轮中文系统标签分隔符导致的测试定位错误已通过独占模拟器、按稳定标题定位重跑解决，不冒充产品 Bug 或抹掉失败记录。
+- 已补批量 SHA 匹配及身份/目录版本去重，听书保存进度不反复扫描所有文件；HTTP 接收按块限制 5 MiB，网络等待和磁盘容量预检、过期 URL/失效 resumeData 最多一次自动重试。自动重启使用持久化 generation 比较更新，旧回调/并发取消不能复活任务。下载状态通知只按阶段变化，不能逐字节打断旁白或正在播放的 TTS。
+- 完整 Debug G：396 通过、2 项 opt-in 跳过、0 失败；全 120 本 Readium 首/中/末章节与位置往返检查通过；真实测试 API 前五本 200/第六本 402/同书重试 200/计数仍为五/无认证 401/EPUB 非公开均核对。恢复时只清理符合本协调器 UUID-generation 命名的孤儿暂存文件；已取消任务不妨碍后续精确匹配的本地导入，绑定时原子清除取消占位并保留原 Book/位置。最终 Swift 源码 Release 模拟器构建及 test/system-only/iOS 15/测试入口不存在校验通过；约 58.84 MB 的模拟器 .app 不是 App Store 下载大小，不代表归档签名或 Connect 上传。现有 UTI/QoS/XCTest 版本警告未冒充已修复。
+- 新 DEBUG+simulator 测试入口 `PUREVOICE_UI_TEST_BOOKSTORE_SUITE=<UUID>` 与 RESET 使用独立临时 SQLite/文件目录/Keychain 身份/恢复记录/购买缓存及独立后台 session namespace，不能对账或取消模拟器正常身份的下载；不可带入 Release。用户于 2026-12-11 选择后续 TestFlight 完成真机五本读听、30 分钟后台及 VO/Apple 年付续订退款通知验收。`APPLE_ENTITLEMENTS_ENABLED=false` 不变，不自动绕过。中英文政策源码及网站回归已补完，本轮尚未发布政策；专用数据库测试容器及隔离部署临时目录已清理。完整发布红线见 `docs/version-planning/V1.2.0-bookstore-release.md`。
+- 包内隐私清单为 PurchaseHistory/ProductInteraction 补充 AppFunctionality，用于服务器验签/下载授权；保留原可选统计目的且 Tracking=false。两项专用清单回归通过；不等于已代填或确认 App Store Connect 隐私问卷，生产及新 TestFlight 发布前仍需政策/问卷核对。
+
+## V1.2.0 测试验签 Node 迁移（2026-12-11，真实交易同步已验证）
+
+- 用户重新打开 TestFlight 后，00:01:07（北京时间）真实同步成功：Sandbox 账本新增 monthly / lifetime 两笔已验签交易、两条交易链关联到同一设备；原始交易分别发生于前一日 23:14:48 / 23:17:48。直接账本权益计算返回 lifetime/active=true，未撤销；这是 Apple 交易验证所得，不是人工 lifetime-free 白名单结果。未记录 JWS、交易 ID 或设备 UUID 到文档。
+- Apple 通知表仍为 0；本次只验证了客户端 JWS → Node 验签 → Supabase 账本/设备关联的正向链路，不能宣称 V2 通知、退款、续订或 AppStore.sync 恢复错误已验收。付费下载开关继续 false，正式环境不变。
+
+- 用户已确认将 Apple 官方验签迁至现有 Vercel 网站的独立测试接口 `/api/apple-verification-test`，仅允许 Sandbox；Supabase 继续负责设备 UUID/secret 认证、私有账本及幂等/退款排序。App 与 Apple Sandbox 通知 URL 不变，正式 Supabase 与正式通知配置未改动。
+- Node.js 24 使用官方 SDK 3.1.0，保留完整证书链、在线证书状态、bundle/app ID/产品类型检查。Node 不持有 Supabase service-role 或 Apple 私钥；服务间使用独立 64 位十六进制 secret，Vercel `LUCIDREAD_APPLE_TEST_RELAY_SECRET` 与测试 Supabase `APPLE_VERIFIER_RELAY_SECRET` 对应，不能放到客户端、聊天、Git 或日志。
+- 验签实现的共用源码迁至 `personal-site/server/apple-verification/`；Supabase 原 policy/verifier 路径只保留兼容导出。Edge 实际入口通过 `remote-verifier.ts` 调用固定 HTTPS 测试地址，严格校验回复，拒绝 Production/客户端权益结论，配置失败或服务故障保持关闭。`APPLE_ENTITLEMENTS_ENABLED=false` 不变。
+- 网站仅发布独立 main 提交 `9a8347b` / `b00b6dc`，未合并 App 分支。首轮 Vercel 构建成功但调用报 ERR_MODULE_NOT_FOUND（编译后导入仍指向 .ts）；已补 TypeScript `rewriteRelativeImportExtensions`，编译后的 Node 回归及线上调用通过。不能把构建 Ready 或证书自检当作真实 Apple JWS 验签通过。
+- 已仅部署测试 `purchase-sync` 转发入口；未执行数据库迁移或替换 transfer/analytics/bookstore。线上 Node 未认证请求 401、认证健康检查 200（Node 24 / Sandbox / X509 操作可用）、伪造签名 400；测试 Edge 未认证设备 401、伪造通知经转发后 400/invalid_signature。两端 secret 已配置且付费开关仍 false。
+- 本地 18 项 Deno 接口测试、4 项 Node 验签/认证测试、网站既有回归、TypeScript 检查及编译产物运行通过。接线后测试账本三表计数仍为 0，无模拟交易写入；真实购买/通知正向验签、退款及恢复仍未验收。用户只需重新打开测试 App 触发现有权益同步，不要求反复购买；不得启用付费放行。
+
+## V1.2.0 TestFlight 测试构建（2026-12-10，已上传）
+
+- `1.2.0 (2026121001)` 于 2026-12-10 23:06 上传 App Store Connect，xcodebuild 返回 `Upload succeeded` / `EXPORT SUCCEEDED`，Apple 已开始处理。未监控后续处理、未提交审核或正式发布；此构建号不可复用。
+- 归档：`build/LucidRead-1.2.0-test-2026121001.xcarchive`。本次 Release Archive 显式传 `LUCIDREAD_SERVICE_ENVIRONMENT=test`，没有修改工程 Release 默认 production。归档通过 test/system-only、框架最低系统版本及 codesign deep/strict 校验；Release/TestFlight 不包含模拟器免费放行逻辑。
+- 本包包含 Apple 签名权益自动同步及第一批书城底层类；完整书城 UI、下载队列仍未接入，不能以本次上传宣称整版书城完成。服务端 `APPLE_ENTITLEMENTS_ENABLED=false` 保持不变。
+- 用户已在 App Store Connect 保存 Sandbox 通知 URL，当前编辑弹窗未显示版本选择；不得猜测默认是 V2，需通过真实 Sandbox 通知及签名验证确认。真实购买、设备绑定、退款及通知联调仍待此测试包验收。
+- 23:12–23:20 真机测试经 Supabase 浏览器 Logs 确认，transactions 与 notifications 请求已到达，但均出现 HTTP 400（含 23:18:25 的交易同步）；业务账本仍为空。不能再把空账本解释为没有请求。当前尚未确认是请求格式、签名或验签后交易字段校验问题；福利白名单不阻断 StoreKit 同步。
+- 为定位 400，已仅更新测试 purchase-sync：记录固定处理阶段、SDK 数字错误码及白名单化 cause 类型/代码，不记录 JWS、设备 secret、账号、完整 Error/stack 或原始请求。13 项本地回归与 lint 通过；验签、环境白名单、数据库及付费关闭开关未放宽。旧日志无细分原因，已请用户再执行一次恢复购买以采集新诊断；根因和真实购买联调仍未完成。
+- 23:38 新诊断确认服务端阻断原因：`apple_verification_rejected` 的 stage 为 `transaction_signature`、SDK status=1、cause_code=`ERR_NOT_IMPLEMENTED`，多次重复。与 Supabase Edge Runtime X509Certificate 兼容缺失上游问题 #761 一致；本机新版 Deno 的 X509 自检成功不代表托管 Edge 可用。当前 Apple 官方 Node 验签库不能在此托管环境完成验证，禁止以关闭验签/OCSP、解码即信任或客户端 bool 绕过。
+- 已将该运行时内部错误映射为服务不可用 503（此前错误归类为签名无效 400），14 项 Deno 回归及 lint 通过，仅更新测试函数，付费开关仍 false。此变更仅修正错误分类，不是验签能力修复。拟将官方验签库迁至兼容 Node.js 服务，Supabase 保留设备认证及私有账本；新网站/Node 测试接口发布尚待用户确认，不能擅自合并 App 分支或改生产通知 URL。
+- 用户截图的“恢复购买失败，请确认网络后重试”来自 `AppStore.sync()` 的 catch，不是 Supabase 请求错误；当前代码把所有恢复错误统称为网络问题，尚无原始 StoreKit 错误码，不能断言设备网络故障或把它与服务端 ERR_NOT_IMPLEMENTED 混为同一异常。测试包仍为 2026121001，未发布新的客户端恢复诊断。
+
+## V1.2.0 Apple 签名权益同步（2026-12-10，测试服务已部署）
+
+- 用户确认采用 StoreKit 已验证 JWS → Apple 官方服务端库验签 → 现有传书设备身份关联路线；不以裸传书码、客户端 bool 或 transaction_id 直接授予付费书城权限。不需要 Apple 私钥完成签名验证，`lifetime-free` 福利仍独立。
+- 新 `purchase-sync` 函数同时处理设备交易同步与 Apple V2 通知；固定 bundle `com.simplevoice.reader`、Apple ID `6793768789`、三个既有产品 ID 和正确产品类型。默认测试仅 Sandbox、正式仅 Production；Apple 环境与 Supabase 环境不可混淆。
+- 私有 RLS 账本只保存必要交易元数据及设备/交易链关联，不保存 JWS/secret、不接 analytics。旧签名不能回滚新退款状态，通知 UUID 幂等，同链按最近续期判断；恢复购买可关联合法新设备，不独占绑定首台设备。
+- 客户端启动/前台、购买/恢复及 Transaction.updates 自动同步；失败不阻断原有本地已验证购买、阅读和听书，不重置三天试用；在途凭证必须串行完成，不能被后来的快照取消而丢失撤销信息。无后台轮询，无原始凭证持久缓存。
+- `APPLE_ENTITLEMENTS_ENABLED` 默认关闭；真实 Sandbox 交易/退款/通知联调后方可开启。证书 OCSP 不是购买退款查询；通知启用前的历史退款及长期丢通知需要 App Store Server API 对账补偿，不能宣称无密钥路线解决所有历史状态。生产开启前仍需明确授权、隐私说明和访问限流。
+- 用户重新授权并确认继续部署测试环境；通过 CLI 已仅向 `txjgilxfwoxwplwrtgvj` 应用 `20261210084838_apple_signed_entitlements.sql`，部署 `purchase-sync`（线上 ACTIVE，version 2，此为 Supabase 函数部署版本，不是 Apple 通知版本）。通知地址为 `https://txjgilxfwoxwplwrtgvj.supabase.co/functions/v1/purchase-sync/notifications`，用户已保存该 Sandbox URL，Apple V2 实际投递及真实购买联调尚未完成。正式项目、原 transfer/analytics 函数和书城迁移未改动。
+- 测试配置已显式设为 `APPLE_ALLOWED_ENVIRONMENTS=Sandbox`、`APPLE_ENTITLEMENTS_ENABLED=false`。三表 RLS、anon/authenticated 表/RPC 拒绝及迁移历史已核对；线上无认证/错误设备返回 401，伪造通知返回 400/invalid_signature，三表均为 0 条；无模拟交易写入。安全 advisor 仅保留部署前已有的 Auth leaked-password protection 未开启警告，未擅自修改 Auth。
+- **测试库历史迁移基线尚未对账**：部署前已有传书/统计表，但无 `supabase_migrations.schema_migrations`；此次用隔离目录只推本条迁移并记录历史，没有重跑或伪登记旧迁移。不得从完整源码目录直接 `db push --include-all`，否则会重跑旧业务迁移。后续先对账既有 schema 与历史再扩展部署。
+- 当前聊天 Supabase 插件仍报无权限，已授权 CLI 可用；CLI 默认链接继续为测试项目。配置步骤见 `docs/version-planning/apple-entitlement-sync-runbook.md`。
+- 本地验证：376 项 Debug 单元测试通过、2 项诊断跳过；11 项 purchase-sync 与 14 项 bookstore 接口回归通过，隔离 PostgreSQL 账本脚本通过（退款回放、续期、重复通知、宽限期及 RLS/RPC 权限）；Release 模拟器构建和 production/system-only 产物检查通过。没有真实 Apple 正向签名交易、退款/通知联调、真机验收或 Connect 上传。
+
 ## V1.2.0 第一批底层开发（2026-12-10）
 
 - `codex/v1.2.0` 已新增运行时目录导出/客户端 DTO、独立任务/目录关联 Core Data 实体、已知旧 SQLite 显式推断迁移和 Book+binding+ready 原子提交。阅读位置继续仅存 Book.position，不把占位伪装成可读 Book；原书架布局未改，书城页面及后台下载队列尚未接入。
 - 原 ImportCoordinator 共用出版物准备逻辑，书城传入预定 ID 且不改动本机导入状态/恢复记录。下载校验使用后台分块 SHA，取消/失败只清理本次未提交书籍文件；已保存书必须保留。NSManagedObject 仅在 context.perform 内访问，迟到 generation 不得创建书籍。
 - 新 bookstore 函数/迁移仅在本地实现并验证，**没有部署**。下载权限在授权事务记入 catalog_download_grants；完成/取消传输票据不删除作品权限，覆盖旧“成功后扣次/取消返还”设计。私有 EPUB bucket、设备 secret 校验和 service-only RPC 不得改为公开链接或客户端 bool 放行。
-- 用户尚未创建 In-App Purchase API 密钥，真实 Apple 交易校验留待配置，当前服务器无 verifier 时不能放行付费第六本。书目授权账本必须与 analytics 隔离，上线前补隐私说明、地域/许可审核及访问限流。
+- 用户尚未创建 In-App Purchase API 密钥；后续已选择签名同步与 V2 通知路线，最新状态见顶部。在真实联调和启用开关前不能放行付费第六本。书目授权账本必须与 analytics 隔离，上线前补隐私说明、地域/许可审核及访问限流。
 - 验证：372 项 Debug 单元测试通过、2 项诊断跳过；34 项书库工具、13 项书城接口、7 项隔离 PostgreSQL 并发/权限检查、20 项既有统计回归通过。未做后台下载/整版 UI/真机 VoiceOver 验收。详情及剩余任务见 `docs/version-planning/V1.2.0-development-status.md`。
 
 ## V1.2.0 书库素材 F 基线（2026-12-09）

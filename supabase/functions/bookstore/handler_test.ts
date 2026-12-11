@@ -3,9 +3,17 @@ import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import { type BookstoreBackend, createBookstoreHandler } from "./handler.ts";
 const device = "11111111-1111-4111-8111-111111111111";
 const reservation = "22222222-2222-4222-8222-222222222222";
-function setup(options: { entitled?: boolean; quotaError?: string } = {}) {
+function setup(
+  options: { entitled?: boolean; quotaError?: string; limitError?: boolean } =
+    {},
+) {
   const calls: string[] = [];
-  const backend: BookstoreBackend = {
+  const backend: BookstoreBackend & {
+    checkRateLimit(deviceID: string): Promise<void>;
+  } = {
+    checkRateLimit: async () => {
+      if (options.limitError) throw new Error("rate_limited");
+    },
     authenticate: async (_id, secret) => secret === "s".repeat(32),
     isEntitled: async () => options.entitled ?? false,
     quota: async () => ({
@@ -38,6 +46,14 @@ function setup(options: { entitled?: boolean; quotaError?: string } = {}) {
   };
   return { handler: createBookstoreHandler(backend), calls };
 }
+Deno.test("bookstore: excessive authenticated requests are rejected before signing or granting", async () => {
+  const { handler, calls } = setup({ limitError: true });
+  const response = await handler(
+    request("downloads", { catalog_book_id: "se-1" }),
+  );
+  assertEquals(response.status, 429);
+  assertEquals(calls, []);
+});
 function request(
   path: string,
   body?: unknown,
@@ -84,7 +100,7 @@ Deno.test("bookstore: client subscription flags rejected before reserving", asyn
 Deno.test("bookstore: verified entitlement only is passed to atomic reservation", async () => {
   const { handler, calls } = setup({ entitled: true });
   const response = await handler(
-    request("downloads", { catalog_book_id: "se-1", transaction_id: "1234" }),
+    request("downloads", { catalog_book_id: "se-1" }),
   );
   assertEquals(response.status, 200);
   assertEquals(calls, ["reserve:se-1:true", "sign"]);

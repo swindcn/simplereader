@@ -18,6 +18,9 @@ struct CatalogDownloadRecord: Codable, Equatable, Identifiable, Sendable {
     var backgroundTaskID: Int?
     var stagingRelativePath: String?
     var serverReservationID: String?
+    var bookSnapshot: CatalogBook?
+    var resumeData: Data?
+    var failureCode: String?
     var createdAt = Date()
     var id: UUID { localBookID }
 
@@ -39,6 +42,10 @@ struct CatalogDownloadRecord: Codable, Equatable, Identifiable, Sendable {
               expectedSHA256.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) }),
               receivedBytes >= 0, receivedBytes <= expectedBytes, generation >= 0,
               backgroundTaskID.map({ $0 >= 0 }) ?? true else { throw CatalogRepositoryError.invalidRecord }
+        guard resumeData.map({ $0.count <= 1_048_576 }) ?? true,
+              bookSnapshot.map({ $0.id == catalogBookID && $0.editionVersion == editionVersion }) ?? true else {
+            throw CatalogRepositoryError.invalidRecord
+        }
         if let path = stagingRelativePath { _ = try CatalogAssetPath.validated(path) }
     }
 }

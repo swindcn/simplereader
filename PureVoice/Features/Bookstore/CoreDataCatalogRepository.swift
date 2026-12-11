@@ -15,6 +15,14 @@ final class CoreDataCatalogRepository: CatalogRepository, @unchecked Sendable {
                     var existing: CatalogDownloadRecord = try decode(object)
                     if [.cancelled, .failed, .interrupted].contains(existing.phase) {
                         guard existing.generation < Int64.max else { throw CatalogRepositoryError.invalidRecord }
+                        if existing.editionVersion != record.editionVersion || existing.expectedSHA256 != record.expectedSHA256 || existing.phase == .cancelled {
+                            existing.resumeData = nil
+                        }
+                        existing.editionVersion = record.editionVersion
+                        existing.expectedBytes = record.expectedBytes
+                        existing.expectedSHA256 = record.expectedSHA256
+                        existing.bookSnapshot = record.bookSnapshot ?? existing.bookSnapshot
+                        existing.failureCode = nil
                         existing.generation += 1
                         existing.phase = .queued
                         existing.receivedBytes = 0
@@ -52,6 +60,43 @@ final class CoreDataCatalogRepository: CatalogRepository, @unchecked Sendable {
         }
     }
 
+    func allBindings(environment: String) async throws -> [CatalogBinding] {
+        try validateEnvironment(environment)
+        return try await context.perform { [self] in
+            let request = NSFetchRequest<NSManagedObject>(entityName: "CatalogBindingEntity")
+            request.predicate = NSPredicate(format: "environment == %@", environment)
+            return try context.fetch(request).map { try decode($0) as CatalogBinding }.sorted { $0.catalogBookID < $1.catalogBookID }
+        }
+    }
+
+    func bindExisting(_ binding: CatalogBinding) async throws {
+        try validateEnvironment(binding.environment)
+        guard !binding.catalogBookID.isEmpty, !binding.editionVersion.isEmpty,
+              binding.actualSHA256.count == 64,
+              binding.actualSHA256.allSatisfy({ $0.isHexDigit && !$0.isUppercase }) else { throw CatalogRepositoryError.invalidRecord }
+        try await context.perform { [self] in
+            if let existing = try find("CatalogBindingEntity", environment: binding.environment, book: binding.catalogBookID) {
+                let previous: CatalogBinding = try decode(existing)
+                guard previous == binding else { throw CatalogRepositoryError.invalidRecord }
+                return
+            }
+            let previousTask = try find("CatalogDownloadTaskEntity", environment: binding.environment, book: binding.catalogBookID)
+            if let previousTask {
+                let record: CatalogDownloadRecord = try decode(previousTask)
+                guard record.phase == .cancelled else { throw CatalogRepositoryError.invalidRecord }
+            }
+            let request = NSFetchRequest<NSManagedObject>(entityName: "BookEntity")
+            request.predicate = NSPredicate(format: "id == %@", binding.localBookID as NSUUID)
+            guard try context.count(for: request) == 1 else { throw CatalogRepositoryError.invalidRecord }
+            do {
+                if let previousTask { context.delete(previousTask) }
+                let relation = NSEntityDescription.insertNewObject(forEntityName: "CatalogBindingEntity", into: context)
+                try write(binding, to: relation)
+                try context.save()
+            } catch { context.rollback(); throw error }
+        }
+    }
+
     func transition(_ record: CatalogDownloadRecord, expectedGeneration: Int64) async throws -> Bool {
         try record.validate()
         return try await context.perform { [self] in
@@ -61,6 +106,25 @@ final class CoreDataCatalogRepository: CatalogRepository, @unchecked Sendable {
                   ![.ready, .cancelled].contains(current.phase),
                   ![.ready, .cancelled].contains(record.phase) else { return false }
             do { try write(record, to: object); try context.save(); return true }
+            catch { context.rollback(); throw error }
+        }
+    }
+
+    func restartInterrupted(_ record: CatalogDownloadRecord) async throws -> Bool {
+        try record.validate()
+        return try await context.perform { [self] in
+            guard let object = try find("CatalogDownloadTaskEntity", environment: record.environment, book: record.catalogBookID) else { return false }
+            var current: CatalogDownloadRecord = try decode(object)
+            guard matches(current, record, generation: record.generation), current.phase == .interrupted,
+                  current.generation < Int64.max else { return false }
+            current.generation += 1
+            current.phase = .queued
+            current.receivedBytes = 0
+            current.backgroundTaskID = nil
+            current.resumeData = nil
+            current.stagingRelativePath = nil
+            current.serverReservationID = nil
+            do { try write(current, to: object); try context.save(); return true }
             catch { context.rollback(); throw error }
         }
     }
@@ -75,6 +139,7 @@ final class CoreDataCatalogRepository: CatalogRepository, @unchecked Sendable {
             guard current.generation < Int64.max else { throw CatalogRepositoryError.invalidRecord }
             current.generation += 1
             current.phase = .cancelled
+            current.resumeData = nil
             do { try write(current, to: object); try context.save(); return current }
             catch { context.rollback(); throw error }
         }

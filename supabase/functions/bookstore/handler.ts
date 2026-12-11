@@ -9,7 +9,8 @@ export interface DownloadReservation {
 }
 export interface BookstoreBackend {
   authenticate(deviceID: string, secret: string): Promise<boolean>;
-  isEntitled(deviceID: string, transactionID?: string): Promise<boolean>;
+  checkRateLimit(deviceID: string): Promise<void>;
+  isEntitled(deviceID: string): Promise<boolean>;
   quota(deviceID: string): Promise<unknown>;
   reserve(
     deviceID: string,
@@ -85,6 +86,7 @@ export function createBookstoreHandler(backend: BookstoreBackend) {
         !await backend.authenticate(deviceID.toLowerCase(), secret)
       ) return failure("invalid_device_auth", 401);
       const device = deviceID.toLowerCase();
+      await backend.checkRateLimit(device);
       const path = new URL(request.url).pathname.replace(/^\/functions\/v1/, "")
         .replace(/\/$/, "");
       if (request.method === "GET" && path === "/bookstore/quota") {
@@ -93,21 +95,13 @@ export function createBookstoreHandler(backend: BookstoreBackend) {
       if (request.method === "POST" && path === "/bookstore/downloads") {
         const body = await readBody(request);
         if (
-          Object.keys(body).some((key) =>
-            !["catalog_book_id", "transaction_id"].includes(key)
-          ) ||
+          Object.keys(body).some((key) => key !== "catalog_book_id") ||
           typeof body.catalog_book_id !== "string" ||
-          !/^se-[a-zA-Z0-9_-]{1,80}$/.test(body.catalog_book_id) ||
-          (body.transaction_id !== undefined &&
-            (typeof body.transaction_id !== "string" ||
-              !/^[0-9]{1,64}$/.test(body.transaction_id)))
+          !/^se-[a-zA-Z0-9_-]{1,80}$/.test(body.catalog_book_id)
         ) {
           return failure("invalid_request", 400);
         }
-        const entitled = await backend.isEntitled(
-          device,
-          body.transaction_id as string | undefined,
-        );
+        const entitled = await backend.isEntitled(device);
         const reservation = await backend.reserve(
           device,
           body.catalog_book_id,
@@ -149,6 +143,7 @@ export function createBookstoreHandler(backend: BookstoreBackend) {
         invalid_request: 400,
         invalid_device_auth: 401,
         payload_too_large: 413,
+        rate_limited: 429,
         purchase_verification_unavailable: 503,
         invalid_purchase: 403,
       };

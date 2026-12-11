@@ -4,6 +4,211 @@ import XCTest
 @testable import PureVoice
 
 final class CatalogRepositoryTests: XCTestCase {
+    func testCancelledDownloadDoesNotPreventMatchingLaterLocalImport() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        let task = try await repository.enqueue(record())
+        _ = try await repository.cancel(environment: "test", catalogBookID: task.catalogBookID)
+        let book = Book.fixture(position: ReadingPosition(href: "saved.xhtml", progression: 0.4))
+        try await CoreDataBookRepository(container: persistence.container).save(book)
+        let binding = CatalogBinding(environment: "test", catalogBookID: task.catalogBookID, localBookID: book.id,
+            editionVersion: task.editionVersion, actualSHA256: task.expectedSHA256)
+        try await repository.bindExisting(binding)
+        let saved = try await repository.allBindings(environment: "test")
+        XCTAssertEqual(saved, [binding])
+        let tasks = try await repository.allTasks(environment: "test")
+        XCTAssertTrue(tasks.isEmpty)
+        let unchanged = try await CoreDataBookRepository(container: persistence.container).book(id: book.id)
+        XCTAssertEqual(unchanged, book)
+    }
+    @MainActor
+    func testRestartRemovesOnlyOrphanTransferFiles() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        let orphan = root.appendingPathComponent(CatalogTransferKey(id: UUID(), generation: 0).filename)
+        let unrelated = root.appendingPathComponent("unrelated.txt")
+        try Data("old transfer".utf8).write(to: orphan)
+        try Data("keep".utf8).write(to: unrelated)
+        let importer = CatalogImportCoordinator(repository: repository, prepare: { _, id in .fixture(id: id) }, discard: { _ in })
+        let coordinator = CatalogDownloadCoordinator(environment: .test, repository: repository,
+            downloader: CatalogFakeDownloader(), authorizer: CatalogFakeAuthorizer(), importer: importer, stagingRoot: root)
+        await coordinator.restore()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: orphan.path))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: unrelated.path))
+    }
+    func testAutomaticRestartCannotReviveCancelledGeneration() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        var task = try await repository.enqueue(record())
+        task.phase = .interrupted
+        _ = try await repository.transition(task, expectedGeneration: task.generation)
+        _ = try await repository.cancel(environment: "test", catalogBookID: task.catalogBookID)
+        let restarted = try await repository.restartInterrupted(task)
+        XCTAssertFalse(restarted)
+        let saved = try await repository.allTasks(environment: "test")
+        XCTAssertEqual(saved.first?.phase, .cancelled)
+    }
+    @MainActor
+    func testExpiredURLRetriesOnceAndNetworkWaitingResumesOnProgress() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        let fixtureURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/bookstore/catalog-v1.json")
+        let book = try CatalogDocument.decode(Data(contentsOf: fixtureURL)).books[0]
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let importer = CatalogImportCoordinator(repository: repository, prepare: { _, id in .fixture(id: id) }, discard: { _ in })
+        let downloader = CatalogFakeDownloader()
+        let coordinator = CatalogDownloadCoordinator(environment: .test, repository: repository,
+            downloader: downloader, authorizer: CatalogFakeAuthorizer(), importer: importer, stagingRoot: root)
+        var phases: [CatalogDownloadPhase] = []
+        coordinator.onPhaseChanged = { phases.append($0.phase) }
+        await coordinator.restore()
+        try await coordinator.add(book)
+        let record = try XCTUnwrap(coordinator.records.first)
+        let key = CatalogTransferKey(id: record.id, generation: record.generation)
+        await coordinator.receive(.waiting(key))
+        XCTAssertEqual(coordinator.records.first?.phase, .waitingForNetwork)
+        await coordinator.receive(.progress(key, 1))
+        XCTAssertEqual(coordinator.records.first?.phase, .downloading)
+        await coordinator.receive(.progress(key, 2))
+        XCTAssertEqual(phases.filter { $0 == .downloading }.count, 2)
+        await coordinator.receive(.completed(key, root.appendingPathComponent(key.filename), 403))
+        XCTAssertEqual(coordinator.records.first?.phase, .downloading)
+        let prepared = await downloader.prepared
+        XCTAssertEqual(prepared, 2)
+        await coordinator.receive(.failed(key, -999, nil))
+        XCTAssertEqual(coordinator.records.first?.phase, .downloading)
+        let replacement = try XCTUnwrap(coordinator.records.first)
+        let replacementKey = CatalogTransferKey(id: replacement.id, generation: replacement.generation)
+        await coordinator.receive(.completed(replacementKey, root.appendingPathComponent(replacementKey.filename), 403))
+        XCTAssertEqual(coordinator.records.first?.phase, .interrupted)
+        let finalCount = await downloader.prepared
+        XCTAssertEqual(finalCount, 2)
+    }
+    @MainActor
+    func testRestartReconcilesMissingSystemTaskAndAutomaticallyReauthorizesDownload() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        let fixtureURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/bookstore/catalog-v1.json")
+        let book = try CatalogDocument.decode(Data(contentsOf: fixtureURL)).books[0]
+        var task = CatalogDownloadRecord(environment: "test", catalogBookID: book.id,
+            editionVersion: book.editionVersion, expectedBytes: book.assets.epub.bytes, expectedSHA256: book.assets.epub.sha256)
+        task.bookSnapshot = book
+        task = try await repository.enqueue(task)
+        task.phase = .downloading; task.backgroundTaskID = 99
+        _ = try await repository.transition(task, expectedGeneration: task.generation)
+        let downloader = CatalogFakeDownloader()
+        let importer = CatalogImportCoordinator(repository: repository, prepare: { _, id in .fixture(id: id) }, discard: { _ in })
+        let coordinator = CatalogDownloadCoordinator(environment: .test, repository: repository,
+            downloader: downloader, authorizer: CatalogFakeAuthorizer(), importer: importer,
+            stagingRoot: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        await coordinator.restore()
+        XCTAssertEqual(coordinator.records.first?.phase, .downloading)
+        XCTAssertEqual(coordinator.records.first?.backgroundTaskID, 1)
+    }
+    func testRetryCanRefreshUncommittedEditionWithoutReusingOldResumeData() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        let first = try await repository.enqueue(record())
+        _ = try await repository.cancel(environment: "test", catalogBookID: first.catalogBookID)
+        var replacement = record()
+        replacement.editionVersion = "f2"
+        replacement.expectedBytes = 200
+        replacement.expectedSHA256 = String(repeating: "b", count: 64)
+        let retried = try await repository.enqueue(replacement)
+        XCTAssertEqual(retried.id, first.id)
+        XCTAssertEqual(retried.editionVersion, "f2")
+        XCTAssertEqual(retried.expectedBytes, 200)
+        XCTAssertEqual(retried.expectedSHA256, replacement.expectedSHA256)
+        XCTAssertNil(retried.resumeData)
+    }
+    func testDownloadShelfItemKeepsIdentityButCannotBecomeReadingCandidate() {
+        let task = record()
+        let placeholder = CatalogShelfItem.download(task)
+        let ready = CatalogShelfItem.book(.fixture(id: task.localBookID))
+        XCTAssertEqual(placeholder.id, ready.id)
+        XCTAssertNil(placeholder.readableBook)
+        XCTAssertNotNil(ready.readableBook)
+    }
+    @MainActor
+    func testThreeDownloadsStartOnlyTwoAndCancelStartsQueuedThird() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        let downloader = CatalogFakeDownloader()
+        let fixtureURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/bookstore/catalog-v1.json")
+        let source = try JSONSerialization.jsonObject(with: Data(contentsOf: fixtureURL)) as! [String: Any]
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let importer = CatalogImportCoordinator(repository: repository, prepare: { _, id in .fixture(id: id) }, discard: { _ in })
+        let coordinator = CatalogDownloadCoordinator(environment: .test, repository: repository,
+            downloader: downloader, authorizer: CatalogFakeAuthorizer(), importer: importer, stagingRoot: root)
+        await coordinator.restore()
+        for index in 1...3 {
+            var document = source
+            var rows = document["books"] as! [[String: Any]]
+            rows[0]["id"] = "se-queue-\(index)"
+            document["books"] = rows
+            let book = try CatalogDocument.decode(JSONSerialization.data(withJSONObject: document)).books[0]
+            try await coordinator.add(book)
+        }
+        XCTAssertEqual(coordinator.records.filter { $0.phase == .downloading }.count, 2)
+        XCTAssertEqual(coordinator.records.filter { $0.phase == .queued }.count, 1)
+        let first = try XCTUnwrap(coordinator.records.first { $0.catalogBookID == "se-queue-1" })
+        await coordinator.cancel(first)
+        XCTAssertEqual(coordinator.records.first { $0.catalogBookID == "se-queue-3" }?.phase, .downloading)
+        let started = await downloader.prepared
+        XCTAssertEqual(started, 3)
+    }
+    func testExistingBindingKeepsOriginalBookAndPositionAndDoesNotCreateTask() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        let books = CoreDataBookRepository(container: persistence.container)
+        let book = Book.fixture(position: ReadingPosition(href: "original.xhtml", progression: 0.4))
+        try await books.save(book)
+        let relation = CatalogBinding(environment: "test", catalogBookID: "se-known", localBookID: book.id,
+            editionVersion: "original", actualSHA256: String(repeating: "a", count: 64))
+        try await repository.bindExisting(relation)
+        let bindings = try await repository.allBindings(environment: "test")
+        XCTAssertEqual(bindings, [relation])
+        let saved = try await books.book(id: book.id)
+        XCTAssertEqual(saved, book)
+        let tasks = try await repository.allTasks(environment: "test")
+        XCTAssertTrue(tasks.isEmpty)
+    }
+    @MainActor
+    func testDownloadCoordinatorRejectsCancelledLateCompletion() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        let downloader = CatalogFakeDownloader()
+        let fixtureURL = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/bookstore/catalog-v1.json")
+        let book = try CatalogDocument.decode(Data(contentsOf: fixtureURL)).books[0]
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let importer = CatalogImportCoordinator(repository: repository, prepare: { _, _ in
+            XCTFail("Cancelled completion must not import"); throw CancellationError()
+        }, discard: { _ in })
+        let coordinator = CatalogDownloadCoordinator(environment: .test, repository: repository,
+            downloader: downloader, authorizer: CatalogFakeAuthorizer(), importer: importer, stagingRoot: root)
+        await coordinator.restore()
+        try await coordinator.add(book)
+        let first = try XCTUnwrap(coordinator.records.first)
+        XCTAssertEqual(first.phase, .downloading)
+        await coordinator.cancel(first)
+        let file = root.appendingPathComponent("late.epub")
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        try Data("late".utf8).write(to: file)
+        await coordinator.receive(.completed(CatalogTransferKey(id: first.id, generation: first.generation), file, 200))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+        XCTAssertEqual(coordinator.records.first?.phase, .cancelled)
+        let books = try await CoreDataBookRepository(container: persistence.container).allBooks()
+        XCTAssertTrue(books.isEmpty)
+    }
     @MainActor
     func testCancelDuringPreparationDiscardsFilesWithoutRevivingBook() async throws {
         let persistence = try await Self.makePersistence()
@@ -250,4 +455,23 @@ final class CatalogRepositoryTests: XCTestCase {
             }
         }
     }
+}
+
+private actor CatalogFakeDownloader: CatalogFileDownloading {
+    private(set) var prepared = 0
+    func setEventHandler(_ handler: @escaping @Sendable (CatalogTransferEvent) -> Void) async {}
+    func prepare(url: URL, key: CatalogTransferKey, resumeData: Data?) async throws -> Int { prepared += 1; return prepared }
+    func resume(_ id: Int) async {}
+    func cancel(_ id: Int) async {}
+    func snapshots() async -> [CatalogTransferSnapshot] { [] }
+}
+
+private struct CatalogFakeAuthorizer: CatalogDownloadAuthorizing {
+    func authorize(_ book: CatalogBook) async throws -> CatalogDownloadAuthorization {
+        let url = URL(string: "https://txjgilxfwoxwplwrtgvj.supabase.co/storage/v1/object/sign/book-catalog/" + book.assets.epub.path + "?token=fixture")!
+        return CatalogDownloadAuthorization(reservationID: UUID(), catalogBookID: book.id,
+            editionVersion: book.editionVersion, byteSize: book.assets.epub.bytes,
+            sha256: book.assets.epub.sha256, download: .init(url: url))
+    }
+    func finish(_ id: UUID, cancelled: Bool) async throws {}
 }

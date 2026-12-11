@@ -20,6 +20,9 @@ const requiredPhrases = [
   "We reserve the right to revise this Privacy Policy.",
   "For inquiries regarding this policy or accessibility features of LucidRead",
   "support@wildgrassx.com",
+  "Download rights are separate from optional usage statistics",
+  "Delivery tickets are retained for up to 30 days",
+  "Signed purchase proofs are verified in transit",
 ];
 
 for (const phrase of requiredPhrases) {

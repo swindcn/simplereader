@@ -27,14 +27,31 @@ Deno.test("bookstore backend: device secret is hashed and disabled devices exclu
   assertEquals(urls[0].includes("secret-value-not-in-url"), false);
   assertEquals(urls[0].includes("disabled_at=is.null"), true);
 });
-Deno.test("bookstore backend: only database lifetime grant bypasses missing Apple verifier", async () => {
+Deno.test("bookstore backend: welfare remains independent of Apple readiness", async () => {
   const { backend } = setup([[{ entitlement: "lifetime-free" }], []]);
-  assertEquals(await backend.isEntitled(id, "123"), true);
-  await assertRejects(
-    () => backend.isEntitled(id, "123"),
-    Error,
-    "purchase_verification_unavailable",
-  );
+  assertEquals(await backend.isEntitled(id), true);
+  assertEquals(await backend.isEntitled(id), false);
+});
+Deno.test("bookstore backend: Apple access uses private verified ledger, not client transaction id", async () => {
+  const bodies: unknown[] = [];
+  const backend = createBookstoreBackend({
+    root,
+    serviceKey: "test-secret",
+    appleEntitlementsEnabled: true,
+    appleEnvironments: ["Sandbox"],
+    fetcher: async (url, init) => {
+      bodies.push(init?.body ? JSON.parse(String(init.body)) : null);
+      return new Response(
+        JSON.stringify(
+          String(url).includes("apple_device_entitlement")
+            ? { active: true }
+            : [],
+        ),
+      );
+    },
+  });
+  assertEquals(await backend.isEntitled(id), true);
+  assertEquals(bodies[1], { p_device_id: id, p_environments: ["Sandbox"] });
 });
 Deno.test("bookstore backend: reserve forwards trusted entitlement and strips internal path", async () => {
   const { backend, bodies } = setup([{

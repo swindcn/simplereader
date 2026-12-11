@@ -5,6 +5,43 @@ import XCTest
 
 @MainActor
 final class PublicationServiceTests: XCTestCase {
+    func testLocalFCatalogAll120BooksOpenAndRestoreChapterTargets() async throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let source = root.appendingPathComponent("docs/book-catalog/catalog-us-120.json")
+        guard FileManager.default.fileExists(atPath: source.path),
+              FileManager.default.fileExists(atPath: root.appendingPathComponent("output/book-catalog-v1.2.0/books").path) else {
+            throw XCTSkip("Local F catalog assets are not bundled into the test target")
+        }
+        let document = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: source)) as? [String: Any])
+        let books = try XCTUnwrap(document["books"] as? [[String: Any]])
+        XCTAssertEqual(books.count, 120)
+        let service = PublicationService()
+        var report: [String] = []
+        for book in books {
+            let id = try XCTUnwrap(book["id"] as? String)
+            let metadata = try XCTUnwrap(book["file"] as? [String: Any])
+            let relative = try CatalogAssetPath.validated(XCTUnwrap(metadata["path"] as? String))
+            let started = ProcessInfo.processInfo.systemUptime
+            let opened = try await service.open(at: root.appendingPathComponent(relative))
+            let count = opened.chapterIndex.entries.count
+            XCTAssertGreaterThan(count, 0, id)
+            for index in Set([0, count / 2, count - 1]).sorted() where index >= 0 {
+                let locator = try XCTUnwrap(opened.chapterIndex.locator(at: index), id)
+                XCTAssertEqual(opened.chapterIndex.currentIndex(for: locator), index, id)
+                let iterator = try XCTUnwrap(opened.readiumPublication.content(from: locator)?.iterator(), id)
+                let content = try await iterator.next()
+                XCTAssertNotNil(content, "\(id), chapter \(index)")
+                let position = try opened.readingPosition(from: locator)
+                let restored = try await opened.locator(from: position)
+                XCTAssertEqual(opened.chapterIndex.currentIndex(for: restored), index, id)
+            }
+            report.append("\(id): \(count) chapters; \(ProcessInfo.processInfo.systemUptime - started) seconds")
+        }
+        let attachment = XCTAttachment(string: report.joined(separator: "\n"))
+        attachment.name = "F-Catalog-120-Readium-Chapter-Verification"
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
     func testContinuousParagraphTargetsStartSpeechAtSelectedParagraph() async throws {
         let url = temporaryDirectory.appendingPathComponent("paragraphs.epub")
         try await EPUBBuilder().build(chapters: [.init(index: 0, title: "One", body: "First paragraph.\nSecond paragraph.")],

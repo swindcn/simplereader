@@ -11,6 +11,8 @@ struct LibraryView: View {
     @State private var renameTitle = ""
     @State private var deleteTarget: Book?
     @State private var actionTarget: Book?
+    @State private var downloadTarget: CatalogDownloadRecord?
+    private let bookstore: BookstoreViewModel?
     let reservesMiniPlayerSpace: Bool
     private let onMagicTapListen: (Book) -> Void
     private let shelfColumns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
@@ -20,10 +22,12 @@ struct LibraryView: View {
         libraryRefresh: LibraryRefreshSignal = LibraryRefreshSignal(),
         webTransferViewModel: WebTransferViewModel? = nil,
         reservesMiniPlayerSpace: Bool = false,
+        bookstore: BookstoreViewModel? = nil,
         onOpenBook: @escaping (Book) -> Void = { _ in },
         onMagicTapListen: @escaping (Book) -> Void = { _ in }
     ) {
         self.libraryRefresh = libraryRefresh
+        self.bookstore = bookstore
         self.reservesMiniPlayerSpace = reservesMiniPlayerSpace
         self.onMagicTapListen = onMagicTapListen
         _viewModel = StateObject(
@@ -47,9 +51,9 @@ struct LibraryView: View {
                 Divider()
                     .accessibilityHidden(true)
                 Group {
-                    if viewModel.isLoading && viewModel.continueReadingBook == nil && viewModel.shelfBooks.isEmpty {
+                    if viewModel.isLoading && viewModel.continueReadingBook == nil && shelfItems.isEmpty {
                         ProgressView(strings.libraryLoading)
-                    } else if viewModel.continueReadingBook == nil && viewModel.shelfBooks.isEmpty {
+                    } else if viewModel.continueReadingBook == nil && shelfItems.isEmpty {
                         emptyState
                     } else {
                         libraryContent
@@ -104,6 +108,12 @@ struct LibraryView: View {
             )
             .appFontSize(appFontSize)
         }
+        .sheet(item: $downloadTarget) { record in
+            if let bookstore {
+                CatalogDownloadActionsView(coordinator: bookstore.downloads, record: record)
+                    .appFontSize(appFontSize)
+            }
+        }
         .alert(strings.operationFailed, isPresented: errorPresented) {
             Button(strings.ok, role: .cancel) { viewModel.dismissError() }
         } message: {
@@ -138,14 +148,15 @@ struct LibraryView: View {
                     )
                 }
 
-                if !viewModel.shelfBooks.isEmpty {
+                if !shelfItems.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(strings.myBooks)
                             .font(.title2.bold())
                             .foregroundStyle(DesignTokens.onSurface)
                         LazyVGrid(columns: shelfColumns, alignment: .leading, spacing: 18) {
-                            ForEach(viewModel.shelfBooks) { book in
-                                BookGridItem(
+                            ForEach(shelfItems) { item in
+                                if let book = item.readableBook {
+                                    BookGridItem(
                                     book: book,
                                     accessibilityIdentifier: "library.shelf.book.\(book.id.uuidString)",
                                     onOpen: {
@@ -155,7 +166,11 @@ struct LibraryView: View {
                                     },
                                     onRename: { presentAccessibilityOperation(.rename, for: book) },
                                     onDelete: { presentAccessibilityOperation(.delete, for: book) }
-                                )
+                                    )
+                                } else if case .download(let record) = item, let bookstore {
+                                    CatalogDownloadShelfView(model: bookstore, record: record,
+                                        onOpen: { downloadTarget = record })
+                                }
                             }
                         }
                         .accessibilityElement(children: .contain)
@@ -184,6 +199,11 @@ struct LibraryView: View {
                     .accessibilityHidden(true)
             }
         }
+    }
+
+    private var shelfItems: [CatalogShelfItem] {
+        let tasks = bookstore?.downloads.records.filter { $0.phase != .cancelled && $0.phase != .ready } ?? []
+        return tasks.map(CatalogShelfItem.download) + viewModel.shelfBooks.map(CatalogShelfItem.book)
     }
 
     private var libraryHeader: some View {

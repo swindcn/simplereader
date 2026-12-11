@@ -44,6 +44,7 @@ async function reset() {
     "insert into public.catalog_items (id, edition_version, storage_path, byte_size, sha256) select 'se-'||n, 'f1', 'books/se-'||n||'/f1/book.epub', 100, repeat('a',64) from generate_series(1,10) n;",
   );
 }
+
 async function reserve(book: number, entitled = false) {
   const output = await sql(
     `select public.reserve_catalog_download('${device}', 'se-${book}', ${entitled});`,
@@ -64,9 +65,10 @@ databaseTest("database: bootstrap and apply new quota migration", async () => {
   );
   await sql(
     await Deno.readTextFile(
-      "supabase/migrations/20261209154757_bookstore_catalog_download_quota.sql",
+      "supabase/migrations/20261211003000_bookstore_catalog_download_quota.sql",
     ),
   );
+  await sql(await Deno.readTextFile("supabase/migrations/20261211003100_bookstore_limits_maintenance.sql"));
   const exists = await sql(
     "select count(*) from information_schema.tables where table_name='catalog_download_grants';",
   );
@@ -186,3 +188,22 @@ databaseTest(
     );
   },
 );
+
+databaseTest("database: authenticated rate limit is atomic and expires", async () => {
+  await sql(`delete from public.catalog_request_limits; do $$ begin for i in 1..120 loop perform public.check_catalog_rate_limit('${device}'); end loop; end $$;`);
+  await assertRejects(() => sql(`select public.check_catalog_rate_limit('${device}');`), Error, "rate_limited");
+  assertEquals(await sql("select request_count from public.catalog_request_limits;"), "120");
+  await sql(`update public.catalog_request_limits set window_start=now()-interval '6 minutes'; select public.check_catalog_rate_limit('${device}');`);
+  assertEquals(await sql("select request_count from public.catalog_request_limits;"), "1");
+});
+
+databaseTest("database: ticket retention never deletes permanent same-book retry rights", async () => {
+  await reset();
+  const ticket = await reserve(1);
+  await sql(`update public.catalog_download_reservations set created_at=now()-interval '31 days', expires_at=now()-interval '30 days' where id='${ticket.reservation_id}'; select public.maintain_catalog_downloads();`);
+  assertEquals(await sql("select count(*) from public.catalog_download_reservations;"), "0");
+  assertEquals(await sql("select count(*) from public.catalog_download_grants;"), "1");
+  const retry = await reserve(1);
+  assertEquals(retry.consumes_free_slot, false);
+  await assertRejects(() => sql(`set role anon; select public.check_catalog_rate_limit('${device}');`), Error, "permission denied");
+});

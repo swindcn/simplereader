@@ -1,7 +1,9 @@
 import SwiftUI
+import CoreData
 
 @main
 struct PureVoiceApp: App {
+    @UIApplicationDelegateAdaptor(CatalogDownloadAppDelegate.self) private var downloadAppDelegate
     init() {
         LibraryNavigationBarStyle.apply()
     }
@@ -10,6 +12,34 @@ struct PureVoiceApp: App {
         WindowGroup {
             AppBootstrapView()
         }
+    }
+
+    @MainActor
+    fileprivate static func makeBookstoreUITestDependenciesIfRequested() async throws -> AppDependencies? {
+#if DEBUG && targetEnvironment(simulator)
+        guard AppServiceEnvironment.current == .test,
+              let value = ProcessInfo.processInfo.environment["PUREVOICE_UI_TEST_BOOKSTORE_SUITE"],
+              let id = UUID(uuidString: value) else { return nil }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("LucidRead-BookstoreUITests-\(id.uuidString)")
+        let identity = KeychainTransferIdentityStore(service: "com.simplevoice.reader.bookstore-uitest.\(id.uuidString)")
+        if ProcessInfo.processInfo.environment["PUREVOICE_UI_TEST_BOOKSTORE_RESET"] == "1" {
+            if FileManager.default.fileExists(atPath: directory.path) { try FileManager.default.removeItem(at: directory) }
+            try identity.reset()
+        }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let description = NSPersistentStoreDescription(url: directory.appendingPathComponent("library.sqlite"))
+        let persistence = try await PersistenceController(storeDescription: description)
+        let fileStore = try BookFileStore(applicationSupportRoot: directory)
+        let repository = PathRelocatingBookRepository(base: CoreDataBookRepository(container: persistence.container), fileStore: fileStore)
+        let defaults = UserDefaults(suiteName: "BookstoreUITests-\(id.uuidString)")!
+        let dependencies = AppDependencies.make(repository: repository, fileStore: fileStore,
+            appStateRestorer: AppStateRestorer(defaults: defaults),
+            catalogRepository: CoreDataCatalogRepository(container: persistence.container), transferIdentityOverride: identity)
+        await dependencies.bookstore?.start()
+        return dependencies
+#else
+        return nil
+#endif
     }
 
     @MainActor
@@ -102,7 +132,8 @@ private struct AppBootstrapView: View {
                     serverGrantEntitlementProvider: dependencies.serverGrantEntitlementProvider,
                     libraryRefresh: dependencies.libraryRefresh,
                     appStateRestorer: dependencies.appStateRestorer,
-                    analytics: dependencies.analytics
+                    analytics: dependencies.analytics,
+                    bookstore: dependencies.bookstore
                 )
             } else if let startupError {
                 FatalStartupView(error: startupError)
@@ -120,6 +151,13 @@ private struct AppBootstrapView: View {
         }
         .task {
             guard dependencies == nil, startupError == nil else { return }
+            do {
+                if let bookstoreDependencies = try await PureVoiceApp.makeBookstoreUITestDependenciesIfRequested() {
+                    dependencies = bookstoreDependencies
+                    await openPendingExternalDocumentIfNeeded()
+                    return
+                }
+            } catch { startupError = error; return }
             if let debugDependencies = PureVoiceApp.makeDebugDependenciesIfRequested() {
                 dependencies = debugDependencies
                 await openPendingExternalDocumentIfNeeded()
