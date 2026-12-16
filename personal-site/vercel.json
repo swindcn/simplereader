@@ -3,7 +3,8 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "functions": {
-    "api/apple-verification-test.ts": { "maxDuration": 60 }
+    "api/apple-verification-test.ts": { "maxDuration": 60 },
+    "api/apple-verification-production.ts": { "maxDuration": 60 }
   },
   "rewrites": [
     { "source": "/admin", "destination": "/admin/index.html" },
