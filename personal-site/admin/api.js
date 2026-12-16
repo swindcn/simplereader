@@ -189,8 +189,18 @@ export class AdminSession {
     const params = new URLSearchParams({ from: filters.from, to: filters.to });
     if (filters.appVersion) params.set("app_version", filters.appVersion);
     if (filters.osVersion) params.set("os_version", filters.osVersion);
+    if (path === "download-statistics") {
+      for (const key of ["search", "edition", "sort", "page", "page_size"]) {
+        if (filters[key]) params.set(key, String(filters[key]));
+      }
+      params.delete("app_version");
+      params.delete("os_version");
+    }
+    const endpoint = path === "download-statistics"
+      ? `${this.config.supabaseUrl.replace(/\/$/, "")}/functions/v1/bookstore/admin/${path}`
+      : `${this.config.analyticsUrl.replace(/\/$/, "")}/admin/${path}`;
     const response = await this.fetcher(
-      `${this.config.analyticsUrl.replace(/\/$/, "")}/admin/${path}?${params}`,
+      `${endpoint}?${params}`,
       {
         credentials: "omit",
         headers: { authorization: `Bearer ${token}` },
@@ -219,6 +229,9 @@ export class AdminSession {
   }
   history(filters) {
     return this.#query("history", { from: filters.from, to: filters.to });
+  }
+  downloadStatistics(filters) {
+    return this.#query("download-statistics", filters);
   }
   async signOut() {
     this.#generation++;

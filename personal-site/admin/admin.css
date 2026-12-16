@@ -105,6 +105,14 @@ p + p {
 [hidden] {
   display: none!important;
 }
+
+.pagination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 16px;
+}
 .muted {
   color: var(--muted);
 }

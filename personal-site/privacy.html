@@ -55,7 +55,7 @@
   <!-- ===================== Policy content ===================== -->
   <main class="prose">
     <h1 data-i18n="privacy.h1">Privacy Policy</h1>
-    <p class="last-updated" data-i18n="privacy.updated">Last Updated: December 8, 2026</p>
+    <p class="last-updated" data-i18n="privacy.updated">Last Updated: December 11, 2026</p>
 
     <p data-i18n="privacy.intro">This Privacy Policy applies to the LucidRead mobile application (the "Application"), developed by WildGrassX Studio ("we", "us", or "our"). LucidRead is an accessibility-first reading tool requiring no user login.</p>
 
@@ -64,7 +64,7 @@
     <ul class="policy-list">
       <li data-i18n="privacy.s1li1"><strong>No registration, no user accounts.</strong> Reading does not require your name, email or phone number. Optional usage statistics use a separate random identifier that can link events from the same installation; it is not a hardware identifier or transfer code.</li>
       <li data-i18n="privacy.s1li2">Imported TXT/EPUB books and reading positions are stored on your device or your private iCloud storage where enabled. Statistics never include book content, spoken text, titles, authors, file names or paths.</li>
-      <li data-i18n="privacy.s1li3">All in-app subscription transactions and purchase verification are processed exclusively by Apple through StoreKit. We never receive or store your payment, credit card or billing information.</li>
+      <li data-i18n="privacy.s1li3">Payments are processed exclusively by Apple through StoreKit. We never receive or store your payment, credit card or billing information. For server-authorized features, we verify Apple's signed purchase information and retain only necessary entitlement metadata.</li>
     </ul>
 
     <h2 data-i18n="privacy.s2h">2. Third-Party Services &amp; Analytics</h2>
@@ -73,6 +73,8 @@
     <p data-i18n="privacy.providers">Supabase hosts our transfer and statistics services; Vercel hosts this website. These providers process network information, including IP addresses, to deliver and secure their services and may maintain infrastructure logs under their own policies. Our statistics database stores salted rate-limit buckets rather than raw IP addresses. We do not sell usage data or share it for advertising.</p>
     <p data-i18n="privacy.transfer">Web transfer is optional. If you use it, the selected book file and delivery metadata are temporarily stored in a private Supabase bucket so your device can receive them. Transfer identifiers and codes are separate from statistics identifiers. Local reading and system speech do not upload book content to the statistics service.</p>
 
+    <p data-i18n="privacy.bookstore">When you request a bookstore download, the service records the catalog book identifier, your transfer-device identity and the granted download right to enforce the five-book free allowance and permit same-book retries. Download rights are separate from optional usage statistics and remain after cancellation, failed downloads or local deletion. Delivery tickets are retained for up to 30 days; functional rate-limit records are removed after one day of inactivity. Book titles, content and search queries are not sent to analytics. Reading positions remain on your device.</p>
+    <p data-i18n="privacy.purchase">Signed purchase proofs are verified in transit using Apple's official verification library, including a restricted Vercel verification service where enabled, and are not stored in our entitlement database. Necessary records include transaction and product identifiers, purchase environment, validity or revocation dates, and their association with a transfer-device identity. These records support access and restoration independently of optional statistics; they do not contain your Apple account password or payment details.</p>
     <h2 data-i18n="privacy.s3h">3. Data Security</h2>
     <p data-i18n="privacy.s3p">Local books are protected by iOS storage controls. Network requests use HTTPS, server access is restricted, and statistics fields are limited to a defined allowlist. No online service or storage system can be guaranteed completely secure. Apple processes StoreKit purchases under its own policies.</p>
 

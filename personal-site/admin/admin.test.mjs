@@ -257,3 +257,24 @@ const adminHeaders = vercel.headers.find((x) => x.source === "/admin/:path*").he
 assert.match(adminHeaders.find((x) => x.key === "Content-Security-Policy").value,
   /connect-src 'self' https:\/\/txjgilxfwoxwplwrtgvj.supabase.co;/);
 console.log("Admin auth, metrics and route tests passed");
+
+const downloadCalls = [];
+const downloadSession = new AdminSession(config, async (url, options) => {
+  downloadCalls.push({url, options});
+  if (url.includes('/token')) return Response.json({access_token:'test-access', refresh_token:'test-refresh', expires_in:3600, user:{factors:[]}});
+  return Response.json({summary:{first_grants:1,confirmed_completions:2}});
+});
+await downloadSession.signIn('admin@example.test','test');
+await downloadSession.downloadStatistics({from:'2026-12-01',to:'2026-12-12',search:'Austen',edition:'f2',sort:'grants',page:2,page_size:25,appVersion:'ignored',osVersion:'ignored'});
+const downloadURL = new URL(downloadCalls[1].url);
+assert.equal(downloadURL.pathname,'/functions/v1/bookstore/admin/download-statistics');
+assert.equal(downloadURL.searchParams.get('search'),'Austen');
+assert.equal(downloadURL.searchParams.get('page'),'2');
+assert.equal(downloadURL.searchParams.has('app_version'),false);
+assert.equal(downloadURL.searchParams.has('os_version'),false);
+assert.deepEqual(downloadCalls[1].options.headers,{authorization:'Bearer test-access'});
+assert.match(html,/id="tab-downloads"/);
+assert.match(html,/id="download-search"/);
+assert.match(html,/id="coverage-note"/);
+console.log('Independent download statistics client contract verified');
+await import('./ui-state.test.mjs');

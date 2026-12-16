@@ -29,10 +29,14 @@ const names = {
   quality: "数据质量",
   history: "历史日汇总",
   settings: "管理设置",
+  downloads: "EPUB 下载",
 };
 let view = "overview",
   snapshot = null,
   history = null,
+  downloads = null,
+  downloadQuery = null,
+  downloadPage = 1,
   session,
   loading = false,
   uiEpoch = 0;
@@ -112,6 +116,29 @@ function render() {
   $("content").replaceChildren();
   $("view-title").textContent = names[view];
   $("content").setAttribute("aria-labelledby", `tab-${view}`);
+  if (view === "downloads") {
+    if (!downloads) { note("尚未获取数据"); return; }
+    metrics([["客户端确认下载入库次数",number(downloads.summary.confirmed_completions)],["首次下载授权数",number(downloads.summary.first_grants)]]);
+    note(`统计起点：${timestamp(downloads.started_at)}。此前历史不完整，不回填完成日期；按服务端收到确认回执的 UTC 日期统计。`);
+    note("确认入库来自客户端 SHA 校验与本地提交后的业务回执，不是 Storage/CDN 传输证明或真实带宽。仅统计书城，不包含本地导入、传书与包内初始化。");
+    table("按日趋势（UTC）",["日期","首次授权","确认入库"],downloads.daily.map(d=>[d.day,number(d.first_grants),number(d.confirmed_completions)]));
+    table("逐书 / 版本排行",["书名","作者","版本","首次授权","确认入库"],downloads.books.map(b=>[b.title,b.authors.join(", "),b.edition_version,number(b.first_grants),number(b.confirmed_completions)]));
+    const paging = node("div",undefined,"pagination");
+    const previous = node("button","上一页"), next = node("button","下一页");
+    previous.type = next.type = "button";
+    previous.disabled = downloads.page <= 1;
+    next.disabled = downloads.page * downloads.page_size >= downloads.total_rows;
+    const changePage = (delta) => {
+      if (loading) return;
+      downloadPage = downloads.page + delta;
+      loadData(false, {...downloadQuery, page: downloadPage});
+    };
+    previous.addEventListener("click",()=>changePage(-1));
+    next.addEventListener("click",()=>changePage(1));
+    paging.append(previous,node("span",`第 ${downloads.page} 页 · ${number(downloads.total_rows)} 项`),next);
+    $("content").append(paging);
+    return;
+  }
   if (view === "history") {
     note(
       "历史数据仅为按日汇总，不将每日去重数相加作为区间活跃设备、WAU 或 MAU。历史汇总不支持版本筛选。",
@@ -375,6 +402,8 @@ function errorMessage(error) {
 function resetLogin() {
   snapshot = null;
   history = null;
+  downloads = null;
+  downloadQuery = null;
   $("content").replaceChildren();
   $("workspace").hidden = true;
   $("login").hidden = false;
@@ -387,19 +416,32 @@ function resetLogin() {
   $("sign-in").disabled = false;
   $("mfa-form").querySelector("[type=submit]").disabled = false;
 }
-async function loadData(initial = false) {
+async function loadData(initial = false, acknowledgedDownloadQuery = null) {
   const epoch = uiEpoch;
   if (loading) return;
   loading = true;
+  document.querySelectorAll(".pagination button").forEach(button=>{button.disabled=true;});
+  $("filters").querySelectorAll("input,select,button").forEach(control=>{control.disabled=true;});
+  $("content").replaceChildren();
+  $("updated").textContent = "";
   $("refresh").disabled = true;
   $("refresh").classList.add("loading");
   $("content").setAttribute("aria-busy", "true");
   status(initial ? "login-status" : "status", "正在获取数据…");
   try {
-    if (view === "history") {
+    if (view === "downloads") {
+      const query = acknowledgedDownloadQuery ?? {...filters(),search:$("download-search").value,edition:$("download-edition").value,sort:$("download-sort").value,page:downloadPage,page_size:25};
+      const result = await session.downloadStatistics(query);
+      if (epoch !== uiEpoch) return;
+      downloads = result;
+      downloadQuery = {...query, page: result.page};
+      downloadPage = result.page;
+      $("updated").textContent = `数据区间：${result.from} 至 ${result.to}（UTC）`;
+    } else if (view === "history") {
       const result = await session.history(filters());
       if (epoch !== uiEpoch) return;
       history = result;
+      $("updated").textContent = `数据区间：${$("from").value} 至 ${$("to").value}（Asia/Shanghai）`;
     } else {
       const result = await session.summary(filters());
       if (epoch !== uiEpoch) return;
@@ -447,6 +489,9 @@ async function loadData(initial = false) {
       $("refresh").disabled = false;
       $("refresh").classList.remove("loading");
       $("content").removeAttribute("aria-busy");
+      $("filters").querySelectorAll("input,select,button").forEach(control=>{control.disabled=false;});
+      $("app-version").disabled = view === "history" || view === "downloads";
+      $("os-version").disabled = view === "history" || view === "downloads";
     }
   }
 }
@@ -459,14 +504,18 @@ function selectView(next) {
     tab.tabIndex = selected ? 0 : -1;
   }
   const historical = next === "history";
-  $("app-version").disabled = historical;
-  $("os-version").disabled = historical;
-  $("from").min = daysAgo(historical ? 729 : 59);
+  const business = next === "downloads";
+  document.querySelectorAll(".download-filter").forEach(el=>{el.hidden=!business;});
+  $("coverage-note").textContent = business ? "独立书城业务聚合，不关联可选行为统计或设备身份。时区：UTC。" : "仅统计已同意并成功上报的设备，不等同于安装量或传书设备数。时区：Asia/Shanghai。";
+  $("app-version").disabled = historical || business;
+  $("os-version").disabled = historical || business;
+  $("from").min = daysAgo(historical ? 729 : business ? 365 : 59);
   $("to").min = $("from").min;
+  $("to").max = business ? new Date().toISOString().slice(0,10) : today;
+  if ($("to").value > $("to").max) $("to").value = $("to").max;
   if ($("from").value < $("from").min) $("from").value = daysAgo(29);
   $("view-title").textContent = names[next];
-  if (historical) loadData();
-  else render();
+  loadData();
 }
 $("from").value = daysAgo(29);
 $("to").value = today;
@@ -476,6 +525,8 @@ for (const id of ["from", "to"]) {
 }
 $("filters").addEventListener("submit", (event) => {
   event.preventDefault();
+  if (loading) return;
+  downloadPage = 1;
   loadData();
 });
 $("refresh").addEventListener("click", () => loadData());
