@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "se-5df0d883fe692a79",
+  "title": "The Time Machine",
+  "authors": [
+    "H. G. Wells"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": true,
+  "selection_reason_zh": "篇幅较短的早期科幻，以时间旅行主题引入科幻书架。",
+  "abstract_en": "A mysterious inventor travels to a land far off in time.",
+  "description_html_en": "\n\t\t\t<p><i>The Time Machine</i> is the novel that gave us the concept of—and even the word for—a “time machine.” While it’s not <a href=\"https://standardebooks.org/ebooks/h-g-wells\">Wells’</a> first story involving time travel, it <em>is</em> the one that most fully fleshes out the concept of a device that can send a person backwards and forwards in time with complete precision. Time machines have since become a staple of the science fiction and fantasy genres, making <i>The Time Machine</i> one of the most deeply influential science fiction novels of the era.</p>\n\t\t",
+  "description_text_en": "The Time Machine is the novel that gave us the concept of—and even the word for—a “time machine.” While it’s not Wells’ first story involving time travel, it is the one that most fully fleshes out the concept of a device that can send a person backwards and forwards in time with complete precision. Time machines have since become a staple of the science fiction and fantasy genres, making The Time Machine one of the most deeply influential science fiction novels of the era.",
+  "subjects": [
+    "Time travel--Fiction"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 32429,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5df0d883fe692a79/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 275119,
+    "sha256": "f3cd8a6d75c3ba4241830a9ed19995ad45b33e83c1ad62e19c849131be55d773",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-5df0d883fe692a79/cover.jpg",
+    "sha256": "3b1a90a6e179b8a1220c9ec693f97cd785181ff7b4d939011febb738c581066a",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-5df0d883fe692a79/cover-master.jpg",
+    "master_sha256": "15c47094655189569d40cc1089e092013c998611a166a2a4b1ac4a240359ebb9",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-5df0d883fe692a79/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "剪纸拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-5df0d883fe692a79/f2/cover-embedded.jpg",
+      "bytes": 181330,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "85c7406ab76599a1e3d4bf95a6980ae32e144b83079c943d684ad0a5233f2f12"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/the-time-machine",
+    "repository": "https://github.com/standardebooks/h-g-wells_the-time-machine",
+    "commit": "fbd98543d4195ffdd8dbb90facb4309223bcb147",
+    "archive_sha256": "e30d5f66b83f1f0dba0bde2c29e401f6617ef76444644c57650c31f64c24c7af",
+    "license_url": "https://github.com/standardebooks/h-g-wells_the-time-machine/blob/fbd98543d4195ffdd8dbb90facb4309223bcb147/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-5df0d883fe692a79/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5df0d883fe692a79/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1696284,
+    "sha256": "6048ad05a9357dab3eb07684edcc15e42390d4d6e1d3eae6c1149ca157900c96",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

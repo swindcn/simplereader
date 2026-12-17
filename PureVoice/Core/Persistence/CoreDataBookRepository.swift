@@ -111,12 +111,13 @@ final class CoreDataBookRepository: BookRepository, @unchecked Sendable {
         let originalFileURL: URL = try required("originalFileURL", from: object)
         let canonicalFileURL: URL = try required("canonicalFileURL", from: object)
         let createdAt: Date = try required("createdAt", from: object)
+        let bookFormat = try format(from: formatString)
 
         return Book(
             id: id,
-            title: title,
+            title: bookFormat == .epub ? Book.epubTitle(title) : title,
             author: author,
-            format: try format(from: formatString),
+            format: bookFormat,
             originalFileURL: originalFileURL,
             canonicalFileURL: canonicalFileURL,
             coverFileURL: object.value(forKey: "coverFileURL") as? URL,

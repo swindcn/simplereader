@@ -4,6 +4,174 @@ import XCTest
 @testable import PureVoice
 
 final class CatalogRepositoryTests: XCTestCase {
+    func testCompletionReceiptCommitsAtomicallyAndSurvivesBookDeletionAndRedownload() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        let books = CoreDataBookRepository(container: persistence.container)
+        var first = record()
+        first.serverReservationID = UUID().uuidString
+        first = try await repository.enqueue(first)
+        let committed = try await repository.commit(book: .fixture(id: first.id), record: first, expectedGeneration: 0)
+        XCTAssertTrue(committed)
+        let duplicate = try await repository.commit(book: .fixture(id: first.id), record: first, expectedGeneration: 0)
+        XCTAssertFalse(duplicate)
+        try await books.delete(id: first.id)
+        let afterDelete = try await repository.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 16)
+        XCTAssertEqual(afterDelete.map(\.reservationID), [UUID(uuidString: first.serverReservationID!)!])
+        var second = record()
+        second.serverReservationID = UUID().uuidString
+        second = try await repository.enqueue(second)
+        let newCommit = try await repository.commit(book: .fixture(id: second.id), record: second, expectedGeneration: 0)
+        XCTAssertTrue(newCommit)
+        let receipts = try await repository.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 16)
+        XCTAssertEqual(receipts.count, 2)
+        XCTAssertEqual(Set(receipts.map(\.reservationID)).count, 2)
+        let production = try await repository.pendingCompletionReceipts(environment: "production", dueBefore: .distantFuture, limit: 16)
+        XCTAssertTrue(production.isEmpty)
+    }
+
+    @MainActor
+    func testCompletionReceiptTriggersAreSingleFlightAndBounded() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        for index in 0..<20 {
+            var task = record()
+            task.catalogBookID = "receipt-\(index)"
+            task.serverReservationID = UUID().uuidString
+            task = try await repository.enqueue(task)
+            _ = try await repository.commit(book: .fixture(id: task.id), record: task, expectedGeneration: 0)
+        }
+        let authorizer = ReceiptTestAuthorizer(failure: nil, holdFirst: true)
+        let importer = CatalogImportCoordinator(repository: repository, prepare: { _, id in .fixture(id: id) }, discard: { _ in })
+        let coordinator = CatalogDownloadCoordinator(environment: .test, repository: repository,
+            downloader: CatalogFakeDownloader(), authorizer: authorizer, importer: importer,
+            stagingRoot: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        coordinator.retryCompletionReceipts()
+        await authorizer.waitUntilStarted()
+        for _ in 0..<20 { coordinator.retryCompletionReceipts() }
+        let inFlightCalls = await authorizer.calls
+        XCTAssertEqual(inFlightCalls, 1)
+        await authorizer.releaseFirst()
+        await coordinator.flushCompletionReceipts()
+        let firstBatch = await authorizer.calls
+        XCTAssertEqual(firstBatch, 16)
+        let remaining = try await repository.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 100)
+        XCTAssertEqual(remaining.count, 4)
+        await coordinator.flushCompletionReceipts()
+        let finalCalls = await authorizer.calls
+        XCTAssertEqual(finalCalls, 20)
+        let final = try await repository.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 100)
+        XCTAssertTrue(final.isEmpty)
+    }
+
+    @MainActor
+    func testCompletionReceiptRetriesWithBackoffAndDoesNotBlockReadyBook() async throws {
+        let persistence = try await Self.makePersistence()
+        let repository = CoreDataCatalogRepository(container: persistence.container)
+        var task = record()
+        task.serverReservationID = UUID().uuidString
+        task = try await repository.enqueue(task)
+        _ = try await repository.commit(book: .fixture(id: task.id), record: task, expectedGeneration: 0)
+        let authorizer = ReceiptTestAuthorizer(failure: .unavailable)
+        var clock = Date().addingTimeInterval(5)
+        let importer = CatalogImportCoordinator(repository: repository, prepare: { _, id in .fixture(id: id) }, discard: { _ in })
+        let coordinator = CatalogDownloadCoordinator(environment: .test, repository: repository,
+            downloader: CatalogFakeDownloader(), authorizer: authorizer, importer: importer,
+            stagingRoot: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString), now: { clock })
+        await coordinator.flushCompletionReceipts()
+        let firstCalls = await authorizer.calls
+        XCTAssertEqual(firstCalls, 1)
+        let pending = try await repository.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 16)
+        XCTAssertEqual(pending.first?.attempts, 1)
+        let ready = try await repository.allTasks(environment: "test")
+        XCTAssertEqual(ready.first?.phase, .ready)
+        XCTAssertNil(coordinator.error)
+        await coordinator.flushCompletionReceipts()
+        let repeatedCalls = await authorizer.calls
+        XCTAssertEqual(repeatedCalls, 1)
+        clock = clock.addingTimeInterval(61)
+        await authorizer.setFailure(nil)
+        await coordinator.flushCompletionReceipts()
+        let finalCalls = await authorizer.calls
+        XCTAssertEqual(finalCalls, 2)
+        let remaining = try await repository.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 16)
+        XCTAssertTrue(remaining.isEmpty)
+        let book = try await CoreDataBookRepository(container: persistence.container).book(id: task.id)
+        XCTAssertNotNil(book)
+    }
+
+    @MainActor
+    func testTerminalCompletionReceiptDoesNotRetryOrDeleteBook() async throws {
+        for failure in [CatalogServiceError.reservationNotFound, .reservationInactive] {
+            let persistence = try await Self.makePersistence()
+            let repository = CoreDataCatalogRepository(container: persistence.container)
+            var task = record()
+            task.serverReservationID = UUID().uuidString
+            task = try await repository.enqueue(task)
+            _ = try await repository.commit(book: .fixture(id: task.id), record: task, expectedGeneration: 0)
+            let authorizer = ReceiptTestAuthorizer(failure: failure)
+            let importer = CatalogImportCoordinator(repository: repository, prepare: { _, id in .fixture(id: id) }, discard: { _ in })
+            let coordinator = CatalogDownloadCoordinator(environment: .test, repository: repository,
+                downloader: CatalogFakeDownloader(), authorizer: authorizer, importer: importer,
+                stagingRoot: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+            await coordinator.flushCompletionReceipts()
+            await coordinator.flushCompletionReceipts()
+            let calls = await authorizer.calls
+            XCTAssertEqual(calls, 1)
+            let pending = try await repository.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 16)
+            XCTAssertTrue(pending.isEmpty)
+            let book = try await CoreDataBookRepository(container: persistence.container).book(id: task.id)
+            XCTAssertNotNil(book)
+        }
+    }
+
+    func testCatalogV120SQLiteMigrationPreservesBooksAndPendingDownloads() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let description = NSPersistentStoreDescription(url: directory.appendingPathComponent("v120.sqlite"))
+        description.shouldAddStoreAsynchronously = false
+        let old = NSPersistentContainer(name: "V120", managedObjectModel: PersistenceController.makeCatalogModel())
+        old.persistentStoreDescriptions = [description]
+        try await load(old)
+        let book = Book.fixture(position: .init(href: "chapter.xhtml#p3", progression: 0.44))
+        try await CoreDataBookRepository(container: old).save(book)
+        let task = try await CoreDataCatalogRepository(container: old).enqueue(record())
+        for store in old.persistentStoreCoordinator.persistentStores { try old.persistentStoreCoordinator.remove(store) }
+        let migrated = try await PersistenceController(storeDescription: description)
+        let saved = try await CoreDataBookRepository(container: migrated.container).book(id: book.id)
+        XCTAssertEqual(saved, book)
+        let repository = CoreDataCatalogRepository(container: migrated.container)
+        let tasks = try await repository.allTasks(environment: "test")
+        XCTAssertEqual(tasks, [task])
+        let pending = try await repository.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 16)
+        XCTAssertTrue(pending.isEmpty)
+    }
+
+    func testCompletionReceiptPersistsAcrossSQLiteReopenAndConcurrentFailureCannotRecreateAcknowledgedReceipt() async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let description = NSPersistentStoreDescription(url: directory.appendingPathComponent("outbox.sqlite"))
+        description.shouldAddStoreAsynchronously = false
+        let first = try await PersistenceController(storeDescription: description)
+        let repository = CoreDataCatalogRepository(container: first.container)
+        var task = record()
+        task.serverReservationID = UUID().uuidString
+        task = try await repository.enqueue(task)
+        _ = try await repository.commit(book: .fixture(id: task.id), record: task, expectedGeneration: 0)
+        for store in first.container.persistentStoreCoordinator.persistentStores { try first.container.persistentStoreCoordinator.remove(store) }
+        let reopened = try await PersistenceController(storeDescription: description)
+        let restored = CoreDataCatalogRepository(container: reopened.container)
+        let pending = try await restored.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 16)
+        let receipt = try XCTUnwrap(pending.first)
+        XCTAssertEqual(receipt.reservationID, UUID(uuidString: task.serverReservationID!))
+        try await restored.removeCompletionReceipt(receipt)
+        try await restored.postponeCompletionReceipt(receipt, now: Date())
+        let remaining = try await restored.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 16)
+        XCTAssertTrue(remaining.isEmpty)
+    }
+
     func testCancelledDownloadDoesNotPreventMatchingLaterLocalImport() async throws {
         let persistence = try await Self.makePersistence()
         let repository = CoreDataCatalogRepository(container: persistence.container)
@@ -376,7 +544,9 @@ final class CatalogRepositoryTests: XCTestCase {
     func testFailedCommitRollsBackBookBindingAndReady() async throws {
         let persistence = try await Self.makePersistence()
         let repository = CoreDataCatalogRepository(container: persistence.container)
-        let task = try await repository.enqueue(record())
+        var input = record()
+        input.serverReservationID = UUID().uuidString
+        let task = try await repository.enqueue(input)
         let context = persistence.container.viewContext
         let observer = NotificationCenter.default.addObserver(forName: .NSManagedObjectContextWillSave, object: context, queue: nil) { _ in
             for object in context.insertedObjects where object.entity.name == "BookEntity" {
@@ -394,6 +564,8 @@ final class CatalogRepositoryTests: XCTestCase {
         XCTAssertEqual(tasks.first?.phase, .queued)
         let books = try await CoreDataBookRepository(container: persistence.container).allBooks()
         XCTAssertTrue(books.isEmpty)
+        let receipts = try await repository.pendingCompletionReceipts(environment: "test", dueBefore: .distantFuture, limit: 16)
+        XCTAssertTrue(receipts.isEmpty)
     }
 
     func testLegacySQLiteMigrationPreservesEveryBookFieldAndTaskRestart() async throws {
@@ -454,6 +626,23 @@ final class CatalogRepositoryTests: XCTestCase {
                 else { continuation.resume() }
             }
         }
+    }
+}
+
+private actor ReceiptTestAuthorizer: CatalogDownloadAuthorizing {
+    private var failure: CatalogServiceError?
+    private(set) var calls = 0
+    private let holdFirst: Bool
+    private var first: CheckedContinuation<Void, Never>?
+    init(failure: CatalogServiceError?, holdFirst: Bool = false) { self.failure = failure; self.holdFirst = holdFirst }
+    func setFailure(_ value: CatalogServiceError?) { failure = value }
+    func waitUntilStarted() async { while calls == 0 { await Task.yield() } }
+    func releaseFirst() { first?.resume(); first = nil }
+    func authorize(_ book: CatalogBook) async throws -> CatalogDownloadAuthorization { throw CatalogServiceError.unavailable }
+    func finish(_ id: UUID, cancelled: Bool) async throws {
+        calls += 1
+        if holdFirst && calls == 1 { await withCheckedContinuation { first = $0 } }
+        if let failure { throw failure }
     }
 }
 

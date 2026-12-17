@@ -14,6 +14,17 @@ struct VoiceSelectionView: View {
     var body: some View {
         NavigationView {
             List {
+                if !(refreshedVoices ?? voices).filter({ PiperVoiceCatalog.contains($0.identifier) }).isEmpty {
+                    Section(header: Text("Piper")) {
+                        ForEach((refreshedVoices ?? voices).filter { PiperVoiceCatalog.contains($0.identifier) }) { voice in
+                            VoiceChoiceButton(title: voice.name, selected: selectedVoiceIdentifier == voice.identifier) {
+                                onSelect(voice.identifier)
+                                dismiss()
+                            }
+                            .accessibilityIdentifier("voices.\(voice.identifier)")
+                        }
+                    }
+                }
                 SystemVoicesSection(voices: refreshedVoices ?? voices, selectedVoiceIdentifier: selectedVoiceIdentifier) {
                     onSelect($0)
                     if let analytics {
@@ -89,7 +100,8 @@ struct VoiceTileChoice: Identifiable, Equatable {
 
 enum InlineVoiceCatalog {
     static func choices(_ voices: [SpeechVoice]) -> [VoiceTileChoice] {
-        VoiceSelectionCatalog.systemVoices(voices).map { VoiceTileChoice(voice: $0) } + [.init(voice: nil)]
+        (voices.filter { PiperVoiceCatalog.contains($0.identifier) } + VoiceSelectionCatalog.systemVoices(voices))
+            .map { VoiceTileChoice(voice: $0) } + [.init(voice: nil)]
     }
     static func pageCount(_ voices: [SpeechVoice]) -> Int { (choices(voices).count + 3) / 4 }
     static func page(_ voices: [SpeechVoice], index: Int) -> [VoiceTileChoice] {
@@ -122,7 +134,6 @@ struct InlineVoicePageState {
 struct InlineVoicePicker: View {
     @Environment(\.appStrings) private var strings
     @Environment(\.analyticsService) private var analytics
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
     let voices: [SpeechVoice]
     let selectedVoiceIdentifier: String?
@@ -153,12 +164,12 @@ struct InlineVoicePicker: View {
                 .accessibilityLabel(strings.systemVoiceDownloadTitle)
                 .accessibilityIdentifier("listening.voice.downloadGuide")
             }
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 ForEach(pages.visibleChoices) { choice in
                     voiceButton(choice)
                 }
                 ForEach(pages.visibleChoices.count..<4, id: \.self) { _ in
-                    Color.clear.frame(maxWidth: .infinity).frame(height: 88).accessibilityHidden(true)
+                    Color.clear.frame(minWidth: 0, maxWidth: .infinity).frame(height: 88).accessibilityHidden(true)
                 }
                 Button {
                     pages.advance()
@@ -189,24 +200,45 @@ struct InlineVoicePicker: View {
             onSelect(choice.voice?.identifier)
             AccessibilityFeedback.impact(.light)
             AccessibilityFeedback.announce(strings.currentVoiceAnnouncement(name))
-            if let analytics {
+            if let analytics, !PiperVoiceCatalog.contains(choice.voice?.identifier) {
                 analytics.recordVoice(.voiceSelected(.system), epoch: analytics.voiceOperationEpoch)
             }
         } label: {
-            VStack(spacing: 8) {
-                Text(String(name.prefix(1)).uppercased()).font(.title3.weight(.semibold))
-                    .lineLimit(1).minimumScaleFactor(0.5)
-                Image(systemName: gender == .female ? "figure.stand.dress" : gender == .male ? "figure.stand" : "waveform")
-                    .font(.system(size: 24, weight: .semibold))
+            VStack(spacing: 4) {
+                Group {
+                    if gender == .unspecified {
+                        Image(systemName: "waveform")
+                            .font(.system(size: 24, weight: .semibold))
+                    } else {
+                        Image(decorative: gender == .female ? "VoiceFemale" : "VoiceMale")
+                            .renderingMode(.original)
+                            .resizable()
+                            .scaledToFit()
+                    }
+                }
+                .frame(width: 30, height: 30)
+                .accessibilityHidden(true)
+                Text(verbatim: name)
+                    .font(.subheadline.weight(.semibold))
+                    .lineLimit(choice.voice == nil ? 2 : 1)
+                    .multilineTextAlignment(.center)
+                    .minimumScaleFactor(0.43)
+                    .allowsTightening(true)
+                    .padding(.horizontal, 2)
+                    .frame(minWidth: 0, maxWidth: .infinity)
+                    .frame(height: 34)
             }
-            .frame(maxWidth: .infinity).frame(height: 88)
-            .foregroundStyle(tileForeground(gender))
-            .background(tileBackground(gender), in: RoundedRectangle(cornerRadius: 8))
-            .overlay(RoundedRectangle(cornerRadius: 8).stroke(selected ? DesignTokens.primary : .clear, lineWidth: 2))
+            .frame(minWidth: 0, maxWidth: .infinity).frame(height: 88)
+            .foregroundStyle(selected ? DesignTokens.primary : DesignTokens.onSurface)
+            .background(DesignTokens.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
+            .overlay(RoundedRectangle(cornerRadius: 8)
+                .strokeBorder(selected ? DesignTokens.primary : DesignTokens.outline.opacity(0.65),
+                              lineWidth: selected ? 2 : 1))
             .overlay(alignment: .topTrailing) {
                 if selected {
                     Image(systemName: "checkmark.circle.fill").font(.system(size: 14))
-                        .foregroundStyle(DesignTokens.primary).padding(4)
+                        .foregroundStyle(.white, DesignTokens.primary)
+                        .padding(4)
                 }
             }
             .contentShape(Rectangle())
@@ -225,21 +257,6 @@ struct InlineVoicePicker: View {
         pages.synchronize(voices: updated, selectedIdentifier: selectedVoiceIdentifier)
     }
 
-    private func tileBackground(_ gender: SpeechVoice.Gender) -> Color {
-        switch gender {
-        case .female: colorScheme == .dark ? Color(red: 0.36, green: 0.19, blue: 0.27) : Color(red: 0.96, green: 0.83, blue: 0.88)
-        case .male: colorScheme == .dark ? Color(red: 0.12, green: 0.26, blue: 0.37) : Color(red: 0.83, green: 0.91, blue: 0.98)
-        case .unspecified: DesignTokens.surfaceElevated
-        }
-    }
-
-    private func tileForeground(_ gender: SpeechVoice.Gender) -> Color {
-        switch gender {
-        case .female: colorScheme == .dark ? Color(red: 1, green: 0.85, blue: 0.91) : Color(red: 0.49, green: 0.13, blue: 0.27)
-        case .male: colorScheme == .dark ? Color(red: 0.83, green: 0.92, blue: 1) : Color(red: 0.08, green: 0.29, blue: 0.49)
-        case .unspecified: DesignTokens.onSurface
-        }
-    }
 }
 
 private struct VoiceChoiceButton: View {

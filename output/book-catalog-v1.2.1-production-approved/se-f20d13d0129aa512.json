@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "se-f20d13d0129aa512",
+  "title": "Middlemarch",
+  "authors": [
+    "George Eliot"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "In the neighborhood of a rural English town in the 1830s, several men and women struggle with love, marriage and fortune.",
+  "description_html_en": "\n\t\t\t<p>“<a href=\"https://standardebooks.org/ebooks/george-eliot\">George Eliot</a>” was the pen-name of Mary Ann Evans, one of the greatest of English novelists of the Victorian era. Her long novel <i>Middlemarch</i>, subtitled <i>A Study of Provincial Life</i>, is generally considered to be her finest work.</p>\n\t\t\t<p>Published in eight installments between 1871 and 1872, <i>Middlemarch</i> tells the intertwined stories of a variety of people living in the vicinity of the (fictional) midlands town of Middlemarch during the early 1830s, the time of the great Reform Act. The novel is remarkable for its realistic treatment of situation, character and relationships and also demonstrates its author’s accurate knowledge of political issues, medicine, politics, and rural economy. Yet it also includes several touches of humor.</p>\n\t\t\t<p>The novel’s main characters include: Dorothea Brooke, a religiously inclined and very intelligent young woman who marries a much older man believing that she can assist him in his scholarly studies; Dr. Tertius Lydgate, a doctor who comes to Middlemarch to further his medical research and implement his ideas for treatment, but whose plans are thrown into disarray by an unwise marriage; Fred Vincy, an idle young man, the son of the town’s Mayor, who gets into a mire of debt; and several others.</p>\n\t\t\t<p>The initial reception of the novel by critics was mixed, with a number of unfavorable reviews, but its reputation has grown through time and <i>Middlemarch</i> is now generally considered to be one of the best novels ever written in English.</p>\n\t\t",
+  "description_text_en": "“George Eliot” was the pen-name of Mary Ann Evans, one of the greatest of English novelists of the Victorian era. Her long novel Middlemarch, subtitled A Study of Provincial Life, is generally considered to be her finest work.\n\nPublished in eight installments between 1871 and 1872, Middlemarch tells the intertwined stories of a variety of people living in the vicinity of the (fictional) midlands town of Middlemarch during the early 1830s, the time of the great Reform Act. The novel is remarkable for its realistic treatment of situation, character and relationships and also demonstrates its author’s accurate knowledge of political issues, medicine, politics, and rural economy. Yet it also includes several touches of humor.\n\nThe novel’s main characters include: Dorothea Brooke, a religiously inclined and very intelligent young woman who marries a much older man believing that she can assist him in his scholarly studies; Dr. Tertius Lydgate, a doctor who comes to Middlemarch to further his medical research and implement his ideas for treatment, but whose plans are thrown into disarray by an unwise marriage; Fred Vincy, an idle young man, the son of the town’s Mayor, who gets into a mire of debt; and several others.\n\nThe initial reception of the novel by critics was mixed, with a number of unfavorable reviews, but its reputation has grown through time and Middlemarch is now generally considered to be one of the best novels ever written in English.",
+  "subjects": [
+    "Didactic fiction",
+    "City and town life--Fiction",
+    "England--Fiction",
+    "Young women--Fiction",
+    "Love stories",
+    "Domestic fiction",
+    "Married people--Fiction",
+    "Bildungsromans"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 318046,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-f20d13d0129aa512/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1018005,
+    "sha256": "3fc8bc56619f61c2a75da8290c95b31f5dd679b4eb9d84a617b04a6b00ba71b4",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-f20d13d0129aa512/cover.jpg",
+    "sha256": "7e8f0bc790e6b9d5005964ed8e3b281d72c16cdb636524c52e0d9c2cbea040c5",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-f20d13d0129aa512/cover-master.jpg",
+    "master_sha256": "61ccc629c9575586bc557152ac6eef6f27f37a5ec0d7111489426a1bd7f35fbf",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-f20d13d0129aa512/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "剪纸拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-f20d13d0129aa512/f2/cover-embedded.jpg",
+      "bytes": 179505,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 72,
+      "sha256": "4886d8f7226e918b344ae9f14c8cfd94c1a5b981dba29754adbbeb2d6e1d4521"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/george-eliot/middlemarch",
+    "repository": "https://github.com/standardebooks/george-eliot_middlemarch",
+    "commit": "06d10c22a720f019d6b1c085c298943afa0f6ea2",
+    "archive_sha256": "0abe03465edcb90d0297af0ee1e6e9df9ee02c2c91273657ff8792189952e5b6",
+    "license_url": "https://github.com/standardebooks/george-eliot_middlemarch/blob/06d10c22a720f019d6b1c085c298943afa0f6ea2/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-f20d13d0129aa512/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-f20d13d0129aa512/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 3103150,
+    "sha256": "e794011f41184746ffc088d4b8e106f80753b29855dab040e27c0822cff27074",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

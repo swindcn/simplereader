@@ -27,7 +27,9 @@ final class PreferencesStore: ObservableObject {
             if let rate = defaults.object(forKey: "speech.rateMultiplier") as? Double {
                 migrated.speechRate = rate
             }
-            migrated.voiceIdentifier = defaults.string(forKey: "speech.voiceIdentifier")
+            if let legacyVoice = defaults.string(forKey: "speech.voiceIdentifier") {
+                migrated.voiceIdentifier = legacyVoice
+            }
             if let fontScale = defaults.object(forKey: "reader.epub.preferences.fontSize") as? Double {
                 migrated.fontScale = fontScale
             }

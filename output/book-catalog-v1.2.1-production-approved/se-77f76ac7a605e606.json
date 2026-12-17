@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-77f76ac7a605e606",
+  "title": "Short Fiction",
+  "authors": [
+    "Saki"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": false,
+  "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+  "abstract_en": "A collection of short stories by Saki, ordered by date of publication.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/saki\">Saki’s</a> name is regularly mentioned alongside <a href=\"https://standardebooks.org/ebooks/o-henry\">O. Henry</a> and others as being in the pantheon of short story writers. Like O. Henry, Saki’s stories were written in the first several years of the twentieth century, but Saki is known more for his sharp and sometimes scathing wit (“New Wine in Old Bottles”) rather than for surprise endings, although he was capable of that as well (“Open Window”). A journalist as well as a writer of fiction, Saki lampooned the high society of his day in his series of “Reginald” and “Clovis” stories. He could also be quite macabre, with many of his stories demonstrating the peril of wild animals (“The Interlopers”) and, surprisingly, children (“Gabriel-Ernest”). He managed to mock the retail industry in his story accompanying a Selfridges advertisement (“The Romance of Business”), although it doesn’t seem that Selfridges caught the humor.</p>\n\t\t\t<p>Although best known by his pseudonym, Saki also regularly used his real name of H. H. Munro in his contributions to the newspapers that first published almost all of his stories.</p>\n\t\t\t<p>This Standard Ebooks edition contains every short fiction story that Saki published.</p>\n\t\t",
+  "description_text_en": "Saki’s name is regularly mentioned alongside O. Henry and others as being in the pantheon of short story writers. Like O. Henry, Saki’s stories were written in the first several years of the twentieth century, but Saki is known more for his sharp and sometimes scathing wit (“New Wine in Old Bottles”) rather than for surprise endings, although he was capable of that as well (“Open Window”). A journalist as well as a writer of fiction, Saki lampooned the high society of his day in his series of “Reginald” and “Clovis” stories. He could also be quite macabre, with many of his stories demonstrating the peril of wild animals (“The Interlopers”) and, surprisingly, children (“Gabriel-Ernest”). He managed to mock the retail industry in his story accompanying a Selfridges advertisement (“The Romance of Business”), although it doesn’t seem that Selfridges caught the humor.\n\nAlthough best known by his pseudonym, Saki also regularly used his real name of H. H. Munro in his contributions to the newspapers that first published almost all of his stories.\n\nThis Standard Ebooks edition contains every short fiction story that Saki published.",
+  "subjects": [
+    "England--Social life and customs--20th century--Fiction",
+    "Humorous stories, English",
+    "Satire, English",
+    "Short Stories, English"
+  ],
+  "genres": [
+    "Fiction",
+    "Shorts"
+  ],
+  "word_count": 225999,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-77f76ac7a605e606/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 874369,
+    "sha256": "92540ea2f1ad8176ab9bd53acc59333f8216b5be72322747b1348a9dea33ecca",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-77f76ac7a605e606/cover.jpg",
+    "sha256": "b6a5bc3cc02cd9417d2ec729b3dee3b919cbf93305f138794ac0b6d1822e96ea",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-77f76ac7a605e606/cover-master.jpg",
+    "master_sha256": "4bb100184f29e7a74346ff113c8b8778d5aede8064e09d8f8b94c5813892b70c",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-77f76ac7a605e606/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "炭笔",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-77f76ac7a605e606/f2/cover-embedded.jpg",
+      "bytes": 177843,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "807cd0a103fcf2f96a906e61dc3211c3d07be52bc4b3922409f50f3bce2681d5"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/saki/short-fiction",
+    "repository": "https://github.com/standardebooks/saki_short-fiction",
+    "commit": "e5cc22ba01a9e6601a80fc3f543c9047d200b6cf",
+    "archive_sha256": "6d34f0ddfbf3a7d9c398ab98849c66d8083864cd620dc89ed71ca0ab82dcc800",
+    "license_url": "https://github.com/standardebooks/saki_short-fiction/blob/e5cc22ba01a9e6601a80fc3f543c9047d200b6cf/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-77f76ac7a605e606/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-77f76ac7a605e606/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2229701,
+    "sha256": "41a7ce0593ca2fb64e30b19243b7a463ae70d935e4820738a3772850918c28f8",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

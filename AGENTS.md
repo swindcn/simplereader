@@ -2,6 +2,171 @@
 
 后续任何开发、重构、构建、部署或提审必须先阅读本文件。顶部为当前基线，后文保留历史交付记忆与不可回退约束；发布状态以顶部明确记录为准，历史测试通过不等于全部真机场景已验收。
 
+## V1.2.1 已正式发布与 V1.3.0 开发起点（2026-12-17）
+
+- 用户于 2026-12-17 确认 1.2.1 已正式发布；发布确认来源为用户。本次归档源码和素材，不重新构建、上传、发布服务或合并 main。正式提审构建为 1.2.1 (2026121602)，不是较早的 2026121601；构建号均不可复用。
+- 2026-12-16 已通过 Connect 实际提交并观察到“正在等待审核”。英文名称、副标题、描述、关键词、视频、五张 iPhone 与三张 iPad 截图已应用；旧截图覆盖已移除。隐私申报已发布六类数据：其他用户内容、设备 ID、购买历史记录、产品交互、其他使用数据、其他诊断数据；按实际功能/分析用途、与身份关联、全部不用于追踪。不可再恢复为“未收集数据”。
+- 发布档案见 `docs/version-planning/V1.2.1-production-release.md`，英文原始素材见 `output/app-store/v1.2.1/en-US/`。`v1.2.1` 标签固定本次归档提交；后续在 `codex/v1.3.0` 开发，不移动已发布标签，不把新需求直接写回 1.2.1。紧急修复从该标签创建独立维护分支并回合到开发分支。
+- 正式后台 `https://www.wildgrassx.com/admin-production/`；正式传书 `https://www.wildgrassx.com/transfer`；正式 Supabase `nzksxspznpkquybprqms`。测试后台 `/admin` 与测试项目 `txjgilxfwoxwplwrtgvj` 保持独立。生产 Apple 付费下载开关已开启，不能按历史记录误关或放宽验签。
+- 正式发布不等于补齐全部测试：真实付费第六本、续订、退款、恢复与长期后台/功耗仍须专项回归；第三方原生 dSYM、地区版权边界等既有残余风险保留。V1.3.0 尚无功能范围，本次仅建立分支和规划入口，不改 App 版本号或创建新构建号。
+
+## V1.2.1 生产付费下载放行已开启（2026-12-16）
+
+- 用户明确要求开启付费下载开关，覆盖此前保持关闭的操作要求。生产 nzksxspznpkquybprqms 已设置 APPLE_ENTITLEMENTS_ENABLED=true；仅基于设备绑定、Apple Production 已验签账本权益放行超过五本的书城下载，保留既有 lifetime-free 福利流程。未更改五本额度、设备认证、私有下载、测试环境或商店价格。
+- bookstore/purchase backend 定向九项测试通过；线上未认证 entitlement 仍返回 401。真实用户付费第六本、续订、退款及恢复尚未端到端验收，不宣称随开关开启自动通过。生产验签仅允许 Production，TestFlight/Sandbox 不应被算作正式付费权益。
+
+## V1.2.1 正式环境构建已上传（2026-12-16，2026121601）
+
+- 用户要求完成正式版本构建上传。1.2.1 (2026121601) 显式 LUCIDREAD_SERVICE_ENVIRONMENT=production 设备归档，包内 Info.plist 回读 production；正式书城/传书/统计/购买同步使用正式 ref。2026-12-16 北京时间 19:03:34 Xcode 返回 Upload succeeded / EXPORT SUCCEEDED，已开始 Apple processing。未监控后续 TestFlight、未提交审核或正式发布，构建号不得复用。
+- 归档 build/LucidRead-1.2.1-production-2026121601-signed.xcarchive。只在副本按 vtool 对齐 onnxruntime MinimumOSVersion=15.0 与 iPhoneOS 平台，原签名身份重签框架/App，entitlements 一致，codesign deep/strict 及 production/piper-fp16 两个校验工具通过。设备 App 172,416,446 bytes，不是商店下载大小。
+- 上传有 SherpaOnnxC 与 onnxruntime 预编译框架缺 dSYM 警告，未阻断上传，第三方原生崩溃符号化仍有限制。三款 FP16 音色保留，未增加有损压缩。服务器 APPLE_ENTITLEMENTS_ENABLED=false 不变，真实购买/续订/退款验收未因本次上传自动完成。p8key 未跟踪、未打包。
+
+## V1.2.1 Production Apple TEST 通知验签通过（2026-12-16）
+
+- 用户将内购密钥和 Issuer ID 文档放入本地 p8key。已将 /p8key/ 加入 .gitignore，核对 EC P-256 私钥、Key ID 和文档配置一致；不输出或提交私钥、Issuer ID、JWT、测试令牌或 signedPayload。
+- 通过 Apple 官方 SDK Production requestTestNotification 发起一次真实 TEST。首次立即查询返回 4040008（尚未就绪），沿用同令牌查询得到 sendAttemptResult=SUCCESS。生产通知表回查记录 environment=Production、notification_type=TEST、received_at=2026-12-16 10:54:56.830987+00（北京时间 18:54:56）。
+- 这证明 Apple→生产通知入口→Node 官方验签→生产账本链路通过，不等于月付/年付/永久真实交易同步、续订/退款/恢复均已验收。APPLE_ENTITLEMENTS_ENABLED=false 再次明确写入生产，未开启付费第六本放行。密钥仅本地使用，未上传到 Node/Supabase；临时测试令牌已清理。
+
+## V1.2.1 Production 验签服务已部署（2026-12-16，真实 Apple 通知待验收）
+
+- 用户已配置生产 Apple 通知 URL，授权部署并要求验证前保持付费开关关闭。独立 Node /api/apple-verification-production 使用 Apple SDK、Production、固定 bundle/App ID 和独立生产 relay secret；Supabase purchase-sync v1 已部署，只允许生产 ref+Production 配对。测试 ref+Sandbox 配对不改，禁止跨环境 endpoint/返回值。
+- 网站 main 仅发布 355b21e（生产 API 和 Vercel duration 配置），未合并 App 分支。Vercel Node 24 线上认证 health=200/Production/certificate_runtime=true；未认证=401；伪签名=400/invalid_signature。生产 Supabase 通知入口伪签名经中继返回 400/invalid_signature；不是 404/503。
+- APPLE_ENTITLEMENTS_ENABLED=false 明确写入生产配置，未给任何真实设备新增权益。生产 apple_purchase_notifications 回查仍为 0，不能声称收到真实 Apple signedPayload 或通过 TEST/续订/退款验收。需 In-App Purchase API key 主动触发官方 TEST（或等待真实生产事件）；不得使用 TestFlight Sandbox 交易冒充 Production。
+- Deno 接口/策略/环境隔离 16 项通过；指定 deno config 的 SDK 4 项通过，网站 Node 4 项及完整回归通过，TypeScript noEmit 通过。首次全量 Deno 未指定 config 依赖解析失败，已指定配置复跑相关 SDK 测试。服务间密钥不进入 Git/聊天；临时副本已清理。
+
+## V1.2.1 123 本 F2 生产书城已发布（2026-12-16）
+
+- 用户在了解美国依据与地域未校验后，明确决定全部发布其选定公版书。以用户发行决定生成独立 output/book-catalog-v1.2.1-production-approved/catalog.json 及逐书元数据；rights.review_status=approved 表示用户发布批准，不是助手独立全球法律审核。保留 US、global_distribution_approved=false、来源许可及 PG #164 包装复核残余事项，原草稿和 EPUB 不改。
+- 生产 nzksxspznpkquybprqms 发布目录版本 2026-12-16-f2-123-production：123 本、369 个资源，EPUB 98,658,136 bytes，所有文件上传后 SHA 回读通过。先前串行任务安全停止于资源上传阶段，改为最多四路并发后续跑复用相同资源，全部验证后才提交书目/current.json。
+- 正式目录 https://nzksxspznpkquybprqms.supabase.co/storage/v1/object/public/book-catalog-assets/catalog/current.json 返回 200、123 个唯一 ID；catalog_items 总数/可用均为 123。首本缩略图 200，私有 EPUB 公共路径 400。原测试 120 本目录及 F1 地址不变，未迁移已有用户阅读进度。
+- 发布工具上限显式更新 120→123，124 拒绝及既有检查共四项通过；新增 --catalog-version，避免 F2 误标 F1。未开启 Apple 付费第六本放行、未配置 Production 验签、未上传生产客户端、未提审；当前 Connect 包仍为 test。不得以书城资源发布推断整版上线或全球权利已验证。
+
+## V1.2.1 123 本发行证据核验（2026-12-16，未批准全球分发）
+
+- 用户要求执行逐书审核。新增只读 tools/book-catalog/audit_release_rights.py，123 本全量运行：122 本固定源归档/许可一致性、产物 SHA、书名和来源许可链接检查通过；PG #164 海底两万里列单独人工复核。证据通过不是独立版权法律结论，不自动把 rights 改 approved。
+- 清单 docs/book-catalog/release-review-2026-12-16/{README.md,evidence.csv,evidence.json}。来源/EPUB/元数据及草稿标记未改，未上传资源。美国依据不能扩展全球；当前服务端未做地域控制，需要明确美国限定或分地区策略。生产发布工具还有最多 120 本契约限制，123 本发布前需显式修改及测试，不能绕过。
+
+## V1.2.1 生产基础服务发布（2026-12-16，部分完成，未具备提审条件）
+
+- 用户授权继续正式环境发布。生产 ref 为 nzksxspznpkquybprqms。已在独立临时目录读取生产迁移历史，未使用全量 db push。直连 dry-run 两次停在登录阶段，终止后改用管理 API：四条迁移先在事务内验证并回滚，再事务提交，逐条回查历史成功。
+- 新增迁移 20261210084838、20261211003000、20261211003100、20261212004000；九张 Apple/catalog 表均开启 RLS，anon/authenticated SELECT 拒绝；book-catalog 私有，book-catalog-assets 公开。未写模拟购买或下载数据，未改传书/福利/统计旧表和数据。
+- 正式 bookstore 函数 v1 已部署，未认证下载请求实测 401/invalid_device_auth；生产管理员沿用既有 UUID，正式强制 MFA。部署使用 --use-api 避免项目冒号路径的 Docker 挂载错误。
+- 网站 main 单独发布 e8f4317，仅九个后台/政策相关文件，未合并 App 分支。独立副本 npm test/build 通过，正式 https://www.wildgrassx.com/admin-production/ 已回读 EPUB 下载入口。没有登录管理员或验收真实下载数据。
+- 仍阻断发布：123 本 F2 生产导出拒绝（draft、逐书权利未 approved），未擅自改审核标志、未上传书籍；purchase-sync 仍限测试 Sandbox，未部署到生产或开启 APPLE_ENTITLEMENTS_ENABLED。最新 Connect 包 1.2.1 (2026121502) 为 test，生产客户端尚未归档上传。本次不得表述为整版正式上线、提审完成或正式购买已验收。
+
+## V1.2.1 英文长句及混排（2026-12-14，本地源码，未上传）
+
+- 在英文书 Piper 路径中保留原始句子和 Locator，合成按句内标点和文字系统拆分，英文每段上限 15 个空白分隔词或 128 字符，非拉丁片段最多 44 字符。起播阈值从 3 秒调整为 1.3 秒可播放音频，不是实测首响延迟。原 12 秒前瞻软上限不变。
+- 覆盖此前非拉丁片段直接停止策略。Piper 不支持或合成失败的片段由 Apple AVSpeechSynthesizer.write 输出 PCM，转换至 22050 Hz 单声道，进入同一播放队列；后续英文仍使用原选音色。拉丁字母外语引文继续英文近似发音。没有可用语音或双方失败时保留明确错误，不能静默跳过。系统独立朗读路径未改。
+- 模拟器全套 439 通过、2 跳过、0 失败（/tmp/LRBookFix7.xcresult）。含真实中文系统合成、混排顺序与定位、切章迟到回调、长句及旧样书测试。真机首响、听感、锁屏、功耗尚待核对，未替换已上传构建。
+
+## V1.2.1 旧样书及英文引文修正（2026-12-14，本地源码，未上传）
+
+- 截图对应 Alice E / Middlemarch F 比较样书：版本标记在 OPF，非测试环境开关。新导入和读取已存 EPUB 时仅清除已知 B-F 末尾标记，不改写文件和数据库。F1/F2 各 123 本本地 OPF 无标记，spine 资源存在，书末均有 publication-notes.xhtml#source 目录项。
+- 将生成的出版说明与章节导航区分，保留手动访问和正文入口。旧标记样书保存位置在该末页时重开定位正文，不批量迁移用户进度。Alice E 截图对应末页，未复现从第一页自然翻页直接跳末页的路径。
+- Middlemarch 第二章西班牙语题引触发三音色报错已复现。英文书嵌入拉丁字母引文按英文近似发音，保留原文和 Locator，不解除非拉丁文字保护。不改系统合成引擎。
+- 本地模拟器测试使用 TEST_RUNNER_PIPER_CATALOG_ROOT 指向 output/book-catalog-v1.2.0。434 通过、2 跳过（/tmp/LRBookFix3.xcresult），含两本三音色实际往返切章及旧位置恢复；新增 Alice E 实际分页到第一章单测另 1 通过（/tmp/LRBookFix4.xcresult）。非全库真机验收，未更改已上传构建。
+
+## V1.2.1 主工程三音色 FP16（2026-12-13，测试环境，已上传 2026121301）
+
+- 北京时间 2026-12-13 23:40:07，Xcode ContentDelivery 日志核对 `1.2.1 (2026121301)`、`UPLOAD SUCCEEDED with no errors` 及 `Upload State: PROCESSING`。普通 App Store Connect 上传，非仅限内部测试；此构建号不可复用。未确认后续 Apple 处理或 TestFlight 可用状态，未提交审核或发布。
+
+- 用户确认试听与模型商用依据，要求三款直接接入 1.2.1 主工程并普通 Connect 上传供真机测试，覆盖历史仅模拟器/系统语音限制。未授权提交审核、正式发布、切生产或合并 main。无需新增许可页面；保留随包的第三方声明、来源、模型卡片与源码获取信息。
+- `PureVoice.xcodeproj` 现链接固定 Sherpa 2.0.4 / ORT 1.28.2；新工作区先执行 `node tools/prepare-piper-local-development.mjs --reader` 准备 `.piper-local/PiperEnglish`。只复制该目录，不提交或打包上游缓存、旧 Lab 词典或 FP32 原文件。设备包不允许使用本地比较工程标记或环境变量。英文新装/重置默认 Kristin；原有音色和书籍覆盖偏好不改，中文和未知语言用系统。主工程测试 432 通过、2 项跳过；工具 5 项通过。
+- 本次 `1.2.1 (2026121301)` 以 `LUCIDREAD_SERVICE_ENVIRONMENT=test` 归档，未改 Release 默认 production。原始归档中 Xcode 为静态 onnxruntime.framework 生成的 iOS 二进制 minos 15.0，而 plist 为 13.0 且缺平台。只在归档副本按 vtool 结果对齐该框架 MinimumOSVersion=15.0、CFBundleSupportedPlatforms=[iPhoneOS]，使用原签名身份依次重签框架和 App，验证 App entitlements 未变。未来归档按实际值复核，不关闭最低系统版本校验。
+- `build/LucidRead-1.2.1-test-2026121301-signed.xcarchive` 通过 `node tools/validate-archive.mjs <archive> test piper-fp16`、`node tools/validate-system-speech-app.mjs <app> test piper-fp16` 和 codesign deep/strict。归档设备 App 172,362,792 bytes，不是商店下载大小。真机切换音色/切章/后台、VoiceOver、功耗仍待验收，未改服务端。
+
+## V1.2.1 三音色 FP16 试听（2026-12-13，待用户试听，不发布）
+
+- 用户选定三款全部内置、先测 FP16 存储。仅隔离模拟器 `PureVoice-PiperFP16.xcodeproj`（LucidRead FP16，test，Debug）内置三模型、共享词表、英文词典及许可材料。既有 `PureVoice-PiperLocal.xcodeproj` 仍用外部原始权重；`PureVoice.xcodeproj` 正常构建仍只提供系统声音。不要把试听决定当成发布授权。
+- 试听版新装或重置后，英文书默认 Kristin，听书首屏优先 Kristin、John、LJSpeech，保留已存选择。非英文或无法确定语言使用系统，TXT 限量识别原文而非采用转换器的合成语言标记。书籍和朗读进度结构不变。
+- 原始三模型 241,262,153 bytes，FP16 存储 122,464,929 bytes；不是全程半精度推理。模拟器音频可生成不代表听感、耗电、内存或真机验收。用户试听、设备依赖和许可分发检查通过前不解除设备/发布限制，不上传 Connect。详见 `docs/version-planning/PIPER-local-development.md` 和版本开发状态。
+
+## V1.2.1 Piper 英文前端更新（2026-12-13，隔离模拟器）
+
+- 本节覆盖下文旧词典与数字/OOV 拒绝策略。阅读器使用固定 CMUdict 74790861、独立 ARPAbet/IPA 映射和英文规范化，直接传 Sherpa phonemeCodepoints。旧词典、en_list、eSpeak 数据/代码不进入此路径；原 Lab 独立保留。生词先查词形与专名，再按规则近似或拼读；不承诺同形异音和专名全部准确。保留非拉丁文字明确停止提示，不静默切系统语音。
+- 只对 Piper 的 TXT 来源处理原转换器自动生成的中文元数据和占位 h1；不改系统服务、TXT 转换、Book.position 或 EPUB 原文。长句合成分段共用原句 Locator。修正同句暂停恢复状态。仅本地生成工程有三音色，使用 `node tools/prepare-piper-local-development.mjs --simulator-only` 后运行生成工程 Debug scheme；仅点击图标冷启动无环境变量时会回到系统声音。
+- 原生 E 21 项全部通过，四本 StarterF2 全文 20,118 个 Readium 片段通过前端；309,222 规范化词次中 1,600 规则推读、425 拼读（含缩写），并非音质准确率。每本抽样实际合成两段，另覆盖 TXT 和 John 2x 真播放器的 Pride 中章连续片段与暂停恢复。首次英文 TXT 占位标题未正确排除，按 Readium 的实际 CSS 标识修正并复测。普通工程 Debug 424 通过、2 项原有诊断跳过；详见 `docs/version-planning/V1.2.1-development-status.md`。
+- 固定 HF 787e2bde 权重、配置及 token 表；旧 John 与该 revision 字节不符，受控入口改用同名同档上游原文件追加元数据重建，未改 Lab。18 份许可与两套 Eigen 源码归档已校验；`node tools/piper/source-kit.mjs` 生成本地审查包。证据见 `docs/version-planning/V1.2.1-piper-license-audit.md` 顶部。**不得自动解除设备/发布限制**：尚需实际设备依赖/补丁与来源对账、随附声明和对应源码交付、地区复核及真机验收。不改线上服务，不自动上传 Connect。
+
+## V1.2.1 首轮本地实现（2026-12-13，未部署或分发）
+
+- 已实现 EPUB 下载业务统计本地源码：`20261212004000_catalog_download_statistics.sql` 在服务器收到完成回执时事务聚合，按 UTC/书目/版本提供首次授权与客户端确认入库次数；不把签发 URL、历史 created_at 或 CDN 带宽当完成量。聚合不带设备身份，不联结 analytics/购买/传书账本，原五本下载权限与付费开关不改。
+- App 新增独立 Core Data 完成回执，与 Book/binding/ready 同事务提交，删书仍保留待确认回执；启动、前台、入库单飞触发，每轮最多 16 项、指数退避，无后台轮询，不因上报失败阻止阅读。只对 complete 接口的精确 404/409 业务错误终止重试；保留旧 V1.2.0/legacy SQLite 推断迁移，不虚构历史回执。设备时钟大幅前跳可能提前触发本地 30 天淘汰，仍是统计完整性的低优先级限制，不影响书籍或额度。
+- 共用后台新增 EPUB 下载页、日期/书名作者/版本筛选、趋势、排行与分页；分页使用已确认查询快照，避免未应用筛选跳到空页。新 bookstore 管理端点复用管理员 UUID 白名单，正式始终要求 AAL2；不会通过 query 参数切环境。两轮审查发现的过期取消、快速分页和跨标签旧数据问题已修正。
+- Piper 服务已接原 SpeechService/Readium Locator，句级位置按实际播放时钟发布，保持唯一章节索引与进度；串行单模型、3 秒启动/12 秒软缓存加最多一句、采样级暂停、TimePitch 调速及 generation 隔离。首句前 nil Locator、选择器暂停/恢复、同 Piper 换音色、空内容 EOF 均有专项回归。设置与听书选择器共用可用音色列表，不改旧用户系统默认。
+- **当前只能受控本地模拟器实验，不能上传 Piper 包**。正式工程仍不含 Sherpa 原生依赖/模型；忽略 Git 的 `PureVoice-PiperLocal.xcodeproj` 由脚本生成，独立 bundle `com.simplevoice.reader.piperlocal`/显示名 `LucidRead Piper Local`，仅 Debug 模拟器可从外部 SHA 校验目录加载三音色。能力校验拒绝模型/词典复制、未知原生框架或设备/Release 借用本地能力。
+- 训练者对三种原模型有 public-domain 声明，但精确转换链/地域复核仍需归档；实际词典含 CMUDict/en_list/compounds，完整分发来源链未清，且缺 her/or 等常见条目。当前适配器对数字、非 ASCII 字母、OOV 明确停止，请用户选择系统音色，不静默漏词。Sherpa/ORT 传递 NOTICE 与 Eigen MPL 对应源码获取材料也未装配。审计 `docs/version-planning/V1.2.1-piper-license-audit.md`；不能只把开关关闭就把未清资源打包。
+- 完整 Debug C：423 通过、2 项 opt-in 诊断跳过、0 失败；原生 C：16/16 无跳过，含三音色真实合成、真实 EPUB/TXT 句子/章节来源和恢复。默认工程 test/system-only Release 模拟器构建及实验入口缺失检查通过，保留 iOS 15；无嵌入动态 framework，`.app` 55,072,027 bytes 不是商店大小或设备归档。证据 `/tmp/LucidRead-V121-{Debug,Native}-Final-C.xcresult`。
+- 数据库 14 项、Deno 19 项、网站完整构建与回归、后台 MFA/环境隔离、能力工具 3 项、隐私清单 2 项通过；桌面/手机浏览器使用本地拦截 fixture 检查并退出，无 fixture 写库。实绩与首次环境性失败记录于 `docs/version-planning/V1.2.1-development-status.md`。既有 UTI/QoS/XCTest 警告未解决；真机后台/耗电/内存/旁白与完整英文前端尚未验收。
+- 没有远端迁移/函数/网站部署、Git 提交/推送、归档、Connect 上传、提审或生产修改。测试与正式地址仍沿用下方基线；`APPLE_ENTITLEMENTS_ENABLED` 不自动开启。1.2.1 仅本地元数据 `2026121202`，不可假称已上传。
+
+## V1.2.1 初始开发基线（2026-12-12）
+
+- 用户确认 1.2.0 尚未正式发布，直接进入 1.2.1 开发；当前分支 `codex/v1.2.1`，从 `codex/v1.2.0` 的 `d6417ab` 创建，并保留未提交的 1.2.0 后续改动及 Piper Lab。没有自动提交/tag/推送/合并 main；该 commit 不是完整上传包源码快照，不得假称最新所有改动已入 Git。1.2.0 最近测试上传仍为 2026121201，归档及旧分支保留。
+- 仅两项新增基线：① 将 Piper 英文离线语音接入原阅读器，预置 Kristin/John/LJSpeech 三音色，保留系统声音、既有默认设置、句级跟随和原 Locator/章节/唯一阅读进度，补采样级暂停继续及后台控制；② 后台 EPUB 下载业务聚合统计，含日期/逐书/排行，严格区分授权与客户端确认入库，不统计本地导入/传书/包内书初始化。
+- 此授权覆盖历史“系统语音唯一”的禁止接入条款，但仅限本方案的受控开发；不授权跳过模型/实际词典/依赖分发许可、真机后台/耗电/内存/旁白及 TXT/EPUB 验收。许可未清楚前不得把三模型放进待分发包，即使开关关闭。系统默认路径不退化，不引入第二套持久进度、不提高 iOS 15 最低版本；Demo 代码和测试不等于产品接入完成。
+- 下载统计需先修现有 `try? authorizer.finish` 回执漏数，持久化幂等重试不阻断已入库阅读；票据清理前事务聚合，不把签发 URL、created_at 或网络失败当成功完成。只向后台返回不带设备身份的业务汇总，不联结 analytics/购买/传书身份。RLS/service-only、管理员白名单、正式 AAL2/MFA 和测试/生产隔离不放宽。
+- 开发元数据改为 `1.2.1 (2026121202)` 本地预留，尚无本版归档/上传/部署；后续构建重新核对唯一号。继续测试环境联调/显式 test 归档，Release 默认 production 不改，付费下载开关不自动开。正式发布、服务部署和网站 main 发布均另行授权。
+- 规格 `docs/version-planning/V1.2.1.md`，实绩 `V1.2.1-development-status.md`。目前只完成分支/需求/版本元数据建立与现状审查，Piper 产品接入、后台统计代码/部署/真机验收尚未完成。
+
+## 独立 Piper Lab 实验（2026-12-12，后续受控产品接入见 V1.2.1 基线）
+
+- 再次扩展：2000 词按原段落分成 10 章，新增选章、上一章/下一章/下一句与首末禁用；下一句以播放器时间线位置为准，不用预合成位置，章末下一句可跨到下章，全文末禁用。播放中切换会作废旧 generation、清 PCM 队列并自动续播；停止时只选位置。模型同音色继续常驻，不能把旧推理结果或回调调入新位置。50ms 播放期位置采样仅变化时发布，不是逐字/声学对齐。报告 schema 2 记录切换来源和章句位置。17 项测试通过 `/tmp/PiperLab-Chapters-Final.xcresult`，含快速切换与迟到结果隔离；设备 Release 编译、模拟器 Release 构建及 DeviceHub 更新安装完成。仍有 QoS 警告、真机实际切换听感/延迟待验收；正式 App/后端不变。
+- 后续按用户要求新增原创 2000 英文词长文（含标题，分句不丢词），完整单次读完，不受 1/5/30 分钟计时限制；新增 John medium 男声与 LJSpeech high 女声，共三种音色，切换前卸载上一模型。SHA/来源纳入独立 manifest。12 项回归通过 `/tmp/PiperLab-Three-Voices-Long.xcresult`，含整篇实际合成及三音色切换；最后停止状态校验另两项通过。最终 Release 设备编译/模拟器构建通过并更新安装 DeviceHub。三模型未压缩设备 .app 289,521,777 bytes，仅独立实验，不进入 LucidRead；下文 112 MB 为初版单音色历史数据。真机音质及长时间性能仍未验收。
+- 用户明确授权独立 Demo，作为历史“系统语音唯一”约束的实验性例外，仅限 `prototypes/PiperLab/`；正式 PureVoice 语音、工程依赖、发布配置和后端不变，不能据此恢复产品中的 ONNX/Kokoro 或直接并入正式 App。
+- 独立 Xcode 工程、bundle `com.simplevoice.piperlab`，固定 sherpa-onnx 2.0.4 / ONNX Runtime 1.28.2，选 Piper Kristin medium 英语女声；模型卡标注 LibriVox 公有领域素材。采用词典前端，不提取模型压缩包内旧 eSpeak 数据。模型/token/词典 SHA 固定，下载资源忽略 Git；完整词典/模型商用分发许可审查仍待完成。
+- 支持音质/极短句/长短混合语料、1x/2x、1/5/30 分钟、仅合成测试、Apple 系统默认声音对照、停止、卸载引擎和本地 JSON/首段 WAV 导出。串行后台合成、3 秒可播放启动缓存、12 秒软缓存上限加最多一段；2x 是 1x 生成加 TimePitch 播放，不混算 RTF。无网络统计、购买或 Supabase 接入。
+- 9 项测试通过 `/tmp/PiperLab-Final-Tests.xcresult`，含真实合成、2x 短句队列、停止迟到回调和断流时钟校准；iOS 设备 Release 编译及模拟器 Release 构建通过。独立 Demo 已安装 DeviceHub。Release 模拟器 12 短句冒烟完成、调度断流 0；模拟器使用 Mac CPU，不构成 iPhone 性能、音质或后台验收。
+- 未压缩设备 .app 为 112,107,510 bytes，模型 63,531,507 bytes、词典 6,305,773 bytes；不等于商店下载大小。保留一次播放测试 QoS 优先级反转警告，根因未确认；真机音质、30 分钟 2x、锁屏、耗电/热状态及词典覆盖仍待验收。说明与已知限制见 `prototypes/PiperLab/README.md`、`VALIDATION.md`，无 Connect 上传。
+
+## V1.2.0 F2 内置书测试构建（2026-12-12，已上传 2026121201）
+
+- 用户确认模拟器 EPUB 效果并要求测试环境构建；`1.2.0 (2026121201)` 于北京时间 2026-12-12 16:44 上传 App Store Connect，xcodebuild 返回 `Upload succeeded` / `EXPORT SUCCEEDED`。未监控后续处理、未提审或发布；此构建号不得复用。
+- 归档 `build/LucidRead-1.2.0-test-2026121201.xcarchive` 显式使用 `LUCIDREAD_SERVICE_ENVIRONMENT=test`，工程 Release 默认 production 未改。通过 test/system-only、框架最低版本、codesign deep/strict、Release 无模拟器测试入口检查；包内四本 F2 逐字节一致，共 1,426,682 bytes，没有旧审核样书及欧·亨利合集。隐私/环境产物工具 4 项回归通过。
+- 本包包含最新书城布局、四本本地初始化及系统删除确认。用户已在 DeviceHub 查看四本 F2 效果；不等于完整真机读听/VoiceOver 或 Apple 通知验收。未部署远端 123 本 F2、未改服务器付费下载开关、未改正式服务或代填 Connect 隐私问卷。
+
+## 书架系统删除确认与 DeviceHub 安装（2026-12-12，后续已随 2026121201 上传）
+
+- 书架长按及旁白删除操作共用原生 SwiftUI alert，保留取消/破坏性删除按钮和书名说明，移除自定义 DeleteBookSheet；取消不删书，确认后才调用原 LibraryViewModel 删除流程。
+- 定向 UI 测试验证原生弹窗、取消保留、确认删除通过，证据 `/tmp/LucidRead-System-Delete-Alert-Final.xcresult`。首轮因 iOS 系统重复暴露按钮节点导致测试匹配不唯一，改为 firstMatch 后重跑通过，非删除逻辑失败。
+- Debug 测试环境/system-only 产物已安装并启动于 DeviceHub 的 iPhone 17 Pro（iOS 26.5，C7E52E27-312B-4400-95BF-DF159B8C1C98），保留原应用数据；包含四本包内 F2，但已初始化的旧书架不会自动补入。没有上传 Connect。
+
+## 安装包内置四本 F2（2026-12-12，源码已改，未上传）
+
+- 用户明确“内置”指随安装包分发，不是安装后联网下载。采用 The Adventures of Sherlock Holmes、Pride and Prejudice、The Great Gatsby、The Time Machine 四本 F2，位于 `PureVoice/Resources/BundledBooks/StarterF2/`，EPUB 合计 1,426,682 bytes（约 1.43 MB，不等于商店下载增量）。欧·亨利完整 Short Fiction 合集因体积暂不内置，The Gift of the Magi 单篇也未另行制作。
+- Xcode 资源引用改为 StarterF2 文件夹，旧 pg79182 审核样书文件保留在源码但不再随包打入。首次空书架仅从本地包资源初始化，固定书籍 ID、逐本检查点支持中断续装；保留旧初始化标记，不给已有用户重新添加或替换书籍，不迁移原进度。删除内置书后不自动补回；不重置三天试用，不占用书城下载授权额度。
+- 本地书城身份识别补充这四本精确 F2 SHA，仅用于关联已有本地 Book/进度，不改变远端目录、下载授权或已发布 F1 地址。F2 源文件及原始备份未改，未部署服务或上传 Connect。
+- 9 项定向测试通过：包内四本 SHA/封面/首末章节、真实本地初始化及重复调用、中断续装、既有书架保护等，证据 `/tmp/LucidRead-F2-Starter-Four-Final.xcresult`。首轮测试错误地把未导入 EPUB 的旁置 coverURL 当内嵌封面检查，已改用 Readium cover API 后重跑通过；未改写封面或以跳过测试规避。真机读听/VoiceOver 尚未验收。
+- Release 测试环境模拟器构建成功；产物回读核对仅含四本 StarterF2、共 1,426,682 bytes、与源副本逐字节相同，无旧审核样书及 Short Fiction 合集。不是设备签名归档或 Connect 上传。
+
+## 书库 F2 封面首页与附页清理（2026-12-12，本地完成，未发布）
+
+- 全部 123 本新版本在 `output/book-catalog-v1.2.0/books/<id>/f2/`，目录为 `docs/book-catalog/catalog-us-123-f2.json`。原根目录 F1、原始备份、封面大图/缩略图及已部署测试目录均保留；不自动替换用户在读版本或迁移进度。
+- 每本阅读顺序前新增一个完整等比封面页，与 cover-image 复用同张压缩 JPEG，最高 800×1200、单张不超过 180 KiB；屏幕比例不同允许留边。删除 122 本不参与阅读但仍在包内的旧推广 Imprint，以及被替代的旧扉页/未引用旧封面 SVG，共 685 资源；正文、诗歌、注释、插图、CSS 和原目录字节不变。简短来源/许可仍在书末，不删除必要许可或给 PG 书套用 CC0。
+- 123 本 EPUBCheck 零错误零警告，42 项工具回归通过，492 项 F1/原书/封面主图 SHA 保留检查通过；总 EPUB 287.3 MB → 98.7 MB。F2 简声真机分页/滚动、VoiceOver/朗读尚未验收，格式通过不代表真机通过。
+- 导出器识别独立 `/f2/` 资源路径并保留原版/F1/F2 三份身份；123 本 runtime test/draft 只读导出通过，未上传或部署。不得将 F2 写回已发布 `/f1/`，不得把本次视为生产或 Connect 发布。报告 `docs/book-catalog/f2-cover-and-cleanup-2026-12-12.md`。
+
+## 书库新增三本（2026-12-11，本地完成，未发布）
+
+- 用户推荐 16 项已逐项核对：13 项原目录已有作品或合集内容，新增 The Great Gatsby、Dubliners、Twenty Thousand Leagues under the Sea（Mercier 历史英译），本地扩展 123 本。新书 ID 为 se-a9c0d51bd736d156、se-dfce375d134139d9、se-pg-164-mercier-1872；se- 是当前接口兼容前缀，PG 来源资料不得改称 Standard Ebooks。
+- 三本已完成 F EPUB、新 AI 封面/主图/缩略图/简介和来源备份，EPUBCheck 零警告零错误；海底两万里保留 46 章、两部分、12 插图，原 HTML 与下载 EPUB 正文一致，历史译本自身有删节，未采用现代译文。美国优先，原包许可单独归档，不给 PG 来源套用 SE/CC0。
+- 当前扩展目录是 docs/book-catalog/catalog-us-123.json；原 catalog-us-120.json、原 120 本文件及已部署测试目录不变。123 本 runtime test/draft 只读导出已通过，没有部署、迁移、改 App 或启用付费开关；新增三本真机读听/VoiceOver 未验收。资料与核对见 docs/book-catalog/supplement-2026-12-11.md。
+
+## V1.2.0 书城布局调整（2026-12-11，源码已改，未再次上传）
+
+- 用户要求首页分类图标+文字四列两行、分类最多两行省略；Bookstore 改为固定 inline 标题。分类顺序仍取运行时目录，完整名称保留在 VoiceOver 标签，使用 iOS 15 可用系统图标。
+- 书城两列卡片为书名固定两行、作者固定一行，按当前应用字体的实际行高保留空间，不固定死字号或改变原书架三列布局。详情封面由 100x150 调为 110x165，标题 title2 改为 title3，文件大小/词数同排。
+- 阅读百分比不再在作者下方单列，改为封面右下角半透明圆角徽标，只显示百分数，按当前字体的 `100%` 固定预留宽度；整行卡片顶对齐。未开始为 0%、可靠完成为 100%，仅有章节级位置时不伪造整书百分比；完整状态继续放在卡片旁白标签。单个取消下载按钮居中，失败/中断时保留重试与取消左右排列。这些后续调整尚未上传 Connect。
+- 列表继续使用已发布的 280x420 独立缩略图（Pride 样本约 40 KB）；详情先展示缓存缩略图再加载大图，封面缓存合并同 URL 在途请求，保留原磁盘/内存上限。未改写或重发线上图片，不宣称已量化改善冷网络耗时。
+- 定向 UI 最终两项通过，包含分类同排/滚动标题固定、搜索/详情/返回；额外首页截图用例也通过并检查分类与卡片截图。证据 `/tmp/LucidReadBookstore-Tiles-Final.xcresult`、`/tmp/LucidReadBookstore-Tiles-Home.xcresult`。新布局尚未重新做完整双语四字号/真机 VoiceOver 矩阵，不属于已上传的 2026121101 包。
+
+## V1.2.0 完整书城测试构建（2026-12-11，已上传 2026121101）
+
+- 用户要求构建到 Connect；`1.2.0 (2026121101)` 于 2026-12-11 21:29 上传成功，xcodebuild 返回 `Upload succeeded` / `EXPORT SUCCEEDED`。包含完整书城与 120 本测试目录接入；未查询后续 Apple 处理、未提交审核或发布，此构建号不能复用。
+- 归档 `build/LucidRead-1.2.0-test-2026121101.xcarchive` 显式使用 `LUCIDREAD_SERVICE_ENVIRONMENT=test`，Release 默认 production 未改。通过 test/system-only、框架最低版本、codesign deep/strict 和无模拟器测试入口检查；真机归档 .app 22,648,081 bytes，不等同商店下载大小。
+- 付费第六本开关未开启，生产服务未改；五本真机读听、30 分钟后台、VoiceOver、Apple 年付/续订/退款/V2 通知仍待 TestFlight 验收。政策源码与包内声明已更新，但线上政策/Connect 隐私问卷仍待发布前核对；本次上传不是这些验收完成的证明。
+
 ## V1.2.0 完整书城执行中（2026-12-11，尚未最终验收）
 
 - 用户要求按计划全部开发并验收，当前继续在 `codex/v1.2.0` 实施，不合并 main、不擅自发布生产书城。已接入四标签、首页/分类/搜索、独立全屏详情、完整分段简介、原书架三列下载占位、后台 URLSession 调度、目录/封面缓存、精确 SHA 旧书关联及共用 ReadingPosition 投影。源码接入不等于整版完成；具体剩余验收见开发进度顶部。

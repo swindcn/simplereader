@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-90fc2bdbc499f55a",
+  "title": "Narrative of the Life of Frederick Douglass",
+  "authors": [
+    "Frederick Douglass"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": true,
+  "selection_reason_zh": "以第一人称自传补充虚构作品；涉及奴隶制与暴力内容。",
+  "abstract_en": "Frederick Douglass describes his youth as a slave in Maryland and his desire to be a free man.",
+  "description_html_en": "\n\t\t\t<p>The <i>Narrative of the Life of Frederick Douglass</i> was written in 1845, seven years after <a href=\"https://standardebooks.org/ebooks/frederick-douglass\">Douglass</a> escaped slavery, and is the first of three autobiographies. It covers his life as a slave, enduring the whips of the overseers and the hopelessness of his circumstances, until his escape to the north and arrival at New Bedford, Massachusetts. The brutalities he witnessed and his slowly growing desire for freedom are presented in the vivid language he was already known for in his antislavery oration.</p>\n\t\t\t<p>The eloquence of Douglass’s speeches caused some skeptics to doubt his credibility, believing that a former slave with no education could never speak so well. Thus, part of his motivation for writing the book was to dispel this suspicion and to provide a fuller history than was possible in his lectures. The abolitionists William Lloyd Garrison and Wendell Phillips provided introductions vouching for the truth of Douglass’s words.</p>\n\t\t\t<p>The book was an immediate best seller. The fame brought danger to Douglass, who sailed for England shortly after the book’s publication to ensure he would not be apprehended as a fugitive slave. He spent two years touring and lecturing in Great Britain and Ireland before returning to America to continue his abolitionist work. English supporters raised funds to purchase his freedom from his former master.</p>\n\t\t\t<p>The slave narrative is an autobiographical genre written by escaped slaves concerning their lives in bondage. Slave narratives not only promoted abolitionism by giving first hand evidence of the cruelty and hypocrisy of slaveholders, but also allowed African Americans to express themselves as intelligent, articulate individuals, deserving of respect and freedom. Douglass’s <i>Narrative</i> is perhaps the most important example of the genre, on the basis of its literary merits and its impact on the abolitionist movement.</p>\n\t\t",
+  "description_text_en": "The Narrative of the Life of Frederick Douglass was written in 1845, seven years after Douglass escaped slavery, and is the first of three autobiographies. It covers his life as a slave, enduring the whips of the overseers and the hopelessness of his circumstances, until his escape to the north and arrival at New Bedford, Massachusetts. The brutalities he witnessed and his slowly growing desire for freedom are presented in the vivid language he was already known for in his antislavery oration.\n\nThe eloquence of Douglass’s speeches caused some skeptics to doubt his credibility, believing that a former slave with no education could never speak so well. Thus, part of his motivation for writing the book was to dispel this suspicion and to provide a fuller history than was possible in his lectures. The abolitionists William Lloyd Garrison and Wendell Phillips provided introductions vouching for the truth of Douglass’s words.\n\nThe book was an immediate best seller. The fame brought danger to Douglass, who sailed for England shortly after the book’s publication to ensure he would not be apprehended as a fugitive slave. He spent two years touring and lecturing in Great Britain and Ireland before returning to America to continue his abolitionist work. English supporters raised funds to purchase his freedom from his former master.\n\nThe slave narrative is an autobiographical genre written by escaped slaves concerning their lives in bondage. Slave narratives not only promoted abolitionism by giving first hand evidence of the cruelty and hypocrisy of slaveholders, but also allowed African Americans to express themselves as intelligent, articulate individuals, deserving of respect and freedom. Douglass’s Narrative is perhaps the most important example of the genre, on the basis of its literary merits and its impact on the abolitionist movement.",
+  "subjects": [
+    "Douglass, Frederick, 1818-1895",
+    "African American abolitionists--Biography",
+    "Abolitionists--United States--Biography",
+    "Slaves--United States--Biography"
+  ],
+  "genres": [
+    "Autobiography",
+    "Nonfiction"
+  ],
+  "word_count": 40415,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-90fc2bdbc499f55a/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 284666,
+    "sha256": "32fc54646ef93ffd470771aeed861ff3b09195129f790ea0b87794f2fd673cb1",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-90fc2bdbc499f55a/cover.jpg",
+    "sha256": "15d7313031cdace59325ccd824fd620ba9035f157858ea573b7abeeede0cade4",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-90fc2bdbc499f55a/cover-master.jpg",
+    "master_sha256": "cc3be53d3543b15f4778d6b5ffd16c86a331878cfb05cf00c52ddc26de9aa797",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-90fc2bdbc499f55a/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "木版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-90fc2bdbc499f55a/f2/cover-embedded.jpg",
+      "bytes": 171975,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 68,
+      "sha256": "1546c13d5e2af611afd1bd37e0846c4b1fde83450fd13142e64df035000635ff"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/frederick-douglass/narrative-of-the-life-of-frederick-douglass",
+    "repository": "https://github.com/standardebooks/frederick-douglass_narrative-of-the-life-of-frederick-douglass",
+    "commit": "c6d67391bc74e7d685d346da5289221f22dc1da2",
+    "archive_sha256": "68b6cfe6ef60d1becbbf48661ad63bcc090821ba4ab64132393c4e96dc53e478",
+    "license_url": "https://github.com/standardebooks/frederick-douglass_narrative-of-the-life-of-frederick-douglass/blob/c6d67391bc74e7d685d346da5289221f22dc1da2/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-90fc2bdbc499f55a/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-90fc2bdbc499f55a/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1709517,
+    "sha256": "144588eda1ae596d97e5aa59590770d453db8bacdd49f9705b15401c6f7fbfb5",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

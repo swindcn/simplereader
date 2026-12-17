@@ -7,6 +7,14 @@ import UIKit
 
 @MainActor
 final class ListeningViewModelTests: XCTestCase {
+    func testListeningSentencePreviewLimitsLongText() {
+        let exact = String(repeating: "书", count: 120)
+        XCTAssertEqual(ListeningViewModel.sentencePreview(exact), exact)
+        XCTAssertEqual(ListeningViewModel.sentencePreview(exact + "页"), String(exact.prefix(119)) + "…")
+        let words = String(repeating: "Chapter ", count: 14)
+        XCTAssertEqual(ListeningViewModel.sentencePreview(words + "expectations"), String(words.dropLast()) + "…")
+    }
+
     func testVisibleCharacterCheckpointFindsLatePositionInLongParagraph() throws {
         let text = (0..<10_000).map { "itemA\($0) " }.joined()
         let needle = try XCTUnwrap(text.range(of: "A9999"))

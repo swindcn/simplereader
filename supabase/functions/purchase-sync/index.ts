@@ -15,8 +15,11 @@ if (import.meta.main) {
   }
   const environments = configured as AppleEnvironment[];
   if (
-    root !== "https://txjgilxfwoxwplwrtgvj.supabase.co" ||
-    environments.length !== 1 || environments[0] !== "Sandbox"
+    environments.length !== 1 ||
+    !(
+      (root === "https://txjgilxfwoxwplwrtgvj.supabase.co" && environments[0] === "Sandbox") ||
+      (root === "https://nzksxspznpkquybprqms.supabase.co" && environments[0] === "Production")
+    )
   ) throw new Error("server_not_configured");
   const handler = createPurchaseSyncHandler(
     createPurchaseBackend({
@@ -28,6 +31,7 @@ if (import.meta.main) {
     createRemoteAppleVerifier({
       url: Deno.env.get("APPLE_VERIFIER_URL") ?? "",
       secret: Deno.env.get("APPLE_VERIFIER_RELAY_SECRET") ?? "",
+      environment: environments[0],
     }),
     (event) => console.warn(JSON.stringify(event)),
   );

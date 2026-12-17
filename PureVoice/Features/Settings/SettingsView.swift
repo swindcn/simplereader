@@ -368,7 +368,7 @@ struct SettingsView: View {
     }
 
     private var deviceVoices: [SpeechVoice] {
-        ReadiumSpeechService.deviceVoices(preferredLanguage: nil)
+        ReadiumSpeechService.deviceVoices(preferredLanguage: nil) + PiperVoiceProvider.availableVoices
     }
 
     private var selectedVoiceTitle: String {

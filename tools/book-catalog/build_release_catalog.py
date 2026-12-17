@@ -222,7 +222,17 @@ def build_catalog(root, source=None, environment='test', publishable=False, cata
         require(entry['category'] in CATEGORIES, 'Unknown category')
         if entry.get('featured'):
             featured += 1
-        asset_root = 'books/' + identifier + '/f1/'
+        # An edition must never overwrite the already deployed F1 object paths.
+        edition_folders = {'lucidread-epub-f-1.0.0': 'f1', 'lucidread-epub-f-2.0.0': 'f2'}
+        require(version in edition_folders, 'Unknown edition asset namespace')
+        asset_root = 'books/' + identifier + '/' + edition_folders[version] + '/'
+        previous_editions = []
+        if version == 'lucidread-epub-f-2.0.0':
+            previous = entry.get('previous_file')
+            require(isinstance(previous, dict) and previous == metadata.get('previous_file'), 'Missing/mismatched previous F edition')
+            require(previous.get('build_kind') == 'lucidread-epub-f-1.0.0', 'Expected previous F1 edition')
+            previous_path = checked_file(root, previous)
+            previous_editions.append({'edition_version': previous['build_kind'], 'sha256': previous['sha256'], 'package_identifier': package_identifier(previous_path)})
         rights = metadata['rights']
         books.append({
             'id': identifier, 'edition_version': version, 'title': metadata['title'],
@@ -240,6 +250,7 @@ def build_catalog(root, source=None, environment='test', publishable=False, cata
                        'adaptation_notice': 'LucidRead F edition; original source and license retained.'},
             'known_editions': [
                 {'edition_version': entry['original_file']['build_kind'], 'sha256': entry['original_file']['sha256'], 'package_identifier': package_identifier(original)},
+                *previous_editions,
                 {'edition_version': version, 'sha256': metadata['file']['sha256'], 'package_identifier': package_identifier(current)},
             ],
         })

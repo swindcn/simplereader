@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "se-62d1bdc5b6ca2aa2",
+  "title": "The Red House Mystery",
+  "authors": [
+    "A. A. Milne"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "An amateur sleuth visiting a country house solves the mystery of who shot the man in the locked room.",
+  "description_html_en": "\n\t\t\t<p><i>The Red House Mystery</i> is a detective novel by <a href=\"https://standardebooks.org/ebooks/a-a-milne\">A. A. Milne</a>, better known for his children’s writing, who wrote this book for his father in 1922. It is his only mystery novel and was very popular at the time.</p>\n\t\t\t<p>Mark Ablett is the amiable host of a country-house party to which his estranged brother, Robert, arrives from Australia. Robert is the black sheep of the family who is said to have borrowed money in the past and had written to warn of his visit. One afternoon a gunshot is heard, and Robert is found shot in the head while locked in the library, while his brother Mark has vanished. Tony Gillingham, who has arrived to visit Bill Beverley, one of the guests at the house-party, takes it upon himself to investigate the death. Together Tony and Bill form a Holmes and Watson partnership and seek to solve the mystery in an unorthodox manner, taking over from a bumbling police force.</p>\n\t\t\t<p><i>The Red House Mystery</i> has divided opinion on its literary merit but it remains an entertaining and intriguing read nonetheless.</p>\n\t\t",
+  "description_text_en": "The Red House Mystery is a detective novel by A. A. Milne, better known for his children’s writing, who wrote this book for his father in 1922. It is his only mystery novel and was very popular at the time.\n\nMark Ablett is the amiable host of a country-house party to which his estranged brother, Robert, arrives from Australia. Robert is the black sheep of the family who is said to have borrowed money in the past and had written to warn of his visit. One afternoon a gunshot is heard, and Robert is found shot in the head while locked in the library, while his brother Mark has vanished. Tony Gillingham, who has arrived to visit Bill Beverley, one of the guests at the house-party, takes it upon himself to investigate the death. Together Tony and Bill form a Holmes and Watson partnership and seek to solve the mystery in an unorthodox manner, taking over from a bumbling police force.\n\nThe Red House Mystery has divided opinion on its literary merit but it remains an entertaining and intriguing read nonetheless.",
+  "subjects": [
+    "Detective and mystery stories",
+    "England--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 60624,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-62d1bdc5b6ca2aa2/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 343695,
+    "sha256": "5511fe237d6e3b4c1fe53123116d2920a5e0f5eca37b39e8fda9d66b16845b76",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-62d1bdc5b6ca2aa2/cover.jpg",
+    "sha256": "44edb9902a7f8166032d1d90a723ded7d8ddcca51236be2b533aedf958e8c1b7",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-62d1bdc5b6ca2aa2/cover-master.jpg",
+    "master_sha256": "dd19d13b4011a28f02bb96551afd6b8ba8fba4040a8f600f1575c45aeff0abdd",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-62d1bdc5b6ca2aa2/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "装饰艺术",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-62d1bdc5b6ca2aa2/f2/cover-embedded.jpg",
+      "bytes": 182042,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "58d95e1ec0621e813dc9d10b0eb1f94a8aec609390686fd3acbbdbfbb2db7a4a"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/a-a-milne/the-red-house-mystery",
+    "repository": "https://github.com/standardebooks/a-a-milne_the-red-house-mystery",
+    "commit": "cbf2e50eac4eb0b9aee61cac07eacc423ed5d6c8",
+    "archive_sha256": "707f4fca46dc9f8e8502c9630fb342075926410d7f38673d1574f22d237d5a34",
+    "license_url": "https://github.com/standardebooks/a-a-milne_the-red-house-mystery/blob/cbf2e50eac4eb0b9aee61cac07eacc423ed5d6c8/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-62d1bdc5b6ca2aa2/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-62d1bdc5b6ca2aa2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1813830,
+    "sha256": "6c4478fba680ac2bfc0fb0bb9a9a40016e8a041e06bf6062ec9c9d203bc9826c",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

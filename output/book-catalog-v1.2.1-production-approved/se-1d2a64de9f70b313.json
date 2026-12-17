@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "se-1d2a64de9f70b313",
+  "title": "The Mysterious Affair at Styles",
+  "authors": [
+    "Agatha Christie"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": true,
+  "selection_reason_zh": "早期 Poirot 推理，作为 Christie 阅读入口。",
+  "abstract_en": "A fastidious Belgian detective solves the mystery of a murder in an English country manor.",
+  "description_html_en": "\n\t\t\t<p><i>The Mysterious Affair at Styles</i> isn’t just <a href=\"https://standardebooks.org/ebooks/agatha-christie\">Agatha Christie’s</a> first <a href=\"https://standardebooks.org/collections/poirot\">Poirot</a> novel, it was the only Poirot novel in the public domain until 2019. It was written on a bet that Christie couldn’t write a detective novel in which the reader couldn’t deduce the criminal. Her attempt laid the foundation for one of literature’s most famous detectives.</p>\n\t\t\t<p>In this novel we’re introduced to Poirot as he’s settling in to a new life in England. After a woman is murdered at the country estate he’s visiting, he has to use his detective skills to catch the criminal. <i>The Mysterious Affair at Styles</i> sets the stage for the Golden Age of Detective Fiction, and has everything you’d expect from a story rich in those classic detective fiction tropes.</p>\n\t\t",
+  "description_text_en": "The Mysterious Affair at Styles isn’t just Agatha Christie’s first Poirot novel, it was the only Poirot novel in the public domain until 2019. It was written on a bet that Christie couldn’t write a detective novel in which the reader couldn’t deduce the criminal. Her attempt laid the foundation for one of literature’s most famous detectives.\n\nIn this novel we’re introduced to Poirot as he’s settling in to a new life in England. After a woman is murdered at the country estate he’s visiting, he has to use his detective skills to catch the criminal. The Mysterious Affair at Styles sets the stage for the Golden Age of Detective Fiction, and has everything you’d expect from a story rich in those classic detective fiction tropes.",
+  "subjects": [
+    "Poirot, Hercule (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "word_count": 56894,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-1d2a64de9f70b313/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 442415,
+    "sha256": "e54df1c8fd85d89af3bf5abeaf1bd81eba903b0c8a0e58122da731d24f270a78",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-1d2a64de9f70b313/cover.jpg",
+    "sha256": "46c5de743fafd5d701c363c2b1f516eed61022b7772f529de773917956775309",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-1d2a64de9f70b313/cover-master.jpg",
+    "master_sha256": "3ceb5f73d41533a16579d3d8ab4ebe113961f5a487dd12d3de6dfb01b7e18475",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-1d2a64de9f70b313/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "套色石版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-1d2a64de9f70b313/f2/cover-embedded.jpg",
+      "bytes": 166054,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "4883017f4e9d8a108e4bc7a7992bf21f0dc470a5d053cd744da6554ab4abb66c"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/agatha-christie/the-mysterious-affair-at-styles",
+    "repository": "https://github.com/standardebooks/agatha-christie_the-mysterious-affair-at-styles",
+    "commit": "de6e1c05e4464e5ec94129a897d53a39321c8d58",
+    "archive_sha256": "2491c87c0777154e981ce85fcfab4714b6dce63731080c67b94cae3baf6ba5df",
+    "license_url": "https://github.com/standardebooks/agatha-christie_the-mysterious-affair-at-styles/blob/de6e1c05e4464e5ec94129a897d53a39321c8d58/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-1d2a64de9f70b313/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-1d2a64de9f70b313/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1349360,
+    "sha256": "7d48a87bca1eadebf84ed3ffc1a38b45b2dd7fdc817a5805365fd8f4b3663530",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

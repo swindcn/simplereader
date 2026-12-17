@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-2f6f4b97278c0b4e",
+  "title": "Silas Marner",
+  "authors": [
+    "George Eliot"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": true,
+  "selection_reason_zh": "相较长篇经典更短，适合先完成一本经典小说。",
+  "abstract_en": "A miserly weaver’s isolated life is transformed by the theft of his precious money and the sudden appearance of an abandoned infant, whom he adopts and raises.",
+  "description_html_en": "\n\t\t\t<p>In <i>Silas Marner</i>, author <a href=\"https://standardebooks.org/ebooks/george-eliot\">George Eliot</a> (the pen name of Mary Ann Evans) introduces an embittered linen weaver who withdraws from society after a betrayal of trust. He retreats to work his loom or count and re-count his accumulated gold and silver. The abrupt theft of his money sends Marner into despair, which is interrupted just as suddenly by the appearance of an abandoned infant on his hearth. Marner adopts and raises the child, finding a new place among his community.</p>\n\t\t\t<p><i>Silas Marner</i> was well-received at the time of its release for its “fairy tale” charm, and has since gained appreciation for Eliot’s treatment of alienation, religious feeling and community. It has remained popular ever since its publication and has been adapted many times to stage and film.</p>\n\t\t",
+  "description_text_en": "In Silas Marner, author George Eliot (the pen name of Mary Ann Evans) introduces an embittered linen weaver who withdraws from society after a betrayal of trust. He retreats to work his loom or count and re-count his accumulated gold and silver. The abrupt theft of his money sends Marner into despair, which is interrupted just as suddenly by the appearance of an abandoned infant on his hearth. Marner adopts and raises the child, finding a new place among his community.\n\nSilas Marner was well-received at the time of its release for its “fairy tale” charm, and has since gained appreciation for Eliot’s treatment of alienation, religious feeling and community. It has remained popular ever since its publication and has been adapted many times to stage and film.",
+  "subjects": [
+    "England--Fiction",
+    "Domestic fiction",
+    "Fathers and daughters--Fiction",
+    "Adopted children--Fiction",
+    "Foundlings--Fiction",
+    "Weavers--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 71422,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2f6f4b97278c0b4e/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 371001,
+    "sha256": "5bf65d0a771dbf54d8d1d483abe54f39a2578d0c49945233454aaa8bb26ae98c",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-2f6f4b97278c0b4e/cover.jpg",
+    "sha256": "84c74dc05027ca0657f9171c2d6607a2ab9efeddf728a9266e0bfdfe2f96c058",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-2f6f4b97278c0b4e/cover-master.jpg",
+    "master_sha256": "7cea0837a56ef43b740f0ef8cba65cae125fec93aec80c673e029ca738f740e3",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-2f6f4b97278c0b4e/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "炭笔",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-2f6f4b97278c0b4e/f2/cover-embedded.jpg",
+      "bytes": 178565,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "62ba239872c3d980f2ce1559c3d0ed7a25da37a4f0585f75c9022d3a75698974"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/george-eliot/silas-marner",
+    "repository": "https://github.com/standardebooks/george-eliot_silas-marner",
+    "commit": "15982d3197e8a06ab7f938be59529ec424e5742f",
+    "archive_sha256": "e42f66940ef541c7e790e94bf53dbd945714b166640021143032d95f61158111",
+    "license_url": "https://github.com/standardebooks/george-eliot_silas-marner/blob/15982d3197e8a06ab7f938be59529ec424e5742f/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-2f6f4b97278c0b4e/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2f6f4b97278c0b4e/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1725681,
+    "sha256": "74c787b7f6b9e4939a1e419e8a7231320211c56355c732a4f8298b18f5845263",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

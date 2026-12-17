@@ -2,6 +2,30 @@ import XCTest
 
 @MainActor
 final class AppLaunchUITests: XCTestCase {
+    func testBookstoreCategoryTilesAndFixedTitle() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchEnvironment["PUREVOICE_UI_TEST_SETTINGS_SUITE"] = UUID().uuidString
+        app.launchEnvironment["PUREVOICE_UI_TEST_SETTINGS_RESET"] = "1"
+        app.launchEnvironment["PUREVOICE_UI_TEST_BOOKSTORE_SUITE"] = UUID().uuidString
+        app.launchEnvironment["PUREVOICE_UI_TEST_BOOKSTORE_RESET"] = "1"
+        app.launch()
+        let tab = app.tabBars.buttons["Bookstore"]
+        XCTAssertTrue(tab.waitForExistence(timeout: 10)); tab.tap()
+        let first = app.otherElements["bookstore.category.classics"]
+        let fourth = app.otherElements["bookstore.category.adventure"]
+        XCTAssertTrue(first.waitForExistence(timeout: 30))
+        XCTAssertEqual(first.frame.minY, fourth.frame.minY, accuracy: 2)
+        let home = XCTAttachment(screenshot: app.screenshot())
+        home.name = "Bookstore-Category-Tiles"; home.lifetime = .keepAlways; add(home)
+        let title = app.navigationBars["Bookstore"].staticTexts["Bookstore"]
+        let initial = title.frame
+        app.swipeUp()
+        XCTAssertEqual(title.frame.height, initial.height, accuracy: 2)
+        XCTAssertEqual(title.frame.minY, initial.minY, accuracy: 2)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "Bookstore-Fixed-Header-Two-Column-Picks"; shot.lifetime = .keepAlways; add(shot)
+    }
     func testBookstoreDetailSupportsBothLanguagesAndAllAppFontSizes() {
         for language in ["en", "zh-Hans"] {
             for size in 0..<4 {

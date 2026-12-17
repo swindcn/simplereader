@@ -45,6 +45,22 @@ final class PersistenceController {
     }
 
     static func makeModel() -> NSManagedObjectModel {
+        let model = makeCatalogModel()
+        let receipt = NSEntityDescription()
+        receipt.name = "CatalogCompletionReceiptEntity"
+        receipt.managedObjectClassName = NSStringFromClass(NSManagedObject.self)
+        receipt.properties = [
+            attribute("environment", type: .stringAttributeType, optional: false),
+            attribute("reservationID", type: .UUIDAttributeType, optional: false),
+            attribute("nextAttemptAt", type: .dateAttributeType, optional: false),
+            attribute("payload", type: .binaryDataAttributeType, optional: false)
+        ]
+        receipt.uniquenessConstraints = [["environment", "reservationID"]]
+        model.entities.append(receipt)
+        return model
+    }
+
+    static func makeCatalogModel() -> NSManagedObjectModel {
         let model = makeLegacyModel()
         for name in ["CatalogDownloadTaskEntity", "CatalogBindingEntity"] {
             let entity = NSEntityDescription()
@@ -89,8 +105,9 @@ final class PersistenceController {
         guard FileManager.default.fileExists(atPath: url.path) else { return }
         let metadata = try NSPersistentStoreCoordinator.metadataForPersistentStore(ofType: NSSQLiteStoreType, at: url)
         guard !destination.isConfiguration(withName: nil, compatibleWithStoreMetadata: metadata) else { return }
-        let source = makeLegacyModel()
-        guard source.isConfiguration(withName: nil, compatibleWithStoreMetadata: metadata) else {
+        guard let source = [makeCatalogModel(), makeLegacyModel()].first(where: {
+            $0.isConfiguration(withName: nil, compatibleWithStoreMetadata: metadata)
+        }) else {
             throw CocoaError(.persistentStoreIncompatibleVersionHash)
         }
         let temporary = url.deletingLastPathComponent().appendingPathComponent("catalog-migration-\(UUID().uuidString).sqlite")

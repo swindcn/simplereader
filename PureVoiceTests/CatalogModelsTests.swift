@@ -3,6 +3,38 @@ import XCTest
 @testable import PureVoice
 
 final class CatalogModelsTests: XCTestCase {
+    func testCompletionReceiptBackoffIsBoundedAndExpiryIsThirtyDays() {
+        let now = Date(timeIntervalSince1970: 1_000)
+        var receipt = CatalogCompletionReceipt(environment: "test", reservationID: UUID(), now: now)
+        receipt.postpone(after: now)
+        XCTAssertEqual(receipt.nextAttemptAt.timeIntervalSince(now), 60)
+        for _ in 0..<20 { receipt.postpone(after: now) }
+        XCTAssertEqual(receipt.nextAttemptAt.timeIntervalSince(now), 3_600)
+        XCTAssertFalse(receipt.expired(at: now.addingTimeInterval(30 * 86_400 - 1)))
+        XCTAssertTrue(receipt.expired(at: now.addingTimeInterval(30 * 86_400)))
+    }
+
+    func testOnlyDocumentedCompletionErrorsAreTerminal() async throws {
+        for (status, code, expected) in [
+            (404, "reservation_not_found", CatalogServiceError.reservationNotFound),
+            (409, "reservation_inactive", .reservationInactive),
+            (404, "not_found", .unavailable),
+            (409, "conflict", .unavailable),
+            (503, "reservation_inactive", .unavailable)
+        ] {
+            let transport = CatalogReceiptTransport(status: status, code: code)
+            let client = CatalogServiceClient(environment: .test, identityStore: InMemoryTransferIdentityStore(), transport: transport)
+            do { try await client.finish(UUID(), cancelled: false); XCTFail("Expected completion error") }
+            catch let error as CatalogServiceError { XCTAssertEqual(error, expected) }
+        }
+    }
+
+    func testCoverBadgeOnlyUsesReliableWholeBookPercentage() {
+        XCTAssertEqual(BookProgressSummary.notStarted.coverPercentage, "0%")
+        XCTAssertEqual(BookProgressSummary.percent(35).coverPercentage, "35%")
+        XCTAssertEqual(BookProgressSummary.completed.coverPercentage, "100%")
+        XCTAssertNil(BookProgressSummary.started.coverPercentage)
+    }
     func testUITestBackgroundSessionCannotCancelNormalDeviceDownloads() {
         let normal = BackgroundCatalogDownloader.identifier(.test)
         let isolated = BackgroundCatalogDownloader.identifier(.test, testingNamespace: UUID().uuidString)
@@ -157,6 +189,16 @@ final class CatalogModelsTests: XCTestCase {
         XCTAssertEqual(try CatalogAssetPath.url("books/se-a/f1/cover.jpg", under: base).absoluteString,
             "https://example.invalid/catalog/books/se-a/f1/cover.jpg")
         XCTAssertThrowsError(try CatalogAssetPath.url("books/a", under: URL(string: "http://example.invalid/")!))
+    }
+}
+
+private actor CatalogReceiptTransport: WebTransferTransport {
+    let status: Int
+    let code: String
+    init(status: Int, code: String) { self.status = status; self.code = code }
+    func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+        let data = try JSONSerialization.data(withJSONObject: ["error": ["code": code]])
+        return (data, HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!)
     }
 }
 

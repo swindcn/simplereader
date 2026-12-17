@@ -367,6 +367,7 @@ extension ReaderPreferences {
             fontFamily: readiumFont,
             fontSize: effectiveFontScale(for: dynamicTypeCategory),
             lineHeight: lineHeight,
+            pageMargins: 0.75,
             publisherStyles: false,
             scroll: layout == .scroll,
             spread: .never,

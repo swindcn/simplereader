@@ -3,6 +3,20 @@ import assert from 'node:assert/strict';
 import { createPublicationPlan } from './publish_catalog.mjs';
 
 const testRef = 'txjgilxfwoxwplwrtgvj';
+test('123 reviewed books fit the production release; 124 are rejected', () => {
+  const source = catalog();
+  source.books = Array.from({ length: 123 }, (_, i) => {
+    const book = structuredClone(catalog().books[0]);
+    book.id = 'se-fixture-' + i;
+    book.visibility = 'published';
+    for (const asset of Object.values(book.assets)) asset.path = asset.path.replace('se-fixture', book.id);
+    return book;
+  });
+  const options = { environment: 'production', projectRef: 'nzksxspznpkquybprqms' };
+  assert.equal(createPublicationPlan(source, options).catalog.books.length, 123);
+  source.books.push(structuredClone(source.books[0]));
+  assert.throws(() => createPublicationPlan(source, options));
+});
 function catalog() {
   return { schema_version: 1, catalog_version: 'fixture-f1', territory: 'US', categories: [], books: [{
     id: 'se-fixture', edition_version: 'f1', visibility: 'draft',

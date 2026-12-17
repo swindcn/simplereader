@@ -71,6 +71,8 @@
           <button role="tab" id="tab-settings" aria-controls="content"
             aria-selected="false" data-view="settings"
             tabindex="-1">管理设置</button>
+          <button role="tab" id="tab-downloads" aria-controls="content"
+            aria-selected="false" data-view="downloads" tabindex="-1">EPUB 下载</button>
         </nav>
         <div
           class="account"><span id="account-email"></span><button id="sign-out" type="button">退出登录</button></div>
@@ -84,12 +86,15 @@
           <div><label for="app-version">应用版本</label><select id="app-version"><option value="">全部版本</option></select></div>
           <div><label for="os-version">iOS 版本</label><select id="os-version"><option value="">全部系统</option></select></div>
           <button class="primary" type="submit">应用筛选</button>
+          <div class="download-filter" hidden><label for="download-search">书名 / 作者</label><input id="download-search" type="search" maxlength="100"></div>
+          <div class="download-filter" hidden><label for="download-edition">版本</label><input id="download-edition" maxlength="100"></div>
+          <div class="download-filter" hidden><label for="download-sort">排序</label><select id="download-sort"><option value="completions">确认入库排行</option><option value="grants">首次授权排行</option><option value="book">书籍 ID</option></select></div>
         </form>
         <p id="status" class="status" role="status" aria-live="polite"></p>
         <main id="content" role="tabpanel" aria-labelledby="tab-overview"
           tabindex="0"></main>
         <footer>
-          <p>仅统计已同意并成功上报的设备，不等同于安装量或传书设备数。时区：Asia/Shanghai。</p>
+          <p id="coverage-note">仅统计已同意并成功上报的设备，不等同于安装量或传书设备数。时区：Asia/Shanghai。</p>
           <p id="updated">尚未获取数据</p>
         </footer>
       </div>

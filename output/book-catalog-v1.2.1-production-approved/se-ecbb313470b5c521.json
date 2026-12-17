@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-ecbb313470b5c521",
+  "title": "His Last Bow",
+  "authors": [
+    "Arthur Conan Doyle"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "The world’s first consulting detective and his faithful biographer tackle more mysterious cases.",
+  "description_html_en": "\n\t\t\t<p><i>His Last Bow: Some Reminiscences of Sherlock Holmes</i> is the fourth collection of <a href=\"https://standardebooks.org/collections/sherlock-holmes\">Sherlock Holmes</a> stories published by <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Arthur Conan Doyle</a>. It begins with a preface by Dr. John Watson, supposedly written in 1917, assuring the reader that Holmes is still alive but living in quiet retirement in Sussex.</p>\n\t\t\t<p>This collection contains the well-known stories “The Adventure of the Bruce-Partington Plans,” in which Holmes has to track down stolen plans for a new kind of submarine; and “The Adventure of the Devil’s Foot” in which a Cornish family is found one morning driven mad or dead, with expressions of horror on their faces. The titular story “His Last Bow” is set on the very eve of the outbreak of the First World War, and involves Holmes and Watson coming out of retirement to defeat a German spy.</p>\n\t\t",
+  "description_text_en": "His Last Bow: Some Reminiscences of Sherlock Holmes is the fourth collection of Sherlock Holmes stories published by Arthur Conan Doyle. It begins with a preface by Dr. John Watson, supposedly written in 1917, assuring the reader that Holmes is still alive but living in quiet retirement in Sussex.\n\nThis collection contains the well-known stories “The Adventure of the Bruce-Partington Plans,” in which Holmes has to track down stolen plans for a new kind of submarine; and “The Adventure of the Devil’s Foot” in which a Cornish family is found one morning driven mad or dead, with expressions of horror on their faces. The titular story “His Last Bow” is set on the very eve of the outbreak of the First World War, and involves Holmes and Watson coming out of retirement to defeat a German spy.",
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery",
+    "Shorts"
+  ],
+  "word_count": 59170,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-ecbb313470b5c521/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 259775,
+    "sha256": "68320002288ff9de52bdc470e695a70a3a017efd3056e40911f00cbc141ade02",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-ecbb313470b5c521/cover.jpg",
+    "sha256": "020d7b5aa1b44f2da4931cfb6b29192745d8d22762119ec384789b5a08ba3e58",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-ecbb313470b5c521/cover-master.jpg",
+    "master_sha256": "c78d7269d1bd9bc6b7b1a8c2aeaab5b459cd23151e36678d3fa4c64e13c1508b",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-ecbb313470b5c521/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "极简象征",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-ecbb313470b5c521/f2/cover-embedded.jpg",
+      "bytes": 111887,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "c0128be04f9f20c898cde573ff83108a95e1a58789dca340b5c9d762355526fb"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/his-last-bow",
+    "repository": "https://github.com/standardebooks/arthur-conan-doyle_his-last-bow",
+    "commit": "3d7fb14432903d7e78faeec3ce3aaff1dc0e1c68",
+    "archive_sha256": "33ae61389dfe3275d8afa80b55907dc1acc4040383bae7b29667b5f2fbfcb326",
+    "license_url": "https://github.com/standardebooks/arthur-conan-doyle_his-last-bow/blob/3d7fb14432903d7e78faeec3ce3aaff1dc0e1c68/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-ecbb313470b5c521/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-ecbb313470b5c521/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1291035,
+    "sha256": "dbc050166bbc0f688912145ebd3a9f5e8bc2e8eab4a525e77eeb8be1802b8799",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

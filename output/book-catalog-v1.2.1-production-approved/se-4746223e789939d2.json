@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "se-4746223e789939d2",
+  "title": "The Secret Adversary",
+  "authors": [
+    "Agatha Christie"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "Tommy and Tuppence try to solve a mystery, only to find themselves embroiled in schemes of murder, millionaires, and diplomats.",
+  "description_html_en": "\n\t\t\t<p><i>The Secret Adversary</i>, <a href=\"https://standardebooks.org/ebooks/agatha-christie\">Agatha Christie’s</a> second novel, introduces Tommy and Tuppence, the two much-loved mystery-solving adventurers.</p>\n\t\t\t<p>The novel centers around a mysterious young girl, suffering from amnesia, who was present on the sinking of the <i>Lusitania</i>. As Tommy and Tuppence try to unravel the mystery, they find themselves embroiled with mysterious millionaires and the dangerous politics of nation-states.</p>\n\t\t\t<p>Contemporary reviews of <i>The Secret Adversary</i> were positive, and the success of the novel paved the way not just for future Tommy and Tuppence adventures, but for a long, storied career of literary success for Christie.</p>\n\t\t",
+  "description_text_en": "The Secret Adversary, Agatha Christie’s second novel, introduces Tommy and Tuppence, the two much-loved mystery-solving adventurers.\n\nThe novel centers around a mysterious young girl, suffering from amnesia, who was present on the sinking of the Lusitania. As Tommy and Tuppence try to unravel the mystery, they find themselves embroiled with mysterious millionaires and the dangerous politics of nation-states.\n\nContemporary reviews of The Secret Adversary were positive, and the success of the novel paved the way not just for future Tommy and Tuppence adventures, but for a long, storied career of literary success for Christie.",
+  "subjects": [
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories",
+    "Domestic fiction",
+    "Married people--Fiction",
+    "Missing persons--Fiction",
+    "Beresford, Tommy (Fictitious character)--Fiction",
+    "Beresford, Tuppence (Fictitious character)--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "word_count": 75651,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-4746223e789939d2/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 401778,
+    "sha256": "3fc2119ce5612f1fd825443f8883361c639b76eb6b1b5777d85ec9eba118dccb",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-4746223e789939d2/cover.jpg",
+    "sha256": "c76bc2b5d8a4bcf7976a39479e8a52fe1a41d9f80bc1fb184521a01ae70b44c6",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-4746223e789939d2/cover-master.jpg",
+    "master_sha256": "adb0e7293b5bdf969c0075dbf9396f10627d999a6c640e0b7ab349a79f43aad2",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-4746223e789939d2/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蓝晒",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-4746223e789939d2/f2/cover-embedded.jpg",
+      "bytes": 181036,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "a3804c00f4382597a94ba3e5f34c7ff4c65a3175652dd4da61d5bbb8398ecf1c"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/agatha-christie/the-secret-adversary",
+    "repository": "https://github.com/standardebooks/agatha-christie_the-secret-adversary",
+    "commit": "c2d0f072cbef817d114cf26bbd23a0fea40a6877",
+    "archive_sha256": "f07d999e599d8bcce35d119c0b12fbd5aca82da740f199ffd8cb428f25d6e25e",
+    "license_url": "https://github.com/standardebooks/agatha-christie_the-secret-adversary/blob/c2d0f072cbef817d114cf26bbd23a0fea40a6877/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-4746223e789939d2/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-4746223e789939d2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1686344,
+    "sha256": "a5bac457b0cf00e85359e7ee25f49d06539b4634237f8a582a4bbdcb5e4d45af",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

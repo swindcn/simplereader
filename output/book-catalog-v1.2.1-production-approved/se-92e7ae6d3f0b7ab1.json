@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "se-92e7ae6d3f0b7ab1",
+  "title": "Jane Eyre",
+  "authors": [
+    "Charlotte Brontë"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": true,
+  "selection_reason_zh": "女性成长叙事，兼具感情与哥特氛围。",
+  "abstract_en": "A woman is hired by the mysterious master of Thornfield Hall as a governess for his young ward.",
+  "description_html_en": "\n\t\t\t<p>Jane Eyre experienced abuse at a young age, not only from her aunt—who raised her after both her parents died—but also from the headmaster of Lowood Institution, where she is sent away to. After ten years of living and teaching at Lowood Jane decides she is ready to see more of the world and takes a position as a governess at Thornfield Hall. Jane later meets the mysterious master of Thornfield Hall, Mr. Rochester, and becomes drawn to him.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/charlotte-bronte\">Charlotte Brontë</a> published <i>Jane Eyre: An Autobiography</i> on October 16th 1847 using the pen name “Currer Bell.” The novel is known for revolutionizing prose fiction, and is considered to be ahead of its time because of how it deals with topics of class, religion, and feminism.</p>\n\t\t",
+  "description_text_en": "Jane Eyre experienced abuse at a young age, not only from her aunt—who raised her after both her parents died—but also from the headmaster of Lowood Institution, where she is sent away to. After ten years of living and teaching at Lowood Jane decides she is ready to see more of the world and takes a position as a governess at Thornfield Hall. Jane later meets the mysterious master of Thornfield Hall, Mr. Rochester, and becomes drawn to him.\n\nCharlotte Brontë published Jane Eyre: An Autobiography on October 16th 1847 using the pen name “Currer Bell.” The novel is known for revolutionizing prose fiction, and is considered to be ahead of its time because of how it deals with topics of class, religion, and feminism.",
+  "subjects": [
+    "Orphans--Fiction",
+    "England--Fiction",
+    "Young women--Fiction",
+    "Love stories",
+    "Governesses--Fiction",
+    "Fathers and daughters--Fiction",
+    "Mentally ill women--Fiction",
+    "Charity-schools--Fiction",
+    "Married people--Fiction",
+    "Country homes--Fiction",
+    "Bildungsromans"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 186957,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-92e7ae6d3f0b7ab1/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 662817,
+    "sha256": "b841c0c38ea858b8ba4fe78bc70e1c6efbe2ee80bac77e22c182d7e9bf802a31",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-92e7ae6d3f0b7ab1/cover.jpg",
+    "sha256": "1086b4c5ff4d91ee1339a6d5d6c3f93654d0f34577cfb493ab998c5220e9d29f",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-92e7ae6d3f0b7ab1/cover-master.jpg",
+    "master_sha256": "000f165c5050df989bda7b4858b3c70b4b02e994367b500da6a001994311feb8",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-92e7ae6d3f0b7ab1/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "粉彩风景",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-92e7ae6d3f0b7ab1/f2/cover-embedded.jpg",
+      "bytes": 171885,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "7d8624f1f8bed071142bcb51f7827a1aa16ae4c978bb4a8fa82ec6dec9679ff7"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/charlotte-bronte/jane-eyre",
+    "repository": "https://github.com/standardebooks/charlotte-bronte_jane-eyre",
+    "commit": "6a2cb554ef80e6fd0882dcecab4fc06ce2298526",
+    "archive_sha256": "43df8a2677f870eeb35768351666af4d4f2ee8f8c19a241ee1c0eb7d675ab682",
+    "license_url": "https://github.com/standardebooks/charlotte-bronte_jane-eyre/blob/6a2cb554ef80e6fd0882dcecab4fc06ce2298526/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-92e7ae6d3f0b7ab1/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-92e7ae6d3f0b7ab1/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1717401,
+    "sha256": "db9ecceb9cd210f2af49547af57c72c1fb04670819f2f848919b2cf331dafebb",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

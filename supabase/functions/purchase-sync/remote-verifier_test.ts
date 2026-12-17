@@ -8,6 +8,29 @@ import { createRemoteAppleVerifier } from "./remote-verifier.ts";
 import type { AppleTransaction } from "./policy.ts";
 const url = "https://www.wildgrassx.com/api/apple-verification-test";
 const secret = "a".repeat(64);
+const productionURL = "https://www.wildgrassx.com/api/apple-verification-production";
+Deno.test("production relay pins endpoint and rejects sandbox replies", async () => {
+  assertThrows(() => createRemoteAppleVerifier({ url, secret, environment: "Production" }));
+  assertThrows(() => createRemoteAppleVerifier({ url: productionURL, secret }));
+  const verifier = createRemoteAppleVerifier({
+    url: productionURL, secret, environment: "Production",
+    fetcher: async () => new Response(JSON.stringify({ verified: transaction })),
+  });
+  await assertRejects(() => verifier.transaction("proof"));
+});
+Deno.test("production relay accepts normalized production transactions and TEST notifications", async () => {
+  const verifier = createRemoteAppleVerifier({
+    url: productionURL, secret, environment: "Production",
+    fetcher: async (_url, init) => {
+      const kind = JSON.parse(String(init?.body)).kind;
+      return new Response(JSON.stringify({ verified: kind === "transaction"
+        ? { ...transaction, environment: "Production" }
+        : { id: "11111111-1111-4111-8111-111111111111", type: "TEST", environment: "Production", transaction: null } }));
+    },
+  });
+  assertEquals((await verifier.transaction("proof")).environment, "Production");
+  assertEquals((await verifier.notification("proof")).environment, "Production");
+});
 const transaction: AppleTransaction = {
   environment: "Sandbox",
   transaction_id: "123",

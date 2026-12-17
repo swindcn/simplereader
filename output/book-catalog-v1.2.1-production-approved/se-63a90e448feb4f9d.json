@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-63a90e448feb4f9d",
+  "title": "The Princess and the Goblin",
+  "authors": [
+    "George MacDonald"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "A princess and her young friend valiantly fend off a goblin attack with help from a ghostly relative.",
+  "description_html_en": "\n\t\t\t<p><i>The Princess and the Goblin</i> is a children’s fantasy novel in the vein of the best classic fairy tales. The simple narrative follows Princess Irene as she discovers a ghostly relative living in a castle tower only she can access. During a walk outside one day, she encounters the threat of the lair of goblins living near the castle—and meets a new friend, a young miner named Curdie. She and Curdie must stop the goblin threat before they can carry out their evil plot.</p>\n\t\t",
+  "description_text_en": "The Princess and the Goblin is a children’s fantasy novel in the vein of the best classic fairy tales. The simple narrative follows Princess Irene as she discovers a ghostly relative living in a castle tower only she can access. During a walk outside one day, she encounters the threat of the lair of goblins living near the castle—and meets a new friend, a young miner named Curdie. She and Curdie must stop the goblin threat before they can carry out their evil plot.",
+  "subjects": [
+    "Fantasy",
+    "Fairy tales",
+    "Children's stories",
+    "Goblins--Juvenile fiction",
+    "Princesses--Juvenile fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fantasy"
+  ],
+  "word_count": 51025,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-63a90e448feb4f9d/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 325201,
+    "sha256": "8d2c21f1f025ee3a0edbe352e9876778d1dfc36d925e5baca17fd4d278b7e084",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-63a90e448feb4f9d/cover.jpg",
+    "sha256": "4e59a2e1d09608cb2167665aef510b656d5f7e2fdcfb8b6e65e96debc10d45b4",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-63a90e448feb4f9d/cover-master.jpg",
+    "master_sha256": "607c52fdeec6bc01b9a9731840ed74d064f216c941d1acd373df96d8c7f89352",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-63a90e448feb4f9d/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "彩铅",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-63a90e448feb4f9d/f2/cover-embedded.jpg",
+      "bytes": 180185,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "ef2673b8969b64bc424ca891f58b9c0530f2c71e6d1200792e4c83285227a3af"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/george-macdonald/the-princess-and-the-goblin",
+    "repository": "https://github.com/standardebooks/george-macdonald_the-princess-and-the-goblin",
+    "commit": "e6063570d209c530c4d4c0d81ff7c693a5831129",
+    "archive_sha256": "0f12eb11672850321ef74a99eea75d6f392ebc9c5486b55909d297dbe91a44fe",
+    "license_url": "https://github.com/standardebooks/george-macdonald_the-princess-and-the-goblin/blob/e6063570d209c530c4d4c0d81ff7c693a5831129/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-63a90e448feb4f9d/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-63a90e448feb4f9d/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1976397,
+    "sha256": "0c462738b89aa7ac4bc1b0618646709f3e40a4eae351a2d551d3bf1f497c219b",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

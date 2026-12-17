@@ -26,7 +26,7 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 def load_helper(name,file):
     s=importlib.util.spec_from_file_location(name,Path(__file__).with_name(file));m=importlib.util.module_from_spec(s);s.loader.exec_module(m);return m
 
-def build_refined(source,destination,cover_bytes,source_url):
+def build_refined(source,destination,cover_bytes,source_url,source_name='Standard Ebooks',rights_token='CC0'):
     source=Path(source);destination=Path(destination)
     if source.resolve()==destination.resolve():raise ValueError('source must remain unchanged')
     if not cover_bytes.startswith(b'\xff\xd8\xff'):raise ValueError('expected JPEG cover')
@@ -69,8 +69,8 @@ def build_refined(source,destination,cover_bytes,source_url):
         if plain.startswith('This ebook is the product of many hours') or plain.startswith('Standard Ebooks is a volunteer-driven project'):
             removed.append(plain)
         else:kept.append(p)
-    if not any('CC0' in p for p in kept):raise ValueError('rights paragraph not found')
-    replacement=imprint[1]+'<h2>Source and License</h2><p>Based on the edition from <a href="'+html.escape(source_url,quote=True)+'">Standard Ebooks</a>. Adapted for LucidRead; this is not an official Standard Ebooks release.</p>'+''.join(kept)+imprint[3]
+    if not rights_token or not any(rights_token in p for p in kept):raise ValueError('rights paragraph not found')
+    replacement=imprint[1]+'<h2>Source and License</h2><p>Based on the edition from <a href="'+html.escape(source_url,quote=True)+'">'+html.escape(source_name)+'</a>. Adapted for LucidRead; this is an independent edition.</p>'+''.join(kept)+imprint[3]
     files[notes]=(s[:imprint.start()]+replacement+s[imprint.end():]).encode()
     for p in list(files):
         if p.endswith('.xhtml'):

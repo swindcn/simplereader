@@ -1,0 +1,37 @@
+[name]
+LucidRead: EPUB & TXT Reader
+
+[subtitle]
+Offline Books & Text to Speech
+
+[keywords]
+read aloud,voiceover,tts,ebook,classics,frankenstein,wuthering heights,pride and prejudice,novels
+
+[promo]
+Turn a chapter into a listening break. Choose one of three offline English voices, set your pace and pick up on the page when you're ready.
+
+[description]
+Read your own EPUB and TXT books or listen with the screen locked. LucidRead keeps your place when you switch between reading and listening.
+
+LISTEN AT YOUR PACE
+Choose Kristin, John or LJSpeech for English books. All three voices are included, so you can listen offline without a separate voice download. System voices are also available. Adjust the speed from 0.5x to 2x and move between chapters.
+
+FIND YOUR PLACE
+Turn pages or scroll. Browse ahead while the narration continues, then return to the spoken passage or start listening from the page in front of you.
+
+BUILT FOR VOICEOVER
+Explore each book as one item on the shelf. Double-tap with two fingers to play or pause while listening. The gesture guide is always available from the library.
+
+BRING YOUR BOOKS
+Import EPUB and TXT files from your device or use web transfer. Start with Pride and Prejudice, one of four included classics. Browse the Bookstore for more, including Wuthering Heights and Frankenstein.
+
+Reading and listening require a trial or paid access. Monthly and annual subscriptions renew automatically unless canceled. A one-time lifetime purchase is also available. Manage subscriptions in your App Store account settings.
+
+Terms of Service: https://www.wildgrassx.com/terms
+Privacy Policy: https://www.wildgrassx.com/privacy
+
+[whatsNew]
+• Listen to English books offline with three built-in voices: Kristin, John and LJSpeech.
+• Switch voices, adjust speed and change chapters from a more compact player.
+• Explore English classics in the Bookstore.
+• Enjoy wider reading layouts and improved playback controls on iPhone Duo.

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "se-3b0ada03550adc83",
+  "title": "Northanger Abbey",
+  "authors": [
+    "Jane Austen"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "A young girl with an overactive imagination comes of age.",
+  "description_html_en": "\n\t\t\t<p><i>Northanger Abbey</i> is the coming-of-age story of Catherine Morland, a seventeen-year-old girl who’s entering society for the first time. Despite her naivete, she quickly gains two potential suitors. We follow Catherine as she tries to navigate the difficulties of romance, friendship, and responsibility—problems amplified by the fact that Catherine views her world through the lens of the dramatic Gothic novels she loves to read. <a href=\"https://standardebooks.org/ebooks/jane-austen\">Austen</a> deftly satirizes both the Gothic novels popular at the time (especially <a href=\"https://standardebooks.org/ebooks/ann-radcliffe\">Ann Radcliffe’s</a> <a href=\"https://standardebooks.org/ebooks/ann-radcliffe/the-mysteries-of-udolpho\"><i>The Mysteries of Udolpho</i></a>), as well as contemporary society and women’s role in it.</p>\n\t\t\t<p>Completed in 1803, <i>Northanger Abbey</i> was the first of Austen’s novels to be completed, but it was only published posthumously in 1817.</p>\n\t\t",
+  "description_text_en": "Northanger Abbey is the coming-of-age story of Catherine Morland, a seventeen-year-old girl who’s entering society for the first time. Despite her naivete, she quickly gains two potential suitors. We follow Catherine as she tries to navigate the difficulties of romance, friendship, and responsibility—problems amplified by the fact that Catherine views her world through the lens of the dramatic Gothic novels she loves to read. Austen deftly satirizes both the Gothic novels popular at the time (especially Ann Radcliffe’s The Mysteries of Udolpho), as well as contemporary society and women’s role in it.\n\nCompleted in 1803, Northanger Abbey was the first of Austen’s novels to be completed, but it was only published posthumously in 1817.",
+  "subjects": [
+    "England--Social life and customs--19th century--Fiction",
+    "Satire",
+    "England--Fiction",
+    "Young women--Fiction",
+    "Love stories",
+    "Gothic fiction",
+    "Horror tales--Appreciation--Fiction",
+    "Books and reading--Fiction",
+    "Gentry--England--Fiction",
+    "Marriage--Economic aspects--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Satire"
+  ],
+  "word_count": 77464,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3b0ada03550adc83/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 395219,
+    "sha256": "7af7c70d8959ee33ab6e42b6449f36aa9af1a8baad9b372f2c65e5e9a62aaf67",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-3b0ada03550adc83/cover.jpg",
+    "sha256": "2d7e09d57bbc99aaf38736bd436dd9b35903cb8acd960420d4a610a27193f5f7",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-3b0ada03550adc83/cover-master.jpg",
+    "master_sha256": "d8fd843528fd2acd172f0310a5d8c31d1a0ebd475ab5279c6d9013446caec817",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-3b0ada03550adc83/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "剪纸拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-3b0ada03550adc83/f2/cover-embedded.jpg",
+      "bytes": 178411,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "3cd049fe6de2894f7937586b4cd222deefcb1d58375b503edf05c353401c1ff3"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jane-austen/northanger-abbey",
+    "repository": "https://github.com/standardebooks/jane-austen_northanger-abbey",
+    "commit": "04dd8991635862573deae71bd05f6e8c0a06a720",
+    "archive_sha256": "c467e61fed80b87b73fb22e195e1efb23dc9da5f94303f29f975c66fc4cbbef4",
+    "license_url": "https://github.com/standardebooks/jane-austen_northanger-abbey/blob/04dd8991635862573deae71bd05f6e8c0a06a720/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-3b0ada03550adc83/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3b0ada03550adc83/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1966937,
+    "sha256": "0fa839cc6021e288bccdcf3f47ed2ef20904d98678631263d03b0107c0bea157",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "se-a1bbb6cf21c97de9",
+  "title": "Flatland",
+  "authors": [
+    "Edwin A. Abbott"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "A square is pulled out of his reality by a sphere, and shown the meaning of three dimensions.",
+  "description_html_en": "\n\t\t\t<p><i>Flatland</i> is uniquely both a social critique and a primer on multi-dimensional geometry. Written in two parts in 1884 by <a href=\"https://standardebooks.org/ebooks/edwin-a-abbott\">Edwin A. Abbott</a>, an English mathematician and theologian, it tells the story of a square living in Flatland: a two-dimensional realm. After a dream of a restrictive one-dimensional existence and the difficulties this poses, he is visited by a sphere from a three-dimensional space who wishes to enlighten him into the ways of “Upward, yet not Northward.”</p>\n\t\t\t<p>Edwin A. Abbott wrote other theological fiction and non-fiction (including several biographies), but he is best remembered for <i>Flatland</i>. While it was mostly forgotten after publication, it received a revived interest from the 1960s onwards, and has more recently had several sequels and film adaptations. This edition of <i>Flatland</i> is based on the second published edition and includes its preface, which in part attempts to address some of the contemporary accusations of misogyny.</p>\n\t\t",
+  "description_text_en": "Flatland is uniquely both a social critique and a primer on multi-dimensional geometry. Written in two parts in 1884 by Edwin A. Abbott, an English mathematician and theologian, it tells the story of a square living in Flatland: a two-dimensional realm. After a dream of a restrictive one-dimensional existence and the difficulties this poses, he is visited by a sphere from a three-dimensional space who wishes to enlighten him into the ways of “Upward, yet not Northward.”\n\nEdwin A. Abbott wrote other theological fiction and non-fiction (including several biographies), but he is best remembered for Flatland. While it was mostly forgotten after publication, it received a revived interest from the 1960s onwards, and has more recently had several sequels and film adaptations. This edition of Flatland is based on the second published edition and includes its preface, which in part attempts to address some of the contemporary accusations of misogyny.",
+  "subjects": [
+    "Fourth dimension"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 33544,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-a1bbb6cf21c97de9/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 450920,
+    "sha256": "ed4b6cd468f0181c3c31f941226a5772a0448a15a40939abc21c7b78fff335ec",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-a1bbb6cf21c97de9/cover.jpg",
+    "sha256": "700911d69e1eb73ed4ebe2f8d506038460528ac989b768e9076493af7840cca8",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-a1bbb6cf21c97de9/cover-master.jpg",
+    "master_sha256": "3475e0d155ed1e44571f4f4e5ef09df7d837232f4c7257a7af278a53e05e8b4c",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-a1bbb6cf21c97de9/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "丝网印刷",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-a1bbb6cf21c97de9/f2/cover-embedded.jpg",
+      "bytes": 126498,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "566e61894e30349e365f04719db12031881c3ce76078f98777c05fc7ad185fea"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/edwin-a-abbott/flatland",
+    "repository": "https://github.com/standardebooks/edwin-a-abbott_flatland",
+    "commit": "e72b28bff92ba38145415fc51a2b541759b4b57a",
+    "archive_sha256": "f09c5d2bd4ba8a42816040e42d2c1a7fb60535f1b60936db5bed1256673a8ca5",
+    "license_url": "https://github.com/standardebooks/edwin-a-abbott_flatland/blob/e72b28bff92ba38145415fc51a2b541759b4b57a/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-a1bbb6cf21c97de9/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-a1bbb6cf21c97de9/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1443578,
+    "sha256": "943dfeaeb9b7b6f8dac95aec2520c952c11523f04b83b5004ebf9ffba41fbac3",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

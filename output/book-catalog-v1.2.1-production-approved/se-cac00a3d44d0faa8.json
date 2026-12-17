@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "se-cac00a3d44d0faa8",
+  "title": "Trent’s Last Case",
+  "authors": [
+    "E. C. Bentley"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "A journalist investigates the murder of a Wall Street kingpin.",
+  "description_html_en": "\n\t\t\t<p>When the Wall Street giant Sigsbee Manderson is found dead, the local newspaper sends in Philip Trent, its favorite contract journalist/amateur detective, to investigate and report on the case. Trent encounters a paucity of facts on the ground, but the ones he does find leads him to a conclusion he’s unsure of how to handle.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/e-c-bentley\">E. C. Bentley</a> was a close friend of <a href=\"https://standardebooks.org/ebooks/g-k-chesterton\">G. K. Chesterton</a>, to whom he dedicated this book (in response to Chesterton’s dedicating <i><a href=\"https://standardebooks.org/ebooks/g-k-chesterton/the-man-who-was-thursday\">The Man Who Was Thursday</a></i> to him). The book is said to have been one of the first “modern” mysteries, and included <a href=\"https://standardebooks.org/ebooks/dorothy-l-sayers\">Dorothy Sayers</a> and <a href=\"https://standardebooks.org/ebooks/agatha-christie\">Agatha Christie</a> among its fans.</p>\n\t\t",
+  "description_text_en": "When the Wall Street giant Sigsbee Manderson is found dead, the local newspaper sends in Philip Trent, its favorite contract journalist/amateur detective, to investigate and report on the case. Trent encounters a paucity of facts on the ground, but the ones he does find leads him to a conclusion he’s unsure of how to handle.\n\nE. C. Bentley was a close friend of G. K. Chesterton, to whom he dedicated this book (in response to Chesterton’s dedicating The Man Who Was Thursday to him). The book is said to have been one of the first “modern” mysteries, and included Dorothy Sayers and Agatha Christie among its fans.",
+  "subjects": [
+    "Detective and mystery stories",
+    "Trent, Philip (Fictitious character)--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "word_count": 74672,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-cac00a3d44d0faa8/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 355731,
+    "sha256": "ce7699131aadd70df31a63581d5542ad7b97bfd3c1c4cac943cbb9c8002ee194",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-cac00a3d44d0faa8/cover.jpg",
+    "sha256": "e9dfc246c1df829ab5564406aaf9d6b6cc1dcbb9b498913b44efd38bc9c4eda9",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-cac00a3d44d0faa8/cover-master.jpg",
+    "master_sha256": "acfa366d7a765bc8e06516c8cb05fea4247bd41b1c8fdac75272c3571078896d",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-cac00a3d44d0faa8/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "透明水彩",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-cac00a3d44d0faa8/f2/cover-embedded.jpg",
+      "bytes": 165368,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "4dd3018dfaa87841262d17cf361a95b84a382a13ccc80f7e858a7b571b7a4fb0"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/e-c-bentley/trents-last-case",
+    "repository": "https://github.com/standardebooks/e-c-bentley_trents-last-case",
+    "commit": "dad1973d20cc362d39a8df925f55c4bf831a6b48",
+    "archive_sha256": "cc60afa5ce0b5f8940dbaf523e65a4ef8831d41eb1b57d254dedd2d3a45f18ac",
+    "license_url": "https://github.com/standardebooks/e-c-bentley_trents-last-case/blob/dad1973d20cc362d39a8df925f55c4bf831a6b48/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-cac00a3d44d0faa8/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-cac00a3d44d0faa8/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1744642,
+    "sha256": "91f0e2520b9d6e2d6e091190422a2e68944a52b36ef8798f04d58f6bbbb2ec0a",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

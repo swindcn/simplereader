@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "se-67e6e970efd3a298",
+  "title": "The Black Arrow",
+  "authors": [
+    "Robert Louis Stevenson"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "During the War of the Roses, a young knight must rescue his lady and find out who killed his father.",
+  "description_html_en": "\n\t\t\t<p>Richard “Dick” Shelton fights in the service of Sir Daniel, an unprincipled knight who continually changes sides in the War of the Roses. Dick helps a young lady, dressed as a man, who is escaping Sir Daniel’s attempt to marry her off. In the meantime, Dick suspects that the man he serves had a hand in killing his father, and must figure out who his real friends are.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/robert-louis-stevenson\">Robert Louis Stevenson</a> first wrote this adventure and romance story in 1883, as a serial in a children’s literary magazine. It was published as a single volume in 1888.</p>\n\t\t",
+  "description_text_en": "Richard “Dick” Shelton fights in the service of Sir Daniel, an unprincipled knight who continually changes sides in the War of the Roses. Dick helps a young lady, dressed as a man, who is escaping Sir Daniel’s attempt to marry her off. In the meantime, Dick suspects that the man he serves had a hand in killing his father, and must figure out who his real friends are.\n\nRobert Louis Stevenson first wrote this adventure and romance story in 1883, as a serial in a children’s literary magazine. It was published as a single volume in 1888.",
+  "subjects": [
+    "Historical fiction",
+    "Knights and knighthood--Fiction",
+    "War stories",
+    "Bildungsromans",
+    "Young men--Fiction",
+    "Guardian and ward--Fiction",
+    "Great Britain--History--Wars of the Roses, 1455-1485--Fiction",
+    "Outlaws--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "word_count": 79399,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-67e6e970efd3a298/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 402746,
+    "sha256": "7a95ee77a7acc63cfb389fca1c936841d3031b46bc4382d6e65ce670dc2b46e4",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-67e6e970efd3a298/cover.jpg",
+    "sha256": "b0407d174d5df350ea666770185bccbdfcd74884e1fcaacb577ec1bef067cd18",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-67e6e970efd3a298/cover-master.jpg",
+    "master_sha256": "fc264383661d0a2770e8b19941e02f037ff996c7c2c35b137754115a9587f716",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-67e6e970efd3a298/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "电影摄影",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-67e6e970efd3a298/f2/cover-embedded.jpg",
+      "bytes": 175641,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "7803bf80d2b28a5d85c9ec2bb27e36f0f1b1163a65e0d72d27f59aa8a82fdfae"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/robert-louis-stevenson/the-black-arrow",
+    "repository": "https://github.com/standardebooks/robert-louis-stevenson_the-black-arrow",
+    "commit": "d22d69675e9118e8746dd73618a771d4b0492964",
+    "archive_sha256": "2eddd978da9a48bcbfb7d2b895d27aef8f37eccdf245440f1e81f34a7a1fb02a",
+    "license_url": "https://github.com/standardebooks/robert-louis-stevenson_the-black-arrow/blob/d22d69675e9118e8746dd73618a771d4b0492964/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-67e6e970efd3a298/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-67e6e970efd3a298/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1871797,
+    "sha256": "6edbf56ebf4eeae5dcdfef63451cf9f6c4bdf5d4675d54692eb4a7878f304dcd",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-40707cb698b3e341",
+  "title": "The Secret Garden",
+  "authors": [
+    "Frances Hodgson Burnett"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": true,
+  "selection_reason_zh": "成长与自然主题，与纯奇幻儿童故事互补。",
+  "abstract_en": "A young girl is moved to the English countryside where she starts restoring a neglected garden, and uncovers secrets in the process.",
+  "description_html_en": "\n\t\t\t<p>Mary’s parents fall ill and die, forcing her to be transplanted from India to the English countryside. She arrives at a strange and foreign country manor, where she discovers a long-neglected garden and hears strange sobbing noises at night.</p>\n\t\t\t<p>Thus begins <i>The Secret Garden</i>, a children’s book with an unusually dense collection of themes, symbols, and motifs. Mary’s personal development mirrors her unraveling the secret of the hidden garden, and a subtle backdrop of magical realism adds a mysterious air to the proceedings.</p>\n\t\t\t<p>Contemporary reception left <i>The Secret Garden</i> largely unnoticed, eclipsed by <a href=\"https://standardebooks.org/ebooks/frances-hodgson-burnett\">Hodgson’s</a> other work, <a href=\"https://standardebooks.org/ebooks/frances-hodgson-burnett/little-lord-fauntleroy\"><i>Little Lord Fauntleroy</i></a>. Since then, however, the book’s reputation has steadily grown, with modern critics considering it one of the finest children’s books of the 20th century.</p>\n\t\t",
+  "description_text_en": "Mary’s parents fall ill and die, forcing her to be transplanted from India to the English countryside. She arrives at a strange and foreign country manor, where she discovers a long-neglected garden and hears strange sobbing noises at night.\n\nThus begins The Secret Garden, a children’s book with an unusually dense collection of themes, symbols, and motifs. Mary’s personal development mirrors her unraveling the secret of the hidden garden, and a subtle backdrop of magical realism adds a mysterious air to the proceedings.\n\nContemporary reception left The Secret Garden largely unnoticed, eclipsed by Hodgson’s other work, Little Lord Fauntleroy. Since then, however, the book’s reputation has steadily grown, with modern critics considering it one of the finest children’s books of the 20th century.",
+  "subjects": [
+    "Orphans--Fiction",
+    "People with disabilities--Fiction",
+    "Gardens--Fiction",
+    "Yorkshire (England)--Fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 80949,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-40707cb698b3e341/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 388953,
+    "sha256": "2cfe8926dd9f15a2981528a62e05fa0dac2ae4d560c2f9cb76ce6e03d7a55706",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-40707cb698b3e341/cover.jpg",
+    "sha256": "f703905df0e2fe31a44b80476551a560fdb18e34388d200256b40e273b4c05f4",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-40707cb698b3e341/cover-master.jpg",
+    "master_sha256": "7c8449ba89239103791c06af68857bf5a84f9cbf9aefc8c7aa0fc75d20ac7ba5",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-40707cb698b3e341/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "电影摄影",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-40707cb698b3e341/f2/cover-embedded.jpg",
+      "bytes": 184036,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "fba7b8e4f7b641ed7948243bcefddf4a6f478f93c5814300bac64a7cf0403a65"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/frances-hodgson-burnett/the-secret-garden",
+    "repository": "https://github.com/standardebooks/frances-hodgson-burnett_the-secret-garden",
+    "commit": "092c49544e2120ebbd6f5f3a270bacb919285015",
+    "archive_sha256": "d4f466c68e9f6776865527ff5b653033ce011ffd043e4f65164a74cb5ac645aa",
+    "license_url": "https://github.com/standardebooks/frances-hodgson-burnett_the-secret-garden/blob/092c49544e2120ebbd6f5f3a270bacb919285015/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-40707cb698b3e341/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-40707cb698b3e341/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1490424,
+    "sha256": "4d8cd87f358e1fd247cc7ff08c546c760a60449d88ef0cda4ec17f95e76d6ed1",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

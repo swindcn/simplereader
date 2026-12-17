@@ -84,6 +84,50 @@ final class AppDependenciesTests: XCTestCase {
     }
 
     @MainActor
+    func testBundledF2BooksInstallFromAppBundleOnceWithoutDownloading() async throws {
+        let name = "BundledF2-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let persistence = try await PersistenceController(storeDescription: Self.inMemoryStoreDescription())
+        let fileStore = try BookFileStore(applicationSupportRoot: temporaryDirectory)
+        let dependencies = AppDependencies.production(persistence: persistence, fileStore: fileStore)
+        await dependencies.installBundledReviewBookIfNeeded(defaults: defaults)
+        let books = try await dependencies.repository.allBooks()
+        XCTAssertEqual(Set(books.map(\.id)), Set(BundledStarterBook.all.map(\.id)))
+        XCTAssertTrue(defaults.bool(forKey: BundledBookInstaller.installedDefaultsKey))
+        for book in books {
+            XCTAssertTrue(FileManager.default.fileExists(atPath: book.canonicalFileURL.path))
+            XCTAssertNotNil(book.coverFileURL)
+        }
+        await dependencies.installBundledReviewBookIfNeeded(defaults: defaults)
+        let repeated = try await dependencies.repository.allBooks()
+        XCTAssertEqual(repeated.count, 4)
+    }
+
+    @MainActor
+    func testBundledStarterBooksResumePartialInstallationWithoutRepeatingCompletedBooks() async throws {
+        let name = "StarterBooks-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: name))
+        defer { defaults.removePersistentDomain(forName: name) }
+        let repository = RecordingAppRepository()
+        let sources = ["one.epub", "two.epub", "three.epub"].map { temporaryDirectory.appendingPathComponent($0) }
+        var imported: [String] = []
+        var fail = true
+        let installer = BundledBookInstaller(repository: repository, defaults: defaults, sourceURLs: { sources }, importBook: { url in
+            if url == sources[1], fail { throw CocoaError(.fileReadUnknown) }
+            imported.append(url.lastPathComponent)
+            await repository.save(.fixture(title: url.lastPathComponent))
+        })
+        do { try await installer.installIfNeeded(); XCTFail("Expected interruption") } catch { }
+        XCTAssertFalse(defaults.bool(forKey: BundledBookInstaller.installedDefaultsKey))
+        fail = false
+        try await installer.installIfNeeded()
+        try await installer.installIfNeeded()
+        XCTAssertEqual(imported, ["one.epub", "two.epub", "three.epub"])
+        XCTAssertTrue(defaults.bool(forKey: BundledBookInstaller.installedDefaultsKey))
+    }
+
+    @MainActor
     func testBundledReviewBookInstallsOnceForEmptyLibrary() async throws {
         let suiteName = "BundledReviewBook-\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))

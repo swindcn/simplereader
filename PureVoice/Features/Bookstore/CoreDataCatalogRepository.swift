@@ -167,10 +167,70 @@ final class CoreDataCatalogRepository: CatalogRepository, @unchecked Sendable {
                 current.backgroundTaskID = nil
                 current.stagingRelativePath = nil
                 try write(current, to: object)
+                if let reservationID = current.serverReservationID.flatMap(UUID.init(uuidString:)),
+                   try findReceipt(environment: current.environment, reservationID: reservationID) == nil {
+                    let receipt = CatalogCompletionReceipt(environment: current.environment, reservationID: reservationID)
+                    let pending = NSEntityDescription.insertNewObject(forEntityName: "CatalogCompletionReceiptEntity", into: context)
+                    try writeReceipt(receipt, to: pending)
+                }
                 try context.save()
                 return true
             } catch { context.rollback(); throw error }
         }
+    }
+
+    func pendingCompletionReceipts(environment: String, dueBefore: Date, limit: Int) async throws -> [CatalogCompletionReceipt] {
+        try validateEnvironment(environment)
+        guard limit > 0, limit <= 100 else { throw CatalogRepositoryError.invalidRecord }
+        return try await context.perform { [self] in
+            let request = NSFetchRequest<NSManagedObject>(entityName: "CatalogCompletionReceiptEntity")
+            request.predicate = NSPredicate(format: "environment == %@ AND nextAttemptAt <= %@", environment, dueBefore as NSDate)
+            request.sortDescriptors = [NSSortDescriptor(key: "nextAttemptAt", ascending: true)]
+            request.fetchLimit = limit
+            return try context.fetch(request).map { object in
+                let receipt: CatalogCompletionReceipt = try decode(object)
+                try receipt.validate()
+                guard receipt.environment == environment,
+                      object.value(forKey: "reservationID") as? UUID == receipt.reservationID else { throw CatalogRepositoryError.invalidStoredData }
+                return receipt
+            }
+        }
+    }
+
+    func removeCompletionReceipt(_ receipt: CatalogCompletionReceipt) async throws {
+        try receipt.validate()
+        try await context.perform { [self] in
+            guard let object = try findReceipt(environment: receipt.environment, reservationID: receipt.reservationID) else { return }
+            do { context.delete(object); try context.save() }
+            catch { context.rollback(); throw error }
+        }
+    }
+
+    func postponeCompletionReceipt(_ receipt: CatalogCompletionReceipt, now: Date) async throws {
+        try receipt.validate()
+        try await context.perform { [self] in
+            guard let object = try findReceipt(environment: receipt.environment, reservationID: receipt.reservationID) else { return }
+            var current: CatalogCompletionReceipt = try decode(object)
+            guard current.attempts == receipt.attempts else { return }
+            current.postpone(after: now)
+            do { try writeReceipt(current, to: object); try context.save() }
+            catch { context.rollback(); throw error }
+        }
+    }
+
+    private func findReceipt(environment: String, reservationID: UUID) throws -> NSManagedObject? {
+        let request = NSFetchRequest<NSManagedObject>(entityName: "CatalogCompletionReceiptEntity")
+        request.predicate = NSPredicate(format: "environment == %@ AND reservationID == %@", environment, reservationID as NSUUID)
+        request.fetchLimit = 1
+        return try context.fetch(request).first
+    }
+
+    private func writeReceipt(_ receipt: CatalogCompletionReceipt, to object: NSManagedObject) throws {
+        try receipt.validate()
+        object.setValue(receipt.environment, forKey: "environment")
+        object.setValue(receipt.reservationID, forKey: "reservationID")
+        object.setValue(receipt.nextAttemptAt, forKey: "nextAttemptAt")
+        object.setValue(try JSONEncoder().encode(receipt), forKey: "payload")
     }
 
     private func matches(_ current: CatalogDownloadRecord, _ candidate: CatalogDownloadRecord, generation: Int64) -> Bool {

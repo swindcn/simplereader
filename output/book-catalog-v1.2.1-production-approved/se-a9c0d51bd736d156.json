@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-a9c0d51bd736d156",
+  "title": "The Great Gatsby",
+  "authors": [
+    "F. Scott Fitzgerald"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "用户推荐补充：浪漫与美国经典。",
+  "abstract_en": "The decadent and mysterious Jay Gatsby pursues the American Dream in Jazz Age New York.",
+  "description_html_en": "\n\t\t\t<p><i>The Great Gatsby</i> is a novel that needs no introduction for a certain generation of American readers. Long taught as required reading in American schools, critics have consistently held it up alongside <i><a href=\"https://standardebooks.org/ebooks/herman-melville/moby-dick\">Moby Dick</a></i>, <i><a href=\"https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn\">Huck Finn</a></i>, and <i>To Kill a Mockingbird</i> as perhaps the quintessential Great American Novel.</p>\n\t\t\t<p>Nick Carraway is a young Midwestern man freshly arrived in New York to make his fortune. He rents a shabby apartment in Long Island next door to a sumptuous mansion: the home of the mysterious and wealthy Jay Gatsby. Carraway spends time catching up with his distant cousin Daisy and her industry-baron husband Tom before being invited to one of Gatsby’s wildly lavish weekend parties. There he meets Jordan, a flapper and a golf star, and an intricate web of romances and betrayals begins to unfold.</p>\n\t\t\t<p>The novel is a colorful study of America’s Jazz Age—a term said to be coined by <a href=\"https://standardebooks.org/ebooks/f-scott-fitzgerald\">Fitzgerald</a> himself—complete with wealthy socialites living in hedonistic abandon, libertine flappers, jazz bands, roaring roadsters, and greasy speakeasies populated with shady grifters. Contrasted against the glamorous lives of wealthy socialites is the entrenched lower class, who live in gray, dingy squalor among smoldering ash-heaps. Fitzgerald uses the setting to examine the American Dream: the idea that anyone in America can achieve success through hard work and dedication. Gatsby has spent his life reaching for his dream. Some say he’s already achieved it. But has he? Is the dream even real for the hard-working poor that Gatsby and Tom race past in their glittering cars on the way to the decadent city?</p>\n\t\t\t<p>Fitzgerald wrote much of his real life into the novel. Like Carraway, he was a Midwesterner educated at an Ivy-league school who went to live on Long Island. Despite his meager finances he hobnobbed with socialites, and spent his career struggling for money to maintain the grand style his romantic interests were accustomed to.</p>\n\t\t\t<p>The cover art, titled <i>Celestial Eyes</i>, was commissioned from Francis Cugat, who completed it before the novel was finished. The huge eyes gazing down on the blazing city so moved Fitzgerald that he wrote them into the story.</p>\n\t\t\t<p>Fitzgerald saw the novel as a purely artistic work, free of the pulp pandering required by his shorter commissions—but despite that, contemporary reviews were mixed, and it sold poorly. Fitzgerald thought it a failure, and died believing the novel to be fatally obscure. Only during World War II did it come back to the public consciousness, buoyed by the support of a ring of writers and critics and printed as an Armed Service Edition to be sent to soldiers on the front. Now it is an American classic.</p>\n\t\t",
+  "description_text_en": "The Great Gatsby is a novel that needs no introduction for a certain generation of American readers. Long taught as required reading in American schools, critics have consistently held it up alongside Moby Dick, Huck Finn, and To Kill a Mockingbird as perhaps the quintessential Great American Novel.\n\nNick Carraway is a young Midwestern man freshly arrived in New York to make his fortune. He rents a shabby apartment in Long Island next door to a sumptuous mansion: the home of the mysterious and wealthy Jay Gatsby. Carraway spends time catching up with his distant cousin Daisy and her industry-baron husband Tom before being invited to one of Gatsby’s wildly lavish weekend parties. There he meets Jordan, a flapper and a golf star, and an intricate web of romances and betrayals begins to unfold.\n\nThe novel is a colorful study of America’s Jazz Age—a term said to be coined by Fitzgerald himself—complete with wealthy socialites living in hedonistic abandon, libertine flappers, jazz bands, roaring roadsters, and greasy speakeasies populated with shady grifters. Contrasted against the glamorous lives of wealthy socialites is the entrenched lower class, who live in gray, dingy squalor among smoldering ash-heaps. Fitzgerald uses the setting to examine the American Dream: the idea that anyone in America can achieve success through hard work and dedication. Gatsby has spent his life reaching for his dream. Some say he’s already achieved it. But has he? Is the dream even real for the hard-working poor that Gatsby and Tom race past in their glittering cars on the way to the decadent city?\n\nFitzgerald wrote much of his real life into the novel. Like Carraway, he was a Midwesterner educated at an Ivy-league school who went to live on Long Island. Despite his meager finances he hobnobbed with socialites, and spent his career struggling for money to maintain the grand style his romantic interests were accustomed to.\n\nThe cover art, titled Celestial Eyes, was commissioned from Francis Cugat, who completed it before the novel was finished. The huge eyes gazing down on the blazing city so moved Fitzgerald that he wrote them into the story.\n\nFitzgerald saw the novel as a purely artistic work, free of the pulp pandering required by his shorter commissions—but despite that, contemporary reviews were mixed, and it sold poorly. Fitzgerald thought it a failure, and died believing the novel to be fatally obscure. Only during World War II did it come back to the public consciousness, buoyed by the support of a ring of writers and critics and printed as an Armed Service Edition to be sent to soldiers on the front. Now it is an American classic.",
+  "subjects": [
+    "Traffic accidents--Fiction",
+    "First loves--Fiction",
+    "Rich people--Fiction",
+    "Mistresses--Fiction",
+    "Revenge--Fiction",
+    "Long Island (N.Y.)--Fiction",
+    "Psychological fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 48465,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-a9c0d51bd736d156/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 233169,
+    "sha256": "b92576d109e46057fb9ce97937684eac716fded769ff1291235befbfb54a884e",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-a9c0d51bd736d156/cover.jpg",
+    "sha256": "d658c513e9e8d11a37fe7f5b63c7374505d47c0c10af31e20982bb8b2ba7a25e",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-a9c0d51bd736d156/cover-master.jpg",
+    "master_sha256": "115397b7b98512f7cdc5b7a0b18d8f9b7247e0893e7f82a5fc63243da518cefb",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-a9c0d51bd736d156/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "装饰艺术",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-a9c0d51bd736d156/f2/cover-embedded.jpg",
+      "bytes": 102324,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "c8fc8780afa3a5c2b6ff42c9a7a4cda75f8c2bebff970e60f84f72bf2c9dee45"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby",
+    "repository": "https://github.com/standardebooks/f-scott-fitzgerald_the-great-gatsby",
+    "commit": "e20e2dea21971a51c56f64fb2614941e90c695a2",
+    "archive_sha256": "193909b1185ef1376dcce9f4fba2c85b3eda4c3c084f52890a67bd21aac916c0",
+    "license_url": "https://github.com/standardebooks/f-scott-fitzgerald_the-great-gatsby/blob/e20e2dea21971a51c56f64fb2614941e90c695a2/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-a9c0d51bd736d156/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-a9c0d51bd736d156/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 876247,
+    "sha256": "bb96e5c2399ccb6307165d3a80f759c0a60614ea7de6b17d2634189112496df2",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

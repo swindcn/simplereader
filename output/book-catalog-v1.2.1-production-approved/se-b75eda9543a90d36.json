@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-b75eda9543a90d36",
+  "title": "A Christmas Carol",
+  "authors": [
+    "Charles Dickens"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": true,
+  "selection_reason_zh": "较短的季节性经典，便于首次下载后完成阅读。",
+  "abstract_en": "A miserly moneylender is visited by four ghosts who help him see how to honor Christmas in his heart all year round.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/charles-dickens\">Charles Dickens</a> wrote <i>A Christmas Carol</i> in 1843 and the first edition, published on 19th December, was so successful that it sold out in just six days. The publishers had to produce two further editions between Christmas and the new year to meet the demand, and the novella has never been out of print.</p>\n\t\t\t<p><em>A Christmas Carol</em> tells the story of a greedy money-lender, Ebenezer Scrooge, who is first visited by the ghost of his former business partner and then by three spirits—the Ghost of Christmas Past, the Ghost of Christmas Present and the Ghost of Christmas Yet to Come. They show Scrooge’s lack of compassion to him, compelling him to act more compassionately in the future and to honor Christmas in his heart.</p>\n\t\t",
+  "description_text_en": "Charles Dickens wrote A Christmas Carol in 1843 and the first edition, published on 19th December, was so successful that it sold out in just six days. The publishers had to produce two further editions between Christmas and the new year to meet the demand, and the novella has never been out of print.\n\nA Christmas Carol tells the story of a greedy money-lender, Ebenezer Scrooge, who is first visited by the ghost of his former business partner and then by three spirits—the Ghost of Christmas Past, the Ghost of Christmas Present and the Ghost of Christmas Yet to Come. They show Scrooge’s lack of compassion to him, compelling him to act more compassionately in the future and to honor Christmas in his heart.",
+  "subjects": [
+    "Christmas stories",
+    "London (England)--Fiction",
+    "Poor families--Fiction",
+    "Ghost stories",
+    "Misers--Fiction",
+    "Sick children--Fiction",
+    "Scrooge, Ebenezer (Fictitious character)--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 28626,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-b75eda9543a90d36/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 257574,
+    "sha256": "83d2e8e7500082168c468a8b0ac25d80cf7fe435ba6dcb1bfedfe4b9c08e7ddc",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-b75eda9543a90d36/cover.jpg",
+    "sha256": "bb4b73e0157c3c6b17bc0611f0ce3a70f921d3aef0142f37fbd7b3e0515b5b61",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-b75eda9543a90d36/cover-master.jpg",
+    "master_sha256": "f6db547d00745407415cc7f7e77c89e1c8bbba2d9ebe97555767c0c6e4dff90f",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-b75eda9543a90d36/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "套色石版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-b75eda9543a90d36/f2/cover-embedded.jpg",
+      "bytes": 177764,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "70e01c1a340e0fe8851c4f4817aade7a5a75149152d09c21cbed34ec699da8af"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/charles-dickens/a-christmas-carol",
+    "repository": "https://github.com/standardebooks/charles-dickens_a-christmas-carol",
+    "commit": "07c401a607c99fee070f51da3e453f9c256d8b51",
+    "archive_sha256": "243b131002e878e5382f1525e652ba3d3ab9e95643bb3aad55a7f0c20a968a2e",
+    "license_url": "https://github.com/standardebooks/charles-dickens_a-christmas-carol/blob/07c401a607c99fee070f51da3e453f9c256d8b51/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-b75eda9543a90d36/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-b75eda9543a90d36/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1859563,
+    "sha256": "7f57f55c46c8940ea4624b3da84d78a04577853e191acddc05da1462a3776769",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

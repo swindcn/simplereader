@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-3304d1b318ba0d6d",
+  "title": "The Age of Innocence",
+  "authors": [
+    "Edith Wharton"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "Upper-class New York gentleman Newland Archer is set to wed May Welland in a picture-perfect union, until the bride’s disgraced cousin returns from overseas and threatens to draw his love away.",
+  "description_html_en": "\n\t\t\t<p>Upper-class New York gentleman Newland Archer is set to wed May Welland in a picture-perfect union when the bride’s cousin, Ellen Olenska, returns from a failed marriage overseas. As Newland endeavors to help Countess Olenska be reinstated into the family’s good graces, his affections for her grow. Newland soon finds himself torn between his desire to conform to the society he knows and his new-found passion for the forbidden Countess.</p>\n\t\t\t<p><i>The Age of Innocence</i> was originally published in 1920 as a four-part series in <i>Pictoral Review</i>, then later that same year as <a href=\"https://standardebooks.org/ebooks/edith-wharton\">Wharton’s</a> twelfth novel. It went on to win the 1921 Pulitzer Prize for Fiction, making Wharton the first woman to win the award.</p>\n\t\t",
+  "description_text_en": "Upper-class New York gentleman Newland Archer is set to wed May Welland in a picture-perfect union when the bride’s cousin, Ellen Olenska, returns from a failed marriage overseas. As Newland endeavors to help Countess Olenska be reinstated into the family’s good graces, his affections for her grow. Newland soon finds himself torn between his desire to conform to the society he knows and his new-found passion for the forbidden Countess.\n\nThe Age of Innocence was originally published in 1920 as a four-part series in Pictoral Review, then later that same year as Wharton’s twelfth novel. It went on to win the 1921 Pulitzer Prize for Fiction, making Wharton the first woman to win the award.",
+  "subjects": [
+    "New York (N.Y.)--Fiction",
+    "Love stories",
+    "Domestic fiction",
+    "Married people--Fiction",
+    "Triangles (Interpersonal relations)--Fiction",
+    "Separated people--Fiction",
+    "Upper class--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 101823,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3304d1b318ba0d6d/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 464273,
+    "sha256": "c1a132e4d98685c91c5a771c569c3d00edf92ad99db9e299fd104f93a4b9f623",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-3304d1b318ba0d6d/cover.jpg",
+    "sha256": "95423b0987a29ab022bf5f966634ff875655578c25ca190b2ac5eb286a7e1663",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-3304d1b318ba0d6d/cover-master.jpg",
+    "master_sha256": "455061a4566befae39abdc8b80bf8631d33b7794223585c8f0387b2406818b53",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-3304d1b318ba0d6d/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "彩铅",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-3304d1b318ba0d6d/f2/cover-embedded.jpg",
+      "bytes": 174147,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "30a32e9fd4469507ef7e576813fac115b4f0a35786dba129d36edf3f88c9eb1e"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/edith-wharton/the-age-of-innocence",
+    "repository": "https://github.com/standardebooks/edith-wharton_the-age-of-innocence",
+    "commit": "33e101692c62d5da15dcc7bd77b2d7b54ad6d946",
+    "archive_sha256": "1d736f44e749500040a7f6ee7f38468129ca4f7abde815a4eeca749dfe5f0f29",
+    "license_url": "https://github.com/standardebooks/edith-wharton_the-age-of-innocence/blob/33e101692c62d5da15dcc7bd77b2d7b54ad6d946/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-3304d1b318ba0d6d/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3304d1b318ba0d6d/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1919256,
+    "sha256": "f115517afa16b9a0639a18eb7f3d3762f16b96bff7febdc636e104b1e311c9b1",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -12,4 +12,7 @@ protocol CatalogRepository: Sendable {
     func restartInterrupted(_ record: CatalogDownloadRecord) async throws -> Bool
     func cancel(environment: String, catalogBookID: String) async throws -> CatalogDownloadRecord?
     func commit(book: Book, record: CatalogDownloadRecord, expectedGeneration: Int64) async throws -> Bool
+    func pendingCompletionReceipts(environment: String, dueBefore: Date, limit: Int) async throws -> [CatalogCompletionReceipt]
+    func removeCompletionReceipt(_ receipt: CatalogCompletionReceipt) async throws
+    func postponeCompletionReceipt(_ receipt: CatalogCompletionReceipt, now: Date) async throws
 }

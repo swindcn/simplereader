@@ -226,14 +226,6 @@ final class LibraryViewModelTests: XCTestCase {
         )
     }
 
-    func testLibraryBottomReserveOnlyAppearsWithMiniPlayer() {
-        XCTAssertEqual(LibraryBottomInsetPolicy.reservedHeight(isMiniPlayerVisible: false), 0)
-        XCTAssertEqual(
-            LibraryBottomInsetPolicy.reservedHeight(isMiniPlayerVisible: true),
-            DesignTokens.minimumTouchTarget + DesignTokens.stackGap
-        )
-    }
-
     func testBookAccessibilityOperationsRouteDirectlyToExpectedPresentation() {
         XCTAssertEqual(LibraryBookAccessibilityOperation.rename.presentation, .renameEditor)
         XCTAssertEqual(LibraryBookAccessibilityOperation.delete.presentation, .deleteConfirmation)

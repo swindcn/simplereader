@@ -1,0 +1,32 @@
+English (US) | 2026-12-15 | Keyword test proposal
+
+Candidate, 97 ASCII bytes:
+read aloud,voiceover,tts,ebook,classics,frankenstein,wuthering heights,pride and prejudice,novels
+
+Original feature-based proposal, not a verified live baseline:
+read aloud,voiceover,novels,classics,english,tts,bookshelf,ebook,accessible,listen,bookstore
+
+Estimated US monthly Google searches for title queries, collected October 2026:
+Wuthering Heights     1,220,000    Test catalog
+Frankenstein          1,220,000    Test catalog
+Dracula                 368,000    Test catalog; reserve
+Pride and Prejudice     301,000    Bundled and in test catalog
+The Great Gatsby        246,000    Bundled; reserve
+Jane Eyre               110,000    Local catalog; reserve
+
+Source: Chapter & Scene, US column, Google Ads Keyword Planner via DataForSEO.
+https://www.chapterandscene.com/journal/most-searched-classic-novels-uk
+These estimates include screen adaptations. They do not measure iOS searches,
+book-only intent, impressions or downloads. No Apple Ads scores were available.
+
+Use two high-interest titles and the opening demo book, Pride and Prejudice,
+which readers can actually open without fetching it from the catalog.
+Before publishing, confirm US production availability and permissions for
+all titles. If unavailable, remove those mentions and use the original set.
+Compare all six exact queries in Apple Ads for the US using Search Popularity.
+Prefer the title with stronger store-specific evidence when relevance is equal.
+Keep the title, subtitle and screenshots constant during keyword comparisons.
+Compare equivalent periods using US App Store Search impressions and downloads;
+these aggregate metrics cannot attribute a change to a single organic keyword.
+https://ads.apple.com/app-store/help/recommendations/0055-review-recommendations
+https://developer.apple.com/app-store/product-page/

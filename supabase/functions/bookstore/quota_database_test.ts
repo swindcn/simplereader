@@ -38,7 +38,7 @@ async function sql(query: string): Promise<string> {
 }
 async function reset() {
   await sql(
-    "truncate public.catalog_download_reservations, public.catalog_download_grants, public.catalog_items;",
+    "truncate public.catalog_download_reservations, public.catalog_download_grants, public.catalog_items, public.catalog_download_daily;",
   );
   await sql(
     "insert into public.catalog_items (id, edition_version, storage_path, byte_size, sha256) select 'se-'||n, 'f1', 'books/se-'||n||'/f1/book.epub', 100, repeat('a',64) from generate_series(1,10) n;",
@@ -68,7 +68,16 @@ databaseTest("database: bootstrap and apply new quota migration", async () => {
       "supabase/migrations/20261211003000_bookstore_catalog_download_quota.sql",
     ),
   );
-  await sql(await Deno.readTextFile("supabase/migrations/20261211003100_bookstore_limits_maintenance.sql"));
+  await sql(
+    await Deno.readTextFile(
+      "supabase/migrations/20261211003100_bookstore_limits_maintenance.sql",
+    ),
+  );
+  await sql(
+    await Deno.readTextFile(
+      "supabase/migrations/20261212004000_catalog_download_statistics.sql",
+    ),
+  );
   const exists = await sql(
     "select count(*) from information_schema.tables where table_name='catalog_download_grants';",
   );
@@ -189,21 +198,254 @@ databaseTest(
   },
 );
 
-databaseTest("database: authenticated rate limit is atomic and expires", async () => {
-  await sql(`delete from public.catalog_request_limits; do $$ begin for i in 1..120 loop perform public.check_catalog_rate_limit('${device}'); end loop; end $$;`);
-  await assertRejects(() => sql(`select public.check_catalog_rate_limit('${device}');`), Error, "rate_limited");
-  assertEquals(await sql("select request_count from public.catalog_request_limits;"), "120");
-  await sql(`update public.catalog_request_limits set window_start=now()-interval '6 minutes'; select public.check_catalog_rate_limit('${device}');`);
-  assertEquals(await sql("select request_count from public.catalog_request_limits;"), "1");
-});
+databaseTest(
+  "database: authenticated rate limit is atomic and expires",
+  async () => {
+    await sql(
+      `delete from public.catalog_request_limits; do $$ begin for i in 1..120 loop perform public.check_catalog_rate_limit('${device}'); end loop; end $$;`,
+    );
+    await assertRejects(
+      () => sql(`select public.check_catalog_rate_limit('${device}');`),
+      Error,
+      "rate_limited",
+    );
+    assertEquals(
+      await sql("select request_count from public.catalog_request_limits;"),
+      "120",
+    );
+    await sql(
+      `update public.catalog_request_limits set window_start=now()-interval '6 minutes'; select public.check_catalog_rate_limit('${device}');`,
+    );
+    assertEquals(
+      await sql("select request_count from public.catalog_request_limits;"),
+      "1",
+    );
+  },
+);
 
-databaseTest("database: ticket retention never deletes permanent same-book retry rights", async () => {
-  await reset();
-  const ticket = await reserve(1);
-  await sql(`update public.catalog_download_reservations set created_at=now()-interval '31 days', expires_at=now()-interval '30 days' where id='${ticket.reservation_id}'; select public.maintain_catalog_downloads();`);
-  assertEquals(await sql("select count(*) from public.catalog_download_reservations;"), "0");
-  assertEquals(await sql("select count(*) from public.catalog_download_grants;"), "1");
-  const retry = await reserve(1);
-  assertEquals(retry.consumes_free_slot, false);
-  await assertRejects(() => sql(`set role anon; select public.check_catalog_rate_limit('${device}');`), Error, "permission denied");
-});
+databaseTest(
+  "database: ticket retention never deletes permanent same-book retry rights",
+  async () => {
+    await reset();
+    const ticket = await reserve(1);
+    await sql(
+      `update public.catalog_download_reservations set created_at=now()-interval '31 days', expires_at=now()-interval '30 days' where id='${ticket.reservation_id}'; select public.maintain_catalog_downloads();`,
+    );
+    assertEquals(
+      await sql("select count(*) from public.catalog_download_reservations;"),
+      "0",
+    );
+    assertEquals(
+      await sql("select count(*) from public.catalog_download_grants;"),
+      "1",
+    );
+    const retry = await reserve(1);
+    assertEquals(retry.consumes_free_slot, false);
+    await assertRejects(
+      () =>
+        sql(
+          `set role anon; select public.check_catalog_rate_limit('${device}');`,
+        ),
+      Error,
+      "permission denied",
+    );
+  },
+);
+
+databaseTest(
+  "statistics: concurrent duplicate receipt counts once and redownload counts a new ticket",
+  async () => {
+    await reset();
+    const first = await reserve(1);
+    await Promise.all(
+      Array.from({ length: 6 }, () =>
+        sql(
+          `select public.complete_catalog_download('${device}','${first.reservation_id}');`,
+        )),
+    );
+    assertEquals(
+      await sql(
+        "select first_grants||','||confirmed_completions from public.catalog_download_daily;",
+      ),
+      "1,1",
+    );
+    const second = await reserve(1);
+    await sql(
+      `select public.complete_catalog_download('${device}','${second.reservation_id}');`,
+    );
+    assertEquals(
+      await sql(
+        "select first_grants||','||confirmed_completions from public.catalog_download_daily;",
+      ),
+      "1,2",
+    );
+    assertEquals(
+      await sql(
+        "select count(completed_at) from public.catalog_download_reservations;",
+      ),
+      "2",
+    );
+  },
+);
+
+databaseTest(
+  "statistics: expired receipt accepted only for original device and within retention",
+  async () => {
+    await reset();
+    const ticket = await reserve(1);
+    await sql(
+      `update public.catalog_download_reservations set state='expired',expires_at=now()-interval '1 day' where id='${ticket.reservation_id}';`,
+    );
+    await assertRejects(
+      () =>
+        sql(
+          `select public.complete_catalog_download('22222222-2222-4222-8222-222222222222','${ticket.reservation_id}');`,
+        ),
+      Error,
+      "invalid_device_auth",
+    );
+    await sql(
+      `select public.complete_catalog_download('${device}','${ticket.reservation_id}');`,
+    );
+    assertEquals(
+      await sql(
+        "select confirmed_completions from public.catalog_download_daily;",
+      ),
+      "1",
+    );
+    const old = await reserve(2);
+    await sql(
+      `update public.catalog_download_reservations set created_at=now()-interval '31 days' where id='${old.reservation_id}';`,
+    );
+    await assertRejects(
+      () =>
+        sql(
+          `select public.complete_catalog_download('${device}','${old.reservation_id}');`,
+        ),
+      Error,
+      "reservation_inactive",
+    );
+  },
+);
+
+databaseTest(
+  "statistics: maintenance preserves aggregates without retaining tickets and private access denied",
+  async () => {
+    await reset();
+    const ticket = await reserve(1);
+    await sql(
+      `select public.complete_catalog_download('${device}','${ticket.reservation_id}'); update public.catalog_download_reservations set created_at=now()-interval '31 days'; select public.maintain_catalog_downloads();`,
+    );
+    assertEquals(
+      await sql("select count(*) from public.catalog_download_reservations;"),
+      "0",
+    );
+    assertEquals(
+      await sql(
+        "select confirmed_completions from public.catalog_download_daily;",
+      ),
+      "1",
+    );
+    for (const role of ["anon", "authenticated"]) {
+      await assertRejects(
+        () =>
+          sql(`set role ${role}; select * from public.catalog_download_daily;`),
+        Error,
+        "permission denied",
+      );
+      await assertRejects(
+        () =>
+          sql(
+            `set role ${role}; select public.catalog_download_statistics(current_date,current_date);`,
+          ),
+        Error,
+        "permission denied",
+      );
+    }
+    const data = JSON.parse(
+      await sql(
+        "select public.catalog_download_statistics(current_date,current_date);",
+      ),
+    );
+    assertEquals(data.summary, { first_grants: 1, confirmed_completions: 1 });
+    assertEquals(JSON.stringify(data).includes(device), false);
+  },
+);
+
+databaseTest(
+  "statistics: expired cancellation is terminal and retains authorization",
+  async () => {
+    await reset();
+    const ticket = await reserve(1);
+    await sql(
+      `update public.catalog_download_reservations set state='expired' where id='${ticket.reservation_id}'; select public.cancel_catalog_download('${device}','${ticket.reservation_id}');`,
+    );
+    await assertRejects(
+      () =>
+        sql(
+          `select public.complete_catalog_download('${device}','${ticket.reservation_id}');`,
+        ),
+      Error,
+      "reservation_inactive",
+    );
+    assertEquals(
+      await sql("select state from public.catalog_download_reservations;"),
+      "cancelled",
+    );
+    assertEquals(
+      await sql("select count(*) from public.catalog_download_grants;"),
+      "1",
+    );
+    assertEquals(
+      await sql(
+        "select confirmed_completions from public.catalog_download_daily;",
+      ),
+      "0",
+    );
+  },
+);
+
+databaseTest(
+  "statistics: date book edition filters stable ranking and pagination agree with summary",
+  async () => {
+    await reset();
+    await sql(
+      `insert into public.catalog_download_daily(day,catalog_book_id,edition_version,first_grants,confirmed_completions) values
+    (current_date-1,'se-1','f1',3,5),(current_date,'se-1','f1',2,7),
+    (current_date,'se-1','f2',1,4),(current_date,'se-2','f1',8,9);`,
+    );
+    const query = async (args: string) =>
+      JSON.parse(
+        await sql(`select public.catalog_download_statistics(${args});`),
+      );
+    const all = await query(
+      "current_date-1,current_date,null,null,'completions',1,1",
+    );
+    assertEquals(all.summary, { first_grants: 14, confirmed_completions: 25 });
+    assertEquals(all.daily.length, 2);
+    assertEquals(all.total_rows, 3);
+    assertEquals(all.books[0].catalog_book_id, "se-1");
+    assertEquals(all.books[0].confirmed_completions, 12);
+    const page = await query(
+      "current_date-1,current_date,null,null,'completions',2,1",
+    );
+    assertEquals(page.books[0].catalog_book_id, "se-2");
+    const filtered = await query(
+      "current_date,current_date,array['se-1'],'f1','grants',1,25",
+    );
+    assertEquals(filtered.summary, {
+      first_grants: 2,
+      confirmed_completions: 7,
+    });
+    assertEquals(filtered.total_rows, 1);
+    const grants = await query(
+      "current_date-1,current_date,null,null,'grants',1,1",
+    );
+    assertEquals(grants.books[0].catalog_book_id, "se-2");
+    const empty = await query(
+      "current_date,current_date,array[]::text[],null,'book',1,25",
+    );
+    assertEquals(empty.books, []);
+    assertEquals(empty.summary, { first_grants: 0, confirmed_completions: 0 });
+  },
+);

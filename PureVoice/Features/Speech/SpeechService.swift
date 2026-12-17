@@ -9,6 +9,7 @@ struct SpeechUtterance: Equatable {
 
 enum SpeechFailureNotice: CaseIterable {
     case playback
+    case piperUnavailable
 
     func message(language: EffectiveAppLanguage) -> String {
         switch self {
@@ -16,6 +17,10 @@ enum SpeechFailureNotice: CaseIterable {
             language == .chinese
                 ? "无法播放当前句，请更换声音后重试。"
                 : "This sentence could not be played. Select another voice and try again."
+        case .piperUnavailable:
+            language == .chinese
+                ? "Piper 无法完整朗读当前内容。已停止，请选择系统声音继续。"
+                : "Piper cannot read this content completely. Playback stopped. Select a system voice to continue."
         }
     }
 

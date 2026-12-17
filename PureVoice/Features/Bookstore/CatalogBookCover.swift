@@ -9,11 +9,19 @@ private final class CatalogCoverImage: @unchecked Sendable {
 private actor CatalogCoverCache {
     static let shared = CatalogCoverCache()
     private let memory = NSCache<NSURL, CatalogCoverImage>()
+    private var inFlight: [URL: Task<CatalogCoverImage?, Never>] = [:]
     private let directory = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("LucidRead/BookstoreCovers")
     init() { memory.totalCostLimit = 32 * 1_024 * 1_024; memory.countLimit = 80 }
     func image(_ url: URL) async -> CatalogCoverImage? {
         if let value = memory.object(forKey: url as NSURL) { return value }
+        if let task = inFlight[url] { return await task.value }
+        let task = Task { await load(url) }
+        inFlight[url] = task
+        defer { inFlight[url] = nil }
+        return await task.value
+    }
+    private func load(_ url: URL) async -> CatalogCoverImage? {
         let filename = SHA256.hash(data: Data(url.absoluteString.utf8)).map { String(format: "%02x", $0) }.joined()
         let file = directory.appendingPathComponent(filename)
         let data: Data
@@ -60,6 +68,7 @@ private actor CatalogCoverCache {
 struct CatalogBookCover: View {
     let url: URL?
     let title: String
+    var thumbnailURL: URL? = nil
     @State private var image: UIImage?
     var body: some View {
         ZStack {
@@ -76,6 +85,9 @@ struct CatalogBookCover: View {
         .accessibilityHidden(true)
         .task(id: url) {
             image = nil
+            if let thumbnailURL, let preview = await CatalogCoverCache.shared.image(thumbnailURL), !Task.isCancelled {
+                image = preview.image
+            }
             guard let url, let value = await CatalogCoverCache.shared.image(url), !Task.isCancelled else { return }
             image = value.image
         }

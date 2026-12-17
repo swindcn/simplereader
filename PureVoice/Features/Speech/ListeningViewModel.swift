@@ -24,6 +24,16 @@ final class ListeningViewModel: NSObject, ObservableObject {
     func refreshVoices() -> [SpeechVoice] { service.refreshVoices() }
 
     var currentSentence: String { state.utterance?.text ?? "等待播放" }
+
+    static func sentencePreview(_ text: String) -> String {
+        let prefix = text.prefix(120)
+        guard prefix.endIndex != text.endIndex else { return text }
+        let excerpt = prefix.dropLast()
+        if let boundary = excerpt.suffix(20).lastIndex(where: { $0.isWhitespace }) {
+            return String(excerpt[..<boundary]) + "…"
+        }
+        return String(excerpt) + "…"
+    }
     var activeVoiceIdentifier: String? { service.activeVoiceIdentifier }
     var currentLocator: Locator? { lastKnownLocator ?? initialLocator }
     var nowPlayingMetadata: NowPlayingMetadata {
@@ -610,6 +620,9 @@ final class ListeningViewModel: NSObject, ObservableObject {
 
     private static func resolvedVoiceIdentifier(requested: String?, voices: [SpeechVoice]) -> String? {
         guard let requested, !SystemVoiceMigration.isRetired(requested) else { return nil }
+        if PiperVoiceCatalog.contains(requested), !voices.contains(where: { $0.identifier == requested }) {
+            return nil
+        }
         return voices.first { $0.identifier == requested }?.identifier ?? voices.first?.identifier
     }
 

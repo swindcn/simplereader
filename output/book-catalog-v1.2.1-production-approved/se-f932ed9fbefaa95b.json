@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-f932ed9fbefaa95b",
+  "title": "The Red Badge of Courage",
+  "authors": [
+    "Stephen Crane"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": false,
+  "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+  "abstract_en": "A Union soldier in the American Civil War longs to prove his courage in battle.",
+  "description_html_en": "\n\t\t\t<p>Henry Fleming has joined the Union army because of his romantic ideas of military life, but soon finds himself in the middle of a battle against a regiment of Confederate soldiers. Terrified, Henry deserts his comrades. Upon returning to his regiment, he struggles with his shame as he tries to redeem himself and prove his courage.</p>\n\t\t\t<p><i>The Red Badge of Courage</i> is <a href=\"https://standardebooks.org/ebooks/stephen-crane\">Stephen Crane’s</a> second book, notable for its realism and the fact that Crane had never personally experienced battle. Crane drew heavy inspiration from <i>Century Magazine</i>, a periodical known for its articles about the American Civil War. However, he criticized the articles for their lack of emotional depth and decided to write a war novel of his own. The manuscript was first serialized in December 1894 by <i>The Philadelphia Press</i> and quickly won Crane international acclaim before he died in June 1900 at the age of 28.</p>\n\t\t",
+  "description_text_en": "Henry Fleming has joined the Union army because of his romantic ideas of military life, but soon finds himself in the middle of a battle against a regiment of Confederate soldiers. Terrified, Henry deserts his comrades. Upon returning to his regiment, he struggles with his shame as he tries to redeem himself and prove his courage.\n\nThe Red Badge of Courage is Stephen Crane’s second book, notable for its realism and the fact that Crane had never personally experienced battle. Crane drew heavy inspiration from Century Magazine, a periodical known for its articles about the American Civil War. However, he criticized the articles for their lack of emotional depth and decided to write a war novel of his own. The manuscript was first serialized in December 1894 by The Philadelphia Press and quickly won Crane international acclaim before he died in June 1900 at the age of 28.",
+  "subjects": [
+    "Historical fiction",
+    "War stories",
+    "United States--History--Civil War, 1861-1865--Fiction",
+    "Virginia--History--Civil War, 1861-1865--Fiction",
+    "Chancellorsville, Battle of, Chancellorsville, Va., 1863--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 46173,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-f932ed9fbefaa95b/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 313240,
+    "sha256": "951f74c7ece9d65f781b8f941e7e6c925d6b4ea0bf36f6f82778f353ef788fed",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-f932ed9fbefaa95b/cover.jpg",
+    "sha256": "d6ded5572752c67f76146676c5b0ab823d8c1c8cfd80e6d58472e2f6356386a4",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-f932ed9fbefaa95b/cover-master.jpg",
+    "master_sha256": "8aeeea8791c37976a637726b484057d8dd955bab6d2aa7fd9ce41f179b90811a",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-f932ed9fbefaa95b/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "彩铅",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-f932ed9fbefaa95b/f2/cover-embedded.jpg",
+      "bytes": 174698,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "60bda762f640f6d07a64cce84c852ee47592c1d0cebb658ef0e22675b90d3fc6"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/stephen-crane/the-red-badge-of-courage",
+    "repository": "https://github.com/standardebooks/stephen-crane_the-red-badge-of-courage",
+    "commit": "d60b7a4a87bb2580c8b33789d5fb4b5ec82d6cda",
+    "archive_sha256": "57f1e667440e81f245496d12de1a7d3d07a9acccd41b2377bf1cd6e18143044f",
+    "license_url": "https://github.com/standardebooks/stephen-crane_the-red-badge-of-courage/blob/d60b7a4a87bb2580c8b33789d5fb4b5ec82d6cda/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-f932ed9fbefaa95b/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-f932ed9fbefaa95b/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2041749,
+    "sha256": "34486ed4a438381bacec427bc1a010b463c9ff505030ad3f405a97db50b1b2f7",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

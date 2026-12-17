@@ -66,14 +66,19 @@ def concise_notes(original,book):
  E.SubElement(body,X+'h1').text='Source & License'
  source=E.SubElement(body,X+'section',{'id':'source'});E.SubElement(source,X+'h2').text=book['original_title']
  E.SubElement(source,X+'p').text='By '+', '.join(book['catalog_cover']['authors'])+'.'
- p=E.SubElement(source,X+'p');p.text='Adapted for LucidRead from ';a=E.SubElement(p,X+'a',{'href':book['source_url']});a.text='Standard Ebooks';a.tail='. This is an independent edition, not endorsed by Standard Ebooks.'
+ source_name=book.get('source_name','Standard Ebooks')
+ if source_name!='Standard Ebooks' and not book.get('source_rights_notice'):raise ValueError('non-SE source requires its own rights notice')
+ p=E.SubElement(source,X+'p');p.text='Adapted for LucidRead from ';a=E.SubElement(p,X+'a',{'href':book['source_url']});a.text=source_name;a.tail='. This is an independent edition, not endorsed by '+source_name+'.'
  # Retain transcription/scans attribution (and any translator/illustrator credits).
  old=E.fromstring(original)
  for p in old.iter(X+'p'):
   text=' '.join(''.join(p.itertext()).split())
   if text.startswith('This particular ebook') or text.startswith('Translated by') or text.startswith('Illustrated by'):source.append(p)
  license=E.SubElement(body,X+'section',{'id':'license'});E.SubElement(license,X+'h2').text='Rights'
- p=E.SubElement(license,X+'p');p.text='The source text and original artwork are believed to be public domain in the United States. Rights may differ elsewhere. Standard Ebooks contributors dedicate their contributions under ';a=E.SubElement(p,X+'a',{'href':'https://creativecommons.org/publicdomain/zero/1.0/'});a.text='CC0 1.0';a.tail='.'
+ p=E.SubElement(license,X+'p')
+ if book.get('source_rights_notice'):p.text=book['source_rights_notice']
+ else:
+  p.text='The source text and original artwork are believed to be public domain in the United States. Rights may differ elsewhere. Standard Ebooks contributors dedicate their contributions under ';a=E.SubElement(p,X+'a',{'href':'https://creativecommons.org/publicdomain/zero/1.0/'});a.text='CC0 1.0';a.tail='.'
  E.SubElement(license,X+'p').text='New cover artwork was AI-generated for this LucidRead sample. Original text and in-book illustrations are retained.'
  style=E.SubElement(head,X+'style',{'type':'text/css'});style.text='body.lr-source-license { margin:0; padding:0; } .lr-source-license section,.lr-source-license p { max-width:100%; width:auto; margin:0.5em 0; padding:0; text-align:start; text-indent:0; } .lr-source-license h1 { margin:0.5em 0; font-size:1.25em; } .lr-source-license h2 { margin:0.6em 0 0.3em; font-size:1.05em; }'
  return E.tostring(root,encoding='utf-8',xml_declaration=True)

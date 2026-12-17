@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-31dfa9a08d3efe40",
+  "title": "Washington Square",
+  "authors": [
+    "Henry James"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": false,
+  "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+  "abstract_en": "A young woman is courted by a man her father disapproves of.",
+  "description_html_en": "\n\t\t\t<p>Catherine Sloper is a shy, plain, and not very clever young lady. She lives with her widowed father, a respected doctor, in Washington Square, a fairly new neighborhood in Greenwich Village. Catherine has a sizable income left by her mother, and stands to inherit a fortune from her father. Men don’t pay much attention to her—until she meets Mr. Townsend.</p>\n\t\t\t<p>The two quickly become interested in each other, but Catherine’s father disapproves of the match. He has determined that Townsend is an idler and only cares about Catherine’s money. Catherine refuses to give up Townsend, and remains as firmly for him as her father is against him. Her meddlesome aunt, Mrs. Penniman, becomes overly involved, trying to steer each actor according to her own foolish and romantic notions.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/henry-james\">Henry James</a> considered <i>Washington Square</i> one of his poorer novels, and thought that Catherine was the only good part of it. Later critics received it more favorably. It was adapted into a play, <i>The Heiress</i>, in 1947, and into a film by the same name shortly after.</p>\n\t\t",
+  "description_text_en": "Catherine Sloper is a shy, plain, and not very clever young lady. She lives with her widowed father, a respected doctor, in Washington Square, a fairly new neighborhood in Greenwich Village. Catherine has a sizable income left by her mother, and stands to inherit a fortune from her father. Men don’t pay much attention to her—until she meets Mr. Townsend.\n\nThe two quickly become interested in each other, but Catherine’s father disapproves of the match. He has determined that Townsend is an idler and only cares about Catherine’s money. Catherine refuses to give up Townsend, and remains as firmly for him as her father is against him. Her meddlesome aunt, Mrs. Penniman, becomes overly involved, trying to steer each actor according to her own foolish and romantic notions.\n\nHenry James considered Washington Square one of his poorer novels, and thought that Catherine was the only good part of it. Later critics received it more favorably. It was adapted into a play, The Heiress, in 1947, and into a film by the same name shortly after.",
+  "subjects": [
+    "Young women--Fiction",
+    "Love stories",
+    "Domestic fiction",
+    "Fathers and daughters--Fiction",
+    "Washington Square (New York, N.Y.)--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 64181,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-31dfa9a08d3efe40/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 363446,
+    "sha256": "41982c6426e366a26be849aba9ca96b9175b1aaee38e68178b7a9235875dd5b6",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-31dfa9a08d3efe40/cover.jpg",
+    "sha256": "2ba1b5745e03526b3e0eb4d224aec52df169c4c8581089b46c08e82aa08f7e09",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-31dfa9a08d3efe40/cover-master.jpg",
+    "master_sha256": "783408dff95f93cdb026cc464b6264c060e62045826fc87d1bccc3d81e7654ac",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-31dfa9a08d3efe40/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "丝网印刷",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-31dfa9a08d3efe40/f2/cover-embedded.jpg",
+      "bytes": 178558,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "d480ad781d4783f32ef20361693d0b7a0201bbc81feaff9093f5514cba8d6957"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/henry-james/washington-square",
+    "repository": "https://github.com/standardebooks/henry-james_washington-square",
+    "commit": "6a28b8ecce920078f3a90adc0f256eb1aff043a9",
+    "archive_sha256": "ba525b4f8e15df9c8c391a09900f30740faf34e3bf2a7083ac9adf06d4e14f94",
+    "license_url": "https://github.com/standardebooks/henry-james_washington-square/blob/6a28b8ecce920078f3a90adc0f256eb1aff043a9/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-31dfa9a08d3efe40/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-31dfa9a08d3efe40/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1664562,
+    "sha256": "4468248ecedf6801b5d5f87feb498fff2b5f748be6ebcc7289a3856928f08255",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

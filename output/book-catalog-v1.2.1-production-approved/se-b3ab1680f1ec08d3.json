@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "se-b3ab1680f1ec08d3",
+  "title": "The World Set Free",
+  "authors": [
+    "H. G. Wells"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "Facing the devastation of a nuclear world war, humanity unites under a world government.",
+  "description_html_en": "\n\t\t\t<p>After learning of atomic physics, <a href=\"https://standardebooks.org/ebooks/h-g-wells\">H. G. Wells</a> began to think of its potential impact on human society. In <i>The World Set Free</i>, atomic energy causes massive unemployment, shaking the already fragile social order. The ambitious powers of the world decide to seize the opportunity to compete for dominance, and a world war breaks out, echoing the looming Great War about to ignite in 1914. Waking to the catastrophe, humanity begins the hard search for a way into a better future. The novel traces a soldier, an ex-king, a despot, and a sage through a profound transformation of human society, and we gain a window into Wells’ own thoughts and hopes along the way.</p>\n\t\t\t<p>With one prophetic stroke, Wells gives the first detailed depiction of atomic energy and its potential destructive power, and predicts the use of the air power in modern warfare. He may have even directly influenced the development of nuclear weapons, as the physicist Leó Szilárd, shortly after reading the novel in 1932, then conceived of harnessing the neutron chain reaction critical to the development of the atom bomb.</p>\n\t\t",
+  "description_text_en": "After learning of atomic physics, H. G. Wells began to think of its potential impact on human society. In The World Set Free, atomic energy causes massive unemployment, shaking the already fragile social order. The ambitious powers of the world decide to seize the opportunity to compete for dominance, and a world war breaks out, echoing the looming Great War about to ignite in 1914. Waking to the catastrophe, humanity begins the hard search for a way into a better future. The novel traces a soldier, an ex-king, a despot, and a sage through a profound transformation of human society, and we gain a window into Wells’ own thoughts and hopes along the way.\n\nWith one prophetic stroke, Wells gives the first detailed depiction of atomic energy and its potential destructive power, and predicts the use of the air power in modern warfare. He may have even directly influenced the development of nuclear weapons, as the physicist Leó Szilárd, shortly after reading the novel in 1932, then conceived of harnessing the neutron chain reaction critical to the development of the atom bomb.",
+  "subjects": [
+    "War stories",
+    "Imaginary wars and battles--Fiction",
+    "Nuclear warfare--Fiction"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 65030,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-b3ab1680f1ec08d3/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 334124,
+    "sha256": "1b8224c2c75b039ef6a8e72f46c76f4d577ad62b0288b9cb13aca3e4825d53f7",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-b3ab1680f1ec08d3/cover.jpg",
+    "sha256": "3236238171dec0a3eaa8f8053dd347d12c33e66770532988eecfc19258343b52",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-b3ab1680f1ec08d3/cover-master.jpg",
+    "master_sha256": "f180472077a1d154034d14694e974f5857c149d060a3a6964091104f1185e5ac",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-b3ab1680f1ec08d3/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "套色石版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-b3ab1680f1ec08d3/f2/cover-embedded.jpg",
+      "bytes": 166598,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "868442c8af45256a4fed3642d7b225a125b16da25764d759309b4956749dfdbf"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/the-world-set-free",
+    "repository": "https://github.com/standardebooks/h-g-wells_the-world-set-free",
+    "commit": "4a79b023fead88d764b46e07c545e150af002841",
+    "archive_sha256": "bc10d85431704ce9847e884f17d05de8bfe0022beffaefbaba34f5786a74fc87",
+    "license_url": "https://github.com/standardebooks/h-g-wells_the-world-set-free/blob/4a79b023fead88d764b46e07c545e150af002841/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-b3ab1680f1ec08d3/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-b3ab1680f1ec08d3/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1087426,
+    "sha256": "07529fddf642f5bce2effe98bb47791f6c5aa26433cb2022b852c37f9f38ac20",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -2,6 +2,31 @@ import XCTest
 
 @MainActor
 final class ListeningAccessibilityUITests: XCTestCase {
+    func testMiniPlayerClearsTabButtonsAndDisappearsOnClose() {
+        let app = launchListening(contentSizeCategory: "UICTContentSizeCategoryL")
+        XCTAssertTrue(app.buttons["listening.back"].waitForExistence(timeout: 8))
+        app.buttons["listening.back"].tap()
+        showReaderChrome(in: app)
+        XCTAssertTrue(app.buttons["reader.back"].waitForExistence(timeout: 5))
+        app.buttons["reader.back"].tap()
+        let close = app.buttons["miniPlayer.close"]
+        XCTAssertTrue(waitUntilHittable(close, timeout: 5))
+        let player = app.otherElements["miniPlayer"]
+        XCTAssertTrue(player.exists)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        // Duo exposes vertical tabs outside the traditional tab bar container.
+        let labels = app.buttons["书架"].exists ? ["书架", "书城", "导入", "设置"] : ["Library", "Bookstore", "Import", "Settings"]
+        for label in labels {
+            let tab = app.buttons[label]
+            XCTAssertTrue(tab.isHittable)
+            XCTAssertFalse(player.frame.intersects(tab.frame))
+        }
+        close.tap()
+        XCTAssertFalse(player.waitForExistence(timeout: 1))
+    }
+
     func testReaderOpensListeningControlsAndMiniPlayerRemainsReachable() {
         let app = launchListening(contentSizeCategory: "UICTContentSizeCategoryL")
 
@@ -57,10 +82,11 @@ final class ListeningAccessibilityUITests: XCTestCase {
 
     func testListeningPrimaryControlsDoNotOverlapAtLargestTextSize() {
         let app = launchListening(contentSizeCategory: "UICTContentSizeCategoryAccessibilityXXXL")
-        let previous = app.buttons["listening.previous"]
+        let previous = app.buttons["listening.previousChapter"]
         let playPause = app.buttons["listening.playPause"]
-        let next = app.buttons["listening.next"]
+        let next = app.buttons["listening.nextChapter"]
         XCTAssertTrue(next.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.staticTexts["listening.currentSentence"].exists)
 
         for element in [previous, playPause, next] {
             XCTAssertGreaterThanOrEqual(element.frame.width, 43.9)

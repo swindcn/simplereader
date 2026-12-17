@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-407e510648778574",
+  "title": "Martin Eden",
+  "authors": [
+    "Jack London"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "A young working-class man sets out to become a bourgeois writer.",
+  "description_html_en": "\n\t\t\t<p>Martin Eden is a young, hard working man of the working class. After a chance encounter with a beautiful woman of the bourgeoisie, he finds himself in love. In order to win this woman’s approval he decides to educate himself: He corrects his speech, he learns proper manners, and he reads the classics of literature, philosophy, and science.</p>\n\t\t\t<p>Eventually they become engaged, and he decides to become a writer. But he’s continually flummoxed by the greedy and unintelligent editors who are incapable of understanding his work, and by a society that values money as the pinnacle of success.</p>\n\t\t\t<p>In <i>Martin Eden</i>, <a href=\"https://standardebooks.org/ebooks/jack-london\">Jack London</a> weaves in several details from his own life and experience as an early writer. However, unlike the titular character, a self-described “individualist” and “Nietzsche-man,” London was in reality a vocal socialist, and had intended Martin Eden to be an unflattering caricature of a man who seeks only self-improvement instead of class-improvement. Ironically this was unremarked upon in contemporary reviews. As he inscribed in a copy of the novel given to <a href=\"https://standardebooks.org/ebooks/upton-sinclair\">Upton Sinclair</a>, “One of my motifs, in this book, was an attack on individualism. I must have bungled it, for not a single reviewer has discovered it.”</p>\n\t\t",
+  "description_text_en": "Martin Eden is a young, hard working man of the working class. After a chance encounter with a beautiful woman of the bourgeoisie, he finds himself in love. In order to win this woman’s approval he decides to educate himself: He corrects his speech, he learns proper manners, and he reads the classics of literature, philosophy, and science.\n\nEventually they become engaged, and he decides to become a writer. But he’s continually flummoxed by the greedy and unintelligent editors who are incapable of understanding his work, and by a society that values money as the pinnacle of success.\n\nIn Martin Eden, Jack London weaves in several details from his own life and experience as an early writer. However, unlike the titular character, a self-described “individualist” and “Nietzsche-man,” London was in reality a vocal socialist, and had intended Martin Eden to be an unflattering caricature of a man who seeks only self-improvement instead of class-improvement. Ironically this was unremarked upon in contemporary reviews. As he inscribed in a copy of the novel given to Upton Sinclair, “One of my motifs, in this book, was an attack on individualism. I must have bungled it, for not a single reviewer has discovered it.”",
+  "subjects": [
+    "Working class--Fiction",
+    "Authors--Fiction",
+    "Autobiographical fiction",
+    "Bildungsromans",
+    "Young men--Fiction",
+    "San Francisco (Calif.)--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Satire"
+  ],
+  "word_count": 139320,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-407e510648778574/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 554504,
+    "sha256": "c042819eb7e2d6736cafc23589ca610f6a59c352bfb0145243e644fd3d067197",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-407e510648778574/cover.jpg",
+    "sha256": "379cffe58708d356c74eff352db42b7784015473192e35452d789b473f09d753",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-407e510648778574/cover-master.jpg",
+    "master_sha256": "66e5c37a1f05b25ae5119ea8220f6fdff19aad964125af0f04686ecea36349e8",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-407e510648778574/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "现代油画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-407e510648778574/f2/cover-embedded.jpg",
+      "bytes": 183452,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "3a47b524c26b33203cf13c3e3d639f83d988c800937c24e15d2c71bf4409f8b8"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jack-london/martin-eden",
+    "repository": "https://github.com/standardebooks/jack-london_martin-eden",
+    "commit": "7056db521c5d8e12619e9d574749b7938d742467",
+    "archive_sha256": "7755bee57a91392e409288cef2dca9ff9b693ef565e9e5132da40a4c24500164",
+    "license_url": "https://github.com/standardebooks/jack-london_martin-eden/blob/7056db521c5d8e12619e9d574749b7938d742467/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-407e510648778574/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-407e510648778574/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1912678,
+    "sha256": "a7c84ae8e595e9aefbd19e12956166b1d8ff6607bfaabf72fca74575e1bb34ac",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

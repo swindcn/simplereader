@@ -1,5 +1,9 @@
 # V1.2.0 英文精选内容交付
 
+2026-12-12 新增 [F2 封面首页与附页清理](f2-cover-and-cleanup-2026-12-12.md)：123 本均另存各书 `f2/`，加入压缩封面首页、清理包内未使用的推广页。[F2 预览](../../output/book-catalog-v1.2.0/books/index-f2.html) · [F2 目录](catalog-us-123-f2.json)。原 F1 与已发布测试书城未覆盖。
+
+最新补充：[推荐书单核对与新增三本](supplement-2026-12-11.md)；本地扩展至 **123 本**，原 120 本测试发布版本保持不变。[123 本预览](../../output/book-catalog-v1.2.0/books/index-123.html) · [123 本本地目录](catalog-us-123.json)。
+
 范围：120 本英文精选候选，美国优先。书籍免费提供下载，阅读和听书继续使用现有 3 天试用及订阅规则。
 
 - [F 优化基线](epub-f-baseline.md)与[120 本交付报告](optimization-f-report.md)：当前采用的全库规则与逐书输出。
@@ -26,7 +30,7 @@
 ## 维护与复核
 
 ```sh
-python3 -m unittest discover -s tools/book-catalog -p 'test_*.py' -v
+output/book-catalog-v1.2.0/tooling/cover-venv-arm64/bin/python -m unittest discover -s tools/book-catalog -p 'test_*.py' -v
 output/book-catalog-v1.2.0/tooling/cover-venv-arm64/bin/python tools/book-catalog/verify_catalog_f.py
 ```
 

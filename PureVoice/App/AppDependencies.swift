@@ -155,11 +155,25 @@ struct AppDependencies {
         let installer = BundledBookInstaller(
             repository: repository,
             defaults: defaults,
-            sourceURL: {
-                bundle.url(forResource: "pg79182-images-3", withExtension: "epub")
+            sourceURLs: {
+                let urls = BundledStarterBook.all.compactMap {
+                    bundle.url(forResource: $0.resource, withExtension: "epub", subdirectory: "StarterF2")
+                }
+                return urls.count == BundledStarterBook.all.count ? urls : nil
             },
             importBook: { url in
-                try await importCoordinator.importBook(from: url)
+                guard let entry = BundledStarterBook.all.first(where: { $0.resource == url.deletingPathExtension().lastPathComponent }) else {
+                    throw CocoaError(.fileReadInvalidFileName)
+                }
+                guard try await repository.book(id: entry.id) == nil else { return }
+                do {
+                    let book = try await importCoordinator.prepareCatalogBook(from: url, bookID: entry.id)
+                    try await repository.save(book)
+                    libraryRefresh.refresh()
+                } catch {
+                    try? await importCoordinator.discardPreparedCatalogBook(bookID: entry.id)
+                    throw error
+                }
             }
         )
         try? await installer.installIfNeeded()

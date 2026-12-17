@@ -1,5 +1,33 @@
 import Foundation
 
+struct CatalogCompletionReceipt: Codable, Equatable, Sendable {
+    let environment: String
+    let reservationID: UUID
+    let createdAt: Date
+    var attempts: Int = 0
+    var nextAttemptAt: Date
+
+    init(environment: String, reservationID: UUID, now: Date = Date()) {
+        self.environment = environment
+        self.reservationID = reservationID
+        self.createdAt = now
+        self.nextAttemptAt = now
+    }
+
+    func validate() throws {
+        guard ["test", "production"].contains(environment), attempts >= 0, attempts <= 1_000,
+              createdAt.timeIntervalSinceReferenceDate.isFinite,
+              nextAttemptAt.timeIntervalSinceReferenceDate.isFinite else { throw CatalogRepositoryError.invalidRecord }
+    }
+
+    func expired(at now: Date) -> Bool { now.timeIntervalSince(createdAt) >= 30 * 86_400 }
+
+    mutating func postpone(after now: Date) {
+        attempts = min(attempts + 1, 1_000)
+        nextAttemptAt = now.addingTimeInterval(min(3_600, 60 * pow(2, Double(min(attempts - 1, 6)))))
+    }
+}
+
 enum CatalogDownloadPhase: String, Codable, Sendable {
     case queued, waitingForNetwork, downloading, verifying, importing
     case interrupted, failed, ready, cancelled

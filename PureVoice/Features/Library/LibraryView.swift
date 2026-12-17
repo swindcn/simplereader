@@ -13,22 +13,25 @@ struct LibraryView: View {
     @State private var actionTarget: Book?
     @State private var downloadTarget: CatalogDownloadRecord?
     private let bookstore: BookstoreViewModel?
-    let reservesMiniPlayerSpace: Bool
     private let onMagicTapListen: (Book) -> Void
-    private let shelfColumns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    private var shelfColumns: [GridItem] {
+        if horizontalSizeClass == .regular {
+            return [GridItem(.adaptive(minimum: 122), spacing: 12, alignment: .top)]
+        }
+        return Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
+    }
 
     init(
         repository: any BookRepository,
         libraryRefresh: LibraryRefreshSignal = LibraryRefreshSignal(),
         webTransferViewModel: WebTransferViewModel? = nil,
-        reservesMiniPlayerSpace: Bool = false,
         bookstore: BookstoreViewModel? = nil,
         onOpenBook: @escaping (Book) -> Void = { _ in },
         onMagicTapListen: @escaping (Book) -> Void = { _ in }
     ) {
         self.libraryRefresh = libraryRefresh
         self.bookstore = bookstore
-        self.reservesMiniPlayerSpace = reservesMiniPlayerSpace
         self.onMagicTapListen = onMagicTapListen
         _viewModel = StateObject(
             wrappedValue: LibraryViewModel(
@@ -97,16 +100,16 @@ struct LibraryView: View {
             )
             .appFontSize(appFontSize)
         }
-        .sheet(item: $deleteTarget) { book in
-            DeleteBookSheet(
-                book: book,
-                onCancel: { deleteTarget = nil },
-                onDelete: {
-                    deleteTarget = nil
-                    Task { await viewModel.delete(book) }
-                }
-            )
-            .appFontSize(appFontSize)
+        .alert(strings.deleteBookTitle, isPresented: deletePresented, presenting: deleteTarget) { book in
+            Button(strings.cancel, role: .cancel) { deleteTarget = nil }
+                .accessibilityIdentifier("library.delete.cancel")
+            Button(strings.delete, role: .destructive) {
+                deleteTarget = nil
+                Task { await viewModel.delete(book) }
+            }
+            .accessibilityIdentifier("library.delete.confirm")
+        } message: { book in
+            Text(strings.deleteBookMessage(book.title))
         }
         .sheet(item: $downloadTarget) { record in
             if let bookstore {
@@ -190,15 +193,6 @@ struct LibraryView: View {
             .padding(.vertical, DesignTokens.stackGap)
         }
         .refreshable { await viewModel.refreshAndReceiveWebTransfers() }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            let reservedHeight = LibraryBottomInsetPolicy.reservedHeight(isMiniPlayerVisible: reservesMiniPlayerSpace)
-            if reservedHeight > 0 {
-                DesignTokens.background
-                    .ignoresSafeArea(edges: .bottom)
-                    .frame(height: reservedHeight)
-                    .accessibilityHidden(true)
-            }
-        }
     }
 
     private var shelfItems: [CatalogShelfItem] {
@@ -409,6 +403,13 @@ struct LibraryView: View {
         )
     }
 
+    private var deletePresented: Binding<Bool> {
+        Binding(
+            get: { deleteTarget != nil },
+            set: { if !$0 { deleteTarget = nil } }
+        )
+    }
+
     private var errorPresented: Binding<Bool> {
         Binding(
             get: { viewModel.errorMessage != nil },
@@ -447,12 +448,6 @@ enum LibraryBookAccessibilityOperation: Equatable {
         case .delete:
             return .deleteConfirmation
         }
-    }
-}
-
-enum LibraryBottomInsetPolicy {
-    static func reservedHeight(isMiniPlayerVisible: Bool) -> CGFloat {
-        isMiniPlayerVisible ? DesignTokens.minimumTouchTarget + DesignTokens.stackGap : 0
     }
 }
 
@@ -750,46 +745,6 @@ private struct BookActionsSheet: View {
                     .buttonStyle(.plain)
                     .frame(maxWidth: .infinity, minHeight: 48)
                     .accessibilityIdentifier("library.action.cancel")
-            }
-        }
-        .padding(24)
-        .accessibilityElement(children: .contain)
-    }
-}
-
-private struct DeleteBookSheet: View {
-    @Environment(\.appStrings) private var strings
-    let book: Book
-    let onCancel: () -> Void
-    let onDelete: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            Capsule()
-                .fill(Color.secondary.opacity(0.35))
-                .frame(width: 42, height: 5)
-                .frame(maxWidth: .infinity)
-                .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 10) {
-                Text(strings.deleteBookTitle)
-                    .font(.title3.bold())
-                    .foregroundStyle(DesignTokens.onSurface)
-                Text(strings.deleteBookMessage(book.title))
-                    .font(.body)
-                    .foregroundStyle(DesignTokens.onSurfaceVariant)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            HStack(spacing: 12) {
-                Button(strings.cancel, action: onCancel)
-                    .buttonStyle(.bordered)
-                    .frame(maxWidth: .infinity, minHeight: 52)
-                    .accessibilityIdentifier("library.delete.cancel")
-                Button(strings.delete, role: .destructive, action: onDelete)
-                    .buttonStyle(.borderedProminent)
-                    .frame(maxWidth: .infinity, minHeight: 52)
-                    .accessibilityIdentifier("library.delete.confirm")
             }
         }
         .padding(24)

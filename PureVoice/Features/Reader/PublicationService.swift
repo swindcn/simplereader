@@ -315,6 +315,21 @@ final class PublicationChapterIndex {
 
 @MainActor
 final class OpenedPublication {
+    // Legacy preview editions moved title pages to the final license resource.
+    // Keep them accessible in the TOC without treating them as the start of the book.
+    var bodyStartIndex: Int? {
+        let entries = chapterIndex.entries
+        return entries.firstIndex { $0.href.resourceHREF.hasSuffix("/chapter-1.xhtml") }
+            ?? entries.firstIndex { !PublicationReadingFilter.isPublicationNotes($0.href) }
+    }
+
+    func isCatalogNotes(_ href: String) -> Bool {
+        PublicationReadingFilter.isPublicationNotes(href)
+            && readiumPublication.readingOrder.last.map {
+                PublicationReadingFilter.resourceHREFsMatch($0.href, href)
+            } == true && chapterIndex.title(forResource: href) == nil
+    }
+
     let title: String
     let author: String?
     let coverURL: URL?
@@ -330,7 +345,7 @@ final class OpenedPublication {
         tableOfContents: [PublicationTOCItem]
     ) {
         readiumPublication = publication
-        self.title = title
+        self.title = Book.epubTitle(title)
         self.author = author
         self.coverURL = coverURL
         self.tableOfContents = tableOfContents
@@ -355,6 +370,9 @@ final class OpenedPublication {
     }
 
     func locator(from position: ReadingPosition) async throws -> Locator {
+        if isCatalogNotes(position.href), let original = readiumPublication.metadata.title,
+           Book.epubTitle(original) != original, let index = bodyStartIndex,
+           let start = chapterIndex.locator(at: index) { return start }
         guard let json = position.locationsJSON else {
             guard let locator = await readiumPublication.locate(progression: position.progression) else {
                 throw PublicationServiceError.invalidReadingPosition

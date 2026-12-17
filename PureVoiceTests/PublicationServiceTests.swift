@@ -1,10 +1,35 @@
 @preconcurrency import ReadiumShared
+import CryptoKit
 import enum ReadiumStreamer.PublicationOpenError
 import XCTest
 @testable import PureVoice
 
 @MainActor
 final class PublicationServiceTests: XCTestCase {
+    func testFourBundledF2BooksHaveExactSourcesCoversAndReadableChapters() async throws {
+        XCTAssertEqual(BundledStarterBook.all.count, 4)
+        let bundle = Bundle.main
+        XCTAssertNil(bundle.url(forResource: "pg79182-images-3", withExtension: "epub"))
+        var totalBytes = 0
+        for entry in BundledStarterBook.all {
+            let url = try XCTUnwrap(bundle.url(forResource: entry.resource, withExtension: "epub", subdirectory: "StarterF2"))
+            let data = try Data(contentsOf: url)
+            totalBytes += data.count
+            XCTAssertEqual(SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined(), entry.sha256)
+            let opened = try await PublicationService().open(at: url)
+            let cover = try await opened.readiumPublication.cover().get()
+            XCTAssertNotNil(cover, entry.resource)
+            XCTAssertGreaterThan(opened.chapterIndex.entries.count, 0, entry.resource)
+            for index in Set([0, opened.chapterIndex.entries.count - 1]) {
+                let locator = try XCTUnwrap(opened.chapterIndex.locator(at: index))
+                let iterator = try XCTUnwrap(opened.readiumPublication.content(from: locator)?.iterator())
+                let element = try await iterator.next()
+                XCTAssertNotNil(element, entry.resource)
+            }
+        }
+        XCTAssertEqual(totalBytes, 1_426_682)
+    }
+
     func testLocalFCatalogAll120BooksOpenAndRestoreChapterTargets() async throws {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         let source = root.appendingPathComponent("docs/book-catalog/catalog-us-120.json")

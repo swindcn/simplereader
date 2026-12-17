@@ -40,6 +40,10 @@ enum ReaderChapterNavigationOutcome: Equatable {
 }
 
 enum PublicationReadingFilter {
+    static func isPublicationNotes(_ href: String) -> Bool {
+        href.resourceHREF.split(separator: "/").last == "publication-notes.xhtml"
+    }
+
     static func readableTopLevelChapters(in entries: [ReaderTOCEntry]) -> [ReaderTOCEntry] {
         var seen = Set<String>()
         var result: [ReaderTOCEntry] = []
@@ -99,6 +103,8 @@ enum PublicationReadingFilter {
 
     static func isLikelyNavigationEntry(title: String?, href: String) -> Bool {
         isLikelyNavigationResource(href) || isLikelyNavigationTitle(title)
+            || (isPublicationNotes(href) && (href.contains("#lucidread-note-") ||
+                href.hasSuffix("#source") || title == "Publication Information" || title == "Source & License"))
     }
 
     static func resourceHREFsMatch(_ lhs: String, _ rhs: String) -> Bool {

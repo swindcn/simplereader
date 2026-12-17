@@ -87,6 +87,9 @@ struct RootTabView: View {
         TabView(selection: $selectedTab) {
             ForEach(AppTab.allCases, id: \.self) { tab in
                 tabContent(for: tab)
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        if selectedTab == tab { rootMiniPlayer }
+                    }
                     .tag(tab)
                     .tabItem {
                         Label(tab.title(in: appStrings), systemImage: tab.systemImage)
@@ -163,25 +166,11 @@ struct RootTabView: View {
                 .environment(\.analyticsService, analytics)
             }
         }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if let viewModel = speechSession.viewModel,
-               !speechSession.isListeningPresented,
-               readerBook == nil {
-                MiniPlayerView(
-                    viewModel: viewModel,
-                    onOpen: { requestPaidAccess { speechSession.presentListening() } },
-                    onTogglePlayback: { requestPaidAccess { viewModel.togglePlayback() } },
-                    onClose: { _ = speechSession.endSession() },
-                    reservesTabBarSpace: true
-                )
-                .appFontSize(preferencesStore.global.appFontSize)
-                .appLanguage(appLanguage)
-            }
-        }
         .onChange(of: scenePhase) { phase in
             if phase == .active {
                 analytics.setForeground(true)
                 Task { await purchaseManager.refreshEntitlements() }
+                bookstore?.downloads.retryCompletionReceipts()
             }
             else if phase == .background { analytics.setForeground(false) }
             guard phase != .active else { return }
@@ -235,9 +224,19 @@ struct RootTabView: View {
         AppStrings(language: appLanguage)
     }
 
-    private var isRootMiniPlayerVisible: Bool {
-        guard let viewModel = speechSession.viewModel else { return false }
-        return viewModel.isMiniPlayerVisible && !speechSession.isListeningPresented && readerBook == nil
+    @ViewBuilder
+    private var rootMiniPlayer: some View {
+        if let viewModel = speechSession.viewModel,
+           !speechSession.isListeningPresented, readerBook == nil {
+            MiniPlayerView(
+                viewModel: viewModel,
+                onOpen: { requestPaidAccess { speechSession.presentListening() } },
+                onTogglePlayback: { requestPaidAccess { viewModel.togglePlayback() } },
+                onClose: { _ = speechSession.endSession() }
+            )
+            .appFontSize(preferencesStore.global.appFontSize)
+            .appLanguage(appLanguage)
+        }
     }
 
     @ViewBuilder
@@ -248,7 +247,6 @@ struct RootTabView: View {
                 repository: repository,
                 libraryRefresh: libraryRefresh,
                 webTransferViewModel: webTransferViewModel,
-                reservesMiniPlayerSpace: isRootMiniPlayerVisible,
                 bookstore: bookstore,
                 onOpenBook: { book in requestPaidAccess { readerBook = book } },
                 onMagicTapListen: { book in
@@ -277,8 +275,7 @@ struct RootTabView: View {
                 BookstoreView(model: bookstore, onRead: { book in requestPaidAccess { readerBook = book } },
                     onListen: { book in requestPaidAccess {
                         Task { await speechSession.begin(book: book, presentsListening: true, startsPlayback: true) }
-                    } }, onSubscribe: { isPaywallPresented = true },
-                    reservesMiniPlayerSpace: isRootMiniPlayerVisible)
+                    } }, onSubscribe: { isPaywallPresented = true })
                     .appFontSize(preferencesStore.global.appFontSize)
                     .appLanguage(appLanguage)
             } else {

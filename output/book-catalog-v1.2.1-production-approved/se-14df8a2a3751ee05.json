@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-14df8a2a3751ee05",
+  "title": "The Warlord of Mars",
+  "authors": [
+    "Edgar Rice Burroughs"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "John Carter, an Earth-man transported to Mars, must rescue his beloved princess from imprisonment in the Martian Temple of the Sun.",
+  "description_html_en": "\n\t\t\t<p><i>The Warlord of Mars</i> begins after the previous installment in the <a href=\"https://standardebooks.org/collections/martian\">Martian series</a> abruptly ends: John Carter’s beloved princess Dejah Thoris has been imprisoned in the Temple of the Sun, whose rooms only revolve back to the entrance once every Barsoomian year. Now, Carter must mount a rescue to save the princess from certain doom.</p>\n\t\t\t<p>The novel, a fast-paced and straightforward tale of swashbuckling adventure, is another solid entry in <a href=\"https://standardebooks.org/ebooks/edgar-rice-burroughs\">Burroughs’</a> “swords-and-planets” corpus. It was originally serialized in four parts in <i>All-Story Magazine</i> before being published as a novel in 1919.</p>\n\t\t",
+  "description_text_en": "The Warlord of Mars begins after the previous installment in the Martian series abruptly ends: John Carter’s beloved princess Dejah Thoris has been imprisoned in the Temple of the Sun, whose rooms only revolve back to the entrance once every Barsoomian year. Now, Carter must mount a rescue to save the princess from certain doom.\n\nThe novel, a fast-paced and straightforward tale of swashbuckling adventure, is another solid entry in Burroughs’ “swords-and-planets” corpus. It was originally serialized in four parts in All-Story Magazine before being published as a novel in 1919.",
+  "subjects": [
+    "Science fiction",
+    "Mars (Planet)--Fiction",
+    "Carter, John (Fictitious character)--Fiction",
+    "Dejah Thoris (Fictitious character)--Fiction"
+  ],
+  "genres": [
+    "Fantasy"
+  ],
+  "word_count": 57279,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-14df8a2a3751ee05/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 333311,
+    "sha256": "5cdfc4efdef5e57f9ea4ab5cac05d9521059e7081f7daf4a631e39546dde805b",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-14df8a2a3751ee05/cover.jpg",
+    "sha256": "5968ccca8c50e4d047729a018c9003a0a01d84b5281594fc3d532f2546076645",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-14df8a2a3751ee05/cover-master.jpg",
+    "master_sha256": "d6edf38dc28ac8bb4b83fbcd7d3d3bb77611cb33c82c5ff7783075660b4565fb",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-14df8a2a3751ee05/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "纸艺浮雕",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-14df8a2a3751ee05/f2/cover-embedded.jpg",
+      "bytes": 184164,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "e9b0e4cf0163fcc5b84cc5c3b16ee2169435435ca54eb3944827b6d51c444f6a"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-warlord-of-mars",
+    "repository": "https://github.com/standardebooks/edgar-rice-burroughs_the-warlord-of-mars",
+    "commit": "3190f69c4c44e9c06ba80fc4cdb095d5a07c2707",
+    "archive_sha256": "d9359a15c0d9dcb6f805c4568659e06a341f3c06e41d8e76e5f8cc70867b759d",
+    "license_url": "https://github.com/standardebooks/edgar-rice-burroughs_the-warlord-of-mars/blob/3190f69c4c44e9c06ba80fc4cdb095d5a07c2707/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-14df8a2a3751ee05/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-14df8a2a3751ee05/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1441848,
+    "sha256": "49b4f19f92273975124003c6687f45c65f83d87a37164b52ef4b8edcd868b33f",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

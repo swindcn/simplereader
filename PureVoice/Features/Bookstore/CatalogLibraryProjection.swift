@@ -12,6 +12,14 @@ enum CatalogShelfItem: Identifiable {
 
 enum BookProgressSummary: Equatable, Sendable {
     case notStarted, started, percent(Int), completed
+    var coverPercentage: String? {
+        switch self {
+        case .notStarted: return "0%"
+        case .started: return nil
+        case .percent(let value): return "\(value)%"
+        case .completed: return "100%"
+        }
+    }
     init(position: ReadingPosition?) {
         guard let position else { self = .notStarted; return }
         guard let data = position.locationsJSON?.data(using: .utf8),
@@ -51,6 +59,7 @@ actor CatalogIdentityResolver {
         }
         return catalog.compactMap { item in
             let editions = [(item.editionVersion, item.assets.epub.sha256)] + item.knownEditions.map { ($0.editionVersion, $0.sha256) }
+                + BundledStarterBook.all.filter { $0.catalogID == item.id }.map { ("lucidread-epub-f-2.0.0", $0.sha256) }
             var candidates: [UUID: CatalogBinding] = [:]
             for (edition, sha) in editions {
                 for book in byDigest[sha]?.values ?? Dictionary<UUID, Book>().values {

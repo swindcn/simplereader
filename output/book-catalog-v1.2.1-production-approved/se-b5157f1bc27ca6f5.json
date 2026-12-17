@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "se-b5157f1bc27ca6f5",
+  "title": "Essays",
+  "authors": [
+    "Ralph Waldo Emerson"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": false,
+  "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+  "abstract_en": "A collection of Ralph Waldo Emerson’s essays.",
+  "description_html_en": "\n\t\t\t<p>The titles of <a href=\"https://standardebooks.org/ebooks/ralph-waldo-emerson\">Ralph Waldo Emerson’s</a> essays consist of a range of general concepts such as character, experience, friendship, history, intellect, love, nature, politics, prudence and, most famously, self-reliance. However, in no case is the content of an essay limited to considerations relevant to its title concept. Emerson’s style is digressive and aphoristic, his lengthy paragraphs strewn with terse, dogmatic assertions. The pieces record the diffuse preconceptions and opinions of the author, typically without arguing for them.</p>\n\t\t\t<p>“Nature,” Emerson’s first published essay, was published independently five years before his first collection of essays. It became a foundational text for transcendentalism, the New England intellectual movement that upheld the divine character of the natural world and the importance of spiritual connection with it. In its emphasis on reason, individual conscience, and innate human goodness, transcendentalism was related to Unitarianism, where Emerson began his career as a minister. While Emerson resigned from this post after only a few years, he retained a lifelong concern with religion and theology that is frequently manifest in his essays.</p>\n\t\t\t<p>Even in the earlier essays Emerson expresses in passing a general opposition to slavery, but he has sometimes been criticized for remaining aloof from the social issues of his day, and especially from abolition. Emerson’s growing willingness to think and speak about slavery as he aged is visible in the collection; its final essay is a lecture given before the American Anti-Slavery Society. In “Politics,” he includes “emancipat[ing] the slave” alongside befriending the poor, building schools and cherishing the arts in a list of causes that he takes to represent “real good.”</p>\n\t\t\t<p>Emerson’s essays were especially influential among the members of the Transcendental Club that met in Cambridge, Massachusetts, which included <a href=\"https://standardebooks.org/ebooks/henry-david-thoreau\">Henry Thoreau</a> among its members. Reading the essays was also instrumental in the literary development of Emerson’s later correspondent <a href=\"https://standardebooks.org/ebooks/walt-whitman\">Walt Whitman</a>, who in <i><a href=\"https://standardebooks.org/ebooks/walt-whitman/leaves-of-grass\">Leaves of Grass</a></i> aimed to attain the ideal of the American poet described in “The Poet.” In German translation, the essays were read and appreciated by <a href=\"https://standardebooks.org/ebooks/friedrich-nietzsche\">Nietzsche</a>, who chose a quotation from “History” as the epigraph for the first edition of his 1882 book <i>The Gay Science</i> and in the same book named Emerson among the few men he judged to be “masters of prose.”</p>\n\t\t\t<p>The essays collected here were originally released in two volumes, or “series,” the first in 1841 and the second in 1844. In the original editions, each essay was prefaced by a poem of Emerson’s own authorship. While some of these poems were omitted in later editions, all have been included here.</p>\n\t\t",
+  "description_text_en": "The titles of Ralph Waldo Emerson’s essays consist of a range of general concepts such as character, experience, friendship, history, intellect, love, nature, politics, prudence and, most famously, self-reliance. However, in no case is the content of an essay limited to considerations relevant to its title concept. Emerson’s style is digressive and aphoristic, his lengthy paragraphs strewn with terse, dogmatic assertions. The pieces record the diffuse preconceptions and opinions of the author, typically without arguing for them.\n\n“Nature,” Emerson’s first published essay, was published independently five years before his first collection of essays. It became a foundational text for transcendentalism, the New England intellectual movement that upheld the divine character of the natural world and the importance of spiritual connection with it. In its emphasis on reason, individual conscience, and innate human goodness, transcendentalism was related to Unitarianism, where Emerson began his career as a minister. While Emerson resigned from this post after only a few years, he retained a lifelong concern with religion and theology that is frequently manifest in his essays.\n\nEven in the earlier essays Emerson expresses in passing a general opposition to slavery, but he has sometimes been criticized for remaining aloof from the social issues of his day, and especially from abolition. Emerson’s growing willingness to think and speak about slavery as he aged is visible in the collection; its final essay is a lecture given before the American Anti-Slavery Society. In “Politics,” he includes “emancipat[ing] the slave” alongside befriending the poor, building schools and cherishing the arts in a list of causes that he takes to represent “real good.”\n\nEmerson’s essays were especially influential among the members of the Transcendental Club that met in Cambridge, Massachusetts, which included Henry Thoreau among its members. Reading the essays was also instrumental in the literary development of Emerson’s later correspondent Walt Whitman, who in Leaves of Grass aimed to attain the ideal of the American poet described in “The Poet.” In German translation, the essays were read and appreciated by Nietzsche, who chose a quotation from “History” as the epigraph for the first edition of his 1882 book The Gay Science and in the same book named Emerson among the few men he judged to be “masters of prose.”\n\nThe essays collected here were originally released in two volumes, or “series,” the first in 1841 and the second in 1844. In the original editions, each essay was prefaced by a poem of Emerson’s own authorship. While some of these poems were omitted in later editions, all have been included here.",
+  "subjects": [
+    "American essays--19th century"
+  ],
+  "genres": [
+    "Nonfiction",
+    "Philosophy"
+  ],
+  "word_count": 132877,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-b5157f1bc27ca6f5/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 511709,
+    "sha256": "abe804bddaec060315a53a77b0a5ab17ca8af5263f33841927a36382c102b223",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-b5157f1bc27ca6f5/cover.jpg",
+    "sha256": "cbd7de7a8b35321b86d26cab318427a607960647cc5f52e3fdc99afb733cebe0",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-b5157f1bc27ca6f5/cover-master.jpg",
+    "master_sha256": "5db89f9f3922b80d06066a6a576c30990226f4fb3c92e4c883e306cde4abe0f6",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-b5157f1bc27ca6f5/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "超现实拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-b5157f1bc27ca6f5/f2/cover-embedded.jpg",
+      "bytes": 174426,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 64,
+      "sha256": "a480c491b0536de2d14bb5c2c3166333ffb775372eda27b1dc6e19e75d9a96f6"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/ralph-waldo-emerson/essays",
+    "repository": "https://github.com/standardebooks/ralph-waldo-emerson_essays",
+    "commit": "f548b7063f2efaabd86b9f809d22f893e561aa10",
+    "archive_sha256": "bb96c27e971870f2ef37c20938a63a1335caa11e81b0b25306b17dcd039e8ff6",
+    "license_url": "https://github.com/standardebooks/ralph-waldo-emerson_essays/blob/f548b7063f2efaabd86b9f809d22f893e561aa10/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-b5157f1bc27ca6f5/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-b5157f1bc27ca6f5/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 3011083,
+    "sha256": "5d999ed388f4a62568dbd07f381bd3ddb58a33c164a9e409dbe0792b892a5753",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

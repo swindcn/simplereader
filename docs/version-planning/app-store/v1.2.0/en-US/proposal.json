@@ -1,0 +1,46 @@
+{
+  "locale": "en-US",
+  "version": "1.2.0",
+  "status": "proposal_not_submitted",
+  "prepared_on": "2026-12-11",
+  "app_id": "6793768789",
+  "public_listing_observation": {
+    "name": "LucidRead",
+    "version": "1.1.0",
+    "category": "Utilities",
+    "source": "https://itunes.apple.com/lookup?id=6793768789&country=us",
+    "current_subtitle": "not_verified",
+    "current_hidden_keywords": "not_publicly_available"
+  },
+  "fields": {
+    "name": "LucidRead: Ebook Reader",
+    "subtitle": "Classics & Text to Speech",
+    "keywords": "epub,txt,novels,english,literature,offline,tts,bookshelf,read aloud,bookstore,voiceover,accessible",
+    "promotional_text": "Discover English classics, download EPUB books, and read or listen with Apple system voices. Import your own EPUB and TXT files, too.",
+    "description_opening": "Discover English classics and enjoy your own EPUB and TXT books with LucidRead. Browse a curated bookstore, download complete books to your library, and read or listen with Apple system text-to-speech. Your reading and listening share the same saved position."
+  },
+  "counts": {
+    "name": {
+      "characters": 23,
+      "utf8_bytes": 23
+    },
+    "subtitle": {
+      "characters": 25,
+      "utf8_bytes": 25
+    },
+    "keywords": {
+      "characters": 98,
+      "utf8_bytes": 98
+    },
+    "promotional_text": {
+      "characters": 133,
+      "utf8_bytes": 133
+    },
+    "description_opening": {
+      "characters": 259,
+      "utf8_bytes": 259
+    }
+  },
+  "search_metrics": null,
+  "release_condition": "Use bookstore wording only with the production-ready V1.2.0 bookstore; current test release is not a production launch."
+}

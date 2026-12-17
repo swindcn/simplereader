@@ -18,17 +18,21 @@ final class CatalogDownloadCoordinator: ObservableObject {
     private var eventTask: Task<Void, Never>?
     private var importingKeys: Set<CatalogTransferKey> = []
     private var refreshedTransfers: Set<UUID> = []
+    private var completionTask: Task<Void, Never>?
+    private var completionRetryRequested = false
+    private let now: () -> Date
     var onLibraryChanged: () -> Void = {}
     var onPhaseChanged: (CatalogDownloadRecord) -> Void = { _ in }
 
     init(environment: AppServiceEnvironment, repository: any CatalogRepository,
          downloader: any CatalogFileDownloading, authorizer: any CatalogDownloadAuthorizing,
-         importer: CatalogImportCoordinator, stagingRoot: URL) {
+         importer: CatalogImportCoordinator, stagingRoot: URL, now: @escaping () -> Date = Date.init) {
         self.environment = environment; self.repository = repository
         self.downloader = downloader; self.authorizer = authorizer
         self.importer = importer; self.stagingRoot = stagingRoot
+        self.now = now
     }
-    deinit { eventTask?.cancel() }
+    deinit { eventTask?.cancel(); completionTask?.cancel() }
 
     func restore() async {
         guard !restored else { return }
@@ -68,6 +72,7 @@ final class CatalogDownloadCoordinator: ObservableObject {
                 }
             }
             await pump()
+            retryCompletionReceipts()
         } catch { self.error = .unavailable; restored = false }
     }
 
@@ -98,6 +103,53 @@ final class CatalogDownloadCoordinator: ObservableObject {
         } catch { self.error = .unavailable }
     }
     func dismissError() { error = nil }
+
+    func retryCompletionReceipts() {
+        completionRetryRequested = true
+        guard completionTask == nil else { return }
+        completionTask = Task { [weak self] in
+            guard let self else { return }
+            var budget = 16
+            var attempted = Set<UUID>()
+            repeat {
+                self.completionRetryRequested = false
+                do {
+                    let pending = try await self.repository.pendingCompletionReceipts(
+                        environment: self.environment.rawValue, dueBefore: self.now(), limit: 16)
+                    for receipt in pending where !attempted.contains(receipt.reservationID) && budget > 0 {
+                        guard !Task.isCancelled else { break }
+                        attempted.insert(receipt.reservationID)
+                        budget -= 1
+                        if receipt.expired(at: self.now()) {
+                            try await self.repository.removeCompletionReceipt(receipt)
+                            continue
+                        }
+                        do {
+                            try await self.authorizer.finish(receipt.reservationID, cancelled: false)
+                            try await self.repository.removeCompletionReceipt(receipt)
+                        } catch CatalogServiceError.reservationNotFound {
+                            try await self.repository.removeCompletionReceipt(receipt)
+                        } catch CatalogServiceError.reservationInactive {
+                            try await self.repository.removeCompletionReceipt(receipt)
+                        } catch is CancellationError {
+                            break
+                        } catch {
+                            try await self.repository.postponeCompletionReceipt(receipt, now: self.now())
+                        }
+                    }
+                } catch {
+                    // Receipt persistence failures leave the outbox intact for the next
+                    // launch/foreground trigger; the already committed book stays readable.
+                }
+            } while self.completionRetryRequested && budget > 0 && !Task.isCancelled
+            self.completionTask = nil
+        }
+    }
+
+    func flushCompletionReceipts() async {
+        retryCompletionReceipts()
+        await completionTask?.value
+    }
     func retry(_ record: CatalogDownloadRecord) async {
         guard let book = record.bookSnapshot else { error = .unavailable; return }
         do { try await add(book) } catch { self.error = .unavailable }
@@ -217,9 +269,8 @@ final class CatalogDownloadCoordinator: ObservableObject {
                 await previous?.value
                 guard let self else { return }
                 do {
-                    if try await self.importer.importDownloadedFile(file, record: record),
-                       let id = record.serverReservationID.flatMap(UUID.init(uuidString:)) {
-                        try? await self.authorizer.finish(id, cancelled: false)
+                    if try await self.importer.importDownloadedFile(file, record: record) {
+                        self.retryCompletionReceipts()
                     }
                 } catch { self.error = .unavailable }
                 self.removeStaging(file)

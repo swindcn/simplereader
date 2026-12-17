@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "se-e01cf8667ca9eea8",
+  "title": "Anne of the Island",
+  "authors": [
+    "L. M. Montgomery"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "A young woman learns life lessons while away at college and during visits back home.",
+  "description_html_en": "\n\t\t\t<p>Anne Shirley leaves home to attend Redmond College and pursue a degree. Some of her classmates are going with her, including her childhood enemy turned friend Gilbert Blythe, while other childhood friends are staying in Avonlea to work, get married, and start families. She is also leaving behind her friends and family, but will stay in touch with them through letters and visits home during winter breaks and summer vacations. The story follows the adventures of Anne and her friends during their college years, focusing on the female relationships and emotional growth of the characters.</p>\n\t\t\t<p><i>Anne of the Island</i> is chronologically the third novel in the <a href=\"https://standardebooks.org/collections/anne-of-green-gables\">Anne of Green Gables series</a>, but is the fourth one to have been published. It’s written with <a href=\"https://standardebooks.org/ebooks/l-m-montgomery\">L. M. Montgomery’s</a> signature blend of humor, literary allusions, keen observations of human nature, and enchanting descriptions of the natural world.</p>\n\t\t",
+  "description_text_en": "Anne Shirley leaves home to attend Redmond College and pursue a degree. Some of her classmates are going with her, including her childhood enemy turned friend Gilbert Blythe, while other childhood friends are staying in Avonlea to work, get married, and start families. She is also leaving behind her friends and family, but will stay in touch with them through letters and visits home during winter breaks and summer vacations. The story follows the adventures of Anne and her friends during their college years, focusing on the female relationships and emotional growth of the characters.\n\nAnne of the Island is chronologically the third novel in the Anne of Green Gables series, but is the fourth one to have been published. It’s written with L. M. Montgomery’s signature blend of humor, literary allusions, keen observations of human nature, and enchanting descriptions of the natural world.",
+  "subjects": [
+    "Orphans--Fiction",
+    "Prince Edward Island--History--20th century--Fiction",
+    "Interpersonal relations--Fiction",
+    "Canada--History--1914-1945--Fiction",
+    "Self-perception--Fiction",
+    "Universities and colleges--Fiction",
+    "Nova Scotia--History--20th century--Fiction",
+    "Shirley, Anne (Fictitious character)--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 76990,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e01cf8667ca9eea8/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 407704,
+    "sha256": "fa4af36a179d176c94143f523c649ea7554eb6d784786dba59883ce325d2ad68",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-e01cf8667ca9eea8/cover.jpg",
+    "sha256": "339d1dce9d647696c47e6aea411fdccf1e7e436642eb7612f894d0d78f0c33a8",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-e01cf8667ca9eea8/cover-master.jpg",
+    "master_sha256": "23349c2141a573c8e38cd60fb37096d671c554cfa9c4bedd7ee57588bc615e31",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-e01cf8667ca9eea8/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "炭笔",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-e01cf8667ca9eea8/f2/cover-embedded.jpg",
+      "bytes": 173524,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "33e7da680ef09441c6cbe1d387ed144b8f8cb906f63bd921c94b933adc0608c0"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/l-m-montgomery/anne-of-the-island",
+    "repository": "https://github.com/standardebooks/l-m-montgomery_anne-of-the-island",
+    "commit": "658c73737c4a1708d22f444b292eeab0e7c8133e",
+    "archive_sha256": "8360a2bf37c902ad3f52d5ea25ae495f2b5b9eaf5a65d9e99aca5b83ae1c85a7",
+    "license_url": "https://github.com/standardebooks/l-m-montgomery_anne-of-the-island/blob/658c73737c4a1708d22f444b292eeab0e7c8133e/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-e01cf8667ca9eea8/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e01cf8667ca9eea8/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2812872,
+    "sha256": "0a1764fff6bb6cf5e1c5c481327eb9b928c9533249789473f8dbed1afe6d7e17",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

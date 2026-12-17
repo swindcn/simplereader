@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-06a73248a606cf52",
+  "title": "The Phoenix and the Carpet",
+  "authors": [
+    "E. Nesbit"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "Five children once again encounter an ancient, magical creature and go on adventures around the world with its magic carpet.",
+  "description_html_en": "\n\t\t\t<p>Like other <a href=\"https://standardebooks.org/ebooks/e-nesbit\">E. Nesbit</a> stories, <i>The Phoenix and the Carpet</i> was initially published in <i>The Strand Magazine</i>. While <i><a href=\"https://standardebooks.org/ebooks/e-nesbit/the-railway-children\">The Railway Children</a></i> or <i><a href=\"https://standardebooks.org/ebooks/e-nesbit/five-children-and-it\">Five Children and It</a></i> proved more popular, <i>Phoenix</i> has still been adapted into three BBC TV series and a film.</p>\n\t\t\t<p>The story picks up some time after the events of <i>Five Children and It</i>. The children are back in London and encounter another ancient, magical creature: this time a noble, beautiful, arrogant, and vain Phoenix. He comes with a magic carpet which the gang uses to go on adventures around the world. Some things don’t go as planned, but there are still opportunities to make others happy.</p>\n\t\t\t<p>As a female British author of children stories, E. Nesbit was not a typical early 20th century woman. Described as tomboy during her childhood, she grew up a staunch supporter of democratic socialism in a time when many were crushed under poverty. She was a founding member of the Fabian Society, and dedicated herself to charity work, so much so that she almost ended up in poverty.</p>\n\t\t\t<p>Nesbit’s stories continue to fascinate readers. Her dry wit and respect with which she engages children ensures that adults can also enjoy her tales. Her depiction of magic—how it follows rules which must be taught or learned, and the painful consequences when they are forgotten—has influenced the works of other writers such as P. L. Travers, <a href=\"https://standardebooks.org/ebooks/c-s-lewis\">C. S. Lewis</a>, and J. K. Rowling.</p>\n\t\t",
+  "description_text_en": "Like other E. Nesbit stories, The Phoenix and the Carpet was initially published in The Strand Magazine. While The Railway Children or Five Children and It proved more popular, Phoenix has still been adapted into three BBC TV series and a film.\n\nThe story picks up some time after the events of Five Children and It. The children are back in London and encounter another ancient, magical creature: this time a noble, beautiful, arrogant, and vain Phoenix. He comes with a magic carpet which the gang uses to go on adventures around the world. Some things don’t go as planned, but there are still opportunities to make others happy.\n\nAs a female British author of children stories, E. Nesbit was not a typical early 20th century woman. Described as tomboy during her childhood, she grew up a staunch supporter of democratic socialism in a time when many were crushed under poverty. She was a founding member of the Fabian Society, and dedicated herself to charity work, so much so that she almost ended up in poverty.\n\nNesbit’s stories continue to fascinate readers. Her dry wit and respect with which she engages children ensures that adults can also enjoy her tales. Her depiction of magic—how it follows rules which must be taught or learned, and the painful consequences when they are forgotten—has influenced the works of other writers such as P. L. Travers, C. S. Lewis, and J. K. Rowling.",
+  "subjects": [
+    "Fantasy fiction",
+    "Brothers and sisters--Juvenile fiction",
+    "Magic--Juvenile fiction",
+    "Great Britain--History--Edward VII, 1901-1910--Juvenile fiction",
+    "Phoenix (Mythical bird)--Juvenile fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fantasy"
+  ],
+  "word_count": 61829,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-06a73248a606cf52/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 311534,
+    "sha256": "2da292d798a56d39dcd18ba99822288f49bd864d8ea888f703df39069604f8a6",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-06a73248a606cf52/cover.jpg",
+    "sha256": "6d6fe0dfcc5e8c17eafeab653ac66ebfdd353324862604ab7a07ce0b7252cf67",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-06a73248a606cf52/cover-master.jpg",
+    "master_sha256": "619e4481b682d811dc672d052f36b5f5a2c3ed9d0e7b622e03ff3429d6379cd7",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-06a73248a606cf52/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "极简象征",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-06a73248a606cf52/f2/cover-embedded.jpg",
+      "bytes": 151713,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "3a506b6bd0a03941cf9eb7ccbd4e45e1767deba4978ac5c76d0179c75f26de91"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/e-nesbit/the-phoenix-and-the-carpet",
+    "repository": "https://github.com/standardebooks/e-nesbit_the-phoenix-and-the-carpet",
+    "commit": "600641c0729234af21dd65cf1c42ff6d1f7e9dbe",
+    "archive_sha256": "c9f88d3579fbfc87506f7c36ed93809a2b4bdcfce47a6f7c8890250ba0c439a8",
+    "license_url": "https://github.com/standardebooks/e-nesbit_the-phoenix-and-the-carpet/blob/600641c0729234af21dd65cf1c42ff6d1f7e9dbe/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-06a73248a606cf52/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-06a73248a606cf52/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1556182,
+    "sha256": "21cc1be24a60bf72fa2950b3473f50760cb54cdb4689145f3c8226ddf64eb49d",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -195,7 +195,7 @@ enum ReaderDynamicTypeCategory: Sendable {
 }
 
 struct ReaderPreferences: Codable, Equatable, Sendable {
-    static let defaults = ReaderPreferences()
+    static let defaults = ReaderPreferences(voiceIdentifier: PiperVoiceProvider.defaultVoiceIdentifier)
 
     var fontFamily: ReaderFontFamily
     var fontScale: Double

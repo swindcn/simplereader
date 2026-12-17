@@ -6,7 +6,6 @@ struct MiniPlayerView: View {
     let onOpen: () -> Void
     var onTogglePlayback: (() -> Void)?
     let onClose: () -> Void
-    var reservesTabBarSpace = false
 
     var body: some View {
         if viewModel.isMiniPlayerVisible {
@@ -51,9 +50,8 @@ struct MiniPlayerView: View {
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 6)
-            .background(DesignTokens.surfaceElevated.opacity(0.94))
+            .background(DesignTokens.surfaceElevated, ignoresSafeAreaEdges: [])
             .overlay(alignment: .top) { Divider() }
-            .padding(.bottom, reservesTabBarSpace ? DesignTokens.minimumTouchTarget : 0)
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("miniPlayer")
         }

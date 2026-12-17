@@ -1,11 +1,10 @@
 import {execFileSync} from 'node:child_process';
 import {existsSync, readdirSync} from 'node:fs';
 import {join, resolve} from 'node:path';
-import {validateNoRetiredSpeechAssets, validateServiceEnvironment} from './validate-system-speech-app.mjs';
+import {validateSpeechCapabilities, validateServiceEnvironment} from './validate-system-speech-app.mjs';
 
 const archive = resolve(process.argv[2]);
 const app = join(archive, 'Products/Applications/PureVoice.app');
-validateNoRetiredSpeechAssets(app);
 function plistValue(path, key) {
   return execFileSync('/usr/libexec/PlistBuddy', ['-c', `Print :${key}`, path], {encoding: 'utf8'}).trim();
 }
@@ -18,6 +17,11 @@ function lower(a, b) {
   return false;
 }
 const info = join(app, 'Info.plist');
+const capability = process.argv[4] ?? 'system';
+if (!['system','piper-fp16'].includes(capability)) throw Error('invalid_archive_capability');
+const metadata = JSON.parse(execFileSync('plutil', ['-convert','json','-o','-',info]));
+if ('LucidReadPiperLocalDevelopment' in metadata || 'LucidReadPiperFP16' in metadata) throw Error('local_project_marker');
+const {bytes} = validateSpeechCapabilities(app, {capability, platform:metadata.DTPlatformName, bundleId:metadata.CFBundleIdentifier});
 const environment = validateServiceEnvironment(plistValue(info, 'LucidReadServiceEnvironment'), process.argv[3]);
 const frameworks = join(app, 'Frameworks');
 for (const name of (existsSync(frameworks) ? readdirSync(frameworks) : []).filter(name => name.endsWith('.framework'))) {
@@ -32,4 +36,4 @@ for (const name of (existsSync(frameworks) ? readdirSync(frameworks) : []).filte
   if (lower(plistValue(info, 'MinimumOSVersion'), declared)) throw new Error(`app_minimum_os_too_low: ${name}`);
 }
 console.log(JSON.stringify({version: plistValue(info, 'CFBundleShortVersionString'),
-  build: plistValue(info, 'CFBundleVersion'), environment, frameworkMinimumsValid: true}));
+  build: plistValue(info, 'CFBundleVersion'), environment, capability, bytes, frameworkMinimumsValid: true}));

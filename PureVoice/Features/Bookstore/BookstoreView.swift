@@ -12,14 +12,12 @@ struct BookstoreView: View {
     let onRead: (Book) -> Void
     let onListen: (Book) -> Void
     let onSubscribe: () -> Void
-    let reservesMiniPlayerSpace: Bool
     private var chinese: Bool { strings.language == .chinese }
 
     init(model: BookstoreViewModel, onRead: @escaping (Book) -> Void, onListen: @escaping (Book) -> Void,
-         onSubscribe: @escaping () -> Void, reservesMiniPlayerSpace: Bool = false) {
+         onSubscribe: @escaping () -> Void) {
         self.model = model; self.downloads = model.downloads
         self.onRead = onRead; self.onListen = onListen; self.onSubscribe = onSubscribe
-        self.reservesMiniPlayerSpace = reservesMiniPlayerSpace
     }
     var body: some View {
         NavigationView {
@@ -40,19 +38,35 @@ struct BookstoreView: View {
                     } else if let document = model.document {
                         VStack(alignment: .leading, spacing: 12) {
                             Text(chinese ? "分类" : "Browse Categories").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                            ForEach(document.categories) { category in
+                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 4), spacing: 10) {
+                              ForEach(document.categories) { category in
                                 NavigationLink {
                                     BookstoreCategoryView(model: model, category: category, selection: $selected)
                                 } label: {
-                                    HStack {
-                                        Text(chinese ? category.nameZh : category.nameEn)
-                                        Spacer()
-                                        Image(systemName: "chevron.right").font(.caption.weight(.semibold))
+                                    VStack(spacing: 8) {
+                                        Image(systemName: category.systemImage)
+                                            .font(.system(size: 26, weight: .regular))
+                                            .frame(height: 30).foregroundStyle(DesignTokens.primary)
+                                        Text("Ag\nAg").hidden()
+                                            .frame(maxWidth: .infinity)
+                                            .overlay(alignment: .top) {
+                                                Text(chinese ? category.nameZh : category.nameEn)
+                                                    .lineLimit(2).truncationMode(.tail)
+                                            }
+                                            .font(.caption.weight(.medium))
+                                            .multilineTextAlignment(.center)
+                                            .frame(maxWidth: .infinity)
                                     }
-                                    .frame(minHeight: 44)
+                                    .padding(.vertical, 12).padding(.horizontal, 4)
+                                    .frame(maxWidth: .infinity)
+                                    .background(DesignTokens.fieldBackground, in: RoundedRectangle(cornerRadius: 8))
                                     .foregroundStyle(DesignTokens.onSurface)
                                 }
-                                Divider().accessibilityHidden(true)
+                                .buttonStyle(.plain)
+                                .accessibilityElement(children: .ignore)
+                                .accessibilityLabel(chinese ? category.nameZh : category.nameEn)
+                                .accessibilityIdentifier("bookstore.category.\(category.id)")
+                              }
                             }
                         }
                         HStack {
@@ -72,13 +86,9 @@ struct BookstoreView: View {
             }
             .background(DesignTokens.background.ignoresSafeArea())
             .navigationTitle(chinese ? "书城" : "Bookstore")
+            .navigationBarTitleDisplayMode(.inline)
             .searchable(text: $model.query, prompt: chinese ? "书名或作者" : "Title or author")
             .refreshable { await model.load() }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                if reservesMiniPlayerSpace {
-                    Color.clear.frame(height: LibraryBottomInsetPolicy.reservedHeight(isMiniPlayerVisible: true)).accessibilityHidden(true)
-                }
-            }
         }
         .navigationViewStyle(.stack)
         .task { await model.load() }
@@ -138,6 +148,13 @@ private struct BookstoreCategoryView: View {
 }
 
 private struct BookstoreGrid: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    private var columns: [GridItem] {
+        if horizontalSizeClass == .regular {
+            return [GridItem(.adaptive(minimum: 148), spacing: 18, alignment: .top)]
+        }
+        return Array(repeating: GridItem(.flexible(), spacing: 18, alignment: .top), count: 2)
+    }
     @Environment(\.appStrings) private var strings
     @ObservedObject var model: BookstoreViewModel
     let books: [CatalogBook]
@@ -145,18 +162,37 @@ private struct BookstoreGrid: View {
     var body: some View {
         Group {
             if books.isEmpty { Text(strings.language == .chinese ? "未找到书籍" : "No books found").foregroundStyle(DesignTokens.onSurfaceVariant) }
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 18), GridItem(.flexible(), spacing: 18)], alignment: .leading, spacing: 24) {
+            LazyVGrid(columns: columns, alignment: .leading, spacing: 24) {
                 ForEach(books) { book in
                     Button { selection = book } label: {
                         VStack(alignment: .leading, spacing: 8) {
                             CatalogBookCover(url: model.coverURL(for: book, thumbnail: true), title: book.title)
                                 .aspectRatio(2 / 3, contentMode: .fit)
-                            Text(book.title).font(.headline).foregroundStyle(DesignTokens.onSurface).lineLimit(3)
-                            Text(book.authors.joined(separator: ", ")).font(.subheadline).foregroundStyle(DesignTokens.onSurfaceVariant).lineLimit(2)
-                            if let local = model.localBooks[book.id] {
-                                Text(BookProgressSummary(position: local.position).label(chinese: strings.language == .chinese))
-                                    .font(.caption.weight(.semibold)).foregroundStyle(DesignTokens.primary)
-                            } else if let task = model.task(for: book) {
+                                .overlay(alignment: .bottomTrailing) {
+                                    if let local = model.localBooks[book.id],
+                                       let value = BookProgressSummary(position: local.position).coverPercentage {
+                                        Text("100%").hidden()
+                                            .overlay { Text(value) }
+                                            .font(.caption.weight(.semibold)).monospacedDigit()
+                                            .foregroundStyle(.white)
+                                            .padding(.horizontal, 7).padding(.vertical, 4)
+                                            .background(Color.black.opacity(0.2),
+                                                in: RoundedRectangle(cornerRadius: 6))
+                                            .padding(8)
+                                            .accessibilityHidden(true)
+                                    }
+                                }
+                            Text("Ag\nAg").hidden()
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .overlay(alignment: .topLeading) { Text(book.title).lineLimit(2).truncationMode(.tail) }
+                                .font(.headline).foregroundStyle(DesignTokens.onSurface)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            Text("Ag").hidden()
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .overlay(alignment: .leading) { Text(book.authors.joined(separator: ", ")).lineLimit(1).truncationMode(.tail) }
+                                .font(.subheadline).foregroundStyle(DesignTokens.onSurfaceVariant)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            if model.localBooks[book.id] == nil, let task = model.task(for: book) {
                                 Text(task.statusLabel(chinese: strings.language == .chinese)).font(.caption).foregroundStyle(DesignTokens.primary)
                             }
                         }
@@ -198,10 +234,11 @@ private struct CatalogBookDetailView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     HStack(alignment: .top, spacing: 18) {
-                        CatalogBookCover(url: model.coverURL(for: book), title: book.title)
-                            .frame(width: 100, height: 150).accessibilityHidden(true)
+                        CatalogBookCover(url: model.coverURL(for: book), title: book.title,
+                            thumbnailURL: model.coverURL(for: book, thumbnail: true))
+                            .frame(width: 110, height: 165).accessibilityHidden(true)
                         VStack(alignment: .leading, spacing: 10) {
-                            Text(book.title).font(.title2.bold()).accessibilityAddTraits(.isHeader)
+                            Text(book.title).font(.title3.bold()).accessibilityAddTraits(.isHeader)
                                 .accessibilityIdentifier("bookstore.detail.title")
                             Text(book.authors.joined(separator: ", ")).font(.body)
                             if !book.translators.isEmpty {
@@ -211,8 +248,12 @@ private struct CatalogBookDetailView: View {
                                 Text(chinese ? category.nameZh : category.nameEn).font(.subheadline).foregroundStyle(DesignTokens.onSurfaceVariant)
                             }
                             Text("\(book.languages.joined(separator: ", ")) · EPUB").font(.subheadline)
-                            Text(ByteCountFormatter.string(fromByteCount: book.assets.epub.bytes, countStyle: .file)).font(.subheadline)
-                            Text(chinese ? "\(book.wordCount.formatted()) 词" : "\(book.wordCount.formatted()) words").font(.subheadline)
+                            HStack(spacing: 8) {
+                                Text(ByteCountFormatter.string(fromByteCount: book.assets.epub.bytes, countStyle: .file))
+                                Text("·").accessibilityHidden(true)
+                                Text(chinese ? "\(book.wordCount.formatted()) 词" : "\(book.wordCount.formatted()) words")
+                            }
+                            .font(.caption).lineLimit(1).minimumScaleFactor(0.75)
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
@@ -281,12 +322,12 @@ private struct CatalogBookDetailView: View {
                 HStack {
                     if [.failed, .interrupted].contains(task.phase) {
                         Button { Task { await downloads.retry(task) } } label: { Label(chinese ? "重试下载" : "Retry Download", systemImage: "arrow.clockwise") }
+                        Spacer()
                     }
-                    Spacer()
                     Button(role: .destructive) { Task { await downloads.cancel(task) } } label: {
                         Label(chinese ? "取消下载" : "Cancel Download", systemImage: "xmark")
                     }
-                }.frame(minHeight: 44)
+                }.frame(maxWidth: .infinity, minHeight: 44)
             }
         } else {
             Button {
@@ -297,6 +338,22 @@ private struct CatalogBookDetailView: View {
             }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("bookstore.add")
+        }
+    }
+}
+
+extension CatalogCategory {
+    var systemImage: String {
+        switch id {
+        case "classics": return "book"
+        case "mystery": return "magnifyingglass"
+        case "science-fiction": return "sparkles"
+        case "adventure": return "flag"
+        case "children": return "leaf"
+        case "gothic": return "building.2"
+        case "short-fiction": return "square.stack"
+        case "nonfiction": return "lightbulb"
+        default: return "books.vertical"
         }
     }
 }

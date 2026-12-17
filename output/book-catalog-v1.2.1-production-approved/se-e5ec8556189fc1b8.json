@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "se-e5ec8556189fc1b8",
+  "title": "Anne of Avonlea",
+  "authors": [
+    "L. M. Montgomery"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "A young woman enters adulthood as she works as a schoolteacher in a country village.",
+  "description_html_en": "\n\t\t\t<p>Anne Shirley, now 16, is moving from childhood into adulthood. As she begins teaching at Avonlea school she is determined to treat the children as she wishes she had been treated, and has many theories as to how that should be accomplished. She also enters the grown-up world of Avonlea in typical Anne fashion by working to beautify the landscape, and helping to form the Avonlea Village Improvement Society. Old friends are joined by new ones, including an outspoken neighbor with a rude parrot and a young-at-heart spinster who proves to be a true kindred spirit.</p>\n\t\t\t<p>Anne of Avonlea, originally published in 1909, is the sequel to <a href=\"https://standardebooks.org/ebooks/l-m-montgomery/anne-of-green-gables\"><i>Anne of Green Gables</i></a>, and follows Anne Shirley through her next two years. While it has received less critical acclaim than its predecessor, it has enjoyed enduring popularity and has been adapted into television, movie, and theater.</p>\n\t\t",
+  "description_text_en": "Anne Shirley, now 16, is moving from childhood into adulthood. As she begins teaching at Avonlea school she is determined to treat the children as she wishes she had been treated, and has many theories as to how that should be accomplished. She also enters the grown-up world of Avonlea in typical Anne fashion by working to beautify the landscape, and helping to form the Avonlea Village Improvement Society. Old friends are joined by new ones, including an outspoken neighbor with a rude parrot and a young-at-heart spinster who proves to be a true kindred spirit.\n\nAnne of Avonlea, originally published in 1909, is the sequel to Anne of Green Gables, and follows Anne Shirley through her next two years. While it has received less critical acclaim than its predecessor, it has enjoyed enduring popularity and has been adapted into television, movie, and theater.",
+  "subjects": [
+    "Orphans--Fiction",
+    "Teachers--Fiction",
+    "Country life--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 88685,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e5ec8556189fc1b8/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 427430,
+    "sha256": "c8206320e5920e0ccc2e1726a20a3746aaa0226b57a991497bb238fde3580c47",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-e5ec8556189fc1b8/cover.jpg",
+    "sha256": "29ae4989e1fddffc7b54d65236db27d302ef5ac760f12e6d9128bf9f3e979183",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-e5ec8556189fc1b8/cover-master.jpg",
+    "master_sha256": "ea5172c1a14eeb2e3f75d37d715c6dc110bbbdc31fa8a07887ae8c33e50f15cb",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-e5ec8556189fc1b8/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蓝晒",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-e5ec8556189fc1b8/f2/cover-embedded.jpg",
+      "bytes": 181940,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "46fdbe92f7587c1da4f5729a88fa40d74144e221e74ebc8e76128fdff6d7765c"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/l-m-montgomery/anne-of-avonlea",
+    "repository": "https://github.com/standardebooks/l-m-montgomery_anne-of-avonlea",
+    "commit": "a33e1bf862eb5092a072dad08da1cd90dcdca293",
+    "archive_sha256": "4b92336bd1200267a9389eef90c79975255f7875a43537d9751dfcff5915cac6",
+    "license_url": "https://github.com/standardebooks/l-m-montgomery_anne-of-avonlea/blob/a33e1bf862eb5092a072dad08da1cd90dcdca293/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-e5ec8556189fc1b8/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e5ec8556189fc1b8/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2691099,
+    "sha256": "bdbc947f4d2af95a5931d51ee61e0f7405c5b60fc8c58235b2f5e35459794e68",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

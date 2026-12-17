@@ -1,7 +1,7 @@
 import Foundation
 
 enum CatalogServiceError: Error, Equatable {
-    case subscriptionRequired, unavailable, invalidAuthorization
+    case subscriptionRequired, unavailable, invalidAuthorization, reservationNotFound, reservationInactive
 }
 
 struct CatalogDownloadAuthorization: Decodable, Sendable {
@@ -75,6 +75,12 @@ struct CatalogServiceClient: CatalogDownloadAuthorizing {
         guard result.0.count <= 65_536, let response = result.1 as? HTTPURLResponse,
               response.url == request.url else { throw CatalogError.invalidResponse }
         if response.statusCode == 402 { throw CatalogServiceError.subscriptionRequired }
+        if path.hasSuffix("/complete") {
+            struct Failure: Decodable { struct Detail: Decodable { let code: String }; let error: Detail }
+            let code = (try? JSONDecoder().decode(Failure.self, from: result.0))?.error.code
+            if response.statusCode == 404, code == "reservation_not_found" { throw CatalogServiceError.reservationNotFound }
+            if response.statusCode == 409, code == "reservation_inactive" { throw CatalogServiceError.reservationInactive }
+        }
         guard response.statusCode == 200 else { throw CatalogServiceError.unavailable }
         return result.0
     }

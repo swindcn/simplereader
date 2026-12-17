@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "se-02bb69df311eb94b",
+  "title": "David Copperfield",
+  "authors": [
+    "Charles Dickens"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "The semi-autobiographical tale of a young boy who rises up to become a successful novelist.",
+  "description_html_en": "\n\t\t\t<p>Like many of <a href=\"https://standardebooks.org/ebooks/charles-dickens\">Dickens’</a> works, <i>David Copperfield</i> was published serially, then as a complete novel for the first time in 1850. Dickens himself thought of it as his favorite novel, writing in the preface that of all his works <i>Copperfield</i> was his favorite child. This isn’t surprising, considering that many of the events in the novel are semi-autobiographical accounts from Dickens’ own life.</p>\n\t\t\t<p>In <i>David Copperfield</i> we follow the life of the titular character as he makes a life for himself in England. He finds himself in the care of a cold stepfather who sends him to boarding school, and from there embarks on a journey filled with characters and events that can only be called “Dickensian” in their colorful and just-barely-probable portrayals.</p>\n\t\t",
+  "description_text_en": "Like many of Dickens’ works, David Copperfield was published serially, then as a complete novel for the first time in 1850. Dickens himself thought of it as his favorite novel, writing in the preface that of all his works Copperfield was his favorite child. This isn’t surprising, considering that many of the events in the novel are semi-autobiographical accounts from Dickens’ own life.\n\nIn David Copperfield we follow the life of the titular character as he makes a life for himself in England. He finds himself in the care of a cold stepfather who sends him to boarding school, and from there embarks on a journey filled with characters and events that can only be called “Dickensian” in their colorful and just-barely-probable portrayals.",
+  "subjects": [
+    "England--Social life and customs--19th century--Fiction",
+    "Boys--Fiction",
+    "Orphans--Fiction",
+    "Young men--Fiction",
+    "Stepfathers--Fiction",
+    "Child labor--Fiction",
+    "England--Fiction",
+    "Autobiographical fiction",
+    "Bildungsromans"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 356699,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-02bb69df311eb94b/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1035813,
+    "sha256": "7f6a5835ca9634dfc949d833532c3ecf5a9631f7a22de3e5f8afbc5dcc0c4a00",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-02bb69df311eb94b/cover.jpg",
+    "sha256": "904ef7d096d955d77fa056bf4724ac29c8a962826eeafc3082d793f16344c366",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-02bb69df311eb94b/cover-master.jpg",
+    "master_sha256": "2e3ea9846bf2c36400a7c4118dc760997f9319c5d52cbf3490bc03f4bdb0bc05",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-02bb69df311eb94b/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蓝晒",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-02bb69df311eb94b/f2/cover-embedded.jpg",
+      "bytes": 179479,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "7448ed958aeda742ac790cadeb541a16454c0c9297c0be064c7bdc715b2b213a"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/charles-dickens/david-copperfield",
+    "repository": "https://github.com/standardebooks/charles-dickens_david-copperfield",
+    "commit": "b0ee4276f9d8e9b736c2cc9d12d41c1abcd0796c",
+    "archive_sha256": "ac0ac1f555dd06226fadd08917c68b390522e393d4d14ed8ab4a24d6571c009e",
+    "license_url": "https://github.com/standardebooks/charles-dickens_david-copperfield/blob/b0ee4276f9d8e9b736c2cc9d12d41c1abcd0796c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-02bb69df311eb94b/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-02bb69df311eb94b/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2576412,
+    "sha256": "9439ccc3656163ccfd490dcc378a66971cd42a10d1c3bc9e577f75c42a026c27",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

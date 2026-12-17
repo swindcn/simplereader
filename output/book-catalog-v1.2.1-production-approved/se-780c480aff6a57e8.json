@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "se-780c480aff6a57e8",
+  "title": "The Prince and the Pauper",
+  "authors": [
+    "Mark Twain"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "The Prince of England and a pauper find their identities switched.",
+  "description_html_en": "\n\t\t\t<p><i>The Prince and the Pauper</i> remains one of <a href=\"https://standardebooks.org/ebooks/mark-twain\">Twain’s</a> more popular novels, having been adapted many times for the stage, screen, and elsewhere. When Tom Canty, a young pauper in London, meets Prince Edward, the two switch clothes and assume the other’s identity. Tom then learns the life of royalty, while the true prince discovers the troubles of commoners.</p>\n\t\t\t<p>As usual, Twain delivers both humor and social commentary in abundance. Although aimed at children, <i>Pauper</i> provides moral and social criticism of topics like the justice system and inequality, and deals with themes which appeal to readers of all ages.</p>\n\t\t",
+  "description_text_en": "The Prince and the Pauper remains one of Twain’s more popular novels, having been adapted many times for the stage, screen, and elsewhere. When Tom Canty, a young pauper in London, meets Prince Edward, the two switch clothes and assume the other’s identity. Tom then learns the life of royalty, while the true prince discovers the troubles of commoners.\n\nAs usual, Twain delivers both humor and social commentary in abundance. Although aimed at children, Pauper provides moral and social criticism of topics like the justice system and inequality, and deals with themes which appeal to readers of all ages.",
+  "subjects": [
+    "Historical fiction",
+    "London (England)--Fiction",
+    "Impostors and imposture--Fiction",
+    "Boys--Fiction",
+    "Social classes--Fiction",
+    "Princes--Fiction",
+    "Edward VI, King of England, 1537-1553--Fiction",
+    "Poor children--Fiction",
+    "Lookalikes--Fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 67538,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-780c480aff6a57e8/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 393668,
+    "sha256": "26b50c8701063a5a1527bdda0d5bced5c0b13989e85d05c46018ae5f952af68f",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-780c480aff6a57e8/cover.jpg",
+    "sha256": "7fc623f3ad5a1e4e4444de91402826147d7113f762fa48a42c6fad20775cd3aa",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-780c480aff6a57e8/cover-master.jpg",
+    "master_sha256": "007069c953627d99a6a44a2dd2ced36928ea89748590e054e18f82693a8e2a03",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-780c480aff6a57e8/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "炭笔",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-780c480aff6a57e8/f2/cover-embedded.jpg",
+      "bytes": 182893,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "c10eb0a0ee956f521bb7e716d6920e7bd39d6d032e704f2c4bc91dcbd5d9666f"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/mark-twain/the-prince-and-the-pauper",
+    "repository": "https://github.com/standardebooks/mark-twain_the-prince-and-the-pauper",
+    "commit": "c287ce48a0e9e63538942bef51dbc6e2bf877216",
+    "archive_sha256": "566d7bbbe160925c466abdb189cde5fec10bac5e1947204bdbe7ec6b6ba8a1fd",
+    "license_url": "https://github.com/standardebooks/mark-twain_the-prince-and-the-pauper/blob/c287ce48a0e9e63538942bef51dbc6e2bf877216/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-780c480aff6a57e8/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-780c480aff6a57e8/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2399098,
+    "sha256": "cb4f6a1847c6afd06890cc7dcc02d76c0b610f24e1369d78e7eb3b26ad9b03af",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

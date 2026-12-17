@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B1210D000000000000000001 /* sherpa-onnx in Frameworks */ = {isa = PBXBuildFile; productRef = B1210D000000000000000002; };
+		B1210D000000000000000005 /* PiperEnglish in Resources */ = {isa = PBXBuildFile; fileRef = B1210D000000000000000004; };
+		B12101000000000000000007 /* PiperEnglishFrontend.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12101000000000000000008; };
+		B12101000000000000000001 /* PiperSpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12101000000000000000002; };
+		B12101000000000000000003 /* PiperVoiceProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12101000000000000000004; };
+		B12101000000000000000005 /* PiperSpeechServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12101000000000000000006; };
 		B1200500000000000000000D = {isa = PBXBuildFile; fileRef = B1200500000000000000000E; };
 		B1200500000000000000000F = {isa = PBXBuildFile; fileRef = B12005000000000000000010; };
 		B1200500000000000000000B = {isa = PBXBuildFile; fileRef = B1200500000000000000000C; };
@@ -116,7 +122,7 @@
 		B40ED7CF08E3CA4C0A297735 /* ListeningAccessibilityUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 22E00453A327C61F89393E26 /* ListeningAccessibilityUITests.swift */; };
 		B436499082AEB5C11A2CC7E7 /* ReadiumNavigator in Frameworks */ = {isa = PBXBuildFile; productRef = 2F4B84C5552249F413E0DB2F /* ReadiumNavigator */; };
 		B00100000000000000000001 /* BundledBookInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000003 /* BundledBookInstaller.swift */; };
-		B00100000000000000000002 /* pg79182-images-3.epub in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000004 /* pg79182-images-3.epub */; };
+		B00100000000000000000002 /* StarterF2 in Resources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000004 /* StarterF2 */; };
 		B00100000000000000000005 /* PathRelocatingBookRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000006 /* PathRelocatingBookRepository.swift */; };
 		B00100000000000000000007 /* ExternalDocumentImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = B00100000000000000000008 /* ExternalDocumentImporter.swift */; };
 		B86C063870E6633A9F669611 /* TransferIdentity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56DF04D5ED37BB317D7A4197 /* TransferIdentity.swift */; };
@@ -169,6 +175,11 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		B1210D000000000000000004 /* PiperEnglish */ = {isa = PBXFileReference; lastKnownFileType = folder; path = ".piper-local/PiperEnglish"; sourceTree = SOURCE_ROOT; };
+		B12101000000000000000008 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiperEnglishFrontend.swift; sourceTree = "<group>"; };
+		B12101000000000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiperSpeechService.swift; sourceTree = "<group>"; };
+		B12101000000000000000004 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiperVoiceProvider.swift; sourceTree = "<group>"; };
+		B12101000000000000000006 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiperSpeechServiceTests.swift; sourceTree = "<group>"; };
 		B1200500000000000000000E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/BookstoreView.swift; sourceTree = SOURCE_ROOT; };
 		B12005000000000000000010 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/CatalogBookCover.swift; sourceTree = SOURCE_ROOT; };
 		B1200500000000000000000C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PureVoice/Features/Bookstore/BookstoreViewModel.swift; sourceTree = SOURCE_ROOT; };
@@ -276,7 +287,7 @@
 		AFCF4D1BB3E96447B49D9CEB /* PureVoice.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PureVoice.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B2C1BE6CF4FB95E62BA97B4C /* AppFontSizeModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppFontSizeModifier.swift; sourceTree = "<group>"; };
 		B00100000000000000000003 /* BundledBookInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundledBookInstaller.swift; sourceTree = "<group>"; };
-		B00100000000000000000004 /* pg79182-images-3.epub */ = {isa = PBXFileReference; lastKnownFileType = file; path = "BundledBooks/pg79182-images-3.epub"; sourceTree = "<group>"; };
+		B00100000000000000000004 /* StarterF2 */ = {isa = PBXFileReference; lastKnownFileType = folder; path = "BundledBooks/StarterF2"; sourceTree = "<group>"; };
 		B00100000000000000000006 /* PathRelocatingBookRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PathRelocatingBookRepository.swift; sourceTree = "<group>"; };
 		B00100000000000000000008 /* ExternalDocumentImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExternalDocumentImporter.swift; sourceTree = "<group>"; };
 		B4C542DDA5492D0CEFDB5B16 /* MiniPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MiniPlayerView.swift; sourceTree = "<group>"; };
@@ -317,6 +328,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				127FD13EA9FAA94EBED4DF45 /* ReadiumShared in Frameworks */,
+				B1210D000000000000000001 /* sherpa-onnx in Frameworks */,
                 A11400000000000000000001 /* SwiftSoup in Frameworks */,
 				F094E409435F0C7D66B3248B /* ReadiumStreamer in Frameworks */,
 				B436499082AEB5C11A2CC7E7 /* ReadiumNavigator in Frameworks */,
@@ -352,6 +364,7 @@
 				B12002000000000000000002 /* CatalogRepositoryTests.swift */,
 				A11000000000000000000002 /* AnalyticsTests.swift */,
 				C5A1B77A4511F31CC6883810 /* AppDependenciesTests.swift */,
+				B12101000000000000000006 /* PiperSpeechServiceTests.swift */,
 				490DEEB00E2629252A38F015 /* AppStateRestorerTests.swift */,
 				4F9B0F737EA32A13BDB9A860 /* BookFileStoreTests.swift */,
 				36550A1F66EFEEE89E458A68 /* BookFormatDetectorTests.swift */,
@@ -458,7 +471,8 @@
 			children = (
 				A11000000000000000000082 /* PrivacyInfo.xcprivacy */,
 				2935B1DC349E1F472A8E9EE3 /* Assets.xcassets */,
-				B00100000000000000000004 /* pg79182-images-3.epub */,
+				B00100000000000000000004 /* StarterF2 */,
+				B1210D000000000000000004 /* PiperEnglish */,
 				4D51D650090A3FA7F449E54B /* Info.plist */,
 				677BAB8F513BA9450EA26097 /* Localizable.strings */,
 			);
@@ -566,6 +580,9 @@
 				DE4836BB2D2B1747CD73A9B7 /* ListeningViewModel.swift */,
 				B4C542DDA5492D0CEFDB5B16 /* MiniPlayerView.swift */,
 				63135974C3C57D0443FCE250 /* ReadiumSpeechService.swift */,
+				B12101000000000000000002 /* PiperSpeechService.swift */,
+				B12101000000000000000004 /* PiperVoiceProvider.swift */,
+				B12101000000000000000008 /* PiperEnglishFrontend.swift */,
 				04FB2966020F360594FB3FBF /* RemoteCommandController.swift */,
 				52CB71C8767FC9DF9A686C6D /* SpeechService.swift */,
 				CCA46761186B050858F59AF5 /* SpeechSessionCoordinator.swift */,
@@ -682,6 +699,7 @@
 			);
 			name = PureVoice;
 			packageProductDependencies = (
+				B1210D000000000000000002 /* sherpa-onnx */,
                 A11400000000000000000002 /* SwiftSoup */,
 				36F09C703D66AC7B4F8BDC8B /* ReadiumShared */,
 				493F4F402A81CBF0E56BAAE7 /* ReadiumStreamer */,
@@ -755,6 +773,7 @@
 			mainGroup = E64F9AAAC65EE7120D431F5D;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
+				B1210D000000000000000003 /* sherpa-onnx */,
                 A11400000000000000000003 /* SwiftSoup */,
 				831243CA705B2F21B9918598 /* XCRemoteSwiftPackageReference "swift-toolkit" */,
 				E493B7D4BF13F5096385B1B5 /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
@@ -779,7 +798,8 @@
 				A11000000000000000000081 /* PrivacyInfo.xcprivacy in Resources */,
 				CE731FF0FCACE630AF77788D /* Assets.xcassets in Resources */,
 				DB3FFE0C499312157B54C4E1 /* Localizable.strings in Resources */,
-				B00100000000000000000002 /* pg79182-images-3.epub in Resources */,
+				B00100000000000000000002 /* StarterF2 in Resources */,
+				B1210D000000000000000005 /* PiperEnglish in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -814,6 +834,7 @@
 				B12002000000000000000001 /* CatalogRepositoryTests.swift in Sources */,
 				A11000000000000000000001 /* AnalyticsTests.swift in Sources */,
 				0C188DBE898F6E216C10610F /* AppDependenciesTests.swift in Sources */,
+				B12101000000000000000005 /* PiperSpeechServiceTests.swift in Sources */,
 				1B5820744EB5C6E5C9232603 /* AppStateRestorerTests.swift in Sources */,
 				AB4CC60D13C54C51CC63B9C9 /* Book+Fixture.swift in Sources */,
 				AE8D5EF4FBF87078D1A7974E /* BookFileStoreTests.swift in Sources */,
@@ -921,6 +942,9 @@
 				836FCE637F4319A5E8408F86 /* ReadingPosition.swift in Sources */,
 				2CB72259C57B959C6E6C1B8B /* ReadiumContainer.swift in Sources */,
 				B2DABB6A95A66A512F52A6A1 /* ReadiumSpeechService.swift in Sources */,
+				B12101000000000000000001 /* PiperSpeechService.swift in Sources */,
+				B12101000000000000000003 /* PiperVoiceProvider.swift in Sources */,
+				B12101000000000000000007 /* PiperEnglishFrontend.swift in Sources */,
 				C3C3EE7147B6C3BA4103F684 /* RemoteCommandController.swift in Sources */,
 				3A5C293EAE9AE10A6719C8E2 /* RootTabView.swift in Sources */,
 				2E12F7B33B5283C34FEA2306 /* SettingsView.swift in Sources */,
@@ -1243,6 +1267,7 @@
 
 
 /* Begin XCRemoteSwiftPackageReference section */
+		B1210D000000000000000003 /* sherpa-onnx */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/k2-fsa/sherpa-onnx"; requirement = {kind = exactVersion; version = 2.0.4; }; };
         A11400000000000000000003 /* SwiftSoup */ = {
             isa = XCRemoteSwiftPackageReference;
             repositoryURL = "https://github.com/scinfu/SwiftSoup.git";
@@ -1267,6 +1292,7 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		B1210D000000000000000002 /* sherpa-onnx */ = {isa = XCSwiftPackageProductDependency; package = B1210D000000000000000003; productName = "sherpa-onnx"; };
         A11400000000000000000002 /* SwiftSoup */ = {
             isa = XCSwiftPackageProductDependency;
             package = A11400000000000000000003;

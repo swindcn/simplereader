@@ -14,7 +14,7 @@ final class SpeechSessionCoordinator: ObservableObject {
     private let preferencesStore: PreferencesStore
     private let appStateRestorer: AppStateRestorer?
     private let publicationService: PublicationService
-    private let serviceFactory: @MainActor (OpenedPublication) -> (any SpeechService)?
+    private let serviceFactory: @MainActor (OpenedPublication, Book) -> (any SpeechService)?
     private let audioSessionFactory: @MainActor () -> any AudioSessionActivating
     private let onProgressSaved: @MainActor () -> Void
     private let onPlaybackChange: @MainActor (Bool) -> Void
@@ -41,7 +41,8 @@ final class SpeechSessionCoordinator: ObservableObject {
         self.preferencesStore = preferencesStore ?? PreferencesStore()
         self.appStateRestorer = appStateRestorer
         self.publicationService = publicationService
-        self.serviceFactory = serviceFactory ?? { Self.makeService(publication: $0) }
+        if let serviceFactory { self.serviceFactory = { publication, _ in serviceFactory(publication) } }
+        else { self.serviceFactory = { Self.makeService(publication: $0, book: $1) } }
         self.audioSessionFactory = audioSessionFactory
         self.onProgressSaved = onProgressSaved
         self.onPlaybackChange = onPlaybackChange
@@ -71,7 +72,7 @@ final class SpeechSessionCoordinator: ObservableObject {
         }
         endSession()
 
-        let service = serviceFactory(publication)
+        let service = serviceFactory(publication, book)
         guard let service else {
             errorMessage = "这本书暂不支持听书。"
             return
@@ -100,7 +101,7 @@ final class SpeechSessionCoordinator: ObservableObject {
 
         do {
             let publication = try await publicationService.open(at: book.canonicalFileURL)
-            guard let service = serviceFactory(publication) else {
+            guard let service = serviceFactory(publication, book) else {
                 errorMessage = "这本书暂不支持听书。"
                 return
             }
@@ -146,7 +147,7 @@ final class SpeechSessionCoordinator: ObservableObject {
 
         do {
             let publication = try await publicationService.open(at: book.canonicalFileURL)
-            guard let service = serviceFactory(publication) else {
+            guard let service = serviceFactory(publication, book) else {
                 errorMessage = "这本书暂不支持听书。"
                 return
             }
@@ -258,13 +259,14 @@ final class SpeechSessionCoordinator: ObservableObject {
         finalizations.retryAll()
     }
 
-    private static func makeService(publication: OpenedPublication) -> (any SpeechService)? {
+    private static func makeService(publication: OpenedPublication, book: Book) -> (any SpeechService)? {
 #if DEBUG
         if ProcessInfo.processInfo.environment["PUREVOICE_UI_TEST_LISTENING"] == "1" {
             return DebugSpeechService()
         }
 #endif
-        return ReadiumSpeechService(publication: publication)
+        guard let system = ReadiumSpeechService(publication: publication) else { return nil }
+        return PiperVoiceProvider.route(system: system, publication: publication, book: book)
     }
 }
 

@@ -67,7 +67,7 @@ def stage(book):
  build_variant(source,folder/'B.epub');c=build_streamlined(folder/'B.epub',folder/'C.epub')
  rawcover=ROOT/book['cover']['path'];old=rawcover.parent/'original/cover.jpg'
  if old.exists():rawcover=old
- d=build_refined(folder/'C.epub',folder/'D.epub',rawcover.read_bytes(),book['source_url'])
+ d=build_refined(folder/'C.epub',folder/'D.epub',rawcover.read_bytes(),book['source_url'],source_name=book.get('source','Standard Ebooks'),rights_token=book.get('formatting_rights_token','CC0'))
  dump(marker,{'profile':PROFILE,'source_sha256':book['file']['sha256'],'C':c,'D':d,'D_sha256':sha((folder/'D.epub').read_bytes())})
  return {'id':book['id'],'parts_merged':len(c['parts_merged'])}
 
@@ -112,6 +112,8 @@ def finish(book):
  im.save(coverfolder/'cover-master.jpg',quality=95,subsampling=0,optimize=True)
  for name,size in [('cover.jpg',(700,1050)),('cover-thumb.jpg',(280,420))]:im.resize(size,Image.Resampling.LANCZOS).save(coverfolder/name,quality=92,optimize=True)
  cover=(coverfolder/'cover-master.jpg').read_bytes();dest=work/'book-F.epub';b={'original_title':book['title'],'edition_title':book['title'],'source_url':book['source_url'],'catalog_cover':{'authors':book['authors']}}
+ for key in ['source_name','source_rights_notice']:
+  if key in book:b[key]=book[key]
  build_f(work/'D.epub',dest,cover,b)
  # Remove temporary sample-title suffixes only from package metadata, never prose.
  assert E.fromstring(zipfile.ZipFile(dest).read('epub/content.opf')).find('o:metadata/d:title',NS).text==book['title']

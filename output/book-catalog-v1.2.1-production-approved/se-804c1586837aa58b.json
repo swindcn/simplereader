@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "se-804c1586837aa58b",
+  "title": "She",
+  "authors": [
+    "H. Rider Haggard"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "Three men travel to Africa and encounter a 2000-year old woman.",
+  "description_html_en": "\n\t\t\t<p>A professor is entreated by a dying colleague to take custody of the colleague’s five-year old son, raise him to adulthood, and at that time pass on a chest to him. The professor does so, and when the child reaches adulthood and the chest is revealed, it leads them on an adventure to Africa. There they encounter a young queen of a lost race who says she’s over two thousand years old, with an equally startling claim about the young man.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/h-rider-haggard\">H. Rider Haggard</a> invented the “lost world” genre of fiction with <i><a href=\"https://standardebooks.org/ebooks/h-rider-haggard/king-solomons-mines\">King Solomon’s Mines</a></i>, and he continued the theme, adding in a bit of romance, in <i>She</i>. Haggard wrote the book in six months “in a white heat,” and handed the manuscript to his agent with the remark, “There is what I shall be remembered by.” Haggard was right: with its setting in darkest Africa and a woman at its center described as the most beautiful in the world, <i>She</i> was a sensation at its release, has never been out of print, and has sold upwards of 100 million copies.</p>\n\t\t",
+  "description_text_en": "A professor is entreated by a dying colleague to take custody of the colleague’s five-year old son, raise him to adulthood, and at that time pass on a chest to him. The professor does so, and when the child reaches adulthood and the chest is revealed, it leads them on an adventure to Africa. There they encounter a young queen of a lost race who says she’s over two thousand years old, with an equally startling claim about the young man.\n\nH. Rider Haggard invented the “lost world” genre of fiction with King Solomon’s Mines, and he continued the theme, adding in a bit of romance, in She. Haggard wrote the book in six months “in a white heat,” and handed the manuscript to his agent with the remark, “There is what I shall be remembered by.” Haggard was right: with its setting in darkest Africa and a woman at its center described as the most beautiful in the world, She was a sensation at its release, has never been out of print, and has sold upwards of 100 million copies.",
+  "subjects": [
+    "Africa--Fiction",
+    "Fantasy fiction",
+    "Love stories",
+    "Adventure stories",
+    "Ayesha (Fictitious character : Haggard)--Fiction",
+    "Immortalism--Fiction",
+    "Reincarnation--Fiction",
+    "Women--Africa--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 110191,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-804c1586837aa58b/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 793810,
+    "sha256": "3dd4b97022fc8d1d53c83c44a9b3c072ca23fea892ebd3f512d5237bd83a8d76",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-804c1586837aa58b/cover.jpg",
+    "sha256": "a40771759202235f3d85e3614c15b2e2c857e333434a22db75dcfa05ddda0a2a",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-804c1586837aa58b/cover-master.jpg",
+    "master_sha256": "c67263057098a58ccf6982714285d133254f2ee2a475c02a758991db056971d2",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-804c1586837aa58b/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "极简象征",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-804c1586837aa58b/f2/cover-embedded.jpg",
+      "bytes": 101239,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "5dd299ebe63101c94a2c7e5266f9bf19395e8f04f0e1e71eff582d9030559864"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-rider-haggard/she",
+    "repository": "https://github.com/standardebooks/h-rider-haggard_she",
+    "commit": "20c3f144e96a2eac121575738c6d1e62987f4af1",
+    "archive_sha256": "ea2853112a4118f23c5b5a653029751528b3de31a215d9f1d9b6e25e62d312b2",
+    "license_url": "https://github.com/standardebooks/h-rider-haggard_she/blob/20c3f144e96a2eac121575738c6d1e62987f4af1/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-804c1586837aa58b/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-804c1586837aa58b/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2108011,
+    "sha256": "39b086c4e9594df395a096fbea175f87cfda8759531c42adb68513bf719c1283",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

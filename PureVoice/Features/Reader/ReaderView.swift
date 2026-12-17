@@ -247,7 +247,14 @@ struct ReaderView: View {
         }
         .animation(.easeInOut(duration: 0.2), value: isChromeVisible)
         .overlay(alignment: .bottom) {
-            if isListeningActive && !viewModel.isFollowingListening {
+            if let current = viewModel.currentLocator, publication.isCatalogNotes(current.href.string),
+               let index = publication.bodyStartIndex {
+                Button(strings.language == .chinese ? "前往正文" : "Go to text") {
+                    viewModel.selectChapter(publication.chapterIndex.entries[index])
+                }
+                .buttonStyle(.borderedProminent)
+                .padding(.bottom, isChromeVisible ? 76 : 16)
+            } else if isListeningActive && !viewModel.isFollowingListening {
                 listeningBrowseControls(publication)
                     .padding(.bottom, isChromeVisible ? 76 : 16)
             }
@@ -552,7 +559,9 @@ private struct ContinuousReaderContentView: View {
         ScrollViewReader { proxy in
             ScrollView(.vertical) {
                 chapterList
-                .padding(.horizontal, 34)
+                .frame(maxWidth: 780)
+                .padding(.horizontal, viewport.size.width < 360 ? 6 : 14)
+                .frame(maxWidth: .infinity)
                 .padding(.top, 70)
                 .padding(.bottom, 92)
             }

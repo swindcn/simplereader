@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-722c03571149ceee",
+  "title": "A Princess of Mars",
+  "authors": [
+    "Edgar Rice Burroughs"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "An adventurer finds himself battling alien civilizations on the strange surface of Mars.",
+  "description_html_en": "\n\t\t\t<p>In <i>A Princess of Mars</i>, John Carter is transported to a Mars inhabited by strange civilizations and embarks on various adventures on his quest home. Often held up as a seminal example of pulp science fiction, <i>A Princess of Mars</i> is the first entry in <a href=\"https://standardebooks.org/ebooks/edgar-rice-burroughs\">Burroughs’</a> epic <a href=\"https://standardebooks.org/collections/martian\">Martian series</a>, and the first to feature the character of John Carter.</p>\n\t\t\t<p>Though often categorized as just a pulp adventure tale, <i>A Princess of Mars</i> was hugely influential on many budding science fiction writers, professional scientists, and explorers of the day. The novel remains a light, fast-paced, and enjoyable read, and continues to inspire adaptations nearly a hundred years after its publication.</p>\n\t\t",
+  "description_text_en": "In A Princess of Mars, John Carter is transported to a Mars inhabited by strange civilizations and embarks on various adventures on his quest home. Often held up as a seminal example of pulp science fiction, A Princess of Mars is the first entry in Burroughs’ epic Martian series, and the first to feature the character of John Carter.\n\nThough often categorized as just a pulp adventure tale, A Princess of Mars was hugely influential on many budding science fiction writers, professional scientists, and explorers of the day. The novel remains a light, fast-paced, and enjoyable read, and continues to inspire adaptations nearly a hundred years after its publication.",
+  "subjects": [
+    "Carter, John (Fictitious character)--Fiction",
+    "Dejah Thoris (Fictitious character)--Fiction",
+    "Princesses--Fiction",
+    "Mars (Planet)--Fiction"
+  ],
+  "genres": [
+    "Fantasy"
+  ],
+  "word_count": 67087,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-722c03571149ceee/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 360645,
+    "sha256": "1fcfa30b8494ea47f95160753c01c1fb29838343f1400fcfb92c75fba2432c59",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-722c03571149ceee/cover.jpg",
+    "sha256": "3a77074e09073cb010e42e6311b99e3098c231dc49fbd391bb6274f88392806d",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-722c03571149ceee/cover-master.jpg",
+    "master_sha256": "39b0e659c1e760fbc9d5314ee3d18f63edc4494deaad2f7daab324b31d5044fd",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-722c03571149ceee/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "织物刺绣",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-722c03571149ceee/f2/cover-embedded.jpg",
+      "bytes": 174086,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 64,
+      "sha256": "4dc590b7359eef54cdc6b61cb7d26e5a1c0ca7b75b7ba437830cbeb2785cdbaa"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/a-princess-of-mars",
+    "repository": "https://github.com/standardebooks/edgar-rice-burroughs_a-princess-of-mars",
+    "commit": "926737a211e632a9597bf6b874e1df34a326725c",
+    "archive_sha256": "947f38584fc631d1e7b326924f32b44df07809d327f9b05934cc68193593b259",
+    "license_url": "https://github.com/standardebooks/edgar-rice-burroughs_a-princess-of-mars/blob/926737a211e632a9597bf6b874e1df34a326725c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-722c03571149ceee/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-722c03571149ceee/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2220296,
+    "sha256": "8d2a576df79ec3c0c4dde740f375ce542e3ba09eb8c33ed52450ec788478368a",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

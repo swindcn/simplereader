@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "id": "se-3ac5393839b5ae61",
+  "title": "Ozma of Oz",
+  "authors": [
+    "L. Frank Baum"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "A girl gets whisked away to a fairy land and helps restore the proper rulers to the throne.",
+  "description_html_en": "\n\t\t\t<p>Three years after the publication of <a href=\"https://standardebooks.org/ebooks/l-frank-baum/the-marvelous-land-of-oz\"><i>The Marvelous Land of Oz</i></a> and encouraged by young fans’ letters, <a href=\"https://standardebooks.org/ebooks/l-frank-baum\">L. Frank Baum</a> once more returned to write about lands full of magic and wonder.</p>\n\t\t\t<p>On a ship on her way to Australia for a holiday with Uncle Henry, Dorothy Gale gets tossed overboard during a storm. Washing ashore in a chicken-coop, Dorothy and her newfound friend, a hen she names Billina, embark on an exploration of the new land. After meeting old friends and making new ones, Dorothy joins the Princess Ozma of Oz on a mission to restore the royal family of Ev to their rightful place on the throne.</p>\n\t\t\t<p>This is the first book in which it becomes clear that Baum intended to make Oz a series, and, like its predecessors, <i>Ozma of Oz</i> has been adapted to theater and film.</p>\n\t\t",
+  "description_text_en": "Three years after the publication of The Marvelous Land of Oz and encouraged by young fans’ letters, L. Frank Baum once more returned to write about lands full of magic and wonder.\n\nOn a ship on her way to Australia for a holiday with Uncle Henry, Dorothy Gale gets tossed overboard during a storm. Washing ashore in a chicken-coop, Dorothy and her newfound friend, a hen she names Billina, embark on an exploration of the new land. After meeting old friends and making new ones, Dorothy joins the Princess Ozma of Oz on a mission to restore the royal family of Ev to their rightful place on the throne.\n\nThis is the first book in which it becomes clear that Baum intended to make Oz a series, and, like its predecessors, Ozma of Oz has been adapted to theater and film.",
+  "subjects": [
+    "Oz (Imaginary place)--Juvenile fiction",
+    "Fantasy literature",
+    "Vacations--Juvenile fiction",
+    "Voyages and travels--Juvenile fiction",
+    "Uncles--Juvenile fiction",
+    "Magic--Juvenile fiction",
+    "Physicians--Juvenile fiction",
+    "Kings and rulers--Juvenile fiction",
+    "Steamboats--Juvenile fiction",
+    "Hens--Juvenile fiction",
+    "Gale, Dorothy (Fictitious character)--Juvenile fiction",
+    "Princess Ozma (Fictitious character)--Juvenile fiction",
+    "Cowardly Lion (Fictitious character)--Juvenile fiction",
+    "Scarecrow (Fictitious character from Baum)--Juvenile fiction",
+    "Tin Woodman (Fictitious character)--Juvenile fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 38487,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3ac5393839b5ae61/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 300195,
+    "sha256": "146ddc42cbec4bd6325db85751385f8d0169d852aa4411cb520013682e6e8256",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-3ac5393839b5ae61/cover.jpg",
+    "sha256": "7e3160a388d2fea86e03d2119f3cf4786be53bff85748f6ace72b97c0789f397",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-3ac5393839b5ae61/cover-master.jpg",
+    "master_sha256": "3308ccee0da66a4a27c401248d87def9d8c2a08fc8cf5d2220061d89c5bb4abd",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-3ac5393839b5ae61/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "木版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-3ac5393839b5ae61/f2/cover-embedded.jpg",
+      "bytes": 181558,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 68,
+      "sha256": "38e13365cd624831b19839253c09a807b5004482ca76c58a4da6268ebe2684e9"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/l-frank-baum/ozma-of-oz",
+    "repository": "https://github.com/standardebooks/l-frank-baum_ozma-of-oz",
+    "commit": "320c58c77dd947d6b8ce0938cd6840ae0808529e",
+    "archive_sha256": "dc99b8fe5f932bd2fe760f44476115c98a458e49f1279760f4117c09d5d2bffd",
+    "license_url": "https://github.com/standardebooks/l-frank-baum_ozma-of-oz/blob/320c58c77dd947d6b8ce0938cd6840ae0808529e/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-3ac5393839b5ae61/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3ac5393839b5ae61/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2164567,
+    "sha256": "c5b878f46d333b47c754b8ce9383549af23799392eb467ea77b8922ebe55a9bc",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

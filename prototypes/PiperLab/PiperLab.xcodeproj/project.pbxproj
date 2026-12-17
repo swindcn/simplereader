@@ -1,0 +1,494 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		36169556C353802DFA3BE643 /* sherpa-onnx in Frameworks */ = {isa = PBXBuildFile; productRef = 857F837074272E20925082C2 /* sherpa-onnx */; };
+		37E11938319BD9F57C8F5B8B /* LabMetricsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B97E058FF117A5DB69F82FC7 /* LabMetricsTests.swift */; };
+		6260C5725EC6CA653CA07097 /* Notices.md in Resources */ = {isa = PBXBuildFile; fileRef = A0198B77070D711C29436BC0 /* Notices.md */; };
+		814494508339CBAB5438C121 /* long-reading.txt in Resources */ = {isa = PBXBuildFile; fileRef = BE81FEFD4BE1E6DC78B653C8 /* long-reading.txt */; };
+		853F6655526F583017A2A5DC /* LabPlaybackTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F778A0AE5CD59E5C695E4AA9 /* LabPlaybackTests.swift */; };
+		A010C95AC805E6A9DFD41A2A /* PiperIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F11ED25C7B4AC8571F916CC /* PiperIntegrationTests.swift */; };
+		B3E1F66A63C7927B0D5911A0 /* PiperLabApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B21E81F2FDB08D6561463D1B /* PiperLabApp.swift */; };
+		EB9338C8130EE67819B11BCB /* Voice in Resources */ = {isa = PBXBuildFile; fileRef = AC1C0EC440F6B5D3D1C3D4F8 /* Voice */; };
+		F5D9F67E33186CAE76B043EF /* LabController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D108A9BF0013219B8E079A5 /* LabController.swift */; };
+		F9A99BABBAE128C689239D05 /* LabMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 914AE7EA1EBC65316D7CDBD5 /* LabMetrics.swift */; };
+		FE579E82733E85F7A467D274 /* PiperSynthesizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C40FC8F572660B7A7B1C175 /* PiperSynthesizer.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		28CD029833A8B5611DCF6A6A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 07ABB27D930AFDB087F7DF5B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 136ECAE3861C721A7F92B1EC;
+			remoteInfo = PiperLab;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3D108A9BF0013219B8E079A5 /* LabController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabController.swift; sourceTree = "<group>"; };
+		4C40FC8F572660B7A7B1C175 /* PiperSynthesizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiperSynthesizer.swift; sourceTree = "<group>"; };
+		5F11ED25C7B4AC8571F916CC /* PiperIntegrationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiperIntegrationTests.swift; sourceTree = "<group>"; };
+		8C2B581073BAEF85F6E83E4F /* PiperLab.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PiperLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		914AE7EA1EBC65316D7CDBD5 /* LabMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabMetrics.swift; sourceTree = "<group>"; };
+		A0198B77070D711C29436BC0 /* Notices.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Notices.md; sourceTree = "<group>"; };
+		AC1C0EC440F6B5D3D1C3D4F8 /* Voice */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Voice; path = Resources/Voice; sourceTree = SOURCE_ROOT; };
+		B21E81F2FDB08D6561463D1B /* PiperLabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PiperLabApp.swift; sourceTree = "<group>"; };
+		B97E058FF117A5DB69F82FC7 /* LabMetricsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabMetricsTests.swift; sourceTree = "<group>"; };
+		BE81FEFD4BE1E6DC78B653C8 /* long-reading.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "long-reading.txt"; sourceTree = "<group>"; };
+		F778A0AE5CD59E5C695E4AA9 /* LabPlaybackTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabPlaybackTests.swift; sourceTree = "<group>"; };
+		FE616AF02555692D6B016B1E /* PiperLabTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PiperLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		34DD6F54B0219BFAA8C5F758 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				36169556C353802DFA3BE643 /* sherpa-onnx in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0B249C32A1C0F52541BB45B8 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				B97E058FF117A5DB69F82FC7 /* LabMetricsTests.swift */,
+				F778A0AE5CD59E5C695E4AA9 /* LabPlaybackTests.swift */,
+				5F11ED25C7B4AC8571F916CC /* PiperIntegrationTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		172AA1C803163CA327B2AABD /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BE81FEFD4BE1E6DC78B653C8 /* long-reading.txt */,
+				A0198B77070D711C29436BC0 /* Notices.md */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		1D047C617C9A2490782A27B8 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				3D108A9BF0013219B8E079A5 /* LabController.swift */,
+				914AE7EA1EBC65316D7CDBD5 /* LabMetrics.swift */,
+				B21E81F2FDB08D6561463D1B /* PiperLabApp.swift */,
+				4C40FC8F572660B7A7B1C175 /* PiperSynthesizer.swift */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		810AC4AE9D40FECC43A62A81 = {
+			isa = PBXGroup;
+			children = (
+				AC1C0EC440F6B5D3D1C3D4F8 /* Voice */,
+				172AA1C803163CA327B2AABD /* Resources */,
+				1D047C617C9A2490782A27B8 /* Sources */,
+				0B249C32A1C0F52541BB45B8 /* Tests */,
+				A0673C0F5C64A68384B8D3D3 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A0673C0F5C64A68384B8D3D3 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8C2B581073BAEF85F6E83E4F /* PiperLab.app */,
+				FE616AF02555692D6B016B1E /* PiperLabTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		136ECAE3861C721A7F92B1EC /* PiperLab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = BE069460A729DCB37563F4E7 /* Build configuration list for PBXNativeTarget "PiperLab" */;
+			buildPhases = (
+				60C6A6917266B728E4746E3D /* Sources */,
+				9043458C6B8EA5E570AF6A61 /* Resources */,
+				34DD6F54B0219BFAA8C5F758 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PiperLab;
+			packageProductDependencies = (
+				857F837074272E20925082C2 /* sherpa-onnx */,
+			);
+			productName = PiperLab;
+			productReference = 8C2B581073BAEF85F6E83E4F /* PiperLab.app */;
+			productType = "com.apple.product-type.application";
+		};
+		59529B8AED86AB0BCAD8782C /* PiperLabTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 55FC9FC227D329B91EE31E41 /* Build configuration list for PBXNativeTarget "PiperLabTests" */;
+			buildPhases = (
+				5368132EADFDEA90E14ED380 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				FBD40A0E408EB39E78B5BDDB /* PBXTargetDependency */,
+			);
+			name = PiperLabTests;
+			packageProductDependencies = (
+			);
+			productName = PiperLabTests;
+			productReference = FE616AF02555692D6B016B1E /* PiperLabTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		07ABB27D930AFDB087F7DF5B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					136ECAE3861C721A7F92B1EC = {
+						DevelopmentTeam = 76BHMG6ZQS;
+						ProvisioningStyle = Automatic;
+					};
+					59529B8AED86AB0BCAD8782C = {
+						DevelopmentTeam = 76BHMG6ZQS;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C3D18F5FC07EB9FFB98C4C2D /* Build configuration list for PBXProject "PiperLab" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 810AC4AE9D40FECC43A62A81;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				E4C8C7B128D315E1A2D9DA23 /* XCRemoteSwiftPackageReference "sherpa-onnx" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = A0673C0F5C64A68384B8D3D3 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				136ECAE3861C721A7F92B1EC /* PiperLab */,
+				59529B8AED86AB0BCAD8782C /* PiperLabTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9043458C6B8EA5E570AF6A61 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6260C5725EC6CA653CA07097 /* Notices.md in Resources */,
+				EB9338C8130EE67819B11BCB /* Voice in Resources */,
+				814494508339CBAB5438C121 /* long-reading.txt in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		5368132EADFDEA90E14ED380 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				37E11938319BD9F57C8F5B8B /* LabMetricsTests.swift in Sources */,
+				853F6655526F583017A2A5DC /* LabPlaybackTests.swift in Sources */,
+				A010C95AC805E6A9DFD41A2A /* PiperIntegrationTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		60C6A6917266B728E4746E3D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5D9F67E33186CAE76B043EF /* LabController.swift in Sources */,
+				F9A99BABBAE128C689239D05 /* LabMetrics.swift in Sources */,
+				B3E1F66A63C7927B0D5911A0 /* PiperLabApp.swift in Sources */,
+				FE579E82733E85F7A467D274 /* PiperSynthesizer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		FBD40A0E408EB39E78B5BDDB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 136ECAE3861C721A7F92B1EC /* PiperLab */;
+			targetProxy = 28CD029833A8B5611DCF6A6A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		05F0F991BBB144EEBE85D9A6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 76BHMG6ZQS;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		19E7E1FDC7D95107290CA906 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Piper Lab";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIBackgroundModes = (
+					audio,
+				);
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.simplevoice.piperlab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6E1746F4240081B9354E21D9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 76BHMG6ZQS;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8C5081C0C9008DC95DB652B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Piper Lab";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIBackgroundModes = (
+					audio,
+				);
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.simplevoice.piperlab;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		94A37BBF20249FD03EC5FAFF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.simplevoice.piperlab.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PiperLab.app/PiperLab";
+			};
+			name = Debug;
+		};
+		BCBD2522273C9D6C560983F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.simplevoice.piperlab.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PiperLab.app/PiperLab";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		55FC9FC227D329B91EE31E41 /* Build configuration list for PBXNativeTarget "PiperLabTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				94A37BBF20249FD03EC5FAFF /* Debug */,
+				BCBD2522273C9D6C560983F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BE069460A729DCB37563F4E7 /* Build configuration list for PBXNativeTarget "PiperLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				19E7E1FDC7D95107290CA906 /* Debug */,
+				8C5081C0C9008DC95DB652B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C3D18F5FC07EB9FFB98C4C2D /* Build configuration list for PBXProject "PiperLab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E1746F4240081B9354E21D9 /* Debug */,
+				05F0F991BBB144EEBE85D9A6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		E4C8C7B128D315E1A2D9DA23 /* XCRemoteSwiftPackageReference "sherpa-onnx" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/k2-fsa/sherpa-onnx";
+			requirement = {
+				kind = exactVersion;
+				version = 2.0.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		857F837074272E20925082C2 /* sherpa-onnx */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = E4C8C7B128D315E1A2D9DA23 /* XCRemoteSwiftPackageReference "sherpa-onnx" */;
+			productName = "sherpa-onnx";
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 07ABB27D930AFDB087F7DF5B /* Project object */;
+}

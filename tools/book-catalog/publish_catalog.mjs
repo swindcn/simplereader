@@ -24,7 +24,7 @@ export function createPublicationPlan(source, options) {
     catalog.books = catalog.books.filter(book => options.ids.includes(book.id));
     requireValue(catalog.books.length === options.ids.length, 'Unknown selected ID');
   }
-  requireValue(catalog.books.length > 0 && catalog.books.length <= 120, 'Empty or oversized release');
+  requireValue(catalog.books.length > 0 && catalog.books.length <= 123, 'Empty or oversized release');
   const files = [];
   const seen = new Set();
   for (const book of catalog.books) {
@@ -90,7 +90,8 @@ export async function publish(plan, root, sourceIndex, approvedProduction = fals
     return fetch(base + route, { ...init, headers: { ...headers, ...init.headers }, redirect: 'error', signal: AbortSignal.timeout(120000) });
   }
   const sources = new Map(sourceIndex.books.map(book => [book.id, book]));
-  for (const file of plan.files) {
+  let verified = 0;
+  async function uploadFile(file) {
     const source = sources.get(file.bookID);
     requireValue(source, 'Missing source metadata');
     const metadata = JSON.parse(fs.readFileSync(localFile(root, source.metadata_file), 'utf8'));
@@ -112,6 +113,12 @@ export async function publish(plan, root, sourceIndex, approvedProduction = fals
       const checked = await request(route);
       requireValue(checked.ok && await digestResponse(checked, bytes) === sha, 'Uploaded asset readback mismatch');
     }
+    verified += 1;
+    if (verified % 24 === 0 || verified === plan.files.length) console.log(`Verified assets: ${verified}/${plan.files.length}`);
+  }
+  for (let start = 0; start < plan.files.length; start += 4) {
+    // All immutable objects must be verified before any live catalog is changed.
+    await Promise.all(plan.files.slice(start, start + 4).map(uploadFile));
   }
   const items = plan.catalog.books.map(book => ({ id: book.id, edition_version: book.edition_version,
     storage_path: book.assets.epub.path, byte_size: book.assets.epub.bytes, sha256: book.assets.epub.sha256, is_available: true }));
@@ -149,6 +156,7 @@ async function main() {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
   const exporterArgs = [path.join(root, 'tools/book-catalog/build_release_catalog.py'), '--environment', environment];
   if (flag('--source')) exporterArgs.push('--source', value('--source'));
+  if (flag('--catalog-version')) exporterArgs.push('--catalog-version', value('--catalog-version'));
   if (environment === 'production') exporterArgs.push('--publishable');
   const exported = spawnSync('python3', exporterArgs, { cwd: root, encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
   requireValue(exported.status === 0, 'Strict catalog export refused; review source metadata and rights');

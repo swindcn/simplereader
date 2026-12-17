@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "se-a267752672713186",
+  "title": "The Souls of Black Folk",
+  "authors": [
+    "W. E. B. Du Bois"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": false,
+  "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+  "abstract_en": "A seminal collection of essays on the African-American experience.",
+  "description_html_en": "\n\t\t\t<p>When it was first published in 1903, <a href=\"https://standardebooks.org/ebooks/w-e-b-du-bois\">W. E. B Du Bois’s</a> <i>The Souls of Black Folk</i> represented a seismic shift in the discussion of race in the United States. Earlier African-American authors had broken ground with memoirs and autobiographical novels—narrative works that portrayed the African-American experience through the stories of particular individuals. What Du Bois envisioned was a work that portrayed the experience of African Americans <em>as a people</em>.</p>\n\t\t\t<p>As a professor of sociology, Du Bois naturally gravitated toward a scientific and scholarly approach. But he was also becoming, to his own surprise, a political activist, and found himself increasingly disenchanted with purely intellectual arguments when his fellow African Americans were being lynched, starved, and driven from their land. What emerged from this tension between scholarly rigor and righteous indignation was a book that became a seminal text for both sociology and for the civil rights movement.</p>\n\t\t\t<p>The fourteen essays in this book weave together historical research, sociological analysis, first-hand reportage, political argument, and an enduring, aspirational belief in the possibility of America. Many of the ideas that Du Bois introduced in the book have become mainstays of modern discourse, including the “veil of race” and the concept of double consciousness. These insights, originally rooted in race, have proven resonant to a wide range of other marginalized groups and have provided a useful framework for understanding the nature of oppression and the path to liberation.</p>\n\t\t",
+  "description_text_en": "When it was first published in 1903, W. E. B Du Bois’s The Souls of Black Folk represented a seismic shift in the discussion of race in the United States. Earlier African-American authors had broken ground with memoirs and autobiographical novels—narrative works that portrayed the African-American experience through the stories of particular individuals. What Du Bois envisioned was a work that portrayed the experience of African Americans as a people.\n\nAs a professor of sociology, Du Bois naturally gravitated toward a scientific and scholarly approach. But he was also becoming, to his own surprise, a political activist, and found himself increasingly disenchanted with purely intellectual arguments when his fellow African Americans were being lynched, starved, and driven from their land. What emerged from this tension between scholarly rigor and righteous indignation was a book that became a seminal text for both sociology and for the civil rights movement.\n\nThe fourteen essays in this book weave together historical research, sociological analysis, first-hand reportage, political argument, and an enduring, aspirational belief in the possibility of America. Many of the ideas that Du Bois introduced in the book have become mainstays of modern discourse, including the “veil of race” and the concept of double consciousness. These insights, originally rooted in race, have proven resonant to a wide range of other marginalized groups and have provided a useful framework for understanding the nature of oppression and the path to liberation.",
+  "subjects": [
+    "African Americans"
+  ],
+  "genres": [
+    "Nonfiction"
+  ],
+  "word_count": 69006,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-a267752672713186/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 477989,
+    "sha256": "1644dba4f99a6f633e0fb02c2a964d7b5d96256e6a52bc785014e0383773be17",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-a267752672713186/cover.jpg",
+    "sha256": "ad68e4364bdd75ea6af21ca9e340e5c2e5829f57d2758fb2ccb56242a44b09e0",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-a267752672713186/cover-master.jpg",
+    "master_sha256": "ffb076cdcea647657999e2f6009266ab03e83d87cfe31add9dc1aa2b85abd259",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-a267752672713186/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "剪纸拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-a267752672713186/f2/cover-embedded.jpg",
+      "bytes": 171617,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "d3298931fcf2aa37aa9d750ccd6c9093f49260bb38f5bca351e375e075211f28"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/w-e-b-du-bois/the-souls-of-black-folk",
+    "repository": "https://github.com/standardebooks/w-e-b-du-bois_the-souls-of-black-folk",
+    "commit": "8d08a952173c081c5c73486f679e479701109992",
+    "archive_sha256": "05f9350f857944df82cce91b8e5aebbc5682f8f893222c2d1e9c9c7a05538228",
+    "license_url": "https://github.com/standardebooks/w-e-b-du-bois_the-souls-of-black-folk/blob/8d08a952173c081c5c73486f679e479701109992/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-a267752672713186/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-a267752672713186/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1756594,
+    "sha256": "9356ab86b57b9609f2b438f10a0d5589408a37d1dfe6cbf6e2f041cd053e703e",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

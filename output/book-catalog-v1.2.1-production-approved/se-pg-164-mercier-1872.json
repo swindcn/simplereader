@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-pg-164-mercier-1872",
+  "title": "Twenty Thousand Leagues under the Sea",
+  "authors": [
+    "Jules Verne"
+  ],
+  "translators": [
+    "Lewis Page Mercier"
+  ],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "用户推荐补充：历史英译海底冒险。",
+  "abstract_en": "Professor Aronnax and his companions explore the oceans aboard Captain Nemo’s extraordinary submarine, the Nautilus.",
+  "description_html_en": "<p>After reports of a mysterious sea creature, Professor Aronnax, his servant Conseil, and the harpooner Ned Land discover Captain Nemo and the submarine Nautilus. Their voyage takes them through extraordinary underwater landscapes and dangerous encounters.</p><p>This edition uses the historic English translation attributed to Lewis Page Mercier, first published in 1872, rather than a modern translation. It retains the selected source’s forty-six chapters and twelve in-text illustrations. The historic translation contains abridgments and period language; it is not presented as an unabridged modern translation.</p>",
+  "description_text_en": "After reports of a mysterious sea creature, Professor Aronnax, his servant Conseil, and the harpooner Ned Land discover Captain Nemo and the submarine Nautilus. Their voyage takes them through extraordinary underwater landscapes and dangerous encounters.\n\nThis edition uses the historic English translation attributed to Lewis Page Mercier, first published in 1872, rather than a modern translation. It retains the selected source’s forty-six chapters and twelve in-text illustrations. The historic translation contains abridgments and period language; it is not presented as an unabridged modern translation.",
+  "subjects": [
+    "Submarines -- Fiction",
+    "Sea stories",
+    "Adventure stories"
+  ],
+  "genres": [
+    "Science Fiction",
+    "Adventure"
+  ],
+  "word_count": 104583,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-pg-164-mercier-1872/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 3322535,
+    "sha256": "38d842883b177f211a7cf3cc2af30a4fbdd0831d302f5758cb86dc521121a89b",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-pg-164-mercier-1872/cover.jpg",
+    "sha256": "e8d6fe96de4c458884f71e4de014da80b7b401ebd5d5f2d496d7331d6b0473f4",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-pg-164-mercier-1872/cover-master.jpg",
+    "master_sha256": "f8f2c117a9ad133095d9b744081186ba2ac0af89fe038848db7f4e5b527fa1b6",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-pg-164-mercier-1872/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "海洋蚀刻版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-pg-164-mercier-1872/f2/cover-embedded.jpg",
+      "bytes": 182356,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 64,
+      "sha256": "11dfaa1410314abfb9ad22cd3512a45a4b0b767d94455d77d54ae237497204f1"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/164",
+    "repository": null,
+    "commit": null,
+    "archive_sha256": "51f92932cd0da65d0d1b86ffd8718043850d59f2c036aa2940157011a3522ca9",
+    "license_url": "https://www.gutenberg.org/policy/license.html"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "PG164_US_public_domain_declaration_and_historic_translation_bibliography",
+    "statement": "Original work and historic English translation: public domain in the United States. Other territories require review.",
+    "license": "Historic original work/translation: US public domain; source packaging license archived separately",
+    "license_file": "output/book-catalog-v1.2.0/books/se-pg-164-mercier-1872/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-pg-164-mercier-1872/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 4850702,
+    "sha256": "fdcac9095c2c587ff7e6ea3018b54d2854310a1a49f41453ed54cd8f536f1641",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

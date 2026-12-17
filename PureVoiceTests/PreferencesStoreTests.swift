@@ -111,7 +111,19 @@ final class PreferencesStoreTests: XCTestCase {
         XCTAssertEqual(store.global.appFontSize, .medium)
         XCTAssertEqual(store.global.appLanguage, .system)
         XCTAssertEqual(store.global.speechRate, 1)
+        XCTAssertEqual(store.global.voiceIdentifier, PiperVoiceProvider.defaultVoiceIdentifier)
+    }
+
+    func testUpgradeKeepsSystemDefaultAndExplicitAppleVoice() {
+        let store = PreferencesStore(defaults: defaults)
+        var previous = store.global
+        previous.voiceIdentifier = nil
+        store.setGlobal(previous)
         XCTAssertNil(store.global.voiceIdentifier)
+        XCTAssertNil(PreferencesStore(defaults: defaults).global.voiceIdentifier)
+        previous.voiceIdentifier = "com.apple.voice.compact.en-US.Samantha"
+        store.setGlobal(previous)
+        XCTAssertEqual(PreferencesStore(defaults: defaults).global.voiceIdentifier, previous.voiceIdentifier)
     }
 
     func testGlobalPreferencesPersistAcrossStoreInstances() {

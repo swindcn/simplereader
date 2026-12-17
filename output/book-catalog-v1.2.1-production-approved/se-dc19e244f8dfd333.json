@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-dc19e244f8dfd333",
+  "title": "The Sign of the Four",
+  "authors": [
+    "Arthur Conan Doyle"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "An analytical detective is consulted by a young woman who has received a strange communication regarding her long-missing father and a mysterious treasure.",
+  "description_html_en": "\n\t\t\t<p><i>The Sign of the Four</i>, initially titled just <i>The Sign of Four</i>, is the second of <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Doyle’s</a> novels to feature the analytical detective <a href=\"https://standardebooks.org/collections/sherlock-holmes\">Sherlock Holmes</a> and his faithful companion and chronicler Dr. Watson. The action takes place not long after the events in <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet\"><i>A Study in Scarlet</i></a>, the first Holmes novel, and that prior case is referred to frequently at the beginning of this one.</p>\n\t\t\t<p>Holmes is consulted by a young woman about a strange communication she has received. Ten years previously her father Captain Morstan went missing the night after returning from service in the Far East before his daughter could travel to meet him. He has never been seen or heard of ever since. But a few years after his disappearance, Miss Morstan was startled to receive a precious pearl in the mail, with no sender’s name or address and no accompanying message. A similar pearl has arrived each subsequent year. Finally, she received an anonymous letter begging her to come to a meeting outside a London theater that very evening. She may bring two companions. Naturally, Holmes and Watson accompany the young woman to the mysterious meeting, and are subsequently involved in the unveiling of a complex story of treasure and betrayal.</p>\n\t\t",
+  "description_text_en": "The Sign of the Four, initially titled just The Sign of Four, is the second of Doyle’s novels to feature the analytical detective Sherlock Holmes and his faithful companion and chronicler Dr. Watson. The action takes place not long after the events in A Study in Scarlet, the first Holmes novel, and that prior case is referred to frequently at the beginning of this one.\n\nHolmes is consulted by a young woman about a strange communication she has received. Ten years previously her father Captain Morstan went missing the night after returning from service in the Far East before his daughter could travel to meet him. He has never been seen or heard of ever since. But a few years after his disappearance, Miss Morstan was startled to receive a precious pearl in the mail, with no sender’s name or address and no accompanying message. A similar pearl has arrived each subsequent year. Finally, she received an anonymous letter begging her to come to a meeting outside a London theater that very evening. She may bring two companions. Naturally, Holmes and Watson accompany the young woman to the mysterious meeting, and are subsequently involved in the unveiling of a complex story of treasure and betrayal.",
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "word_count": 43106,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-dc19e244f8dfd333/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 280985,
+    "sha256": "be442e52ae4bb906532a08c15d95ab440e5683aa3442adead3cdbb3ea11bca95",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-dc19e244f8dfd333/cover.jpg",
+    "sha256": "e909d51b046e7bc275a0145935e2d7472ec827f70967515b43b8a366a1e84638",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-dc19e244f8dfd333/cover-master.jpg",
+    "master_sha256": "a5968eab24c42bea9dc08645460072edbff599d4f16a71e96ead02026d179ff3",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-dc19e244f8dfd333/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "电影摄影",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-dc19e244f8dfd333/f2/cover-embedded.jpg",
+      "bytes": 161861,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "ad6e222ed1f425e3272b5dfb3b327cd23d2ab837246225209f25af8230b4633e"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-sign-of-the-four",
+    "repository": "https://github.com/standardebooks/arthur-conan-doyle_the-sign-of-the-four",
+    "commit": "97386e1f494bed3c34278c7b43ce2c57d5ff3962",
+    "archive_sha256": "ab698d1407513cf76cdb2dedd2b5ecca7ef722ac779678cfd335ade13ec1f8ba",
+    "license_url": "https://github.com/standardebooks/arthur-conan-doyle_the-sign-of-the-four/blob/97386e1f494bed3c34278c7b43ce2c57d5ff3962/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-dc19e244f8dfd333/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-dc19e244f8dfd333/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1595043,
+    "sha256": "d2473dd8863074dccd628b59f84d381251f0310ae76011b426dfbee8946d0b9d",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -1,7 +1,10 @@
-import type { AppleTransaction } from "./policy.ts";
+import type { AppleEnvironment, AppleTransaction } from "./policy.ts";
 import type { PurchaseVerifier, VerifiedNotification } from "./handler.ts";
 
-const endpoint = "https://www.wildgrassx.com/api/apple-verification-test";
+const endpoints = {
+  Sandbox: "https://www.wildgrassx.com/api/apple-verification-test",
+  Production: "https://www.wildgrassx.com/api/apple-verification-production",
+};
 const products = [
   "com.simplevoice.reader.pro.monthly",
   "com.simplevoice.reader.pro.annual",
@@ -11,7 +14,7 @@ function date(value: unknown) {
   return typeof value === "string" && value.length <= 40 &&
     Number.isFinite(Date.parse(value));
 }
-function transaction(value: unknown): AppleTransaction {
+function transaction(value: unknown, environment: AppleEnvironment): AppleTransaction {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new Error("server_unavailable");
   }
@@ -32,7 +35,7 @@ function transaction(value: unknown): AppleTransaction {
   if (
     Object.keys(v).length !== fields.length ||
     Object.keys(v).some((k) => !fields.includes(k)) ||
-    v.environment !== "Sandbox" ||
+    v.environment !== environment ||
     typeof v.transaction_id !== "string" ||
     !/^\d{1,40}$/.test(v.transaction_id) ||
     typeof v.original_transaction_id !== "string" ||
@@ -47,7 +50,7 @@ function transaction(value: unknown): AppleTransaction {
   ) throw new Error("server_unavailable");
   return v as unknown as AppleTransaction;
 }
-function notification(value: unknown): VerifiedNotification {
+function notification(value: unknown, environment: AppleEnvironment): VerifiedNotification {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new Error("server_unavailable");
   }
@@ -57,13 +60,13 @@ function notification(value: unknown): VerifiedNotification {
     !/^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
       .test(v.id) ||
     typeof v.type !== "string" || !/^[A-Z_]{1,64}$/.test(v.type) ||
-    v.environment !== "Sandbox" || (v.transaction === null && v.type !== "TEST")
+    v.environment !== environment || (v.transaction === null && v.type !== "TEST")
   ) throw new Error("server_unavailable");
   return {
     id: v.id,
     type: v.type,
-    environment: "Sandbox",
-    transaction: v.transaction === null ? null : transaction(v.transaction),
+    environment,
+    transaction: v.transaction === null ? null : transaction(v.transaction, environment),
   };
 }
 async function boundedJSON(response: Response): Promise<unknown> {
@@ -98,8 +101,10 @@ async function boundedJSON(response: Response): Promise<unknown> {
   }
 }
 export function createRemoteAppleVerifier(
-  config: { url: string; secret: string; fetcher?: typeof fetch },
+  config: { url: string; secret: string; environment?: AppleEnvironment; fetcher?: typeof fetch },
 ): PurchaseVerifier {
+  const environment = config.environment ?? "Sandbox";
+  const endpoint = endpoints[environment];
   if (config.url !== endpoint || !/^[a-f0-9]{64}$/.test(config.secret)) {
     throw new Error("server_not_configured");
   }
@@ -141,10 +146,10 @@ export function createRemoteAppleVerifier(
   }
   return {
     async transaction(jws) {
-      return transaction(await verify("transaction", jws));
+      return transaction(await verify("transaction", jws), environment);
     },
     async notification(jws) {
-      return notification(await verify("notification", jws));
+      return notification(await verify("notification", jws), environment);
     },
   };
 }
