@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-0c47a413efda5b13",
+  "title": "The Adventures of Huckleberry Finn",
+  "authors": [
+    "Mark Twain"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "The adventures of a young boy and his friend, an escaped slave, on the Mississippi river in the Antebellum South.",
+  "description_html_en": "\n\t\t\t<p>One of the great American novels, <i>The Adventures of Huckleberry Finn</i> tells the story of Huck Finn and his travels with Jim, an escaped slave. Roundly criticised by contemporary reviewers for its colorful and literal language and even banned by several libraries, it sealed its historical importance in part by being one of the first novels to be written entirely in American vernacular.</p>\n\t\t\t<p>While <i>Huck Finn</i> is, on its face, an adventure tale for younger readers, it’s also a cutting satire and a nuanced examination of racism and morality. Hemingway called it “the best book we’ve had.”</p>\n\t\t",
+  "description_text_en": "One of the great American novels, The Adventures of Huckleberry Finn tells the story of Huck Finn and his travels with Jim, an escaped slave. Roundly criticised by contemporary reviewers for its colorful and literal language and even banned by several libraries, it sealed its historical importance in part by being one of the first novels to be written entirely in American vernacular.\n\nWhile Huck Finn is, on its face, an adventure tale for younger readers, it’s also a cutting satire and a nuanced examination of racism and morality. Hemingway called it “the best book we’ve had.”",
+  "subjects": [
+    "Voyages and travels--Fiction",
+    "Slavery--Fiction",
+    "Mississippi River--Fiction",
+    "Missouri--Fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 111082,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-0c47a413efda5b13/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 449749,
+    "sha256": "de23352401bf5dec22617be5d96da5b7a7c972d3e7dfa0586d49de24bbdd1e80",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-0c47a413efda5b13/cover.jpg",
+    "sha256": "606cd14c93d01b3fc8d40d6fb07c6d3bd0311d926b1c0a66ad5e03cdfa83b84e",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-0c47a413efda5b13/cover-master.jpg",
+    "master_sha256": "6971aefa44d9be9520c58dd8c694801c3dfabb4364e9db3ec40aa39fcb9c99fb",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-0c47a413efda5b13/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "密西西比河夜景木刻",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-0c47a413efda5b13/f2/cover-embedded.jpg",
+      "bytes": 173819,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "1a4776a9987cc93ab70f7974a0d5f15ff0ea70c288b248fc8bdd3cef72e6a878"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn",
+    "repository": "https://github.com/standardebooks/mark-twain_the-adventures-of-huckleberry-finn",
+    "commit": "bc5d473a5c0b7191279372c6ea87ed1a4501389c",
+    "archive_sha256": "973bb14b43d4b991241bda5af43fc4f583561b2994b364fd93592efff78b3582",
+    "license_url": "https://github.com/standardebooks/mark-twain_the-adventures-of-huckleberry-finn/blob/bc5d473a5c0b7191279372c6ea87ed1a4501389c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-0c47a413efda5b13/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-0c47a413efda5b13/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1865584,
+    "sha256": "5a139e25c23c7574146af9d07b129881d7d627d84f042724336a449059cd13f4",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

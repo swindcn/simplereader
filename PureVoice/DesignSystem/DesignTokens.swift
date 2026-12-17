@@ -69,6 +69,10 @@ extension UIColor {
 }
 
 extension View {
+    func transientNotice(_ notice: Binding<TransientNotice?>) -> some View {
+        modifier(TransientNoticeModifier(notice: notice))
+    }
+
     @ViewBuilder
     func hidingScrollContentBackgroundIfAvailable() -> some View {
         if #available(iOS 16.0, *) {
@@ -76,6 +80,40 @@ extension View {
         } else {
             self
         }
+    }
+}
+
+struct TransientNotice: Identifiable {
+    let id = UUID()
+    let message: String
+}
+
+private struct TransientNoticeModifier: ViewModifier {
+    @Binding var notice: TransientNotice?
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .bottom) {
+                if let notice {
+                    Text(notice.message)
+                        .font(.callout)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(Color(uiColor: .label))
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 12)
+                        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 8))
+                        .padding(24)
+                        .allowsHitTesting(false)
+                        // The action announces explicitly; the toast must not create a second focus.
+                        .accessibilityHidden(true)
+                }
+            }
+            .task(id: notice?.id) {
+                guard notice != nil else { return }
+                do { try await Task.sleep(nanoseconds: 2_500_000_000) }
+                catch { return }
+                notice = nil
+            }
     }
 }
 

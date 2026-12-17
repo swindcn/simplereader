@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-1a2eaa2996d39e64",
+  "title": "The Moonstone",
+  "authors": [
+    "Wilkie Collins"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "When a fabulous gem mysteriously goes missing, suspicion abounds and a hunt begins for the guilty party.",
+  "description_html_en": "\n\t\t\t<p>The “Moonstone” of the title is a large but flawed diamond, looted from India at the time of the Mutiny by an unscrupulous British officer. Many years later, estranged from his family due to his licentious lifestyle, the officer bequeaths the diamond to his sister’s daughter, Rachel Verrinder, to be given to her on her 18th birthday. Due to the ill-omens surrounding the gem, this may have been an act of revenge rather than reconciliation. The diamond, it appears, was taken from a statue of the Moon God worshipped by a Hindu cult, and it has long been sought by a group of Brahmins determined to return it to their temple.</p>\n\t\t\t<p>On the night of the birthday party the gem mysteriously disappears from Rachel’s room. While the first suspicions naturally fall on these Indians, they are eventually exculpated. Rachel becomes hysterical and angry when questioned about the theft and refuses to assist the police. Active efforts to assist them are taken up by Rachel’s cousin (and sweetheart) Franklin Blake. These efforts simply drive Rachel into further fury, and she becomes completely estranged from him. Suspicion thus falls on her as having some secret reason for wishing to raise money on the diamond. The novel proceeds to slowly uncover the mysteries involved.</p>\n\t\t\t<p>Published in 1868, <i>The Moonstone</i> is often considered as one of the precursors of the modern detective novel, though this is a label which would not have been used by its author <a href=\"https://standardebooks.org/ebooks/wilkie-collins\">Wilkie Collins</a> and his contemporaries. While it is true that the plot revolves around the mystery of a theft, and that it features Sergeant Cuff “in the Detective Force of Scotland Yard,” the novel is much more about character and relationships than the mere revelation of secrets. It also has a good dose of Collins’ humour, as the story is told in large part by eccentric characters such as the old house-steward Gabriel Betteredge who regards <a href=\"https://standardebooks.org/ebooks/daniel-defoe/the-life-and-adventures-of-robinson-crusoe\"><i>Robinson Crusoe</i></a> as an oracle; and the ultra-religious Miss Clack, determined to convert everyone to her views.</p>\n\t\t\t<p>Immensely popular at the time of its publication in serial form, <i>The Moonstone</i> is rightly considered to be one of Collins’ best works, and remains highly regarded today.</p>\n\t\t",
+  "description_text_en": "The “Moonstone” of the title is a large but flawed diamond, looted from India at the time of the Mutiny by an unscrupulous British officer. Many years later, estranged from his family due to his licentious lifestyle, the officer bequeaths the diamond to his sister’s daughter, Rachel Verrinder, to be given to her on her 18th birthday. Due to the ill-omens surrounding the gem, this may have been an act of revenge rather than reconciliation. The diamond, it appears, was taken from a statue of the Moon God worshipped by a Hindu cult, and it has long been sought by a group of Brahmins determined to return it to their temple.\n\nOn the night of the birthday party the gem mysteriously disappears from Rachel’s room. While the first suspicions naturally fall on these Indians, they are eventually exculpated. Rachel becomes hysterical and angry when questioned about the theft and refuses to assist the police. Active efforts to assist them are taken up by Rachel’s cousin (and sweetheart) Franklin Blake. These efforts simply drive Rachel into further fury, and she becomes completely estranged from him. Suspicion thus falls on her as having some secret reason for wishing to raise money on the diamond. The novel proceeds to slowly uncover the mysteries involved.\n\nPublished in 1868, The Moonstone is often considered as one of the precursors of the modern detective novel, though this is a label which would not have been used by its author Wilkie Collins and his contemporaries. While it is true that the plot revolves around the mystery of a theft, and that it features Sergeant Cuff “in the Detective Force of Scotland Yard,” the novel is much more about character and relationships than the mere revelation of secrets. It also has a good dose of Collins’ humour, as the story is told in large part by eccentric characters such as the old house-steward Gabriel Betteredge who regards Robinson Crusoe as an oracle; and the ultra-religious Miss Clack, determined to convert everyone to her views.\n\nImmensely popular at the time of its publication in serial form, The Moonstone is rightly considered to be one of Collins’ best works, and remains highly regarded today.",
+  "subjects": [
+    "England--Fiction",
+    "Country homes--Fiction",
+    "Police--England--Fiction",
+    "Jewelry theft--Fiction",
+    "East Indians--England--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 196206,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-1a2eaa2996d39e64/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 668856,
+    "sha256": "7028479e1c3b6c62675f027c1f746b55f4631cdfadd79c556e75e27a54991a9d",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-1a2eaa2996d39e64/cover.jpg",
+    "sha256": "67f073b262a309a8d748fe20b4beb342dc778ce75c11dffeb11104f70fbdb740",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-1a2eaa2996d39e64/cover-master.jpg",
+    "master_sha256": "f8760f33d3915ab244d995fe38d0540072285eb00484f54f8b53be3251d24870",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-1a2eaa2996d39e64/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蚀刻版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-1a2eaa2996d39e64/f2/cover-embedded.jpg",
+      "bytes": 178341,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 72,
+      "sha256": "067fa19e51dc3e94452c34e66afc00c07857d7739f4ddf41e8470ee3d098a39b"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/wilkie-collins/the-moonstone",
+    "repository": "https://github.com/standardebooks/wilkie-collins_the-moonstone",
+    "commit": "f5d95ead09e1be3bbfdbd1de783dc5058846732a",
+    "archive_sha256": "177017c5542506ce1334d615277090b47c5c21b1731b07b3863d377168fe06b5",
+    "license_url": "https://github.com/standardebooks/wilkie-collins_the-moonstone/blob/f5d95ead09e1be3bbfdbd1de783dc5058846732a/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-1a2eaa2996d39e64/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-1a2eaa2996d39e64/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2702231,
+    "sha256": "f4a4fa7c7b56be415d2792b4b2914b1ccfccae4a01dd093e7e2d0ab547e7105f",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

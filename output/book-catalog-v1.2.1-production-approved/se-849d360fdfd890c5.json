@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "se-849d360fdfd890c5",
+  "title": "The Call of the Wild",
+  "authors": [
+    "Jack London"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": true,
+  "selection_reason_zh": "动物与荒野主题，适合与人物中心的经典小说搭配。",
+  "abstract_en": "The story of a domesticated dog’s return to a primitive state in the late 19th-century Yukon.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/jack-london\">Jack London</a> spent nearly a year in Alaska and the Klondike, mining for gold and braving the Alaskan winter. There he was inspired to write what would become <i>The Call of the Wild</i>, one of his most famous novels. <i>The Call of the Wild</i> tells the tale of a domesticated dog stolen from his California family and sold to sledders in Alaska. As he adapts to the harsh and wild environment, he slowly sheds domestication and returns to his primal roots.</p>\n\t\t\t<p><i>The Call of the Wild</i> was London’s first major success, ensuring he’d have a readership for his future writing and paving the way for him to become one of the first writers to amass a fortune from just his fiction.</p>\n\t\t",
+  "description_text_en": "Jack London spent nearly a year in Alaska and the Klondike, mining for gold and braving the Alaskan winter. There he was inspired to write what would become The Call of the Wild, one of his most famous novels. The Call of the Wild tells the tale of a domesticated dog stolen from his California family and sold to sledders in Alaska. As he adapts to the harsh and wild environment, he slowly sheds domestication and returns to his primal roots.\n\nThe Call of the Wild was London’s first major success, ensuring he’d have a readership for his future writing and paving the way for him to become one of the first writers to amass a fortune from just his fiction.",
+  "subjects": [
+    "Dogs--Fiction",
+    "Adventure stories",
+    "Nature stories",
+    "Klondike River Valley (Yukon)--Fiction",
+    "Sled dogs--Fiction",
+    "Pet theft--Fiction",
+    "Feral dogs--Fiction",
+    "Animal welfare--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "word_count": 31792,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-849d360fdfd890c5/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 269073,
+    "sha256": "2082d4df560019af26ea5e1b4d89672b3a2bc0522e45f150df686cbde0adfe0c",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-849d360fdfd890c5/cover.jpg",
+    "sha256": "d666978cf3e77042e6363cd010b2e07a8050c75994625966262b7713042d1462",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-849d360fdfd890c5/cover-master.jpg",
+    "master_sha256": "d78ff11f83f66ebfb176ec88c05ffe0895e83d93ab4aa0e29fde69feadd6186e",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-849d360fdfd890c5/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "剪纸拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-849d360fdfd890c5/f2/cover-embedded.jpg",
+      "bytes": 181268,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "d430c1a3d4237246e9f813b60887a9de35b1308e1b1dacabcb4890f84128c630"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jack-london/the-call-of-the-wild",
+    "repository": "https://github.com/standardebooks/jack-london_the-call-of-the-wild",
+    "commit": "72ac0731dd311963f207a576fa28580e8f26640d",
+    "archive_sha256": "5e4317b2a8c804582271db3d1ce706963983c4545492fc35ed97266f58f3f09d",
+    "license_url": "https://github.com/standardebooks/jack-london_the-call-of-the-wild/blob/72ac0731dd311963f207a576fa28580e8f26640d/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-849d360fdfd890c5/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-849d360fdfd890c5/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2251380,
+    "sha256": "514aa99296a289588a0dba8830db5eecbde6ada1c666409c60a343b91be749a2",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-5f383b8620c03193",
+  "title": "The First Men in the Moon",
+  "authors": [
+    "H. G. Wells"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "Two British men become the first humans to reach the Moon.",
+  "description_html_en": "\n\t\t\t<p>Mr. Bedford, an aspiring playwright, moves to the British countryside in hope of writing a successful play that will cure his financial troubles. There, he becomes acquainted with Mr. Cavor, an eccentric and reclusive scientist, who hopes to create an anti-gravitational material.</p>\n\t\t\t<p>After the two men accidentally create the material, they decide to use it to land on the Moon—Cavor motivated by expanding the realms of knowledge, and Bedford by the prospective mining of lunar minerals. There they meet an intelligent civilization of arthropoids whom they name the “Selenites.”</p>\n\t\t\t<p>First serialized between November 1900 and June 1901, the novel was published in a single volume the same year. By contrasting Selenite society with the society of Victorian England, <a href=\"https://standardebooks.org/ebooks/h-g-wells\">Wells</a> criticizes Victorian mores and professes eugenic and socialist ideas.</p>\n\t\t",
+  "description_text_en": "Mr. Bedford, an aspiring playwright, moves to the British countryside in hope of writing a successful play that will cure his financial troubles. There, he becomes acquainted with Mr. Cavor, an eccentric and reclusive scientist, who hopes to create an anti-gravitational material.\n\nAfter the two men accidentally create the material, they decide to use it to land on the Moon—Cavor motivated by expanding the realms of knowledge, and Bedford by the prospective mining of lunar minerals. There they meet an intelligent civilization of arthropoids whom they name the “Selenites.”\n\nFirst serialized between November 1900 and June 1901, the novel was published in a single volume the same year. By contrasting Selenite society with the society of Victorian England, Wells criticizes Victorian mores and professes eugenic and socialist ideas.",
+  "subjects": [
+    "Science fiction",
+    "Satire",
+    "Utopias--Fiction",
+    "Imperialism--Fiction",
+    "Utopian fiction",
+    "Space flight to the moon--Fiction",
+    "Moon--Fiction"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 68524,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5f383b8620c03193/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 368679,
+    "sha256": "49b6038db7fef92785600c96f562cde02e16ee5170276e7463f9a3f2e0ca7600",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-5f383b8620c03193/cover.jpg",
+    "sha256": "65ee947abb90290a9bfb57b4906e82349b3833590d37c7754b39dba0841187b8",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-5f383b8620c03193/cover-master.jpg",
+    "master_sha256": "c2478c5e106c71d6607df4bcc2bf4b6480b33323b8eac44c24e1762ed5f30b7d",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-5f383b8620c03193/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "超现实拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-5f383b8620c03193/f2/cover-embedded.jpg",
+      "bytes": 175669,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 64,
+      "sha256": "376aaf721ee278aec5b90954f830b35d140a0d69b4dda272650d665fdbf0271f"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/the-first-men-in-the-moon",
+    "repository": "https://github.com/standardebooks/h-g-wells_the-first-men-in-the-moon",
+    "commit": "cb998ef453b7e5dbda22702a39ca1312ac35fafa",
+    "archive_sha256": "1039b059b31d5be3729a54469a2158107575a1ab2547a28f58cdf243832fcf3f",
+    "license_url": "https://github.com/standardebooks/h-g-wells_the-first-men-in-the-moon/blob/cb998ef453b7e5dbda22702a39ca1312ac35fafa/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-5f383b8620c03193/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5f383b8620c03193/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2386839,
+    "sha256": "e1b46a11ac661d189481aab0d3c33dc965a4d228d97c5406027188b551981259",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

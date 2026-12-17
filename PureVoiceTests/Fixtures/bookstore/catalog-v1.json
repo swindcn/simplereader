@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "catalog_version": "fixture-1",
+  "territory": "US",
+  "categories": [{"id": "classics", "name_en": "Classics", "name_zh": "\u7ecf\u5178\u5c0f\u8bf4"}],
+  "books": [{
+    "id": "se-fixture-book", "edition_version": "fixture-f1", "title": "A Test Book",
+    "authors": ["Fixture Author"], "translators": [], "languages": ["en"],
+    "category_id": "classics", "featured_order": 1, "word_count": 4,
+    "abstract": "An invented test resource.",
+    "description_paragraphs": ["A complete first test paragraph.", "A complete second test paragraph."],
+    "subjects": ["Testing"], "visibility": "draft",
+    "assets": {
+      "epub": {"path": "books/se-fixture-book/f1/book.epub", "version": "fixture-f1", "bytes": 49, "sha256": "dfd0643c517f622d92990ef8ab99b9f22277faf4227e1ed429946d4f38601479"},
+      "cover": {"path": "books/se-fixture-book/f1/cover.jpg"},
+      "thumbnail": {"path": "books/se-fixture-book/f1/cover-thumb.jpg"}
+    },
+    "rights": {"territories": ["US"], "license": "CC0-1.0", "source": "LucidRead test fixture", "source_url": "https://example.invalid/fixture", "statement": "Invented test material only.", "adaptation_notice": "Synthetic test material; not a real book."},
+    "known_editions": []
+  }]
+}

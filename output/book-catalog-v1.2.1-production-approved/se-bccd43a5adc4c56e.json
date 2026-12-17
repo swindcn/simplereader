@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-bccd43a5adc4c56e",
+  "title": "The Sea-Wolf",
+  "authors": [
+    "Jack London"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "Literary critic Humphrey Van Weyden is pressed into service aboard a seal-hunting schooner by its cruel, ruthless, but intelligent captain.",
+  "description_html_en": "\n\t\t\t<p>After a ferry accident on San Francisco Bay, literary critic Humphrey Van Weyden is swept out to sea only to be rescued by the seal-hunting schooner <i>Ghost</i>. Wolf Larsen, the captain of the <i>Ghost</i>, is brutal and cynical but also highly intelligent, and he has no intention of returning Van Weyden to shore. Van Weyden is forced to serve on the <i>Ghost</i>, leaving behind his comfortable world ashore and entering into a psychological battle with Larsen on the sea.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/jack-london\">Jack London</a> wrote <i>The Sea-Wolf</i> in 1904 following the success of his previous novel <i><a href=\"https://standardebooks.org/ebooks/jack-london/the-call-of-the-wild\">The Call of the Wild</a></i>, and it has gone on to become one of his most popular novels. London actually served on a sealing schooner during his early career and that experience lends a gritty realism to his depiction of life at sea. The book can be read as a psychological thriller and adventure novel, but can also be read as a criticism of <a href=\"https://standardebooks.org/ebooks/friedrich-nietzsche\">Nietzsche’s</a> Übermensch philosophy with Wolf Larsen embodying a “superman” lacking conventional morality.</p>\n\t\t",
+  "description_text_en": "After a ferry accident on San Francisco Bay, literary critic Humphrey Van Weyden is swept out to sea only to be rescued by the seal-hunting schooner Ghost. Wolf Larsen, the captain of the Ghost, is brutal and cynical but also highly intelligent, and he has no intention of returning Van Weyden to shore. Van Weyden is forced to serve on the Ghost, leaving behind his comfortable world ashore and entering into a psychological battle with Larsen on the sea.\n\nJack London wrote The Sea-Wolf in 1904 following the success of his previous novel The Call of the Wild, and it has gone on to become one of his most popular novels. London actually served on a sealing schooner during his early career and that experience lends a gritty realism to his depiction of life at sea. The book can be read as a psychological thriller and adventure novel, but can also be read as a criticism of Nietzsche’s Übermensch philosophy with Wolf Larsen embodying a “superman” lacking conventional morality.",
+  "subjects": [
+    "Sea stories",
+    "Ship captains--Fiction",
+    "Arctic regions--Fiction",
+    "Sealers (Persons)--Fiction",
+    "Sealing ships--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "word_count": 106144,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-bccd43a5adc4c56e/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 457450,
+    "sha256": "c950ffa16e8cb9193b6a0dbca57aeb0b91631c9cb1b1ad068fb42bf84d86cb44",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-bccd43a5adc4c56e/cover.jpg",
+    "sha256": "e3ba9637028287b05d796fa7c80e9ff2827a51cd8071f915fe9bc20ea09a39c6",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-bccd43a5adc4c56e/cover-master.jpg",
+    "master_sha256": "3560d31ebb56b694a8d9eb4af0dd79256003f900890de96387fa85b85c14c07b",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-bccd43a5adc4c56e/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "粉彩风景",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-bccd43a5adc4c56e/f2/cover-embedded.jpg",
+      "bytes": 171869,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "b256fd6310a2c52666e61615bd209a6d03caac54a677453a87511798fbbe53e8"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jack-london/the-sea-wolf",
+    "repository": "https://github.com/standardebooks/jack-london_the-sea-wolf",
+    "commit": "ef7b2b6f1a60534692b7a5db730f55b4c38f126a",
+    "archive_sha256": "5ac75a4b7a579d7a0a94d7660d2d3f75e870d14017eee9caa2c6ad8f545baf13",
+    "license_url": "https://github.com/standardebooks/jack-london_the-sea-wolf/blob/ef7b2b6f1a60534692b7a5db730f55b4c38f126a/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-bccd43a5adc4c56e/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-bccd43a5adc4c56e/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1636830,
+    "sha256": "1a7c97bf67cabf113206b0c0b9226375bdb0a0ceb60063af874860219f1a3db3",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

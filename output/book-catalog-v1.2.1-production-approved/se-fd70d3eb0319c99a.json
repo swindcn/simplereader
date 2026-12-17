@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-fd70d3eb0319c99a",
+  "title": "The Life and Adventures of Robinson Crusoe",
+  "authors": [
+    "Daniel Defoe"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "Shipwrecked on a remote tropical island, a resourceful Englishman manages to survive alone for many years.",
+  "description_html_en": "\n\t\t\t<p><i>Robinson Crusoe</i> is one of the most popular books ever written in the English language, published in innumerable editions and translated into almost every language of the world, not to mention the many versions created in film, television and even radio. First published in 1719, it can also claim to be one of the first novels ever written in English.</p>\n\t\t\t<p>Written in the form of an autobiography, it describes the life of the eponymous narrator Robinson Crusoe. A wild youth, he breaks away from his family to go to sea. After many adventures including being captured and made into a slave, he is eventually shipwrecked on a remote island off the coast of South America. Crusoe is the only survivor of the wreck. He is thus forced to find ways to survive on the island without any other assistance. His first years are miserable and hard, but he ultimately manages to domesticate goats and raise crops, making his life tolerable. While suffering from an illness, he undergoes a profound religious conversion, and begins to ascribe his survival to a beneficent Providence.</p>\n\t\t\t<p>Crusoe lives alone on the island for more than twenty years until his life changes dramatically after he discovers a human footprint in the sand, indicating the undeniable presence of other human beings. These, it turns out, are the native inhabitants of the mainland, who visit the island only occasionally. To Crusoe’s horror, he discovers that these people practice cannibalism. He rescues one of their prisoners, who becomes his servant (or “man”) Friday, named for the day of the week on which he rescued him, and together, their adventures continue.</p>\n\t\t",
+  "description_text_en": "Robinson Crusoe is one of the most popular books ever written in the English language, published in innumerable editions and translated into almost every language of the world, not to mention the many versions created in film, television and even radio. First published in 1719, it can also claim to be one of the first novels ever written in English.\n\nWritten in the form of an autobiography, it describes the life of the eponymous narrator Robinson Crusoe. A wild youth, he breaks away from his family to go to sea. After many adventures including being captured and made into a slave, he is eventually shipwrecked on a remote island off the coast of South America. Crusoe is the only survivor of the wreck. He is thus forced to find ways to survive on the island without any other assistance. His first years are miserable and hard, but he ultimately manages to domesticate goats and raise crops, making his life tolerable. While suffering from an illness, he undergoes a profound religious conversion, and begins to ascribe his survival to a beneficent Providence.\n\nCrusoe lives alone on the island for more than twenty years until his life changes dramatically after he discovers a human footprint in the sand, indicating the undeniable presence of other human beings. These, it turns out, are the native inhabitants of the mainland, who visit the island only occasionally. To Crusoe’s horror, he discovers that these people practice cannibalism. He rescues one of their prisoners, who becomes his servant (or “man”) Friday, named for the day of the week on which he rescued him, and together, their adventures continue.",
+  "subjects": [
+    "Shipwreck survival--Fiction",
+    "Islands--Fiction",
+    "Crusoe, Robinson (Fictitious character)",
+    "Atlantic Ocean--Fiction",
+    "Adventure stories",
+    "Castaways--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 121071,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-fd70d3eb0319c99a/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 444398,
+    "sha256": "559fa95ed6a9a562c1f00f971f3bfbffa0decf83edcfefdc23a6a86a4d046e01",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-fd70d3eb0319c99a/cover.jpg",
+    "sha256": "717ba87c259358f31d40f8eeece27eac2f330171b97dba3c1b5dc40ab95f94f8",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-fd70d3eb0319c99a/cover-master.jpg",
+    "master_sha256": "5e136cc69c766a8cce9de9712cb6a908cdc01c3f4c075100b3641808ac574a56",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-fd70d3eb0319c99a/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "织物刺绣",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-fd70d3eb0319c99a/f2/cover-embedded.jpg",
+      "bytes": 181958,
+      "dimensions": [
+        600,
+        900
+      ],
+      "quality": 68,
+      "sha256": "de87793595276403342ea3aa2074683184bcbc115c9888e8b934880c18e4e797"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/daniel-defoe/the-life-and-adventures-of-robinson-crusoe",
+    "repository": "https://github.com/standardebooks/daniel-defoe_the-life-and-adventures-of-robinson-crusoe",
+    "commit": "0e163b0669fae119cf7450aa3cfc847a978966b1",
+    "archive_sha256": "c2d9c2a041920d87b4a32775543306e359b930d132450bd532c2151bfc2642f2",
+    "license_url": "https://github.com/standardebooks/daniel-defoe_the-life-and-adventures-of-robinson-crusoe/blob/0e163b0669fae119cf7450aa3cfc847a978966b1/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-fd70d3eb0319c99a/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-fd70d3eb0319c99a/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2497425,
+    "sha256": "3ad0f5807f30e48823eb0b9b441859645bbe461b13f74c0a8d8794ed20bc4d9a",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

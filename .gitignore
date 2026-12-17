@@ -6,3 +6,13 @@ supabase/.temp/
 build/
 .playwright-cli/
 output/playwright/
+output/voice-resources/
+personal-site/admin-production/
+tencentcloudkeys/
+output/book-catalog-v1.2.0/
+output/bookstore-v1.2.0-mockups/
+output/bookstore-v1.2.0-mockups-v2-en/
+PureVoice-PiperLocal.xcodeproj/
+PureVoice-PiperFP16.xcodeproj/
+.piper-local/
+/p8key/

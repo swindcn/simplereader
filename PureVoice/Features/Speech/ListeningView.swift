@@ -1,12 +1,60 @@
 import SwiftUI
 import UIKit
+import ImageIO
+
+private struct ListeningArtwork: Sendable {
+    let image: CGImage
+    let tint: Color
+
+    nonisolated init?(url: URL) {
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: 720,
+            kCGImageSourceShouldCacheImmediately: true
+        ]
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let thumbnail = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
+        else { return nil }
+        image = thumbnail
+        // Group similar colors on a small sample so printed lettering has little weight.
+        let side = 24
+        guard let context = CGContext(data: nil, width: side, height: side, bitsPerComponent: 8,
+                                      bytesPerRow: side * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue | CGBitmapInfo.byteOrder32Big.rawValue),
+              let pixels = context.data?.assumingMemoryBound(to: UInt8.self) else {
+            tint = .gray
+            return
+        }
+        context.draw(thumbnail, in: CGRect(x: 0, y: 0, width: side, height: side))
+        var bins = [Int: (count: Int, r: Int, g: Int, b: Int)]()
+        for i in stride(from: 0, to: side * side * 4, by: 4) where pixels[i + 3] > 200 {
+            let r = Int(pixels[i]), g = Int(pixels[i+1]), b = Int(pixels[i+2])
+            let key = (r / 32) * 64 + (g / 32) * 8 + b / 32
+            let old = bins[key] ?? (0, 0, 0, 0)
+            bins[key] = (old.0 + 1, old.1 + r, old.2 + g, old.3 + b)
+        }
+        guard let main = bins.values.max(by: { $0.count < $1.count }) else {
+            tint = .gray
+            return
+        }
+        let scale = Double(main.count * 255)
+        tint = Color(red: Double(main.r) / scale, green: Double(main.g) / scale, blue: Double(main.b) / scale)
+    }
+}
 
 struct ListeningView: View {
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.appStrings) private var strings
     @ObservedObject var viewModel: ListeningViewModel
     let onBack: () -> Void
     let onEscapeToLibrary: () -> Void
-    @State private var isSelectingVoice = false
+    @State private var isManagingVoices = false
+    @State private var chapterNotice: TransientNotice?
+    @State private var artwork: ListeningArtwork?
+    @ScaledMetric(relativeTo: .body) private var previewHeight: CGFloat = 92
+    @State private var accessibilityScroller = ListeningAccessibilityScroller()
 
     init(
         viewModel: ListeningViewModel,
@@ -21,32 +69,45 @@ struct ListeningView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            ScrollView {
-                VStack(spacing: 24) {
-                    bookIdentity
-                    currentSentence
-                    primaryControls
-                    settings
+            GeometryReader { viewport in
+                ScrollView {
+                    listeningContent(width: viewport.size.width, height: viewport.size.height)
+                        .padding(.horizontal, viewport.size.width < 340 ? 10 : 20)
+                        .padding(.vertical, 16)
+                        .frame(maxWidth: .infinity)
+                        .background(ListeningScrollViewProbe(scroller: accessibilityScroller))
                 }
-                .padding(.horizontal, 20)
-                .padding(.vertical, 24)
-                .frame(maxWidth: 620)
-                .frame(maxWidth: .infinity)
             }
         }
         .background(DesignTokens.background.ignoresSafeArea())
+        .readingGestures(isActive: !isManagingVoices && viewModel.errorMessage == nil,
+                         action: handleReadingGesture)
+        .transientNotice($chapterNotice)
+        .speechRateRotor(title: strings.listeningRateRotor,
+                         isActive: !isManagingVoices && viewModel.errorMessage == nil) {
+            viewModel.adjustRateFromRotor(increases: $0, strings: strings)
+        }
         .onAppear { viewModel.ensureStarted() }
+        .task(id: viewModel.coverURL) {
+            artwork = nil
+            guard let url = viewModel.coverURL else { return }
+            let loaded = await Task.detached(priority: .userInitiated) {
+                ListeningArtwork(url: url)
+            }.value
+            if !Task.isCancelled { artwork = loaded }
+        }
         .onDisappear { Task { await viewModel.flushProgress() } }
-        .confirmationDialog(strings.chooseVoice, isPresented: $isSelectingVoice, titleVisibility: .visible) {
-            Button(strings.systemDefault) {
-                viewModel.selectVoice(identifier: nil, announces: false)
+        .sheet(isPresented: $isManagingVoices) {
+            NavigationView {
+                SystemVoiceDownloadGuide()
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(strings.close) { isManagingVoices = false }
+                        }
+                    }
             }
-            ForEach(viewModel.voices) { voice in
-                Button(voice.displayName) {
-                    viewModel.selectVoice(identifier: voice.identifier, announces: false)
-                }
-            }
-            Button(strings.cancel, role: .cancel) {}
+            .navigationViewStyle(.stack)
+            .appLanguage(strings.language)
         }
         .alert(strings.listeningNotice, isPresented: errorPresented) {
             Button(strings.retry) {
@@ -55,7 +116,7 @@ struct ListeningView: View {
             }
             Button(strings.close, role: .cancel) { viewModel.dismissError() }
         } message: {
-            Text(viewModel.errorMessage ?? strings.unknownError)
+            Text(localizedErrorMessage)
         }
         .accessibilityAction(.magicTap) {
             AccessibilityFeedback.doubleLightPulse()
@@ -73,13 +134,43 @@ struct ListeningView: View {
             case .trailing:
                 handleChapterNavigation(.previous)
             case .top:
-                AccessibilityFeedback.impact(.light)
-                viewModel.increaseRateForAccessibility()
+                accessibilityScroller.scroll(.up)
             case .bottom:
-                AccessibilityFeedback.impact(.light)
-                viewModel.decreaseRateForAccessibility()
+                accessibilityScroller.scroll(.down)
             }
         }
+    }
+
+    @ViewBuilder
+    private func listeningContent(width: CGFloat, height: CGFloat) -> some View {
+        let coverHeight = min(210, max(144, height * 0.235))
+        if #available(iOS 16, *) {
+            // Leave at least 268 points per column after margins and spacing.
+            let wide = horizontalSizeClass == .regular && width >= 600 && !dynamicTypeSize.isAccessibilitySize
+            let layout = wide
+                ? AnyLayout(HStackLayout(alignment: .top, spacing: 24))
+                : AnyLayout(VStackLayout(spacing: 16))
+            layout { listeningSections(coverHeight: wide ? 240 : coverHeight) }
+                .frame(maxWidth: wide ? 960 : 580)
+        } else {
+            VStack(spacing: 16) { listeningSections(coverHeight: coverHeight) }
+                .frame(maxWidth: 580)
+        }
+    }
+
+    @ViewBuilder
+    private func listeningSections(coverHeight: CGFloat) -> some View {
+        VStack(spacing: 16) {
+            bookIdentity(height: coverHeight)
+            currentSentence
+        }
+        .frame(maxWidth: .infinity)
+        VStack(spacing: 24) {
+            primaryControls
+            settings
+        }
+        .frame(maxWidth: .infinity)
+        .excludingReadingGestures()
     }
 
     private var header: some View {
@@ -101,58 +192,81 @@ struct ListeningView: View {
         }
         .padding(.horizontal, 12)
         .background(DesignTokens.surfaceElevated.opacity(0.94))
+        .excludingReadingGestures()
     }
 
-    private var bookIdentity: some View {
-        VStack(spacing: 10) {
+    private func bookIdentity(height: CGFloat) -> some View {
+        let width = height * 2 / 3
+        let tint = artwork?.tint ?? .gray
+        return VStack(spacing: 16) {
             cover
-                .frame(width: 128, height: 176)
+                .frame(width: width, height: height)
+                .overlay(alignment: .leading) {
+                    LinearGradient(colors: [.black.opacity(0.15), .white.opacity(0.2), .clear],
+                                   startPoint: .leading, endPoint: .trailing)
+                        .frame(width: width * 0.06)
+                }
+                .overlay(alignment: .leading) {
+                    Rectangle().fill(.black.opacity(0.4)).frame(width: 1)
+                        .shadow(color: .white.opacity(0.64), radius: 1, x: 1)
+                        .offset(x: width * 0.06)
+                }
+                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                .background {
+                    RoundedRectangle(cornerRadius: 7, style: .continuous)
+                        .fill(tint.opacity(0.78))
+                        .scaleEffect(1.15)
+                        .blur(radius: 21)
+                        .allowsHitTesting(false)
+                }
+                .shadow(color: tint.opacity(0.50), radius: 10, y: 5)
+                .shadow(color: .black.opacity(0.15), radius: 3, y: 2)
                 .accessibilityHidden(true)
-            Text(viewModel.title)
-                .font(.title2.bold())
-                .multilineTextAlignment(.center)
-            Text(viewModel.author)
-                .font(.body)
-                .foregroundStyle(DesignTokens.onSurfaceVariant)
-                .multilineTextAlignment(.center)
+            VStack(spacing: 4) {
+                Text(viewModel.title)
+                    .font(.title2.bold())
+                Text(viewModel.author)
+                    .font(.subheadline)
+                    .foregroundStyle(DesignTokens.onSurfaceVariant)
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
         }
         .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder
     private var cover: some View {
-        if let url = viewModel.coverURL,
-           let image = UIImage(contentsOfFile: url.path) {
-            Image(uiImage: image)
+        if let artwork {
+            Image(decorative: artwork.image, scale: 1)
                 .resizable()
                 .scaledToFill()
-                .clipped()
-                .cornerRadius(6)
         } else {
             ZStack {
                 DesignTokens.surfaceElevated
                 Image(systemName: "book.closed.fill")
-                    .font(.system(size: 46))
+                    .font(.system(size: 30))
                     .foregroundStyle(DesignTokens.onSurfaceVariant)
             }
-            .cornerRadius(6)
         }
     }
 
     private var currentSentence: some View {
-        Text(viewModel.currentSentence)
-            .font(.title3)
+        Text(ListeningViewModel.sentencePreview(viewModel.currentSentence))
+            .font(.system(.body, design: .serif))
             .multilineTextAlignment(.center)
-            .frame(maxWidth: .infinity, minHeight: 88)
-            .padding(16)
+            .lineLimit(4)
+            .truncationMode(.tail)
+            .frame(maxWidth: .infinity)
+            .frame(height: previewHeight)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
             .background(DesignTokens.surfaceElevated)
-            .overlay(
-                RoundedRectangle(cornerRadius: 8)
-                    .stroke(DesignTokens.outline.opacity(0.65), lineWidth: 1)
-            )
-            .cornerRadius(8)
-            .accessibilityLabel(strings.currentSentenceAccessibility(viewModel.currentSentence))
+            .clipShape(RoundedRectangle(cornerRadius: 14))
+            .overlay(RoundedRectangle(cornerRadius: 14).stroke(DesignTokens.outline.opacity(0.5)))
+            .shadow(color: .black.opacity(0.05), radius: 5, y: 3)
             .accessibilityIdentifier("listening.currentSentence")
+            .accessibilityHidden(true)
     }
 
     private var primaryControls: some View {
@@ -163,10 +277,12 @@ struct ListeningView: View {
                 identifier: "listening.previousChapter",
                 action: { handleChapterNavigation(.previous) }
             )
+            .disabled(!viewModel.canNavigateChapter(.previous))
             controlButton(
-                systemName: viewModel.state.isPlaying ? "pause.fill" : "play.fill",
-                label: viewModel.state.isPlaying ? strings.pause : strings.play,
+                systemName: viewModel.state.isPlaybackRequested ? "pause.fill" : "play.fill",
+                label: viewModel.state.isPlaybackRequested ? strings.pause : strings.play,
                 identifier: "listening.playPause",
+                prominent: true,
                 action: { viewModel.togglePlayback() }
             )
             controlButton(
@@ -175,6 +291,7 @@ struct ListeningView: View {
                 identifier: "listening.nextChapter",
                 action: { handleChapterNavigation(.next) }
             )
+            .disabled(!viewModel.canNavigateChapter(.next))
         }
         .frame(maxWidth: .infinity)
     }
@@ -183,22 +300,36 @@ struct ListeningView: View {
         systemName: String,
         label: String,
         identifier: String,
+        prominent: Bool = false,
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
             VStack(spacing: 6) {
                 Image(systemName: systemName)
-                    .font(.system(size: 28, weight: .semibold))
-                    .frame(width: 52, height: 52)
+                    .font(.system(size: prominent ? 24 : 18, weight: .semibold))
+                    .frame(width: prominent ? 62 : 46, height: prominent ? 62 : 46)
+                    .background {
+                        if prominent {
+                            Circle().fill(LinearGradient(colors: [Color(red: 0.20, green: 0.43, blue: 1),
+                                                                   Color(red: 0.08, green: 0.27, blue: 0.82)],
+                                                         startPoint: .topLeading, endPoint: .bottomTrailing))
+                                .shadow(color: .blue.opacity(0.25), radius: 8, y: 4)
+                        } else {
+                            Circle().fill(DesignTokens.primary.opacity(0.1))
+                        }
+                    }
+                    .foregroundStyle(prominent ? Color.white : DesignTokens.primary)
+                    .frame(height: 62)
                 Text(label)
                     .font(.caption)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
             }
-            .frame(maxWidth: .infinity, minHeight: 86, alignment: .top)
+            .frame(maxWidth: .infinity, minHeight: 66, alignment: .top)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.bordered)
+        .buttonStyle(.plain)
+        .foregroundStyle(DesignTokens.primary)
         .accessibilityLabel(label)
         .accessibilityIdentifier(identifier)
     }
@@ -209,52 +340,53 @@ struct ListeningView: View {
                 HStack {
                     Text(strings.speechRate)
                     Spacer()
-                    Text(ListeningViewModel.rateLabel(viewModel.rate))
+                    Text(strings.speechRateValue(viewModel.rate))
                         .foregroundStyle(DesignTokens.onSurfaceVariant)
                 }
-                Slider(
-                    value: Binding(
-                        get: { viewModel.rate },
-                        set: { viewModel.setRate($0, announces: false) }
-                    ),
-                    in: 0.5 ... 2,
-                    step: 0.25
-                )
-                .accessibilityLabel(strings.speechRate)
-                .accessibilityValue(ListeningViewModel.rateLabel(viewModel.rate))
-                .accessibilityIdentifier("listening.rate")
-            }
-
-            VStack(alignment: .leading, spacing: 8) {
-                Button {
-                    isSelectingVoice = true
-                } label: {
-                    HStack {
-                        Text(strings.voice)
-                            .foregroundStyle(DesignTokens.onSurface)
-                        Spacer()
-                        Text(selectedVoiceName)
-                            .foregroundStyle(DesignTokens.onSurfaceVariant)
-                            .lineLimit(1)
-                        Image(systemName: "chevron.up.chevron.down")
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(DesignTokens.onSurfaceVariant)
+                HStack(spacing: 8) {
+                    Button { adjustRate(-0.1) } label: {
+                        Image(systemName: "tortoise.fill").font(.title3)
+                            .frame(width: 44, height: 44)
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
-                    .contentShape(Rectangle())
+                    .disabled(viewModel.rate <= 0.5)
+                    .accessibilityLabel(strings.slowerSpeech)
+                    .accessibilityIdentifier("listening.rate.decrease")
+                    Slider(
+                        value: Binding(
+                            get: { viewModel.rate },
+                            set: { viewModel.setRate($0, announces: false) }
+                        ),
+                        in: 0.5 ... 2,
+                        step: 0.1
+                    )
+                    .accessibilityLabel(strings.speechRate)
+                    .accessibilityValue(strings.speechRateValue(viewModel.rate))
+                    .accessibilityIdentifier("listening.rate")
+                    Button { adjustRate(0.1) } label: {
+                        Image(systemName: "hare.fill").font(.title3)
+                            .frame(width: 44, height: 44)
+                    }
+                    .disabled(viewModel.rate >= 2)
+                    .accessibilityLabel(strings.fasterSpeech)
+                    .accessibilityIdentifier("listening.rate.increase")
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(strings.voice)
-                .accessibilityValue(selectedVoiceName)
-                .accessibilityIdentifier("listening.voice")
+                .padding(.horizontal, 8)
+                .background(DesignTokens.surfaceElevated, in: RoundedRectangle(cornerRadius: 8))
             }
+
+            InlineVoicePicker(voices: viewModel.voices, selectedVoiceIdentifier: viewModel.selectedVoiceIdentifier,
+                refreshVoices: { viewModel.refreshVoices() },
+                onSelect: { viewModel.selectVoice(identifier: $0, announces: false) },
+                onDownloadGuide: { isManagingVoices = true })
+                .accessibilityIdentifier("listening.voice")
         }
     }
 
-    private var selectedVoiceName: String {
-        guard let identifier = viewModel.selectedVoiceIdentifier else { return strings.systemDefault }
-        return viewModel.voices.first { $0.identifier == identifier }?.displayName ?? strings.unavailableVoice
+    private func adjustRate(_ delta: Double) {
+        viewModel.setRate(viewModel.rate + delta, announces: false)
+        AccessibilityFeedback.impact(.light)
+        AccessibilityFeedback.announce(strings.speechRate + ", " + strings.speechRateValue(viewModel.rate))
     }
 
     private var errorPresented: Binding<Bool> {
@@ -264,10 +396,15 @@ struct ListeningView: View {
             )
     }
 
+    private var localizedErrorMessage: String {
+        SpeechFailureNotice.localized(viewModel.errorMessage ?? strings.unknownError, language: strings.language)
+    }
+
     private func handleChapterNavigation(_ direction: ReaderChapterDirection) {
         let outcome = viewModel.navigateChapterForAccessibility(direction)
         switch outcome {
         case let .moved(title):
+            chapterNotice = nil
             AccessibilityFeedback.impact(.heavy)
             switch direction {
             case .previous:
@@ -276,8 +413,78 @@ struct ListeningView: View {
                 AccessibilityFeedback.announce(strings.nextChapterAnnouncement(title))
             }
         case let .boundary(message), let .unavailable(message):
+            let localized = strings.chapterNavigationNotice(message)
+            chapterNotice = TransientNotice(message: localized)
             AccessibilityFeedback.notification(.warning)
-            AccessibilityFeedback.announce(message)
+            AccessibilityFeedback.announce(localized)
+        }
+    }
+
+    private func handleReadingGesture(_ action: ReadingGestureAction) {
+        switch action {
+        case .togglePlayback:
+            AccessibilityFeedback.doubleLightPulse()
+            viewModel.togglePlayback()
+        case .nextChapter: handleChapterNavigation(.next)
+        case .previousChapter: handleChapterNavigation(.previous)
+        case .returnToLibrary:
+            AccessibilityFeedback.impact(.medium)
+            AccessibilityFeedback.announce(strings.savedAndReturnedToLibrary)
+            onEscapeToLibrary()
+        }
+    }
+}
+
+// Forward vertical VoiceOver commands to the native scroll view instead of
+// treating them as playback commands on the containing screen.
+@MainActor
+final class ListeningAccessibilityScroller {
+    weak var scrollView: UIScrollView?
+
+    func scroll(_ direction: UIAccessibilityScrollDirection) {
+        guard direction == .up || direction == .down else { return }
+        _ = scrollView?.accessibilityScroll(direction)
+    }
+}
+
+private struct ListeningScrollViewProbe: UIViewRepresentable {
+    let scroller: ListeningAccessibilityScroller
+
+    func makeUIView(context: Context) -> Probe {
+        let view = Probe()
+        view.isUserInteractionEnabled = false
+        view.isAccessibilityElement = false
+        view.scroller = scroller
+        return view
+    }
+
+    func updateUIView(_ view: Probe, context: Context) {
+        view.scroller = scroller
+        view.resolveScrollView()
+    }
+
+    final class Probe: UIView {
+        weak var scroller: ListeningAccessibilityScroller?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            resolveScrollView()
+        }
+
+        override func didMoveToSuperview() {
+            super.didMoveToSuperview()
+            resolveScrollView()
+        }
+
+        func resolveScrollView() {
+            var ancestor = superview
+            while let view = ancestor {
+                if let scrollView = view as? UIScrollView {
+                    scroller?.scrollView = scrollView
+                    return
+                }
+                ancestor = view.superview
+            }
         }
     }
 }

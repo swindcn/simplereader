@@ -4,6 +4,15 @@ import UIKit
 
 @MainActor
 final class LibraryViewModelTests: XCTestCase {
+    func testEveryGestureIllustrationHasItsGeneratedBitmap() throws {
+        XCTAssertEqual(Set(HelpGuideEntry.Illustration.allCases.map(\.assetName)).count, 7)
+        for illustration in HelpGuideEntry.Illustration.allCases {
+            let image = try XCTUnwrap(UIImage(named: illustration.assetName))
+            XCTAssertGreaterThan(image.size.width, 300)
+            XCTAssertGreaterThan(image.size.height, 300)
+        }
+    }
+
     func testLoadSeparatesContinueReadingFromThreeRecentBooks() async throws {
         let books = Self.books
         let repository = InMemoryBookRepository(books: books)
@@ -214,14 +223,6 @@ final class LibraryViewModelTests: XCTestCase {
         XCTAssertEqual(
             BookRow.accessibilityLabel(for: .fixture(position: .init(href: "100", progression: 1))),
             "活着，余华，已读百分之一百"
-        )
-    }
-
-    func testLibraryBottomReserveOnlyAppearsWithMiniPlayer() {
-        XCTAssertEqual(LibraryBottomInsetPolicy.reservedHeight(isMiniPlayerVisible: false), 0)
-        XCTAssertEqual(
-            LibraryBottomInsetPolicy.reservedHeight(isMiniPlayerVisible: true),
-            DesignTokens.minimumTouchTarget + DesignTokens.stackGap
         )
     }
 

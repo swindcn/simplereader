@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "se-cec2d799fa8eb682",
+  "title": "Little Women",
+  "authors": [
+    "Louisa May Alcott"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "Four young sisters grow to adulthood in a northeastern town during the American Civil War.",
+  "description_html_en": "\n\t\t\t<p><i>Little Women</i> is the classic coming-of-age tale of four sisters on their journey to adulthood. Though today it’s considered a classic, <i>Little Women</i> almost wasn’t written: <a href=\"https://standardebooks.org/ebooks/louisa-may-alcott\">Alcott</a> wanted to publish a collection of short stories instead, but her publisher and her father pressed her to write a book that would appeal to a wide audience of young girls.</p>\n\t\t\t<p>The first volume was written quickly and published in 1868; it was a huge success, and Alcott composed the second volume just as quickly and published it in 1869. By her own account she didn’t enjoy writing them, and both she and her publisher agreed the first few chapters were dull—so it almost goes without saying she was pleasantly shocked at the positive reception the volumes received.</p>\n\t\t\t<p>By 1927 it had been acknowledged as one of the most widely read novels of the era, and remains widely read today.</p>\n\t\t",
+  "description_text_en": "Little Women is the classic coming-of-age tale of four sisters on their journey to adulthood. Though today it’s considered a classic, Little Women almost wasn’t written: Alcott wanted to publish a collection of short stories instead, but her publisher and her father pressed her to write a book that would appeal to a wide audience of young girls.\n\nThe first volume was written quickly and published in 1868; it was a huge success, and Alcott composed the second volume just as quickly and published it in 1869. By her own account she didn’t enjoy writing them, and both she and her publisher agreed the first few chapters were dull—so it almost goes without saying she was pleasantly shocked at the positive reception the volumes received.\n\nBy 1927 it had been acknowledged as one of the most widely read novels of the era, and remains widely read today.",
+  "subjects": [
+    "New England--Fiction",
+    "March family (Fictitious characters)--Fiction",
+    "Sisters--Fiction",
+    "Family life--New England--Fiction",
+    "Mothers and daughters--Fiction",
+    "Young women--Fiction",
+    "Domestic fiction",
+    "Autobiographical fiction",
+    "Bildungsromans"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 186406,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-cec2d799fa8eb682/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 672870,
+    "sha256": "5c34ea5041f58bbd69d9a175d065fd872ca96a8385ddc6ffc64d4aaebbda049f",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-cec2d799fa8eb682/cover.jpg",
+    "sha256": "b8e068865e9f298f91d4953fdc60a19364aa66c31cd8c31c78cc37a23e8351c0",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-cec2d799fa8eb682/cover-master.jpg",
+    "master_sha256": "f64744255ac742861be5fa1f0922391a3c80fb9b1aea20523d14bdd40eed2a2c",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-cec2d799fa8eb682/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "超现实拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-cec2d799fa8eb682/f2/cover-embedded.jpg",
+      "bytes": 180723,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 72,
+      "sha256": "f50a878f4bb1349cb1ac1a299e36480cb8889b5214158e4481d42055c7097ff8"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/louisa-may-alcott/little-women",
+    "repository": "https://github.com/standardebooks/louisa-may-alcott_little-women",
+    "commit": "279cdbb9a6885afd1b1321d8c1b687d6448199cf",
+    "archive_sha256": "fec7f5b5e03743b5a8ebb61266a9195007051d3f3ab11e88f35905e74f8459ee",
+    "license_url": "https://github.com/standardebooks/louisa-may-alcott_little-women/blob/279cdbb9a6885afd1b1321d8c1b687d6448199cf/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-cec2d799fa8eb682/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-cec2d799fa8eb682/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2250209,
+    "sha256": "e819ae43b916abc18701b60feeb92b99b94d6349b5645dda9e66e38ff0b5a384",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-941b53f327b83e6d",
+  "title": "Treasure Island",
+  "authors": [
+    "Robert Louis Stevenson"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": true,
+  "selection_reason_zh": "海盗寻宝冒险，故事推进清晰。",
+  "abstract_en": "A young boy finds adventure on the high seas as he battles bloodthirsty pirates in search of a long-lost treasure.",
+  "description_html_en": "\n\t\t\t<p><i>Treasure Island</i> isn’t just one of the most famous coming-of-age tales in modern storytelling, it’s also the book that invented everything you know about pirates: Peg legs, parrots, treasure chests, tropical islands, Long John Silver, maps marked with an “X,” swashbuckling adventure, and “Yo-ho-ho and a bottle of rum.”</p>\n\t\t\t<p>Its brisk pace and easy tone have stood the test of the time—<i>Treasure Island</i> is as readable, enjoyable, and memorable today as it ever was.</p>\n\t\t",
+  "description_text_en": "Treasure Island isn’t just one of the most famous coming-of-age tales in modern storytelling, it’s also the book that invented everything you know about pirates: Peg legs, parrots, treasure chests, tropical islands, Long John Silver, maps marked with an “X,” swashbuckling adventure, and “Yo-ho-ho and a bottle of rum.”\n\nIts brisk pace and easy tone have stood the test of the time—Treasure Island is as readable, enjoyable, and memorable today as it ever was.",
+  "subjects": [
+    "Buried treasure--Fiction",
+    "Pirates--Fiction",
+    "Adventure and adventurers--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 68365,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-941b53f327b83e6d/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 373077,
+    "sha256": "5c0ee887d10614a49c21115457e06a5be14e4082eb3f3760c850b83aa10673b3",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-941b53f327b83e6d/cover.jpg",
+    "sha256": "31fd0603b2baf80bbfc806d070ddf9df96322950fbcf75209a5dbb1df7798351",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-941b53f327b83e6d/cover-master.jpg",
+    "master_sha256": "50a246439b4ebce39e40429b75092989814b8b6c971314556c3dfe855e3862ef",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-941b53f327b83e6d/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "装饰艺术",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-941b53f327b83e6d/f2/cover-embedded.jpg",
+      "bytes": 175114,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 72,
+      "sha256": "eaedae86d8dcf55af3d1addb36bc790dc8c68ae3e427826c6977ceefafb01e97"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island",
+    "repository": "https://github.com/standardebooks/robert-louis-stevenson_treasure-island",
+    "commit": "5fcd77dc7a3814c11d258ad2364b9303c387b687",
+    "archive_sha256": "7c62024ddcf5ebd893a41b6b742f3f7bd0ab1cb8017827c3fd77bd637b66b47b",
+    "license_url": "https://github.com/standardebooks/robert-louis-stevenson_treasure-island/blob/5fcd77dc7a3814c11d258ad2364b9303c387b687/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-941b53f327b83e6d/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-941b53f327b83e6d/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1873874,
+    "sha256": "0b894275f4cdd62089bd34d85ef74bfe0479aae4eca3832f0e3333bff6f444cb",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

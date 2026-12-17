@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "id": "se-ca6cfe222efe0f2c",
+  "title": "The Wonderful Wizard of Oz",
+  "authors": [
+    "L. Frank Baum"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": true,
+  "selection_reason_zh": "系列起点，可从单本故事进入 Oz 书架。",
+  "abstract_en": "The adventures of a young farm girl named Dorothy in the magical Land of Oz, after she and her pet dog Toto are swept away from their Kansas home by a cyclone.",
+  "description_html_en": "\n\t\t\t<p><i>The Wonderful Wizard of Oz</i> is the classic American children’s novel about the adventures of Dorothy, a young girl who along with her dog Toto is swept away by a cyclone to the magical Land of Oz. It was written by <a href=\"https://standardebooks.org/ebooks/l-frank-baum\">L. Frank Baum</a> and published in May 1900.</p>\n\t\t\t<p>Dorothy lives with her Aunt Em, Uncle Henry, and Toto on a farm in the Kansas prairie. One day, Dorothy and Toto are caught up in a cyclone that deposits her farmhouse into Munchkin Country in the magical Land of Oz. The falling house has killed the Wicked Witch of the East, the evil ruler of the Munchkins. The Good Witch of the North arrives with three grateful Munchkins and gives Dorothy the magical Silver Shoes that once belonged to the Wicked Witch. The Good Witch tells Dorothy that the only way she can return home is to go to the Emerald City and ask the great and powerful Wizard of Oz to help her.</p>\n\t\t\t<p>The Library of Congress has declared it “America’s greatest and best-loved homegrown fairy-tale.” Its groundbreaking success and the success of the Broadway musical adaptation led Baum to write thirteen additional Oz books which serve as sequels to the first story. The 1939 film musical adaptation starring Judy Garland is considered by many to be one of the greatest films in cinema history.</p>\n\t\t",
+  "description_text_en": "The Wonderful Wizard of Oz is the classic American children’s novel about the adventures of Dorothy, a young girl who along with her dog Toto is swept away by a cyclone to the magical Land of Oz. It was written by L. Frank Baum and published in May 1900.\n\nDorothy lives with her Aunt Em, Uncle Henry, and Toto on a farm in the Kansas prairie. One day, Dorothy and Toto are caught up in a cyclone that deposits her farmhouse into Munchkin Country in the magical Land of Oz. The falling house has killed the Wicked Witch of the East, the evil ruler of the Munchkins. The Good Witch of the North arrives with three grateful Munchkins and gives Dorothy the magical Silver Shoes that once belonged to the Wicked Witch. The Good Witch tells Dorothy that the only way she can return home is to go to the Emerald City and ask the great and powerful Wizard of Oz to help her.\n\nThe Library of Congress has declared it “America’s greatest and best-loved homegrown fairy-tale.” Its groundbreaking success and the success of the Broadway musical adaptation led Baum to write thirteen additional Oz books which serve as sequels to the first story. The 1939 film musical adaptation starring Judy Garland is considered by many to be one of the greatest films in cinema history.",
+  "subjects": [
+    "Oz (Imaginary place)--Juvenile fiction",
+    "Fantasy literature",
+    "Courage--Juvenile fiction",
+    "Home--Juvenile fiction",
+    "Good and evil--Juvenile fiction",
+    "Dreams--Juvenile fiction",
+    "Gale, Dorothy (Fictitious character)--Juvenile fiction",
+    "Cowardly Lion (Fictitious character)--Juvenile fiction",
+    "Cyclones--Juvenile fiction",
+    "Scarecrow (Fictitious character from Baum)--Juvenile fiction",
+    "Toto (Fictitious character)--Juvenile fiction",
+    "Witches--Juvenile fiction",
+    "Wizard of Oz (Fictitious character)--Juvenile fiction",
+    "Tin Woodman (Fictitious character)--Juvenile fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 39461,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-ca6cfe222efe0f2c/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 288508,
+    "sha256": "709217d5989eb7f41f78cf94d7b5d7e4c0104b27899282fd8961d80f06ad5533",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-ca6cfe222efe0f2c/cover.jpg",
+    "sha256": "7dd2c39d60fed2f3dcb5ca9e87004c3fc57504869b52cc8d42a4d56d5d573694",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-ca6cfe222efe0f2c/cover-master.jpg",
+    "master_sha256": "11485b5d0439325e977c9c1af6633948079b97e461cc775fb609c3a03d9c41b8",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-ca6cfe222efe0f2c/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "梦幻套色旅行海报",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-ca6cfe222efe0f2c/f2/cover-embedded.jpg",
+      "bytes": 177920,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "d487b9e97d894e2e6b4f8478c9acf7976b026d1f3ac5f86b6b4b968e778319a5"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/l-frank-baum/the-wonderful-wizard-of-oz",
+    "repository": "https://github.com/standardebooks/l-frank-baum_the-wonderful-wizard-of-oz",
+    "commit": "d302aeba0373fcef5224c12e36728c477f22fbb8",
+    "archive_sha256": "0b85b00fb09abde79e4702519c9f0a658b820aebe3c1622342bed2ef898c1b3b",
+    "license_url": "https://github.com/standardebooks/l-frank-baum_the-wonderful-wizard-of-oz/blob/d302aeba0373fcef5224c12e36728c477f22fbb8/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-ca6cfe222efe0f2c/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-ca6cfe222efe0f2c/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1717514,
+    "sha256": "145c1ceffcf068008d79b93fd876c34622d9c6b8ae2a16749fa9c0841d6cbebe",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

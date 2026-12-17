@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "se-5a422220669268eb",
+  "title": "Wuthering Heights",
+  "authors": [
+    "Emily Brontë"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "An adopted child ends up tearing apart families in a quest for power and revenge.",
+  "description_html_en": "\n\t\t\t<p>Returning from Liverpool, Mr. Earnshaw brings with him a dirty, ragged, black-haired child called Heathcliff, and sets into motion a tale of destructive passions. The book’s two locations, the genteel Thrushcross Grange and the wild Wuthering Heights, serve as matching backgrounds to the characters of their occupants, as they struggle to gain the upper hand in marriage and power. All the while, the ghosts of the past seem to drive revenge more than inspire forgiveness.</p>\n\t\t\t<p><i>Wuthering Heights</i> was <a href=\"https://standardebooks.org/ebooks/emily-bronte\">Emily Brontë’s</a> sole published novel before her early death at the age of 30. Published under the pen name of Ellis Bell, a shared surname with the pen names of her sisters, many assumed that such a book could only have been written by a man. Reviewers of the time praised its emotional power but were also shocked at the actions of its characters, and most agreed that it was impossible to put down. After the novel’s original publication in 1847 it was revised into a single volume in 1850, and over time has become a classic of English literature. The story has been reworked into plays, operas, films, TV dramatisations and a ballet, and has inspired many further works of art, music and literature.</p>\n\t\t",
+  "description_text_en": "Returning from Liverpool, Mr. Earnshaw brings with him a dirty, ragged, black-haired child called Heathcliff, and sets into motion a tale of destructive passions. The book’s two locations, the genteel Thrushcross Grange and the wild Wuthering Heights, serve as matching backgrounds to the characters of their occupants, as they struggle to gain the upper hand in marriage and power. All the while, the ghosts of the past seem to drive revenge more than inspire forgiveness.\n\nWuthering Heights was Emily Brontë’s sole published novel before her early death at the age of 30. Published under the pen name of Ellis Bell, a shared surname with the pen names of her sisters, many assumed that such a book could only have been written by a man. Reviewers of the time praised its emotional power but were also shocked at the actions of its characters, and most agreed that it was impossible to put down. After the novel’s original publication in 1847 it was revised into a single volume in 1850, and over time has become a classic of English literature. The story has been reworked into plays, operas, films, TV dramatisations and a ballet, and has inspired many further works of art, music and literature.",
+  "subjects": [
+    "Revenge--Fiction",
+    "Psychological fiction",
+    "Rejection (Psychology)--Fiction",
+    "Love stories",
+    "Domestic fiction",
+    "Yorkshire (England)--Fiction",
+    "Foundlings--Fiction",
+    "Rural families--Fiction",
+    "Heathcliff (Fictitious character : Brontë)--Fiction",
+    "Triangles (Interpersonal relations)--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 116443,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5a422220669268eb/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 494712,
+    "sha256": "882c4af6f8951585aa95e26d56d98d424909e46dae35e5f1ccfc994fdaf0159c",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-5a422220669268eb/cover.jpg",
+    "sha256": "28a0f4ee27094dfb9e7ee830db7b5bbad72038bfa3af189130538eda40c375f7",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-5a422220669268eb/cover-master.jpg",
+    "master_sha256": "744a3ee501f9a91434fccc5f6244368f19958a027a5edbfd97fc04e88921fd65",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-5a422220669268eb/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "现代油画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-5a422220669268eb/f2/cover-embedded.jpg",
+      "bytes": 170647,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "eb8bdfdce021ffc1c270957415c01230c8cfbee488a05cb07aacd3fb34673ad2"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/emily-bronte/wuthering-heights",
+    "repository": "https://github.com/standardebooks/emily-bronte_wuthering-heights",
+    "commit": "69a0452a15a67f9c0f3119efe53115adb269d738",
+    "archive_sha256": "3a58f571215b933ad5faa07700f02522af1f0448b4b70d29ac4ac86f1eb35bd1",
+    "license_url": "https://github.com/standardebooks/emily-bronte_wuthering-heights/blob/69a0452a15a67f9c0f3119efe53115adb269d738/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-5a422220669268eb/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5a422220669268eb/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2095485,
+    "sha256": "1c51596a513c0cda21aaafe1db31af062a3e0896a53a30fbcb97da014b044438",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

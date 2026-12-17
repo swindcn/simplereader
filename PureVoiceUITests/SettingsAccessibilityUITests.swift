@@ -2,6 +2,92 @@ import XCTest
 
 @MainActor
 final class SettingsAccessibilityUITests: XCTestCase {
+    func testResetUsesCenteredAlertAndCancelKeepsSettings() {
+        let app = launchSeededSettings(language: "en")
+        let sizes = app.segmentedControls["settings.appFontSize"]
+        XCTAssertTrue(sizes.waitForExistence(timeout: 5))
+        sizes.buttons.element(boundBy: 2).tap()
+        scrollUntilHittable(app.buttons["settings.reset"], in: app)
+        app.buttons["settings.reset"].tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 3))
+        alert.buttons["Cancel"].tap()
+        XCTAssertFalse(alert.exists)
+        app.swipeDown()
+        app.swipeDown()
+        XCTAssertTrue(sizes.buttons.element(boundBy: 2).isSelected)
+        scrollUntilHittable(app.buttons["settings.reset"], in: app)
+        app.buttons["settings.reset"].tap()
+        XCTAssertTrue(alert.waitForExistence(timeout: 3))
+        alert.buttons.matching(identifier: "settings.reset.confirm").firstMatch.tap()
+        XCTAssertFalse(alert.exists)
+    }
+
+    func testConsentFooterAndHorizontalLegalLinksRemainVisibleInBothLanguages() {
+        for language in ["en", "zh-Hans"] {
+            let app = launchSeededSettings(language: language)
+            let sizes = app.segmentedControls["settings.appFontSize"]
+            XCTAssertTrue(sizes.waitForExistence(timeout: 5))
+            sizes.buttons.element(boundBy: 3).tap()
+            let privacy = app.buttons["settings.legal.privacy"]
+            scrollUntilHittable(privacy, in: app)
+            privacy.tap()
+            let collection = app.buttons["settings.analytics"]
+            XCTAssertTrue(collection.waitForExistence(timeout: 5))
+            collection.tap()
+            let toggle = app.switches["settings.analytics.enabled"]
+            XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+            let allow = app.buttons["analytics.consent.allow"]
+            let decline = app.buttons["analytics.consent.decline"]
+            XCTAssertTrue(allow.waitForExistence(timeout: 5))
+            XCTAssertTrue(allow.isHittable)
+            XCTAssertTrue(decline.isHittable)
+            XCTAssertLessThanOrEqual(decline.frame.maxY, app.frame.maxY)
+            let legalPrivacy = app.buttons["analytics.consent.privacy"]
+            let terms = app.buttons["analytics.consent.terms"]
+            XCTAssertTrue(legalPrivacy.isHittable)
+            XCTAssertTrue(terms.isHittable)
+            XCTAssertEqual(legalPrivacy.frame.midY, terms.frame.midY, accuracy: 2)
+            XCTAssertLessThanOrEqual(legalPrivacy.frame.maxX, terms.frame.minX)
+            let body = app.scrollViews["analytics.consent.body"]
+            XCTAssertTrue(body.exists)
+            XCTAssertLessThanOrEqual(body.frame.height, 320)
+            body.swipeUp()
+            XCTAssertTrue(decline.isHittable)
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = "Consent-\(language)-large-app-font"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            decline.tap()
+            XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+            XCTAssertEqual(toggle.value as? String, "0")
+            app.terminate()
+        }
+    }
+
+    private func launchSeededSettings(language: String) -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting", "-AppleLanguages", "(\(language))", "-AppleLocale", language == "en" ? "en_US" : "zh_CN",
+                               "-debug.simulatorFreeAccess", "YES", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launchEnvironment["PUREVOICE_UI_TEST_LIBRARY_SEED"] = "1"
+        app.launchEnvironment["PUREVOICE_UI_TEST_SETTINGS_SUITE"] = "ConsentLayoutUITests-\(UUID().uuidString)"
+        app.launchEnvironment["PUREVOICE_UI_TEST_SETTINGS_RESET"] = "1"
+        app.launch()
+        let settings = app.tabBars.buttons[language == "en" ? "Settings" : "设置"]
+        XCTAssertTrue(settings.waitForExistence(timeout: 8))
+        settings.tap()
+        return app
+    }
+
+    private func scrollUntilHittable(_ element: XCUIElement, in app: XCUIApplication) {
+        for _ in 0..<8 {
+            if element.exists && element.isHittable { return }
+            app.swipeUp()
+        }
+        XCTAssertTrue(element.isHittable)
+    }
+
     func testSettingsChangesPersistAcrossRelaunchAndReset() {
         let suite = "SettingsAccessibilityUITests-\(UUID().uuidString)"
         var app = launch(suite: suite, resets: true, contentSizeCategory: "UICTContentSizeCategoryL")

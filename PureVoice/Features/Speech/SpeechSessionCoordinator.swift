@@ -14,9 +14,12 @@ final class SpeechSessionCoordinator: ObservableObject {
     private let preferencesStore: PreferencesStore
     private let appStateRestorer: AppStateRestorer?
     private let publicationService: PublicationService
-    private let serviceFactory: @MainActor (OpenedPublication) -> (any SpeechService)?
+    private let serviceFactory: @MainActor (OpenedPublication, Book) -> (any SpeechService)?
     private let audioSessionFactory: @MainActor () -> any AudioSessionActivating
     private let onProgressSaved: @MainActor () -> Void
+    private let onPlaybackChange: @MainActor (Bool) -> Void
+    private let onVoiceChange: @MainActor (String?) -> Void
+    private let onPlaybackStateChange: @MainActor (SpeechPlaybackState) -> Void
     private let finalizations = ProgressFinalizationQueue()
     private var remoteCommands: RemoteCommandController?
 
@@ -27,17 +30,24 @@ final class SpeechSessionCoordinator: ObservableObject {
         preferencesStore: PreferencesStore? = nil,
         appStateRestorer: AppStateRestorer? = nil,
         publicationService: PublicationService = PublicationService(),
-        serviceFactory: @MainActor @escaping (OpenedPublication) -> (any SpeechService)? = SpeechSessionCoordinator.makeService,
+        serviceFactory: (@MainActor (OpenedPublication) -> (any SpeechService)?)? = nil,
         audioSessionFactory: @MainActor @escaping () -> any AudioSessionActivating = { SystemAudioSessionActivator() },
+        onVoiceChange: @escaping @MainActor (String?) -> Void = { _ in },
+        onPlaybackStateChange: @escaping @MainActor (SpeechPlaybackState) -> Void = { _ in },
+        onPlaybackChange: @escaping @MainActor (Bool) -> Void = { _ in },
         onProgressSaved: @escaping @MainActor () -> Void = {}
     ) {
         self.repository = repository
         self.preferencesStore = preferencesStore ?? PreferencesStore()
         self.appStateRestorer = appStateRestorer
         self.publicationService = publicationService
-        self.serviceFactory = serviceFactory
+        if let serviceFactory { self.serviceFactory = { publication, _ in serviceFactory(publication) } }
+        else { self.serviceFactory = { Self.makeService(publication: $0, book: $1) } }
         self.audioSessionFactory = audioSessionFactory
         self.onProgressSaved = onProgressSaved
+        self.onPlaybackChange = onPlaybackChange
+        self.onVoiceChange = onVoiceChange
+        self.onPlaybackStateChange = onPlaybackStateChange
         finalizations.onFailure = { [weak self] in
             self?.errorMessage = "无法保存听书进度，请重试。"
         }
@@ -62,7 +72,7 @@ final class SpeechSessionCoordinator: ObservableObject {
         }
         endSession()
 
-        let service = serviceFactory(publication)
+        let service = serviceFactory(publication, book)
         guard let service else {
             errorMessage = "这本书暂不支持听书。"
             return
@@ -91,7 +101,7 @@ final class SpeechSessionCoordinator: ObservableObject {
 
         do {
             let publication = try await publicationService.open(at: book.canonicalFileURL)
-            guard let service = serviceFactory(publication) else {
+            guard let service = serviceFactory(publication, book) else {
                 errorMessage = "这本书暂不支持听书。"
                 return
             }
@@ -122,12 +132,22 @@ final class SpeechSessionCoordinator: ObservableObject {
         }
     }
 
+    @discardableResult
+    func playFromPage(book: Book, publication: OpenedPublication, locator: Locator) -> Bool {
+        if let viewModel, viewModel.bookID == book.id {
+            return viewModel.restartFromPage(locator)
+        }
+        begin(book: book, publication: publication, locator: locator, startsPlayback: true)
+        isListeningPresented = false
+        return viewModel?.state.isPlaybackRequested == true
+    }
+
     func restorePausedSession(book: Book, position: ReadingPosition, presentsListening: Bool = true) async {
         endSession()
 
         do {
             let publication = try await publicationService.open(at: book.canonicalFileURL)
-            guard let service = serviceFactory(publication) else {
+            guard let service = serviceFactory(publication, book) else {
                 errorMessage = "这本书暂不支持听书。"
                 return
             }
@@ -166,18 +186,19 @@ final class SpeechSessionCoordinator: ObservableObject {
         viewModel.onNowPlayingChange = { [weak self, weak viewModel] in
             guard let viewModel else { return }
             self?.currentLocator = viewModel.currentLocator
+            self?.onVoiceChange(viewModel.activeVoiceIdentifier)
+            self?.onPlaybackStateChange(viewModel.state)
+            self?.onPlaybackChange(viewModel.state.isPlaying)
             remoteCommands.update(
                 state: viewModel.state,
-                metadata: .init(
-                    title: viewModel.title,
-                    author: viewModel.author,
-                    rate: viewModel.rate,
-                    isPlaying: viewModel.state.isPlaying
-                )
+                metadata: viewModel.nowPlayingMetadata
             )
         }
         self.remoteCommands = remoteCommands
         self.viewModel = viewModel
+        onVoiceChange(viewModel.activeVoiceIdentifier)
+        onPlaybackStateChange(viewModel.state)
+        onPlaybackChange(viewModel.state.isPlaying)
     }
 
     func dismissListening(flushesProgress: Bool = true) {
@@ -194,6 +215,8 @@ final class SpeechSessionCoordinator: ObservableObject {
 
     @discardableResult
     func endSession() -> Locator? {
+        onPlaybackStateChange(.stopped)
+        onPlaybackChange(false)
         let endingViewModel = viewModel
         let finalLocator = endingViewModel?.currentLocator ?? currentLocator
         currentLocator = finalLocator
@@ -236,13 +259,14 @@ final class SpeechSessionCoordinator: ObservableObject {
         finalizations.retryAll()
     }
 
-    private static func makeService(publication: OpenedPublication) -> (any SpeechService)? {
+    private static func makeService(publication: OpenedPublication, book: Book) -> (any SpeechService)? {
 #if DEBUG
         if ProcessInfo.processInfo.environment["PUREVOICE_UI_TEST_LISTENING"] == "1" {
             return DebugSpeechService()
         }
 #endif
-        return ReadiumSpeechService(publication: publication)
+        guard let system = ReadiumSpeechService(publication: publication) else { return nil }
+        return PiperVoiceProvider.route(system: system, publication: publication, book: book)
     }
 }
 

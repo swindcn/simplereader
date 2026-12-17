@@ -11,20 +11,27 @@ struct LibraryView: View {
     @State private var renameTitle = ""
     @State private var deleteTarget: Book?
     @State private var actionTarget: Book?
-    let reservesMiniPlayerSpace: Bool
+    @State private var downloadTarget: CatalogDownloadRecord?
+    private let bookstore: BookstoreViewModel?
     private let onMagicTapListen: (Book) -> Void
-    private let shelfColumns = Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    private var shelfColumns: [GridItem] {
+        if horizontalSizeClass == .regular {
+            return [GridItem(.adaptive(minimum: 122), spacing: 12, alignment: .top)]
+        }
+        return Array(repeating: GridItem(.flexible(), spacing: 8), count: 3)
+    }
 
     init(
         repository: any BookRepository,
         libraryRefresh: LibraryRefreshSignal = LibraryRefreshSignal(),
         webTransferViewModel: WebTransferViewModel? = nil,
-        reservesMiniPlayerSpace: Bool = false,
+        bookstore: BookstoreViewModel? = nil,
         onOpenBook: @escaping (Book) -> Void = { _ in },
         onMagicTapListen: @escaping (Book) -> Void = { _ in }
     ) {
         self.libraryRefresh = libraryRefresh
-        self.reservesMiniPlayerSpace = reservesMiniPlayerSpace
+        self.bookstore = bookstore
         self.onMagicTapListen = onMagicTapListen
         _viewModel = StateObject(
             wrappedValue: LibraryViewModel(
@@ -47,9 +54,9 @@ struct LibraryView: View {
                 Divider()
                     .accessibilityHidden(true)
                 Group {
-                    if viewModel.isLoading && viewModel.continueReadingBook == nil && viewModel.shelfBooks.isEmpty {
+                    if viewModel.isLoading && viewModel.continueReadingBook == nil && shelfItems.isEmpty {
                         ProgressView(strings.libraryLoading)
-                    } else if viewModel.continueReadingBook == nil && viewModel.shelfBooks.isEmpty {
+                    } else if viewModel.continueReadingBook == nil && shelfItems.isEmpty {
                         emptyState
                     } else {
                         libraryContent
@@ -93,16 +100,22 @@ struct LibraryView: View {
             )
             .appFontSize(appFontSize)
         }
-        .sheet(item: $deleteTarget) { book in
-            DeleteBookSheet(
-                book: book,
-                onCancel: { deleteTarget = nil },
-                onDelete: {
-                    deleteTarget = nil
-                    Task { await viewModel.delete(book) }
-                }
-            )
-            .appFontSize(appFontSize)
+        .alert(strings.deleteBookTitle, isPresented: deletePresented, presenting: deleteTarget) { book in
+            Button(strings.cancel, role: .cancel) { deleteTarget = nil }
+                .accessibilityIdentifier("library.delete.cancel")
+            Button(strings.delete, role: .destructive) {
+                deleteTarget = nil
+                Task { await viewModel.delete(book) }
+            }
+            .accessibilityIdentifier("library.delete.confirm")
+        } message: { book in
+            Text(strings.deleteBookMessage(book.title))
+        }
+        .sheet(item: $downloadTarget) { record in
+            if let bookstore {
+                CatalogDownloadActionsView(coordinator: bookstore.downloads, record: record)
+                    .appFontSize(appFontSize)
+            }
         }
         .alert(strings.operationFailed, isPresented: errorPresented) {
             Button(strings.ok, role: .cancel) { viewModel.dismissError() }
@@ -138,14 +151,15 @@ struct LibraryView: View {
                     )
                 }
 
-                if !viewModel.shelfBooks.isEmpty {
+                if !shelfItems.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         Text(strings.myBooks)
                             .font(.title2.bold())
                             .foregroundStyle(DesignTokens.onSurface)
                         LazyVGrid(columns: shelfColumns, alignment: .leading, spacing: 18) {
-                            ForEach(viewModel.shelfBooks) { book in
-                                BookGridItem(
+                            ForEach(shelfItems) { item in
+                                if let book = item.readableBook {
+                                    BookGridItem(
                                     book: book,
                                     accessibilityIdentifier: "library.shelf.book.\(book.id.uuidString)",
                                     onOpen: {
@@ -155,7 +169,11 @@ struct LibraryView: View {
                                     },
                                     onRename: { presentAccessibilityOperation(.rename, for: book) },
                                     onDelete: { presentAccessibilityOperation(.delete, for: book) }
-                                )
+                                    )
+                                } else if case .download(let record) = item, let bookstore {
+                                    CatalogDownloadShelfView(model: bookstore, record: record,
+                                        onOpen: { downloadTarget = record })
+                                }
                             }
                         }
                         .accessibilityElement(children: .contain)
@@ -175,15 +193,11 @@ struct LibraryView: View {
             .padding(.vertical, DesignTokens.stackGap)
         }
         .refreshable { await viewModel.refreshAndReceiveWebTransfers() }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            let reservedHeight = LibraryBottomInsetPolicy.reservedHeight(isMiniPlayerVisible: reservesMiniPlayerSpace)
-            if reservedHeight > 0 {
-                DesignTokens.background
-                    .ignoresSafeArea(edges: .bottom)
-                    .frame(height: reservedHeight)
-                    .accessibilityHidden(true)
-            }
-        }
+    }
+
+    private var shelfItems: [CatalogShelfItem] {
+        let tasks = bookstore?.downloads.records.filter { $0.phase != .cancelled && $0.phase != .ready } ?? []
+        return tasks.map(CatalogShelfItem.download) + viewModel.shelfBooks.map(CatalogShelfItem.book)
     }
 
     private var libraryHeader: some View {
@@ -389,6 +403,13 @@ struct LibraryView: View {
         )
     }
 
+    private var deletePresented: Binding<Bool> {
+        Binding(
+            get: { deleteTarget != nil },
+            set: { if !$0 { deleteTarget = nil } }
+        )
+    }
+
     private var errorPresented: Binding<Bool> {
         Binding(
             get: { viewModel.errorMessage != nil },
@@ -430,19 +451,13 @@ enum LibraryBookAccessibilityOperation: Equatable {
     }
 }
 
-enum LibraryBottomInsetPolicy {
-    static func reservedHeight(isMiniPlayerVisible: Bool) -> CGFloat {
-        isMiniPlayerVisible ? DesignTokens.minimumTouchTarget + DesignTokens.stackGap : 0
-    }
-}
-
 struct HelpGuideEntry: Equatable, Identifiable {
     enum Section: Equatable {
         case library
         case reader
     }
 
-    enum Illustration: Equatable {
+    enum Illustration: Equatable, CaseIterable {
         case doubleTap
         case oneFingerDoubleTap
         case verticalSwipe
@@ -450,6 +465,18 @@ struct HelpGuideEntry: Equatable, Identifiable {
         case rightSwipe
         case speed
         case scrub
+
+        var assetName: String {
+            switch self {
+            case .doubleTap: "HelpTwoFingerDoubleTap"
+            case .oneFingerDoubleTap: "HelpOneFingerDoubleTap"
+            case .verticalSwipe: "HelpOneFingerVertical"
+            case .leftSwipe: "HelpThreeFingerLeft"
+            case .rightSwipe: "HelpThreeFingerRight"
+            case .speed: "HelpThreeFingerVertical"
+            case .scrub: "HelpTwoFingerScrub"
+            }
+        }
     }
 
     let id: String
@@ -512,12 +539,20 @@ enum HelpGestureGuide {
                 illustration: .rightSwipe
             ),
             HelpGuideEntry(
-                id: "reader-speech-rate",
+                id: "reader-scroll",
                 section: .reader,
                 gesture: strings.threeFingerUpDownGesture,
-                title: strings.speechRateHelpTitle,
-                description: strings.speechRateHelpDescription,
+                title: strings.verticalScrollHelpTitle,
+                description: strings.verticalScrollHelpDescription,
                 illustration: .speed
+            ),
+            HelpGuideEntry(
+                id: "reader-speech-rate-rotor",
+                section: .reader,
+                gesture: strings.rateRotorGesture,
+                title: strings.listeningRateRotor,
+                description: strings.rateRotorHelpDescription,
+                illustration: .verticalSwipe
             ),
             HelpGuideEntry(
                 id: "reader-escape",
@@ -546,6 +581,15 @@ private struct HelpGuideView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("help.intro")
 
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(strings.nonVoiceOverGesturesTitle)
+                            .font(.title3.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        Text(strings.nonVoiceOverGesturesDescription)
+                            .font(.body)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
                     helpSection(.library, title: strings.libraryGesturesSection)
                     helpSection(.reader, title: strings.readerGesturesSection)
                 }
@@ -557,6 +601,7 @@ private struct HelpGuideView: View {
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarHidden(true)
+        .analyticsScreen(.help)
     }
 
     private var header: some View {
@@ -608,9 +653,10 @@ private struct HelpGestureCard: View {
     let entry: HelpGuideEntry
 
     var body: some View {
-        HStack(alignment: .center, spacing: 14) {
+        VStack(alignment: .leading, spacing: 14) {
             GestureIllustration(kind: entry.illustration)
-                .frame(width: 78, height: 78)
+                .frame(maxWidth: .infinity)
+                .frame(height: 200)
                 .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 5) {
@@ -646,95 +692,11 @@ private struct GestureIllustration: View {
     let kind: HelpGuideEntry.Illustration
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(DesignTokens.fieldBackground)
-            illustration
-                .padding(10)
-        }
-    }
-
-    @ViewBuilder
-    private var illustration: some View {
-        switch kind {
-        case .doubleTap:
-            FingerDots(count: 2)
-            TapPulse()
-        case .oneFingerDoubleTap:
-            FingerDots(count: 1)
-            TapPulse()
-        case .verticalSwipe:
-            FingerDots(count: 1)
-            ArrowGlyph(systemName: "arrow.up.and.down")
-        case .leftSwipe:
-            FingerDots(count: 3)
-            ArrowGlyph(systemName: "arrow.left")
-        case .rightSwipe:
-            FingerDots(count: 3)
-            ArrowGlyph(systemName: "arrow.right")
-        case .speed:
-            FingerDots(count: 3)
-            ArrowGlyph(systemName: "arrow.up.arrow.down")
-        case .scrub:
-            FingerDots(count: 2)
-            ScrubPath()
-        }
-    }
-}
-
-private struct FingerDots: View {
-    let count: Int
-
-    var body: some View {
-        HStack(spacing: 5) {
-            ForEach(0..<count, id: \.self) { _ in
-                Capsule()
-                    .fill(DesignTokens.onSurface)
-                    .frame(width: 9, height: 20)
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-}
-
-private struct ArrowGlyph: View {
-    let systemName: String
-
-    var body: some View {
-        Image(systemName: systemName)
-            .font(.system(size: 28, weight: .bold))
-            .foregroundStyle(DesignTokens.primary)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-    }
-}
-
-private struct TapPulse: View {
-    var body: some View {
-        ZStack {
-            Circle()
-                .stroke(DesignTokens.primary.opacity(0.45), lineWidth: 3)
-                .frame(width: 38, height: 38)
-            Circle()
-                .fill(DesignTokens.primary)
-                .frame(width: 12, height: 12)
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
-    }
-}
-
-private struct ScrubPath: View {
-    var body: some View {
-        Path { path in
-            path.move(to: CGPoint(x: 18, y: 18))
-            path.addLine(to: CGPoint(x: 44, y: 18))
-            path.addLine(to: CGPoint(x: 18, y: 44))
-            path.addLine(to: CGPoint(x: 44, y: 44))
-        }
-        .stroke(
-            DesignTokens.primary,
-            style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round)
-        )
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+        Image(kind.assetName)
+            .resizable()
+            .scaledToFit()
+            .background(Color.white)
+            .clipShape(RoundedRectangle(cornerRadius: DesignTokens.cardRadius))
     }
 }
 
@@ -783,46 +745,6 @@ private struct BookActionsSheet: View {
                     .buttonStyle(.plain)
                     .frame(maxWidth: .infinity, minHeight: 48)
                     .accessibilityIdentifier("library.action.cancel")
-            }
-        }
-        .padding(24)
-        .accessibilityElement(children: .contain)
-    }
-}
-
-private struct DeleteBookSheet: View {
-    @Environment(\.appStrings) private var strings
-    let book: Book
-    let onCancel: () -> Void
-    let onDelete: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 22) {
-            Capsule()
-                .fill(Color.secondary.opacity(0.35))
-                .frame(width: 42, height: 5)
-                .frame(maxWidth: .infinity)
-                .accessibilityHidden(true)
-
-            VStack(alignment: .leading, spacing: 10) {
-                Text(strings.deleteBookTitle)
-                    .font(.title3.bold())
-                    .foregroundStyle(DesignTokens.onSurface)
-                Text(strings.deleteBookMessage(book.title))
-                    .font(.body)
-                    .foregroundStyle(DesignTokens.onSurfaceVariant)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-
-            HStack(spacing: 12) {
-                Button(strings.cancel, action: onCancel)
-                    .buttonStyle(.bordered)
-                    .frame(maxWidth: .infinity, minHeight: 52)
-                    .accessibilityIdentifier("library.delete.cancel")
-                Button(strings.delete, role: .destructive, action: onDelete)
-                    .buttonStyle(.borderedProminent)
-                    .frame(maxWidth: .infinity, minHeight: 52)
-                    .accessibilityIdentifier("library.delete.confirm")
             }
         }
         .padding(24)

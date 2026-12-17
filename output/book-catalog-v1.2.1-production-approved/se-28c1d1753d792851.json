@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "se-28c1d1753d792851",
+  "title": "On Liberty",
+  "authors": [
+    "John Stuart Mill"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": false,
+  "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+  "abstract_en": "Mill’s famous essay that applies a utilitarian ethical system to systems of government.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/john-stuart-mill\">John Stuart Mill</a> was a prolific and well-regarded author and philosopher in his day, but perhaps his most enduring work is <i>On Liberty</i>, an essay developed over several years and with significant input from his wife. In it, he applies his views on the Utilitarian ethical theory to systems of society and governance. The result became one of the most influential essays on liberal political thought in modern history.</p>\n\t\t\t<p>In <i>On Liberty</i> Mill addresses such familiar concepts as freedom of speech, the importance of individuality, and the limits of society’s influence on the individual. He caps the discussion with an application of these principles to problems of the day, including education and the economy.</p>\n\t\t",
+  "description_text_en": "John Stuart Mill was a prolific and well-regarded author and philosopher in his day, but perhaps his most enduring work is On Liberty, an essay developed over several years and with significant input from his wife. In it, he applies his views on the Utilitarian ethical theory to systems of society and governance. The result became one of the most influential essays on liberal political thought in modern history.\n\nIn On Liberty Mill addresses such familiar concepts as freedom of speech, the importance of individuality, and the limits of society’s influence on the individual. He caps the discussion with an application of these principles to problems of the day, including education and the economy.",
+  "subjects": [
+    "Liberty"
+  ],
+  "genres": [
+    "Philosophy"
+  ],
+  "word_count": 50855,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-28c1d1753d792851/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 186663,
+    "sha256": "e08bd1b2de7b974249b52be18beeb2200bdfa111b15c76b66cfc00e5de83eb31",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-28c1d1753d792851/cover.jpg",
+    "sha256": "e8d83d8e97a989b1278f18d15d89765be671aa6abe66da6d97ff522923f58d4a",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-28c1d1753d792851/cover-master.jpg",
+    "master_sha256": "5daf8cb26d8401128538ec83b77d158c19d8431c59cb57c1dc4d51afa55ce66b",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-28c1d1753d792851/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "极简象征",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-28c1d1753d792851/f2/cover-embedded.jpg",
+      "bytes": 58357,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "f3394a0ff23e21e634c5a1fcad1ff64cc9828747dcc614104b2b4dc0b6f6bc8d"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/john-stuart-mill/on-liberty",
+    "repository": "https://github.com/standardebooks/john-stuart-mill_on-liberty",
+    "commit": "5de96a518ab9addd11626818b8a05b742626582c",
+    "archive_sha256": "49eedd406501a6387dc903cab0f081a3d93133faafd2b5aa48a76601c822a2c4",
+    "license_url": "https://github.com/standardebooks/john-stuart-mill_on-liberty/blob/5de96a518ab9addd11626818b8a05b742626582c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-28c1d1753d792851/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-28c1d1753d792851/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 883502,
+    "sha256": "983823054fc1f2fb39bbcdb079651ea776a7c2563545554f1e323681a5cb161a",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

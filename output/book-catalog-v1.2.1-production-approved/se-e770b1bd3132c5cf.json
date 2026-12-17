@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-e770b1bd3132c5cf",
+  "title": "A Little Princess",
+  "authors": [
+    "Frances Hodgson Burnett"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "A young girl discovers a life of unexpected challenges when she goes to live at a London boarding school.",
+  "description_html_en": "\n\t\t\t<p>Sara Crewe, the daughter of a widowed officer stationed in India, has come to London to attend a boarding school. A thoughtful and serious child, she is blessed with both an abundance of kindness and imagination, and her father’s wealth. But not everyone in her new life appreciates Sara for who she is, as she discovers when her circumstances abruptly change.</p>\n\t\t\t<p>“Sara Crewe” was originally a short story, serialized in a children’s magazine. Its popularity led the author to expand it into an equally successful stage play, and from there it became this full-length novel. Much like <a href=\"https://standardebooks.org/ebooks/frances-hodgson-burnett\">Burnett’s</a> later children’s book <a href=\"https://standardebooks.org/ebooks/frances-hodgson-burnett/the-secret-garden\"><i>The Secret Garden</i></a>, dramatic events and sharply defined characters give <i>A Little Princess</i> the qualities of a modern fairy tale.</p>\n\t\t",
+  "description_text_en": "Sara Crewe, the daughter of a widowed officer stationed in India, has come to London to attend a boarding school. A thoughtful and serious child, she is blessed with both an abundance of kindness and imagination, and her father’s wealth. But not everyone in her new life appreciates Sara for who she is, as she discovers when her circumstances abruptly change.\n\n“Sara Crewe” was originally a short story, serialized in a children’s magazine. Its popularity led the author to expand it into an equally successful stage play, and from there it became this full-length novel. Much like Burnett’s later children’s book The Secret Garden, dramatic events and sharply defined characters give A Little Princess the qualities of a modern fairy tale.",
+  "subjects": [
+    "Orphans--Juvenile fiction",
+    "Schools--Juvenile fiction",
+    "Boarding schools--Juvenile fiction",
+    "Girls--Juvenile fiction",
+    "London (England)--Juvenile fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 67327,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e770b1bd3132c5cf/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 354300,
+    "sha256": "4bb4e4c5249d90f010ed66147c67dbdf774d8d04e5e319fc433c7929cc1a8e42",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-e770b1bd3132c5cf/cover.jpg",
+    "sha256": "132d9ce24b68aff922c882d85bad685e7c3ab6456cf8c3cf4fc42589cccd1ca9",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-e770b1bd3132c5cf/cover-master.jpg",
+    "master_sha256": "0a2c7c9ade51d24baa160db21cd63445affe2be92ad9b5199dde67ddecfcda1d",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-e770b1bd3132c5cf/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "剪纸拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-e770b1bd3132c5cf/f2/cover-embedded.jpg",
+      "bytes": 180731,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 72,
+      "sha256": "70577d2fd41ad4c28868f56cb762fdf3495aedff57082d6ec477914fc230cefb"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/frances-hodgson-burnett/a-little-princess",
+    "repository": "https://github.com/standardebooks/frances-hodgson-burnett_a-little-princess",
+    "commit": "abc4991b27ab7410904e528705ebf39bd73a1e54",
+    "archive_sha256": "a9d30cbff4a853e53cc3c55c302690de8f422af9845dfb7e23b2b6d65922788b",
+    "license_url": "https://github.com/standardebooks/frances-hodgson-burnett_a-little-princess/blob/abc4991b27ab7410904e528705ebf39bd73a1e54/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-e770b1bd3132c5cf/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e770b1bd3132c5cf/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1869934,
+    "sha256": "0790894b2fcd1888ad49a08dfddda7a0ddf3a3180a7a0badbe784e3a1806995e",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

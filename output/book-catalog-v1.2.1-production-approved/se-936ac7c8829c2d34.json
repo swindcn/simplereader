@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "se-936ac7c8829c2d34",
+  "title": "The House on the Borderland",
+  "authors": [
+    "William Hope Hodgson"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "gothic",
+  "category_zh": "哥特与奇谭",
+  "featured": false,
+  "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+  "abstract_en": "An account of the terrifying metaphysical haunting of a recluse’s secluded home.",
+  "description_html_en": "\n\t\t\t<p><i>The House on the Borderland</i> is unique in several ways. The narrative itself is a double-frame narrative: the editor of the volume is presenting a manuscript he found under mysterious circumstances, describing the account of two fishermen who themselves discovered a hand-written account of the cosmic haunting of a recluse’s remote home.</p>\n\t\t\t<p>Additionally, the novel is one of the earliest examples of the departure of horror fiction from the Gothic style of supernatural, psychological hauntings, to more realist, science-fiction/cosmic horror themes. The recluse is, among other events, transported to a mysterious supra-universal plane populated by monsters and elder gods; and his house withstands assaults from legions of monsters as he travels across time and the solar system.</p>\n\t\t\t<p>The book was very influential on <a href=\"https://standardebooks.org/ebooks/h-p-lovecraft\">H. P. Lovecraft</a>, who himself was famous for the cosmic horror themes in his work. The concept of an uncaring, and even evil, universe that Lovecraft found so disturbing is front and center in this supremely strange novel.</p>\n\t\t",
+  "description_text_en": "The House on the Borderland is unique in several ways. The narrative itself is a double-frame narrative: the editor of the volume is presenting a manuscript he found under mysterious circumstances, describing the account of two fishermen who themselves discovered a hand-written account of the cosmic haunting of a recluse’s remote home.\n\nAdditionally, the novel is one of the earliest examples of the departure of horror fiction from the Gothic style of supernatural, psychological hauntings, to more realist, science-fiction/cosmic horror themes. The recluse is, among other events, transported to a mysterious supra-universal plane populated by monsters and elder gods; and his house withstands assaults from legions of monsters as he travels across time and the solar system.\n\nThe book was very influential on H. P. Lovecraft, who himself was famous for the cosmic horror themes in his work. The concept of an uncaring, and even evil, universe that Lovecraft found so disturbing is front and center in this supremely strange novel.",
+  "subjects": [
+    "Science fiction"
+  ],
+  "genres": [
+    "Horror",
+    "Science Fiction"
+  ],
+  "word_count": 50945,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-936ac7c8829c2d34/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 330758,
+    "sha256": "64dcbafd629aefde9904374152a6624ca6780ae80a665d0bf0bf1b9e5227a0a1",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-936ac7c8829c2d34/cover.jpg",
+    "sha256": "6f85d6675df0a4d652dcaec7553c54404775eb0fc1fa7c20920c5ce9b5fc37aa",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-936ac7c8829c2d34/cover-master.jpg",
+    "master_sha256": "1dadb5dc6edc9c27bd09ffa5f51cbcf72897e006baab6f26ce437fef38d64ce0",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-936ac7c8829c2d34/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "超现实拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-936ac7c8829c2d34/f2/cover-embedded.jpg",
+      "bytes": 179654,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "933486e40f3eae0b2e66ee0f8f3f227952c8f0d849fa9556cfb84907c91c7c8b"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/william-hope-hodgson/the-house-on-the-borderland",
+    "repository": "https://github.com/standardebooks/william-hope-hodgson_the-house-on-the-borderland",
+    "commit": "1cd10b1b02cc9ddfa2eccfa65a7c3810c3d84672",
+    "archive_sha256": "a14da8d38a578bb949d0c475afcde8f81505b2eb2652aa260288fa874c856219",
+    "license_url": "https://github.com/standardebooks/william-hope-hodgson_the-house-on-the-borderland/blob/1cd10b1b02cc9ddfa2eccfa65a7c3810c3d84672/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-936ac7c8829c2d34/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-936ac7c8829c2d34/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2064512,
+    "sha256": "b299b0d69b9e8bd029e7cd5a7457002be4d9da0371d3cb4ac0e8c7259e52f438",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

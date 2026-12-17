@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "se-84d2fc7ddd7bc7fd",
+  "title": "Alice’s Adventures in Wonderland",
+  "authors": [
+    "Lewis Carroll"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": true,
+  "selection_reason_zh": "提供童话与文字游戏；听书需检查诗歌和排版段落。",
+  "abstract_en": "A young girl follows a white rabbit into a strange land of poetry, humor, and whimsy.",
+  "description_html_en": "\n\t\t\t<p>Everyone’s familiar with <a href=\"https://standardebooks.org/ebooks/lewis-carroll\">Lewis Carroll’s</a> famous children’s classic and the huge influence it’s had on modern culture. The Mad Hatter, the Duchess, the Cheshire Cat, the White Rabbit, the Caterpillar—all of these strange and familiar creatures appear in <i>Alice</i>, and the nonsensical style, memorable poems, and colorful set pieces are just as influential.</p>\n\t\t\t<p>The book was originally written as gift to Alice Liddel, the daughter of one of Carroll’s friends. Carroll had told the story to Alice during a rainy-day boat trip up a river. It stuck in his mind, and a few years later the completed manuscript was published in 1865. More than 150 years later, it’s just as popular as it ever was.</p>\n\t\t",
+  "description_text_en": "Everyone’s familiar with Lewis Carroll’s famous children’s classic and the huge influence it’s had on modern culture. The Mad Hatter, the Duchess, the Cheshire Cat, the White Rabbit, the Caterpillar—all of these strange and familiar creatures appear in Alice, and the nonsensical style, memorable poems, and colorful set pieces are just as influential.\n\nThe book was originally written as gift to Alice Liddel, the daughter of one of Carroll’s friends. Carroll had told the story to Alice during a rainy-day boat trip up a river. It stuck in his mind, and a few years later the completed manuscript was published in 1865. More than 150 years later, it’s just as popular as it ever was.",
+  "subjects": [
+    "Fantasy"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 26738,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-84d2fc7ddd7bc7fd/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 14241359,
+    "sha256": "8222bf8e83bff3ac932ffc26e8c711a0072837ff9b189cc89500c011dcd00668",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-84d2fc7ddd7bc7fd/cover.jpg",
+    "sha256": "66e7f1b10c78cc1f6e0142144444e6d492f35fa4a596eca064480590fa285200",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-84d2fc7ddd7bc7fd/cover-master.jpg",
+    "master_sha256": "37346ee64f8b91e9733c6b9960146985a90ec0dcd7bbfbaa5200a190754005da",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-84d2fc7ddd7bc7fd/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "童话雕版",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-84d2fc7ddd7bc7fd/f2/cover-embedded.jpg",
+      "bytes": 181885,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 76,
+      "sha256": "903426e045c4b10a02d42e16b813c2a03b4e627b053bffae8d75f0954249d449"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel",
+    "repository": "https://github.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel",
+    "commit": "22e95777836f210049106f953983af7fc13cf40a",
+    "archive_sha256": "b6786b77bc30af73068e3b6528e823db98c54cf7562b8d6b890efee268d2ea99",
+    "license_url": "https://github.com/standardebooks/lewis-carroll_alices-adventures-in-wonderland_john-tenniel/blob/22e95777836f210049106f953983af7fc13cf40a/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-84d2fc7ddd7bc7fd/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-84d2fc7ddd7bc7fd/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 16103244,
+    "sha256": "54f60f0c754726af42ded1bbb13d0229bb73707fbadd026bcce0de4f9325b180",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

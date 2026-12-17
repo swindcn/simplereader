@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "se-d271e07a3e78e5e3",
+  "title": "Sense and Sensibility",
+  "authors": [
+    "Jane Austen"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "Two sisters take long journeys to love in early nineteenth-century England.",
+  "description_html_en": "\n\t\t\t<p>When her husband dies and leaves his estate to his son from a former marriage, Mrs. Dashwood and her three daughters are offered a cottage on the estate of a distant relative. The two oldest daughters fall in love, only to find that the objects of their affection have secrets that throw their lives into an uproar. The reserved oldest daughter and impetuous, fiery middle daughter will take very different journeys to discovering the true worth of their respective beaus.</p>\n\t\t\t<p>Published in 1811, <i>Sense and Sensibility</i>, was largely written fifteen years earlier, when <a href=\"https://standardebooks.org/ebooks/jane-austen\">Austen</a> was approximately the same age as her older protagonist Elinor. It was published anonymously (“By A Lady”), possibly due to propriety, or perhaps because she wanted to avoid any negative publicity if the book was not well-received. She needn’t have worried; it sold out its first printing of a modest 750 copies. She used well-defined characters, humor, and satire to paint a vivid picture of life in the England of George III, with all of its manners, class issues, and unwritten rules of behavior. That it’s still being read over two hundred years later is a testimony to her brilliance.</p>\n\t\t",
+  "description_text_en": "When her husband dies and leaves his estate to his son from a former marriage, Mrs. Dashwood and her three daughters are offered a cottage on the estate of a distant relative. The two oldest daughters fall in love, only to find that the objects of their affection have secrets that throw their lives into an uproar. The reserved oldest daughter and impetuous, fiery middle daughter will take very different journeys to discovering the true worth of their respective beaus.\n\nPublished in 1811, Sense and Sensibility, was largely written fifteen years earlier, when Austen was approximately the same age as her older protagonist Elinor. It was published anonymously (“By A Lady”), possibly due to propriety, or perhaps because she wanted to avoid any negative publicity if the book was not well-received. She needn’t have worried; it sold out its first printing of a modest 750 copies. She used well-defined characters, humor, and satire to paint a vivid picture of life in the England of George III, with all of its manners, class issues, and unwritten rules of behavior. That it’s still being read over two hundred years later is a testimony to her brilliance.",
+  "subjects": [
+    "England--Social life and customs--19th century--Fiction",
+    "Inheritance and succession--Fiction",
+    "England--Fiction",
+    "Young women--Fiction",
+    "Love stories",
+    "Sisters--Fiction",
+    "Domestic fiction",
+    "Mate selection--Fiction",
+    "Social classes--Fiction",
+    "Gentry--England--Fiction",
+    "Regency fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 119255,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-d271e07a3e78e5e3/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 499821,
+    "sha256": "d6c9bfe7ae72be8b2122c450a57922541f4234493e73e8cb469bb9f1e389c78b",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-d271e07a3e78e5e3/cover.jpg",
+    "sha256": "56957a66171dfd3c6aa8a3789568bc47342b55a49452e684cbf9fc951cda19d8",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-d271e07a3e78e5e3/cover-master.jpg",
+    "master_sha256": "95892a598ff047c0bdef60367fa5a0627902dc9d45d171884c34bbb18480654a",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-d271e07a3e78e5e3/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "装饰艺术",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-d271e07a3e78e5e3/f2/cover-embedded.jpg",
+      "bytes": 176242,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "aebbd98fd3b29bb873b3dffde10ed6fb9086829ab67ecd3dc9186dfd425e1a8c"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jane-austen/sense-and-sensibility",
+    "repository": "https://github.com/standardebooks/jane-austen_sense-and-sensibility",
+    "commit": "e6aa99ad084e9c04464657f289be38852d9641b9",
+    "archive_sha256": "194eb1dc35cf3a13667e0a504301efb378e7e415f63eadb76b874489cac92fe8",
+    "license_url": "https://github.com/standardebooks/jane-austen_sense-and-sensibility/blob/e6aa99ad084e9c04464657f289be38852d9641b9/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-d271e07a3e78e5e3/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-d271e07a3e78e5e3/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1687107,
+    "sha256": "8f73d041b4b70037a3bfe1a562cb757d4d4e838750ae5bf8f0997232ce6c86f5",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

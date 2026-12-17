@@ -1,0 +1,32 @@
+{
+  "en_US-kristin-medium": {
+    "base": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/en/en_US/kristin/medium/",
+    "original": "5849957f929cbf720c258f8458692d6103fff2f0e3d3b19c8259474bb06a18d4",
+    "converted": "f9a5c375c70ddc33ccdb3969c76a4d7cc5255ac08119a312b0034a1d07041be6",
+    "checksums": {
+      ".json": "5681426d4aead22195de70531eeeeddb46493cfaffc5764b2ea3db73428b651c",
+      ".card": "8c181b1d5f7d8152b914faab941fcbe6b8f0495e63e5189d6f27b8c68c8393fc"
+    },
+    "tokensSHA256": "ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d"
+  },
+  "en_US-john-medium": {
+    "base": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/en/en_US/john/medium/",
+    "original": "789c6c875726e627ddee93d51d8727859abe9c091c3d141591f4b83c2072e988",
+    "converted": "7ab60237f77e06c8f32b811080b7ad82d23bc5bacc4bba2c35e58aeae6833364",
+    "checksums": {
+      ".json": "af60f177b6b550f3d7a302720c0fb89e7f94a82b5dca464775ef63b1c69ba09a",
+      ".card": "a056da65cd70dcbda96fc3420fe8d3442dbf3c8b75f49cdf800a715b42e299d1"
+    },
+    "tokensSHA256": "ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d"
+  },
+  "en_US-ljspeech-high": {
+    "base": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/en/en_US/ljspeech/high/",
+    "original": "5d4f08ba6a2a48c44592eed3ce56bf85e9de3dd4e20df90541ae68a8310c029a",
+    "converted": "fea8faae21240174e972568a004f1d7afb01a93dbc7b3a58c36ecdc1bae82e33",
+    "checksums": {
+      ".json": "7e1f4634af596d83cca997fb7a931ba80b70f8a316a2655ee69c55365e0ace14",
+      ".card": "289f7421072d689a3d91f6c632f486af46f9b8b04417536104a4ea667b8a394b"
+    },
+    "tokensSHA256": "ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d"
+  }
+}

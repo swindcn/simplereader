@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-c486c6247e4dffb2",
+  "title": "In the Days of the Comet",
+  "authors": [
+    "H. G. Wells"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "A strange comet collides with Earth, spreading vapors that change human consciousness in a variety of positive ways.",
+  "description_html_en": "\n\t\t\t<p><i>In the Days of the Comet</i>, first published in 1906, is one of <a href=\"https://standardebooks.org/ebooks/h-g-wells\">H. G. Wells’</a> “scientific romances.” Though it’s clearly a work of science fiction in that it features the collision of a huge comet with Earth, it has a greater than usual emphasis on Wells’ typical social commentary and criticism.</p>\n\t\t\t<p>The main story is cast as a memoir being written by an old man in a tower. It begins with the narrator as an unhappy young man who is thwarted in love. The grim working and social conditions of the late 19th century are described in some detail. After the comet strikes, the effects of the green vapors it spreads are the focal points of the plot of the second and third parts. They somehow alter human consciousness in a way which makes them immediately perceive both the flaws of their previous behaviors, and the inequities of society’s structures. With this new consciousness, humanity begins to remake the world.</p>\n\t\t\t<p>The publication of <i>In the Days of the Comet</i> caused a degree of shock and scandal in that it concludes with an endorsement of the idea of polyamorous love, with the narrator in a happy foursome relationship. Even the progressive Fabian Society, of which Wells was an early member, were scandalized by the book’s ending.</p>\n\t\t",
+  "description_text_en": "In the Days of the Comet, first published in 1906, is one of H. G. Wells’ “scientific romances.” Though it’s clearly a work of science fiction in that it features the collision of a huge comet with Earth, it has a greater than usual emphasis on Wells’ typical social commentary and criticism.\n\nThe main story is cast as a memoir being written by an old man in a tower. It begins with the narrator as an unhappy young man who is thwarted in love. The grim working and social conditions of the late 19th century are described in some detail. After the comet strikes, the effects of the green vapors it spreads are the focal points of the plot of the second and third parts. They somehow alter human consciousness in a way which makes them immediately perceive both the flaws of their previous behaviors, and the inequities of society’s structures. With this new consciousness, humanity begins to remake the world.\n\nThe publication of In the Days of the Comet caused a degree of shock and scandal in that it concludes with an endorsement of the idea of polyamorous love, with the narrator in a happy foursome relationship. Even the progressive Fabian Society, of which Wells was an early member, were scandalized by the book’s ending.",
+  "subjects": [
+    "Science fiction",
+    "Utopias--Fiction",
+    "Political fiction",
+    "Utopian fiction",
+    "Comets--Collisions with Earth--Fiction"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 81092,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c486c6247e4dffb2/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 396010,
+    "sha256": "a8f702cc3f57dc5740fa70c12a04d4380cedf002e339cba0d833b7173cab127a",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-c486c6247e4dffb2/cover.jpg",
+    "sha256": "c910da638879af1133e1d21ee63e050e25b9dd93268019630bba6ff03ae5ff72",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-c486c6247e4dffb2/cover-master.jpg",
+    "master_sha256": "e44f081f56d88bf7c716002a14ce70195960d7e582a3424b7ee712143aba89a6",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-c486c6247e4dffb2/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "炭笔",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-c486c6247e4dffb2/f2/cover-embedded.jpg",
+      "bytes": 182262,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "1e607b5c7a7789c1abb3663b43809224622f532b610598069ba04eeb76296ae3"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/in-the-days-of-the-comet",
+    "repository": "https://github.com/standardebooks/h-g-wells_in-the-days-of-the-comet",
+    "commit": "94d04acbe861f50e04712b40fea28270f7e12fd5",
+    "archive_sha256": "5b15bdc9e87b87a94a222f82140c15fb5ff412f5f22e390fcace624970d0b3c9",
+    "license_url": "https://github.com/standardebooks/h-g-wells_in-the-days-of-the-comet/blob/94d04acbe861f50e04712b40fea28270f7e12fd5/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-c486c6247e4dffb2/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c486c6247e4dffb2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2335676,
+    "sha256": "68894977f57555c7c7323262cf8aa518226efdcc5859521f10dd34582b368ddd",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-c108a0abecc2a4cb",
+  "title": "The Hound of the Baskervilles",
+  "authors": [
+    "Arthur Conan Doyle"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": true,
+  "selection_reason_zh": "完整悬疑长案，补充短篇福尔摩斯故事之外的体验。",
+  "abstract_en": "A famous detective investigates a mysterious and apparently supernatural threat to the heir of a wealthy Dartmoor estate.",
+  "description_html_en": "\n\t\t\t<p>It would be hard to nominate a more well-known character in English literature than that of the austere analytical detective <a href=\"https://standardebooks.org/collections/sherlock-holmes\">Sherlock Holmes</a>, created by <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Arthur Conan Doyle</a> in the late 1880s. Holmes, alongside his friend and biographer Dr. John Watson, appeared in two initial novels and dozens of short stories serialized in popular magazines, attracting a devoted, almost fanatical following which continues to this day.</p>\n\t\t\t<p><i>The Hound of the Baskervilles</i>, serialized in 1901–1902, was the third novel featuring Holmes and Watson. Sherlock Holmes is consulted in his Baker Street apartment by Dr. Mortimer, a physician now living on the fringes of Dartmoor. He gives Holmes and Watson an account of a centuries-old legend, in which a hell-hound slaughtered the debauched heir of the Baskerville family who had been in lecherous pursuit of an innocent maiden across the moor. The same hound is reputed to have harrowed several of the subsequent heirs to the estate.</p>\n\t\t\t<p>This ancient story might be dismissed as mere fancy, but for the fact that the elderly Sir Charles Baskerville recently died in very mysterious circumstances, apparently fleeing in terror from something which came from the moor. Dr. Mortimer is concerned that the new heir, Sir Henry, just returned from Canada, may be at risk from this supernatural beast. Holmes is intrigued, but being too busy to go himself, sends Dr. Watson to accompany Sir Henry to the ancestral home on Dartmoor and to report anything suspicious.</p>\n\t\t\t<p><i>The Hound of the Baskervilles</i> is arguably the best, and certainly the most popular, of Doyle’s novels featuring his iconic detective. It has been translated into almost every language in the world and been the basis of dozens of movies (starting as early as 1914), radio plays and comic books.</p>\n\t\t",
+  "description_text_en": "It would be hard to nominate a more well-known character in English literature than that of the austere analytical detective Sherlock Holmes, created by Arthur Conan Doyle in the late 1880s. Holmes, alongside his friend and biographer Dr. John Watson, appeared in two initial novels and dozens of short stories serialized in popular magazines, attracting a devoted, almost fanatical following which continues to this day.\n\nThe Hound of the Baskervilles, serialized in 1901–1902, was the third novel featuring Holmes and Watson. Sherlock Holmes is consulted in his Baker Street apartment by Dr. Mortimer, a physician now living on the fringes of Dartmoor. He gives Holmes and Watson an account of a centuries-old legend, in which a hell-hound slaughtered the debauched heir of the Baskerville family who had been in lecherous pursuit of an innocent maiden across the moor. The same hound is reputed to have harrowed several of the subsequent heirs to the estate.\n\nThis ancient story might be dismissed as mere fancy, but for the fact that the elderly Sir Charles Baskerville recently died in very mysterious circumstances, apparently fleeing in terror from something which came from the moor. Dr. Mortimer is concerned that the new heir, Sir Henry, just returned from Canada, may be at risk from this supernatural beast. Holmes is intrigued, but being too busy to go himself, sends Dr. Watson to accompany Sir Henry to the ancestral home on Dartmoor and to report anything suspicious.\n\nThe Hound of the Baskervilles is arguably the best, and certainly the most popular, of Doyle’s novels featuring his iconic detective. It has been translated into almost every language in the world and been the basis of dozens of movies (starting as early as 1914), radio plays and comic books.",
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Dogs--Fiction",
+    "Detective and mystery stories",
+    "Blessing and cursing--Fiction",
+    "Dartmoor (England)--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "word_count": 59285,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c108a0abecc2a4cb/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 325304,
+    "sha256": "73f58d22fb05fd4dcb4bdbca38df7030925d5c06d44aee778858ec1206cedc50",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-c108a0abecc2a4cb/cover.jpg",
+    "sha256": "fb9d504c597b2204ea401ec28d465656fc0d1dd7be40ca61c345a6c19b0236a1",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-c108a0abecc2a4cb/cover-master.jpg",
+    "master_sha256": "b3aa801fb7f6a38ff7f725648aec53c49f5a499e5b480d1642fd323e90a63af7",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-c108a0abecc2a4cb/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "粉彩风景",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-c108a0abecc2a4cb/f2/cover-embedded.jpg",
+      "bytes": 169266,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "0a1ee7d16518396058807e6d3083dc364c3382ce5816032e4ac933d10f900836"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles",
+    "repository": "https://github.com/standardebooks/arthur-conan-doyle_the-hound-of-the-baskervilles",
+    "commit": "fee16ecc2adbcbcfcb877ce61002c9cf7d21b45b",
+    "archive_sha256": "63a1530e11152d4ef55ca36da448e01835bc9ce5beff15a95d9f644d18cb9cc2",
+    "license_url": "https://github.com/standardebooks/arthur-conan-doyle_the-hound-of-the-baskervilles/blob/fee16ecc2adbcbcfcb877ce61002c9cf7d21b45b/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-c108a0abecc2a4cb/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c108a0abecc2a4cb/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1277654,
+    "sha256": "b94913b7ba8ac0f57006e3f74c6db6e1bf0363fb19293441be27e631ae15eb49",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

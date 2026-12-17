@@ -1,0 +1,124 @@
+id,title,source,result,issues,source_url
+se-3fa468545efdf1bf,Pride and Prejudice,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jane-austen/pride-and-prejudice
+se-d271e07a3e78e5e3,Sense and Sensibility,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jane-austen/sense-and-sensibility
+se-4830e204c2ffb488,Emma,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jane-austen/emma
+se-f7641cfa10154e84,Persuasion,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jane-austen/persuasion
+se-3b0ada03550adc83,Northanger Abbey,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jane-austen/northanger-abbey
+se-890e2f65b4e50845,Mansfield Park,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jane-austen/mansfield-park
+se-92e7ae6d3f0b7ab1,Jane Eyre,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/charlotte-bronte/jane-eyre
+se-5a422220669268eb,Wuthering Heights,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/emily-bronte/wuthering-heights
+se-4169d278b70fb9ec,Great Expectations,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/charles-dickens/great-expectations
+se-767020ad93bddc1e,A Tale of Two Cities,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/charles-dickens/a-tale-of-two-cities
+se-84062fe505b5fdf6,Oliver Twist,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/charles-dickens/oliver-twist
+se-02bb69df311eb94b,David Copperfield,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/charles-dickens/david-copperfield
+se-2f6f4b97278c0b4e,Silas Marner,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/george-eliot/silas-marner
+se-f20d13d0129aa512,Middlemarch,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/george-eliot/middlemarch
+se-9c61de28816ce9e1,Far from the Madding Crowd,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/thomas-hardy/far-from-the-madding-crowd
+se-3abfc93a3c895f4c,Tess of the d’Urbervilles,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/thomas-hardy/tess-of-the-durbervilles
+se-3304d1b318ba0d6d,The Age of Innocence,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/edith-wharton/the-age-of-innocence
+se-e46fb98497cfdd6b,Ethan Frome,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/edith-wharton/ethan-frome
+se-a62bd1d0172c0e5d,A Room With a View,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/e-m-forster/a-room-with-a-view
+se-6297066feb6e26c1,The Enchanted April,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/elizabeth-von-arnim/the-enchanted-april
+se-ddfe844a33d68b9b,A Study in Scarlet,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet
+se-dc19e244f8dfd333,The Sign of the Four,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/arthur-conan-doyle/the-sign-of-the-four
+se-2d16530355d7142f,The Adventures of Sherlock Holmes,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes
+se-6dcebfc38b169967,The Memoirs of Sherlock Holmes,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/arthur-conan-doyle/the-memoirs-of-sherlock-holmes
+se-c108a0abecc2a4cb,The Hound of the Baskervilles,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles
+se-391f2167962c48cc,The Return of Sherlock Holmes,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/arthur-conan-doyle/the-return-of-sherlock-holmes
+se-74f5a45b020e91fa,The Valley of Fear,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/arthur-conan-doyle/the-valley-of-fear
+se-ecbb313470b5c521,His Last Bow,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/arthur-conan-doyle/his-last-bow
+se-1d2a64de9f70b313,The Mysterious Affair at Styles,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/agatha-christie/the-mysterious-affair-at-styles
+se-4746223e789939d2,The Secret Adversary,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/agatha-christie/the-secret-adversary
+se-e8c30871c05f2aca,The Murder on the Links,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/agatha-christie/the-murder-on-the-links
+se-5a42b1b25be52116,The Murder of Roger Ackroyd,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/agatha-christie/the-murder-of-roger-ackroyd
+se-1a2eaa2996d39e64,The Moonstone,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/wilkie-collins/the-moonstone
+se-e9643c1e3d77ef0e,The Woman in White,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/wilkie-collins/the-woman-in-white
+se-47e7e896790763ac,The Innocence of Father Brown,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/g-k-chesterton/the-innocence-of-father-brown
+se-6843844b16350e04,The Wisdom of Father Brown,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/g-k-chesterton/the-wisdom-of-father-brown
+se-cac00a3d44d0faa8,Trent’s Last Case,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/e-c-bentley/trents-last-case
+se-62d1bdc5b6ca2aa2,The Red House Mystery,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/a-a-milne/the-red-house-mystery
+se-c379f9d90aa48378,The Red Thumbmark,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/r-austin-freeman/the-red-thumbmark
+se-74c4586e58142a87,The Leavenworth Case,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/anna-katharine-green/the-leavenworth-case
+se-5df0d883fe692a79,The Time Machine,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-g-wells/the-time-machine
+se-52e1fc46b8cb35ba,The War of the Worlds,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-g-wells/the-war-of-the-worlds
+se-cdc6065136849a07,The Invisible Man,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-g-wells/the-invisible-man
+se-654cd4037a889b9e,The Island of Doctor Moreau,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-g-wells/the-island-of-doctor-moreau
+se-5f383b8620c03193,The First Men in the Moon,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-g-wells/the-first-men-in-the-moon
+se-553ce5324c4f054d,The Food of the Gods,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-g-wells/the-food-of-the-gods
+se-b3ab1680f1ec08d3,The World Set Free,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-g-wells/the-world-set-free
+se-c2d3cd2c50ed633e,The Lost World,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/arthur-conan-doyle/the-lost-world
+se-c486c6247e4dffb2,In the Days of the Comet,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-g-wells/in-the-days-of-the-comet
+se-722c03571149ceee,A Princess of Mars,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/edgar-rice-burroughs/a-princess-of-mars
+se-264fc276cb1f9119,The Gods of Mars,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/edgar-rice-burroughs/the-gods-of-mars
+se-14df8a2a3751ee05,The Warlord of Mars,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/edgar-rice-burroughs/the-warlord-of-mars
+se-79dc2aca8cd8cc96,At the Earth’s Core,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/edgar-rice-burroughs/at-the-earths-core
+se-a1bbb6cf21c97de9,Flatland,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/edwin-a-abbott/flatland
+se-dd9bb254e590580c,The Wood Beyond the World,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/william-morris/the-wood-beyond-the-world
+se-941b53f327b83e6d,Treasure Island,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island
+se-cae859710f476726,Kidnapped,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/robert-louis-stevenson/kidnapped
+se-67e6e970efd3a298,The Black Arrow,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/robert-louis-stevenson/the-black-arrow
+se-849d360fdfd890c5,The Call of the Wild,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jack-london/the-call-of-the-wild
+se-857d58942be3b61f,White Fang,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jack-london/white-fang
+se-bccd43a5adc4c56e,The Sea-Wolf,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jack-london/the-sea-wolf
+se-407e510648778574,Martin Eden,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jack-london/martin-eden
+se-af998040db9df56d,King Solomon’s Mines,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-rider-haggard/king-solomons-mines
+se-804c1586837aa58b,She,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/h-rider-haggard/she
+se-1875bad69bf33209,The Adventures of Tom Sawyer,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/mark-twain/the-adventures-of-tom-sawyer
+se-0c47a413efda5b13,The Adventures of Huckleberry Finn,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/mark-twain/the-adventures-of-huckleberry-finn
+se-780c480aff6a57e8,The Prince and the Pauper,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/mark-twain/the-prince-and-the-pauper
+se-fd70d3eb0319c99a,The Life and Adventures of Robinson Crusoe,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/daniel-defoe/the-life-and-adventures-of-robinson-crusoe
+se-62f632bba8c0da63,Around the World in Eighty Days,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jules-verne/around-the-world-in-eighty-days/george-makepeace-towle
+se-8a9860cd49c31064,Journey to the Center of the Earth,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/jules-verne/journey-to-the-center-of-the-earth/f-a-malleson
+se-84d2fc7ddd7bc7fd,Alice’s Adventures in Wonderland,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel
+se-c64041d74d7fd2fc,Through the Looking-Glass,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/lewis-carroll/through-the-looking-glass/john-tenniel
+se-ca6cfe222efe0f2c,The Wonderful Wizard of Oz,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/l-frank-baum/the-wonderful-wizard-of-oz
+se-1645e88ceb164105,The Marvelous Land of Oz,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/l-frank-baum/the-marvelous-land-of-oz
+se-3ac5393839b5ae61,Ozma of Oz,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/l-frank-baum/ozma-of-oz
+se-40707cb698b3e341,The Secret Garden,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/frances-hodgson-burnett/the-secret-garden
+se-e770b1bd3132c5cf,A Little Princess,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/frances-hodgson-burnett/a-little-princess
+se-350ec92f39a18b2e,Little Lord Fauntleroy,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/frances-hodgson-burnett/little-lord-fauntleroy
+se-5de5eb6d7424d492,The Wind in the Willows,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/kenneth-grahame/the-wind-in-the-willows
+se-d543e279cedb3bba,Black Beauty,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/anna-sewell/black-beauty
+se-cec2d799fa8eb682,Little Women,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/louisa-may-alcott/little-women
+se-06a73248a606cf52,The Phoenix and the Carpet,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/e-nesbit/the-phoenix-and-the-carpet
+se-33d47f040bbea57d,Anne of Green Gables,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/l-m-montgomery/anne-of-green-gables
+se-e5ec8556189fc1b8,Anne of Avonlea,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/l-m-montgomery/anne-of-avonlea
+se-e01cf8667ca9eea8,Anne of the Island,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/l-m-montgomery/anne-of-the-island
+se-60efa6522f2b1bfe,The Railway Children,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/e-nesbit/the-railway-children
+se-2a302e4a5b97fc93,Five Children and It,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/e-nesbit/five-children-and-it
+se-2b2c34f3204efb42,The Enchanted Castle,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/e-nesbit/the-enchanted-castle
+se-63a90e448feb4f9d,The Princess and the Goblin,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/george-macdonald/the-princess-and-the-goblin
+se-a4bac0a48167c6c7,Winnie-the-Pooh,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/a-a-milne/winnie-the-pooh
+se-0853af25f34f833c,Frankenstein,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/mary-shelley/frankenstein
+se-bb81272c46546a08,Dracula,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/bram-stoker/dracula
+se-3a84dcd8813051d6,The Strange Case of Dr. Jekyll and Mr. Hyde,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/robert-louis-stevenson/the-strange-case-of-dr-jekyll-and-mr-hyde
+se-df2880afbe50ffd7,The Picture of Dorian Gray,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/oscar-wilde/the-picture-of-dorian-gray
+se-8f78ce2b2e72bff8,The Turn of the Screw,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/henry-james/the-turn-of-the-screw
+se-b7864514bc6b6d23,Uncle Silas,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/j-sheridan-le-fanu/uncle-silas
+se-fb72a79994abb358,"The Sketchbook of Geoffrey Crayon, Gent.",Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent
+se-5884e4508085ca67,The Castle of Otranto,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/horace-walpole/the-castle-of-otranto
+se-936ac7c8829c2d34,The House on the Borderland,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/william-hope-hodgson/the-house-on-the-borderland
+se-97a0c649fe34ef1a,The Night Land,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/william-hope-hodgson/the-night-land
+se-b75eda9543a90d36,A Christmas Carol,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/charles-dickens/a-christmas-carol
+se-9c80cc6ec284d581,Children’s Stories,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/oscar-wilde/childrens-stories
+se-77f76ac7a605e606,Short Fiction,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/saki/short-fiction
+se-2b31e26e7c6ff445,Short Fiction,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/o-henry/short-fiction
+se-5e4de549dbd88235,Short Fiction,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction
+se-7ec94653a0d0718e,The Awakening,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/kate-chopin/the-awakening
+se-f932ed9fbefaa95b,The Red Badge of Courage,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/stephen-crane/the-red-badge-of-courage
+se-31dfa9a08d3efe40,Washington Square,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/henry-james/washington-square
+se-d4202dbb47c23b18,Short Fiction,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/herman-melville/short-fiction
+se-831f53c4105a4d17,Herland,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/charlotte-perkins-gilman/herland
+se-90fc2bdbc499f55a,Narrative of the Life of Frederick Douglass,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/frederick-douglass/narrative-of-the-life-of-frederick-douglass
+se-370211859394fe2a,Up from Slavery,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/booker-t-washington/up-from-slavery
+se-a267752672713186,The Souls of Black Folk,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/w-e-b-du-bois/the-souls-of-black-folk
+se-d9887860107d20cd,The Autobiography of Benjamin Franklin,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/benjamin-franklin/the-autobiography-of-benjamin-franklin
+se-2efa7384ba9b2668,Walden,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/henry-david-thoreau/walden
+se-e26e53601508ccc5,Meditations,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long
+se-b5157f1bc27ca6f5,Essays,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/ralph-waldo-emerson/essays
+se-28c1d1753d792851,On Liberty,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/john-stuart-mill/on-liberty
+se-8ef21a6ea10a5383,A Vindication of the Rights of Woman,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/mary-wollstonecraft/a-vindication-of-the-rights-of-woman
+se-85a4485c36096c3e,The Voyage of the Beagle,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/charles-darwin/the-voyage-of-the-beagle
+se-a9c0d51bd736d156,The Great Gatsby,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/f-scott-fitzgerald/the-great-gatsby
+se-dfce375d134139d9,Dubliners,Standard Ebooks,publisher_evidence_checks_passed_US_only,,https://standardebooks.org/ebooks/james-joyce/dubliners
+se-pg-164-mercier-1872,Twenty Thousand Leagues under the Sea,Project Gutenberg,manual_review_required,PG source: independently review retained trademark/license and paid-service distribution,https://www.gutenberg.org/ebooks/164

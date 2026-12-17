@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-2a302e4a5b97fc93",
+  "title": "Five Children and It",
+  "authors": [
+    "E. Nesbit"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "Five children encounter an ancient magical creature who grants them wishes—all of which go comically wrong.",
+  "description_html_en": "\n\t\t\t<p>Initially published in <i>The Strand Magazine</i>, which explains its episodic nature, <i>Five Children and It</i> was later collected into a book. Like many of <a href=\"https://standardebooks.org/ebooks/e-nesbit\">E. Nesbit’s</a> works, it has proven popular with children and adults to this day. It has been adapted into a TV series, a musical, a film, and even an anime series.</p>\n\t\t\t<p>In this story, five siblings encounter an ancient magical creature in a gravel pit. The Psammead, as it calls itself, grants each of them a wish per day, with the restriction that it ends at sunset. As expected, all of the children’s wishes go comically wrong, and it’s up to them to solve the problems they created.</p>\n\t\t\t<p>E. Nesbit’s enduring popularity is due in large part to the way she addresses children. Like <a href=\"https://standardebooks.org/ebooks/lewis-carroll\">Lewis Carrol</a> and <a href=\"https://standardebooks.org/ebooks/kenneth-grahame\">Kenneth Grahame</a>, she engages children seriously, tapping into their imagination without any condescension. <a href=\"https://standardebooks.org/ebooks/c-s-lewis\">C. S. Lewis</a> admired her, and the grumpy (but kind) sand-sorcerer Psamathos in <i>Roverandom</i>, a story J. R. R. Tolkien wrote for his own children, bears a striking resemblance to the Psammead—indeed, an early version of the story featured the creature itself!</p>\n\t\t",
+  "description_text_en": "Initially published in The Strand Magazine, which explains its episodic nature, Five Children and It was later collected into a book. Like many of E. Nesbit’s works, it has proven popular with children and adults to this day. It has been adapted into a TV series, a musical, a film, and even an anime series.\n\nIn this story, five siblings encounter an ancient magical creature in a gravel pit. The Psammead, as it calls itself, grants each of them a wish per day, with the restriction that it ends at sunset. As expected, all of the children’s wishes go comically wrong, and it’s up to them to solve the problems they created.\n\nE. Nesbit’s enduring popularity is due in large part to the way she addresses children. Like Lewis Carrol and Kenneth Grahame, she engages children seriously, tapping into their imagination without any condescension. C. S. Lewis admired her, and the grumpy (but kind) sand-sorcerer Psamathos in Roverandom, a story J. R. R. Tolkien wrote for his own children, bears a striking resemblance to the Psammead—indeed, an early version of the story featured the creature itself!",
+  "subjects": [
+    "Brothers and sisters--Fiction",
+    "Wishes--Fiction",
+    "Fairies--Fiction",
+    "Great Britain--History--Edward VII, 1901-1910--Fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fantasy"
+  ],
+  "word_count": 53115,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2a302e4a5b97fc93/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 311498,
+    "sha256": "62098a038a0a961f09d1fdefd8c31ebb21ad0a9ed0072fd9f990a7e300647cdc",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-2a302e4a5b97fc93/cover.jpg",
+    "sha256": "24f0acdb5784b41799a0673e89ac06784c669c42ba5f9078f3c61d6ee0345dea",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-2a302e4a5b97fc93/cover-master.jpg",
+    "master_sha256": "3842c7ab3c25c5388a569ad1cd38d0fb560e0ec96127367970388a578a27eb12",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-2a302e4a5b97fc93/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蚀刻版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-2a302e4a5b97fc93/f2/cover-embedded.jpg",
+      "bytes": 174003,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 68,
+      "sha256": "5e30a4ccad6e261d76022d29352bcf77c75c46a36603b7e5ceea3de28005de3b"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/e-nesbit/five-children-and-it",
+    "repository": "https://github.com/standardebooks/e-nesbit_five-children-and-it",
+    "commit": "9e851845448f87b1308a752aa709d6f2c3506fcf",
+    "archive_sha256": "75a156bed5a0397d310029ee25026d6fc6c4f470f84d8e1d6f7489be79e684d2",
+    "license_url": "https://github.com/standardebooks/e-nesbit_five-children-and-it/blob/9e851845448f87b1308a752aa709d6f2c3506fcf/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-2a302e4a5b97fc93/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2a302e4a5b97fc93/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2154016,
+    "sha256": "54a6a1544527383e52f6b497e389a53907636ba771ee268f491f1471e5b253b8",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

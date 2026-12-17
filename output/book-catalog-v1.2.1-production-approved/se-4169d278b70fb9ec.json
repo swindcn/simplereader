@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "se-4169d278b70fb9ec",
+  "title": "Great Expectations",
+  "authors": [
+    "Charles Dickens"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": true,
+  "selection_reason_zh": "成长与阶层主题，作为 Dickens 的代表性入口。",
+  "abstract_en": "An orphan boy living in Victorian England begins his life in extreme poverty and goes on to experience good fortune, love, rejection, wealth, and social challenges as he grows into adulthood.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/charles-dickens\">Charles Dickens</a> was a British author, journalist, and editor whose work brought attention to the struggles of Victorian England’s lower classes. His writings provided a candid portrait of the era’s poor and served as inspiration for social change.</p>\n\t\t\t<p><i>Great Expectations</i>, Dickens’ thirteenth novel, was first published in serial form between 1860 and 1861 and is widely praised as the author’s greatest literary accomplishment.</p>\n\t\t\t<p>The novel follows the life, relationships, and moral development of an orphan boy named Pip. The novel begins when Pip encounters an escaped convict whom he helps and fears in equal measure. Pip’s actions that day set off a sequence of events and interactions that shape Pip’s character as he matures into adulthood.</p>\n\t\t\t<p>The vivid characters, engaging narrative style, and universal themes of <i>Great Expectations</i> establish this novel as a timeless literary classic, and an engaging portrait of Victorian life.</p>\n\t\t",
+  "description_text_en": "Charles Dickens was a British author, journalist, and editor whose work brought attention to the struggles of Victorian England’s lower classes. His writings provided a candid portrait of the era’s poor and served as inspiration for social change.\n\nGreat Expectations, Dickens’ thirteenth novel, was first published in serial form between 1860 and 1861 and is widely praised as the author’s greatest literary accomplishment.\n\nThe novel follows the life, relationships, and moral development of an orphan boy named Pip. The novel begins when Pip encounters an escaped convict whom he helps and fears in equal measure. Pip’s actions that day set off a sequence of events and interactions that shape Pip’s character as he matures into adulthood.\n\nThe vivid characters, engaging narrative style, and universal themes of Great Expectations establish this novel as a timeless literary classic, and an engaging portrait of Victorian life.",
+  "subjects": [
+    "Orphans--Fiction",
+    "England--Fiction",
+    "Revenge--Fiction",
+    "Bildungsromans",
+    "Young men--Fiction",
+    "Man-woman relationships--Fiction",
+    "Ex-convicts--Fiction",
+    "Benefactors--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 185414,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-4169d278b70fb9ec/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 646678,
+    "sha256": "4c7ed25132484cb5a9faaf841f28aca69a6c431008395dcd2f2a74490c9e6cba",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-4169d278b70fb9ec/cover.jpg",
+    "sha256": "c333b031f1f15437d81b8d872cb71c80da15a5e5a8d69d9e46ad52d04df46f07",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-4169d278b70fb9ec/cover-master.jpg",
+    "master_sha256": "dd173070ecca1288dfba6befd81d9287df540dbd346f008fc4d6db059433b5d7",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-4169d278b70fb9ec/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "超现实拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-4169d278b70fb9ec/f2/cover-embedded.jpg",
+      "bytes": 174578,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "65522072799cca108c7534812bed6cc25806f28c2c6898ae72726995c8b1b60c"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/charles-dickens/great-expectations",
+    "repository": "https://github.com/standardebooks/charles-dickens_great-expectations",
+    "commit": "a2b76f6a828fa2993a10baf82473f98c7eeef76c",
+    "archive_sha256": "d45bc092c4abb8c90e12080d5d4cef156cfdca74488b4e68f663748c9c6ecdef",
+    "license_url": "https://github.com/standardebooks/charles-dickens_great-expectations/blob/a2b76f6a828fa2993a10baf82473f98c7eeef76c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-4169d278b70fb9ec/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-4169d278b70fb9ec/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2151637,
+    "sha256": "45752acb076e15355584db43cbbb1d0c61e22389c64ada12d07a916448a85658",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

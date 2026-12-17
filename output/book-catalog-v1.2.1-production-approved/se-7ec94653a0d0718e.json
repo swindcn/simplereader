@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-7ec94653a0d0718e",
+  "title": "The Awakening",
+  "authors": [
+    "Kate Chopin"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": false,
+  "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+  "abstract_en": "A woman’s dawning realisation of her situation leads to a struggle for independence.",
+  "description_html_en": "\n\t\t\t<p><i>The Awakening</i> charts Edna Pontellier’s journey of self-discovery. The time spent with a younger friend on a summer holiday on Grand Isle in Lousiana unlocks a feeling in her that she can’t close away again. On returning to her family home in New Orleans, she starts to transition from unthinking housewife and mother into something freer and more confident, although this doesn’t meet with the full approval of the society she’s a part of.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/kate-chopin\">Kate Chopin</a> had written a novel previously, but she was mostly known as a writer of <a href=\"https://standardebooks.org/ebooks/kate-chopin/short-fiction\">Louisiana-set short stories</a>. <i>The Awakening</i>, while keeping the setting, charted new territory with its themes of marital infidelity and less-than-perfect devotion of a mother to her children. The consequent critical reception was less than enthusiastic—hardly surprising given the prevailing moral atmosphere of the time—and her next novel was cancelled. <i>The Awakening</i> was rediscovered in the 1960s and is now regarded as an important early example of American feminist literature.</p>\n\t\t",
+  "description_text_en": "The Awakening charts Edna Pontellier’s journey of self-discovery. The time spent with a younger friend on a summer holiday on Grand Isle in Lousiana unlocks a feeling in her that she can’t close away again. On returning to her family home in New Orleans, she starts to transition from unthinking housewife and mother into something freer and more confident, although this doesn’t meet with the full approval of the society she’s a part of.\n\nKate Chopin had written a novel previously, but she was mostly known as a writer of Louisiana-set short stories. The Awakening, while keeping the setting, charted new territory with its themes of marital infidelity and less-than-perfect devotion of a mother to her children. The consequent critical reception was less than enthusiastic—hardly surprising given the prevailing moral atmosphere of the time—and her next novel was cancelled. The Awakening was rediscovered in the 1960s and is now regarded as an important early example of American feminist literature.",
+  "subjects": [
+    "Adultery--Fiction",
+    "Women--Louisiana--New Orleans--Social conditions--Fiction",
+    "Self-actualization (Psychology)--Fiction",
+    "New Orleans (La.)--Fiction",
+    "Louisiana--Social life and customs--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 49860,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-7ec94653a0d0718e/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 332457,
+    "sha256": "b4f4a2619fa6d32bca82c47f6404afa9dc805b1c4f306df934b4a00f2a0d30a5",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-7ec94653a0d0718e/cover.jpg",
+    "sha256": "4cf78ff9ecd00685d9830f57d2afab965e17a0673b0a6ffaf8b1bd947293c3d3",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-7ec94653a0d0718e/cover-master.jpg",
+    "master_sha256": "f54070a13dc14d4e9b01979db317e90adc5b8052a170ab20840489a257381aed",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-7ec94653a0d0718e/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "纸艺浮雕",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-7ec94653a0d0718e/f2/cover-embedded.jpg",
+      "bytes": 172558,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "2df3ec3432a9fe51d537def82142169c066a9d647e2a8fb2c637d53fd5b57f0f"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/kate-chopin/the-awakening",
+    "repository": "https://github.com/standardebooks/kate-chopin_the-awakening",
+    "commit": "03b0c9de9b97d319b8505004c7ac4a7957e7efc6",
+    "archive_sha256": "c4a380a55e4c6a09599ef4fb56c1902539d3e69b136df35327421738581271ce",
+    "license_url": "https://github.com/standardebooks/kate-chopin_the-awakening/blob/03b0c9de9b97d319b8505004c7ac4a7957e7efc6/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-7ec94653a0d0718e/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-7ec94653a0d0718e/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1790913,
+    "sha256": "53ee3ecf5eb9fc0c9fe2b80325412b3765af770b57466e529a5bd3cabe1b67bc",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

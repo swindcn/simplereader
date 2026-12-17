@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "se-dfce375d134139d9",
+  "title": "Dubliners",
+  "authors": [
+    "James Joyce"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": false,
+  "selection_reason_zh": "用户推荐补充：城市生活与纯文学短篇。",
+  "abstract_en": "Fifteen short stories about middle-class life in early 20th-century Dublin.",
+  "description_html_en": "\n\t\t\t<p><i>Dubliners</i> is a collection of picturesque short stories that paint a portrait of life in middle-class Dublin in the early 20th century. <a href=\"https://standardebooks.org/ebooks/james-joyce\">Joyce</a>, a Dublin native, was careful to use actual locations and settings in the city, as well as language and slang in use at the time, to make the stories directly relatable to those who lived there.</p>\n\t\t\t<p>The collection had a rocky publication history, with the stories being initially rejected over eighteen times before being provisionally accepted by a publisher—then later rejected again, multiple times. It took Joyce nine years to finally see his stories in print, but not before seeing a printer burn all but one copy of the proofs. Today <i>Dubliners</i> survives as a rich example of not just literary excellence, but of what everyday life was like for average Dubliners in their day.</p>\n\t\t",
+  "description_text_en": "Dubliners is a collection of picturesque short stories that paint a portrait of life in middle-class Dublin in the early 20th century. Joyce, a Dublin native, was careful to use actual locations and settings in the city, as well as language and slang in use at the time, to make the stories directly relatable to those who lived there.\n\nThe collection had a rocky publication history, with the stories being initially rejected over eighteen times before being provisionally accepted by a publisher—then later rejected again, multiple times. It took Joyce nine years to finally see his stories in print, but not before seeing a printer burn all but one copy of the proofs. Today Dubliners survives as a rich example of not just literary excellence, but of what everyday life was like for average Dubliners in their day.",
+  "subjects": [
+    "Dublin (Ireland)--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Shorts"
+  ],
+  "word_count": 67582,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-dfce375d134139d9/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 344759,
+    "sha256": "968293d9e5c9a626bc6da4ebea1dacc7c4ce3b4a781a974efc61aaefb68f0836",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-dfce375d134139d9/cover.jpg",
+    "sha256": "c4d7066312d5e6ea92b022dc44453a6a601d78b803f97df9475dcb821930edb0",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-dfce375d134139d9/cover-master.jpg",
+    "master_sha256": "84eee9dec5a5a16f79164cbe6c42678aed40facb85f71bddedaa49398cda11f2",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-dfce375d134139d9/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "炭笔淡彩街景",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-dfce375d134139d9/f2/cover-embedded.jpg",
+      "bytes": 172191,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "36c1bd8b2ecd2c06c5098dd934b4af684feb67c30cf38e82d1426442f1fa2079"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/james-joyce/dubliners",
+    "repository": "https://github.com/standardebooks/james-joyce_dubliners",
+    "commit": "cc85bb3d5856d30fbac8899e2f22e83c02f41f6b",
+    "archive_sha256": "b72d68ba5ad66af13c1ab1c153d38d43d52b2b716af8c54e59d4bfdb21798385",
+    "license_url": "https://github.com/standardebooks/james-joyce_dubliners/blob/cc85bb3d5856d30fbac8899e2f22e83c02f41f6b/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-dfce375d134139d9/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-dfce375d134139d9/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1853787,
+    "sha256": "169db812d28551f7e7a9a059fe96214670f3374aecb51f7fcf9d59290f754386",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

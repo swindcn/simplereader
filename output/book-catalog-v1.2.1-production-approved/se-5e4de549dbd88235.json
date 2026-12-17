@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "se-5e4de549dbd88235",
+  "title": "Short Fiction",
+  "authors": [
+    "Edgar Allan Poe"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": false,
+  "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+  "abstract_en": "A collection of Edgar Allan Poe’s short fiction, ordered by date of publication.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/edgar-allan-poe\">Edgar Allan Poe</a> is one of the primary figures of American nineteenth-century literature. His writing was heavily influenced by Romanticism ideals of emotion and feeling, and although mostly known for his Gothic-tinged horror, his tales jump between many different genres, including science-fiction, satire, humor, mystery, and even early detective fiction.</p>\n\t\t\t<p>Poe mostly wrote short stories and <a href=\"https://standardebooks.org/ebooks/edgar-allan-poe/poetry\">poems</a>, published in magazines and periodicals like the <i>Southern Literary Messenger</i> and <i>Graham’s Magazine</i>, although he also turned his hand to essays and novels (including <a href=\"https://standardebooks.org/ebooks/edgar-allan-poe/the-narrative-of-arthur-gordon-pym-of-nantucket\"><i>The Narrative of Arthur Gordon Pym of Nantucket</i></a>). He was one of the first American writers to pursue writing as a career, but was better received in France than in his native country. He struggled to make ends meet and resorted to work as a literary critic. His reputation suffered a further blow after his unfortunately early death in 1849 at the age of 40, when a rival not only wrote an extremely unflattering obituary, but bought the rights to his work and published a compilation with a hit piece for an introduction. This undeserved reputation took many decades to fade, but didn’t hinder praise from other notable authors including <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Arthur Conan Doyle</a> and <a href=\"https://standardebooks.org/ebooks/h-p-lovecraft\">H. P. Lovecraft</a>.</p>\n\t\t\t<p>Collected here are all of Poe’s short fiction stories, in order of their original magazine publication. Notable stories include “The Gold-Bug,” “The Black Cat,” “The Fall of the House of Usher,” “The Masque of the Red Death,” “The Pit and the Pendulum,” “The Murders in the Rue Morgue,” and many more.</p>\n\t\t",
+  "description_text_en": "Edgar Allan Poe is one of the primary figures of American nineteenth-century literature. His writing was heavily influenced by Romanticism ideals of emotion and feeling, and although mostly known for his Gothic-tinged horror, his tales jump between many different genres, including science-fiction, satire, humor, mystery, and even early detective fiction.\n\nPoe mostly wrote short stories and poems, published in magazines and periodicals like the Southern Literary Messenger and Graham’s Magazine, although he also turned his hand to essays and novels (including The Narrative of Arthur Gordon Pym of Nantucket). He was one of the first American writers to pursue writing as a career, but was better received in France than in his native country. He struggled to make ends meet and resorted to work as a literary critic. His reputation suffered a further blow after his unfortunately early death in 1849 at the age of 40, when a rival not only wrote an extremely unflattering obituary, but bought the rights to his work and published a compilation with a hit piece for an introduction. This undeserved reputation took many decades to fade, but didn’t hinder praise from other notable authors including Arthur Conan Doyle and H. P. Lovecraft.\n\nCollected here are all of Poe’s short fiction stories, in order of their original magazine publication. Notable stories include “The Gold-Bug,” “The Black Cat,” “The Fall of the House of Usher,” “The Masque of the Red Death,” “The Pit and the Pendulum,” “The Murders in the Rue Morgue,” and many more.",
+  "subjects": [
+    "Short stories",
+    "Fantasy fiction",
+    "Horror tales, American",
+    "American fiction--19th century",
+    "Poe, Edgar Allan, 1809-1849",
+    "Indexes"
+  ],
+  "genres": [
+    "Adventure",
+    "Comedy",
+    "Horror",
+    "Mystery",
+    "Satire",
+    "Science Fiction",
+    "Shorts"
+  ],
+  "word_count": 318069,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5e4de549dbd88235/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1016105,
+    "sha256": "30b62fa58d2dcf409f9a75a046edad1f3f2e813b08a80d6f00457e9954a70d12",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-5e4de549dbd88235/cover.jpg",
+    "sha256": "c011ed28f910017050f03ffd78fa1cff97daf145d18687b74c5de068a22ff5b9",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-5e4de549dbd88235/cover-master.jpg",
+    "master_sha256": "f2be0528b0ad64c44872410537ece2b13bf7b1e4150f545908777d0c2fccc2db",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-5e4de549dbd88235/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蚀刻版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-5e4de549dbd88235/f2/cover-embedded.jpg",
+      "bytes": 171929,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 72,
+      "sha256": "33ced74ddcfffeb443bf7d89e6c30d3635e10fb214f804458ce2aa3f4b9d966e"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/edgar-allan-poe/short-fiction",
+    "repository": "https://github.com/standardebooks/edgar-allan-poe_short-fiction",
+    "commit": "e6c92d42e9835729b12ab9ad5a822abb38c91f02",
+    "archive_sha256": "fea761c900c756de877bf90d447bf7602f2f30632bee4bc4b468234714c85b28",
+    "license_url": "https://github.com/standardebooks/edgar-allan-poe_short-fiction/blob/e6c92d42e9835729b12ab9ad5a822abb38c91f02/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-5e4de549dbd88235/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5e4de549dbd88235/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2570685,
+    "sha256": "b636822f10effe2aa05a7d40296845b3881d851c65427aeeeba0aabd09472851",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

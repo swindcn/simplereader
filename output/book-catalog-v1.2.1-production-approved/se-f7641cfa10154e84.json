@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "se-f7641cfa10154e84",
+  "title": "Persuasion",
+  "authors": [
+    "Jane Austen"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "A young woman meets again with a lover whose marriage proposal she had been persuaded to reject several years ago.",
+  "description_html_en": "\n\t\t\t<p>Anne Elliot is the under-valued daughter of a vain and improvident English baronet, Sir Walter Elliot. Some years previously, at the urging of a family friend, Anne had rejected a marriage proposal from a young but impoverished naval captain. When she unexpectedly encounters him again, she is filled with regrets.</p>\n\t\t\t<p><i>Persuasion</i> was published in 1817, six months after <a href=\"https://standardebooks.org/ebooks/jane-austen\">Jane Austen’s</a> death, and is the last novel she completed in full. It was well-regarded on publication and has been turned into several television series and movies.</p>\n\t\t",
+  "description_text_en": "Anne Elliot is the under-valued daughter of a vain and improvident English baronet, Sir Walter Elliot. Some years previously, at the urging of a family friend, Anne had rejected a marriage proposal from a young but impoverished naval captain. When she unexpectedly encounters him again, she is filled with regrets.\n\nPersuasion was published in 1817, six months after Jane Austen’s death, and is the last novel she completed in full. It was well-regarded on publication and has been turned into several television series and movies.",
+  "subjects": [
+    "England--Social life and customs--19th century--Fiction",
+    "Psychological fiction",
+    "Young women--Fiction",
+    "Motherless families--Fiction",
+    "Rejection (Psychology)--Fiction",
+    "First loves--Fiction",
+    "Dysfunctional families--Fiction",
+    "Ship captains--Fiction",
+    "Love stories",
+    "Regency fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 83304,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-f7641cfa10154e84/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 366953,
+    "sha256": "4d0faec219e3354b855753a05d64fb525ea5994ceec2b0359fe21744f05a2a05",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-f7641cfa10154e84/cover.jpg",
+    "sha256": "68404566c23138770a41377bd97a4f225ccfae9a65b1b282b573d3cc0016c65c",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-f7641cfa10154e84/cover-master.jpg",
+    "master_sha256": "f9104fb4437907d1048cdef711886ce6d60fbe126f0b00fbebb0094f0d734203",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-f7641cfa10154e84/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "电影摄影",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-f7641cfa10154e84/f2/cover-embedded.jpg",
+      "bytes": 149755,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "bd2f60387ae121be0f80d6c1d4d81e5f9df0f83b69bec336688c63ec3f23f861"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jane-austen/persuasion",
+    "repository": "https://github.com/standardebooks/jane-austen_persuasion",
+    "commit": "bfb6a80fb30d5f5925fcaffc451bb80ac18a9e07",
+    "archive_sha256": "6306975487940bc2f08e8491e5767e88c6a070b55e108e94b9b093177d9b96ce",
+    "license_url": "https://github.com/standardebooks/jane-austen_persuasion/blob/bfb6a80fb30d5f5925fcaffc451bb80ac18a9e07/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-f7641cfa10154e84/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-f7641cfa10154e84/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1792068,
+    "sha256": "0231a43265158476bd43e220e686d5ff529998a4aa4ebb74b123827d07c6709c",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

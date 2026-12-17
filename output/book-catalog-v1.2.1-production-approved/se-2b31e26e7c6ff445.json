@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "se-2b31e26e7c6ff445",
+  "title": "Short Fiction",
+  "authors": [
+    "O. Henry"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": false,
+  "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+  "abstract_en": "A collection of O. Henry short stories, ordered by date of publication.",
+  "description_html_en": "\n\t\t\t<p>William Sydney Porter, known to readers as <a href=\"https://standardebooks.org/ebooks/o-henry\">O. Henry</a>, was a true raconteur. As a draftsman, a bank teller, a newspaper writer, a fugitive from justice in Central America, and a writer living in New York City, he told stories at each stop and about each stop. His stories are known for their vivid characters who come to life, and sometimes death, in only a few pages. But the most famous characteristic of O. Henry’s stories are the famous “twist” endings, where the outcome comes as a surprise both to the characters and the readers. O. Henry’s work was widely recognized and lauded, so much so that a few years after his death an award was founded in his name to recognize the best American short story (now stories) of the year.</p>\n\t\t\t<p>This collection gathers all of his available short stories that are in the U.S. public domain. They were published in various popular magazines of the time, as well as in the Houston <i>Post</i>, where they were not attributed to him until many years after his death.</p>\n\t\t",
+  "description_text_en": "William Sydney Porter, known to readers as O. Henry, was a true raconteur. As a draftsman, a bank teller, a newspaper writer, a fugitive from justice in Central America, and a writer living in New York City, he told stories at each stop and about each stop. His stories are known for their vivid characters who come to life, and sometimes death, in only a few pages. But the most famous characteristic of O. Henry’s stories are the famous “twist” endings, where the outcome comes as a surprise both to the characters and the readers. O. Henry’s work was widely recognized and lauded, so much so that a few years after his death an award was founded in his name to recognize the best American short story (now stories) of the year.\n\nThis collection gathers all of his available short stories that are in the U.S. public domain. They were published in various popular magazines of the time, as well as in the Houston Post, where they were not attributed to him until many years after his death.",
+  "subjects": [
+    "Fiction",
+    "Short Stories, American"
+  ],
+  "genres": [
+    "Fiction",
+    "Shorts"
+  ],
+  "word_count": 894604,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2b31e26e7c6ff445/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2717085,
+    "sha256": "9afd743b52a6cd0cc643756de07032abf7fe45140412d0e1a2674e3480686464",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-2b31e26e7c6ff445/cover.jpg",
+    "sha256": "99cb54abf84d9bbd31307b2329a33ab97c6b5009a70c543d30f20633d72e2418",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-2b31e26e7c6ff445/cover-master.jpg",
+    "master_sha256": "c1b157a88c6d2cbf27b22281c3d63265180a14c57028468a087c201623fba92f",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-2b31e26e7c6ff445/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "织物刺绣",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-2b31e26e7c6ff445/f2/cover-embedded.jpg",
+      "bytes": 179720,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 68,
+      "sha256": "1fd1f96f14afb75e3423b84f91f1ac9a1bee9b0ace26dc5249a2fce72d476484"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/o-henry/short-fiction",
+    "repository": "https://github.com/standardebooks/o-henry_short-fiction",
+    "commit": "b95b7a591df2799b11d8d4c60891486ad499ef1d",
+    "archive_sha256": "42d2e6cef84577012e5cc04d2c7daaac826911f48fec3ca400af003017596018",
+    "license_url": "https://github.com/standardebooks/o-henry_short-fiction/blob/b95b7a591df2799b11d8d4c60891486ad499ef1d/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-2b31e26e7c6ff445/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2b31e26e7c6ff445/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 5058021,
+    "sha256": "cc8840956bb91a4c413ac26ec52ca209e3951de8d119c5dfe887a5ca477caf64",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

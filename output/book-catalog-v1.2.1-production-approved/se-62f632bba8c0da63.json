@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-62f632bba8c0da63",
+  "title": "Around the World in Eighty Days",
+  "authors": [
+    "Jules Verne"
+  ],
+  "translators": [
+    "George Makepeace Towle"
+  ],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "On a bet, an eccentric Victorian gentleman races to circumnavigate the globe.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/jules-verne\">Jules Verne’s</a> most-acclaimed novel remains a cultural cornerstone to this day. The story of Phileas Fogg’s spectacular journey by then-novel technologies is a fast-paced, colorful, and thoroughly enjoyable portrait of the British empire at the height of its power.</p>\n\t\t\t<p>Originally published as a serial so believable that readers at the time placed bets on whether Fogg would succeed or not, Verne’s adventure epic continues to inspire travelers and adventurers even in modern times.</p>\n\t\t",
+  "description_text_en": "Jules Verne’s most-acclaimed novel remains a cultural cornerstone to this day. The story of Phileas Fogg’s spectacular journey by then-novel technologies is a fast-paced, colorful, and thoroughly enjoyable portrait of the British empire at the height of its power.\n\nOriginally published as a serial so believable that readers at the time placed bets on whether Fogg would succeed or not, Verne’s adventure epic continues to inspire travelers and adventurers even in modern times.",
+  "subjects": [
+    "Voyages around the world--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "word_count": 62832,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-62f632bba8c0da63/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 378726,
+    "sha256": "5ca71de55bc3f4a63a22afb65a5f1fd690fe684771746d6a0d2869e4914f17fd",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-62f632bba8c0da63/cover.jpg",
+    "sha256": "e9a4c4a0338dee33bdfbbd997a199994f55da00a298015f8b91f4cc2363a6b15",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-62f632bba8c0da63/cover-master.jpg",
+    "master_sha256": "88b2f5fc0ee7c2977a2554f7984d2724113e19a52a99005e1983add5c869adf9",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-62f632bba8c0da63/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蚀刻版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-62f632bba8c0da63/f2/cover-embedded.jpg",
+      "bytes": 183052,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 68,
+      "sha256": "fb84dc04dc9b64bec1412e9a638442eaec79681f040e8f463733a1d23c91fd9f"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jules-verne/around-the-world-in-eighty-days/george-makepeace-towle",
+    "repository": "https://github.com/standardebooks/jules-verne_around-the-world-in-eighty-days_george-makepeace-towle",
+    "commit": "c52a318967f40664160b9afefe0ef46160744b5b",
+    "archive_sha256": "a01b384fd4829ed9ce096de092765d04988d8268a93458664e4ab593b2ae6fec",
+    "license_url": "https://github.com/standardebooks/jules-verne_around-the-world-in-eighty-days_george-makepeace-towle/blob/c52a318967f40664160b9afefe0ef46160744b5b/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-62f632bba8c0da63/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-62f632bba8c0da63/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2694164,
+    "sha256": "866611f7ef1a3639ed4776d987e9f0db3913005fc4d4d717df35a749be185ebf",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

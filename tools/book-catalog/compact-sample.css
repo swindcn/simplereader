@@ -1,0 +1,107 @@
+@charset "utf-8";
+@namespace epub "http://www.idpf.org/2007/ops";
+
+/* LucidRead comparison sample B v1: reflowable body matter only.
+   Font size, font family, colors and viewport columns remain reader-controlled. */
+body[epub|type~="bodymatter"] {
+    margin: 0;
+    padding: 0;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+}
+body[epub|type~="bodymatter"] p {
+    margin-top: 0.18em !important;
+    margin-bottom: 0.18em !important;
+    line-height: inherit !important;
+    text-align: justify !important;
+    text-wrap: wrap !important;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    orphans: 2;
+    widows: 2;
+    break-inside: auto;
+}
+body[epub|type~="bodymatter"] section > p,
+body[epub|type~="bodymatter"] article > p {
+    text-indent: 1.2em !important;
+}
+body[epub|type~="bodymatter"] h1,
+body[epub|type~="bodymatter"] h2,
+body[epub|type~="bodymatter"] h3,
+body[epub|type~="bodymatter"] hgroup,
+body[epub|type~="bodymatter"] header {
+    margin-top: 0.9em !important;
+    margin-bottom: 0.65em !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    break-before: auto;
+    break-after: avoid;
+    break-inside: avoid;
+}
+body[epub|type~="bodymatter"] h2 { font-size: 1.25em; }
+body[epub|type~="bodymatter"] hgroup > h2,
+body[epub|type~="bodymatter"] hgroup > p,
+body[epub|type~="bodymatter"] header > p {
+    margin-top: 0.25em !important;
+    margin-bottom: 0.25em !important;
+    text-align: center !important;
+    text-indent: 0 !important;
+    hyphens: none;
+    -webkit-hyphens: none;
+}
+body[epub|type~="bodymatter"] section > h2 + p,
+body[epub|type~="bodymatter"] article > h2 + p,
+body[epub|type~="bodymatter"] section > hgroup + p,
+body[epub|type~="bodymatter"] article > header + p {
+    margin-top: 0.35em !important;
+    text-indent: 0 !important;
+}
+body[epub|type~="bodymatter"] blockquote { margin: 0.8em 1em; }
+body[epub|type~="bodymatter"] blockquote p {
+    text-indent: 0 !important;
+    text-align: start !important;
+}
+body[epub|type~="bodymatter"] [epub|type~="z3998:poem"] p,
+body[epub|type~="bodymatter"] [epub|type~="z3998:song"] p,
+body[epub|type~="bodymatter"] [epub|type~="z3998:verse"] p,
+body[epub|type~="bodymatter"] [epub|type~="epigraph"] p {
+    text-align: start !important;
+    text-indent: 0 !important;
+    text-wrap: initial !important;
+    hyphens: none;
+    -webkit-hyphens: none;
+}
+body[epub|type~="bodymatter"] figure {
+    margin: 0.8em auto !important;
+    max-width: 100%;
+    break-inside: avoid;
+}
+body[epub|type~="bodymatter"] figure.full-page {
+    break-before: auto !important;
+    break-after: auto !important;
+    page-break-before: auto !important;
+    page-break-after: auto !important;
+}
+body[epub|type~="bodymatter"] figure img,
+body[epub|type~="bodymatter"] figure svg {
+    max-width: 100% !important;
+    max-height: 55vh !important;
+    object-fit: contain;
+}
+body[epub|type~="bodymatter"] figcaption,
+body[epub|type~="bodymatter"] figcaption p {
+    text-align: center !important;
+    text-indent: 0 !important;
+}
+/* Preserve stanza separation; this is not ordinary prose paragraph spacing. */
+body[epub|type~="bodymatter"] [epub|type~="z3998:poem"] p,
+body[epub|type~="bodymatter"] [epub|type~="z3998:song"] p,
+body[epub|type~="bodymatter"] [epub|type~="z3998:verse"] p {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+}
+body[epub|type~="bodymatter"] [epub|type~="z3998:poem"] p + p,
+body[epub|type~="bodymatter"] [epub|type~="z3998:song"] p + p,
+body[epub|type~="bodymatter"] [epub|type~="z3998:verse"] p + p {
+    margin-top: 1em !important;
+}

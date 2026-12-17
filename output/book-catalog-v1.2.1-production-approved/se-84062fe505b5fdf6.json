@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-84062fe505b5fdf6",
+  "title": "Oliver Twist",
+  "authors": [
+    "Charles Dickens"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "A poor boy, born and raised in a workhouse in Victorian England, falls into the control of a gang of heartless criminals.",
+  "description_html_en": "\n\t\t\t<p><i>Oliver Twist, or The Parish Boy’s Progress</i> was <a href=\"https://standardebooks.org/ebooks/charles-dickens\">Charles Dickens’</a> second novel, following <i>The Pickwick Papers</i>, and was published as a serial in the magazine <i>Bentley’s Miscellany</i> between 1837 and 1839. It details the misadventures of its eponymous character, Oliver Twist, born in a Victorian-era workhouse, his mother dying within minutes of his birth. He is raised in miserable conditions, half-starved, and then sent out as an apprentice to an undertaker. Running away from this situation, he walks to London and falls under the influence of a criminal gang run by an old man called Fagin, who wants to employ the child as a pickpocket.</p>\n\t\t\t<p>The novel graphically depicts the wretched living conditions of much of the poor people of Victorian times and the disgusting slums in which they were forced to live. It has been accused of perpetrating anti-Semitic stereotypes in the character of Fagin, almost always referred to as “the Jew” in the book’s early chapters. Interestingly, while the serial was still running in the magazine, Dickens was eventually persuaded that he was wrong in this and removed many such usages in later episodes. He also introduced more kindly Jewish characters in such later novels as <i>Our Mutual Friend</i>.</p>\n\t\t\t<p><i>Oliver Twist</i> was immediately popular in serial form, with its often gripping story and lurid details. It has remained one of Dickens’ best-loved novels, and the story has often been made into films and television series, as well as into a very popular musical, <i>Oliver!</i>.</p>\n\t\t",
+  "description_text_en": "Oliver Twist, or The Parish Boy’s Progress was Charles Dickens’ second novel, following The Pickwick Papers, and was published as a serial in the magazine Bentley’s Miscellany between 1837 and 1839. It details the misadventures of its eponymous character, Oliver Twist, born in a Victorian-era workhouse, his mother dying within minutes of his birth. He is raised in miserable conditions, half-starved, and then sent out as an apprentice to an undertaker. Running away from this situation, he walks to London and falls under the influence of a criminal gang run by an old man called Fagin, who wants to employ the child as a pickpocket.\n\nThe novel graphically depicts the wretched living conditions of much of the poor people of Victorian times and the disgusting slums in which they were forced to live. It has been accused of perpetrating anti-Semitic stereotypes in the character of Fagin, almost always referred to as “the Jew” in the book’s early chapters. Interestingly, while the serial was still running in the magazine, Dickens was eventually persuaded that he was wrong in this and removed many such usages in later episodes. He also introduced more kindly Jewish characters in such later novels as Our Mutual Friend.\n\nOliver Twist was immediately popular in serial form, with its often gripping story and lurid details. It has remained one of Dickens’ best-loved novels, and the story has often been made into films and television series, as well as into a very popular musical, Oliver!.",
+  "subjects": [
+    "Orphans--Fiction",
+    "London (England)--Fiction",
+    "Bildungsromans",
+    "Boys--Fiction",
+    "Criminals--Fiction",
+    "Kidnapping victims--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 157785,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-84062fe505b5fdf6/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 607393,
+    "sha256": "890cf4b9073dee77eb5e0050e1b1987f69267a045170cb3a2f5063ce71ac440b",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-84062fe505b5fdf6/cover.jpg",
+    "sha256": "f565ba147769b55550ef46802b98ba94ebef2af15cd352c6cb1909b7b5a91c70",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-84062fe505b5fdf6/cover-master.jpg",
+    "master_sha256": "a263433fc15d4c4b90f423c22b8ea5068eee7bed538765d6596757959ebd10c6",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-84062fe505b5fdf6/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "套色石版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-84062fe505b5fdf6/f2/cover-embedded.jpg",
+      "bytes": 174117,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "11e6b9d47a21d85b653fc15a743146b815a394ddf346e488b9f2223a7655c289"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/charles-dickens/oliver-twist",
+    "repository": "https://github.com/standardebooks/charles-dickens_oliver-twist",
+    "commit": "67f11fe3c47929935889ceccd635438abf6cb9b7",
+    "archive_sha256": "0eba021792b85ebee90722b47b5818c25dbdc0179d8dc49776c2dd6f84a5fc70",
+    "license_url": "https://github.com/standardebooks/charles-dickens_oliver-twist/blob/67f11fe3c47929935889ceccd635438abf6cb9b7/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-84062fe505b5fdf6/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-84062fe505b5fdf6/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2033868,
+    "sha256": "43245bc28279498ca745f69c041cca08205153ba61c97e7792faddf311e9a2d1",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

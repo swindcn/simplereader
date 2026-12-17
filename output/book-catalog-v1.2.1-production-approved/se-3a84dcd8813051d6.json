@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "se-3a84dcd8813051d6",
+  "title": "The Strange Case of Dr. Jekyll and Mr. Hyde",
+  "authors": [
+    "Robert Louis Stevenson"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "gothic",
+  "category_zh": "哥特与奇谭",
+  "featured": false,
+  "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+  "abstract_en": "A London lawyer investigates the relationship between a brilliant scientist and a misshapen misanthrope.",
+  "description_html_en": "\n\t\t\t<p><i>The Strange Case of Dr. Jekyll and Mr. Hyde</i> is the classic novella of split personality. <a href=\"https://standardebooks.org/ebooks/robert-louis-stevenson\">Stevenson</a> wrote it in just a few days while sick and bedridden, and famously burned the first draft after his wife suggested it should be written as an allegory and not as a story. He re-wrote it in three to six days, and after a few weeks of editing and revision he published what would become one of his most famous and best-selling works.</p>\n\t\t\t<p>The story follows a London lawyer as he investigates the relationship between a brilliant scientist and a misshapen misanthrope. As the link between the two becomes clearer, <i>Jekyll and Hyde</i> develops into an allegory on the nature of good and evil.</p>\n\t\t",
+  "description_text_en": "The Strange Case of Dr. Jekyll and Mr. Hyde is the classic novella of split personality. Stevenson wrote it in just a few days while sick and bedridden, and famously burned the first draft after his wife suggested it should be written as an allegory and not as a story. He re-wrote it in three to six days, and after a few weeks of editing and revision he published what would become one of his most famous and best-selling works.\n\nThe story follows a London lawyer as he investigates the relationship between a brilliant scientist and a misshapen misanthrope. As the link between the two becomes clearer, Jekyll and Hyde develops into an allegory on the nature of good and evil.",
+  "subjects": [
+    "Science fiction",
+    "Horror tales",
+    "London (England)--Fiction",
+    "Physicians--Fiction",
+    "Psychological fiction",
+    "Self-experimentation in medicine--Fiction",
+    "Multiple personality--Fiction"
+  ],
+  "genres": [
+    "Horror",
+    "Science Fiction"
+  ],
+  "word_count": 25664,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3a84dcd8813051d6/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 256753,
+    "sha256": "30c1820f999dde38dd790238348eb2d64d7a8b8f801c16a0849a12fc395fcec6",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-3a84dcd8813051d6/cover.jpg",
+    "sha256": "4c15f0fad2028ef78d8aae2e8cdc780d7791cafe83df409f24e3c647d01b4c5b",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-3a84dcd8813051d6/cover-master.jpg",
+    "master_sha256": "da1058ef4b7da16a852b220a03813de4542c947dd7afd32e78267960acfadc90",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-3a84dcd8813051d6/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "木版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-3a84dcd8813051d6/f2/cover-embedded.jpg",
+      "bytes": 180063,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 72,
+      "sha256": "a35ad2addcebdea7ac83bdbf4a5bf3ca9b5a20dcf090dd19b033cf691205979b"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/robert-louis-stevenson/the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "repository": "https://github.com/standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "commit": "f20c867f2cd7cb5fc772a2760ab442d9de6e9817",
+    "archive_sha256": "f38df320615722acb6d59aad59c3f20a163a41c56939904612a1988d082387f0",
+    "license_url": "https://github.com/standardebooks/robert-louis-stevenson_the-strange-case-of-dr-jekyll-and-mr-hyde/blob/f20c867f2cd7cb5fc772a2760ab442d9de6e9817/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-3a84dcd8813051d6/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3a84dcd8813051d6/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1683050,
+    "sha256": "0814ea0c7e9f8271bcf8a3d26beee041c65fb0440d195f196b66f1a20c4b2a94",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-cdc6065136849a07",
+  "title": "The Invisible Man",
+  "authors": [
+    "H. G. Wells"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "A scientist named Griffin creates a serum to render himself invisible and subsequently descends into madness.",
+  "description_html_en": "\n\t\t\t<p>Griffin, a scientist, has devoted his life to the study of optics. As his work progresses, he invents a method of making a person invisible. After testing the experiment on himself, he comes to realize that while the experiment was a complete success, he has no way of reversing his invisibility.</p>\n\t\t\t<p>Written in a time of rapid scientific progress and industrial development, <a href=\"https://standardebooks.org/ebooks/h-g-wells\">Wells</a> uses Griffin’s struggle with his condition and descent into obsession and madness to reflect on the dangers of unbridled scientific progress untempered by compassion or humanity.</p>\n\t\t\t<p><i>The Invisible Man</i> was initially serialized in <i>Pearson’s Weekly</i> in 1897, after which it was published as a whole novel that same year.</p>\n\t\t",
+  "description_text_en": "Griffin, a scientist, has devoted his life to the study of optics. As his work progresses, he invents a method of making a person invisible. After testing the experiment on himself, he comes to realize that while the experiment was a complete success, he has no way of reversing his invisibility.\n\nWritten in a time of rapid scientific progress and industrial development, Wells uses Griffin’s struggle with his condition and descent into obsession and madness to reflect on the dangers of unbridled scientific progress untempered by compassion or humanity.\n\nThe Invisible Man was initially serialized in Pearson’s Weekly in 1897, after which it was published as a whole novel that same year.",
+  "subjects": [
+    "Science fiction",
+    "Psychological fiction",
+    "Scientists--Fiction",
+    "Mentally ill--Fiction"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 48767,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-cdc6065136849a07/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 324263,
+    "sha256": "2788400a8ad33b999015045e860cd9d43c793e91d7f2815543039d44e5de7736",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-cdc6065136849a07/cover.jpg",
+    "sha256": "f683506c5270f4088fd47f2832c5a1c54b884edbe2d78d07825252294c739164",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-cdc6065136849a07/cover-master.jpg",
+    "master_sha256": "9235a3f03fcf3ca2a64de50a2d4902b9f6d47f272a7b9fae8ff7c2c8db124f6f",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-cdc6065136849a07/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "粉彩风景",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-cdc6065136849a07/f2/cover-embedded.jpg",
+      "bytes": 175060,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "80df153fc070a8aaecda43a1a71e27046b070be09c3855bb7e144cefa51efd8d"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/the-invisible-man",
+    "repository": "https://github.com/standardebooks/h-g-wells_the-invisible-man",
+    "commit": "58775131dd1a3a1f55f871d9f4a01c18b5f0b482",
+    "archive_sha256": "6a1993d7a85c17b0dbe4bf2567792999bebadf69cca8629c0ce43937308d36bc",
+    "license_url": "https://github.com/standardebooks/h-g-wells_the-invisible-man/blob/58775131dd1a3a1f55f871d9f4a01c18b5f0b482/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-cdc6065136849a07/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-cdc6065136849a07/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1629988,
+    "sha256": "1f98d019ec5b9bb2bf81a190fdbe9a502b24e46deb4f13b3ffdc34abe33b1fcd",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

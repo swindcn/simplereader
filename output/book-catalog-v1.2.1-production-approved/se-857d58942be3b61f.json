@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-857d58942be3b61f",
+  "title": "White Fang",
+  "authors": [
+    "Jack London"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "A wild half-wolf survives a harsh existence before finding love and domestication in civilization.",
+  "description_html_en": "\n\t\t\t<p><i>White Fang</i> is <a href=\"https://standardebooks.org/ebooks/jack-london\">Jack London’s</a> companion novel to <i><a href=\"https://standardebooks.org/ebooks/jack-london/the-call-of-the-wild\">The Call of the Wild</a></i>. In <i>The Call of the Wild</i> we follow a dog’s journey from domestication to wilderness, but in <i>White Fang</i> we see the opposite: a wild wolf-dog captured by men and eventually domesticated.</p>\n\t\t\t<p>White Fang’s journey isn’t an easy one; both the wild and civilization have their share of brutal violence. But he eventually seems happy in a home with a loving family. When read side-by-side with <i>The Call of the Wild</i>, <i>White Fang</i> poses an interesting question: is wilderness <em>really</em> an improvement over civilization? Is there one right way to live?</p>\n\t\t",
+  "description_text_en": "White Fang is Jack London’s companion novel to The Call of the Wild. In The Call of the Wild we follow a dog’s journey from domestication to wilderness, but in White Fang we see the opposite: a wild wolf-dog captured by men and eventually domesticated.\n\nWhite Fang’s journey isn’t an easy one; both the wild and civilization have their share of brutal violence. But he eventually seems happy in a home with a loving family. When read side-by-side with The Call of the Wild, White Fang poses an interesting question: is wilderness really an improvement over civilization? Is there one right way to live?",
+  "subjects": [
+    "Wolfdogs--Fiction",
+    "Adventure stories",
+    "Canada, Northern--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "word_count": 72082,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-857d58942be3b61f/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 374936,
+    "sha256": "55e99bde37fefdfa7dda996db1aa486da5a08ebf78d915011ade4ca79310ac3a",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-857d58942be3b61f/cover.jpg",
+    "sha256": "efd972a8441dd9cb997ab7d115907ac3744f0575cc1db30ef20f3c97802e1d33",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-857d58942be3b61f/cover-master.jpg",
+    "master_sha256": "453b36cee64bb06b096014fda2bd1898e83d0b1e068fbe9017b5e62cf8e8f824",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-857d58942be3b61f/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "钢笔淡彩",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-857d58942be3b61f/f2/cover-embedded.jpg",
+      "bytes": 183640,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "a3867e6b3a0f1c996db4f0da12a22305c78f9b566fb427b518f2882838a18de2"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jack-london/white-fang",
+    "repository": "https://github.com/standardebooks/jack-london_white-fang",
+    "commit": "6a17d530b78c1813aa37b4931c25eec9ac0cf69c",
+    "archive_sha256": "63f6abad6808fd1de72dda3a31027104f61eec821d26214498ae0b52e3a479ad",
+    "license_url": "https://github.com/standardebooks/jack-london_white-fang/blob/6a17d530b78c1813aa37b4931c25eec9ac0cf69c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-857d58942be3b61f/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-857d58942be3b61f/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1468532,
+    "sha256": "42b0b65014a058b18c3a0a1aaffbd62e398325675b4ba2d56e999480e462028d",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

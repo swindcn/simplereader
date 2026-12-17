@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "se-5884e4508085ca67",
+  "title": "The Castle of Otranto",
+  "authors": [
+    "Horace Walpole"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "gothic",
+  "category_zh": "哥特与奇谭",
+  "featured": false,
+  "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+  "abstract_en": "A Gothic tale of chivalry, romance, and horror.",
+  "description_html_en": "\n\t\t\t<p><i>The Castle of Otranto</i> is considered to be the first “Gothic” novel—that is, containing a combination of tropes, like hidden passages, haunted paintings, mysterious sounds, skeletal ghosts, ancestral curses, and unexplained deaths, that essentially invented the genre later made famous by authors like <a href=\"https://standardebooks.org/ebooks/edgar-allan-poe\">Edgar Allan Poe</a>, <a href=\"https://standardebooks.org/ebooks/bram-stoker\">Bram Stoker</a>, or <a href=\"https://standardebooks.org/ebooks/henry-james\">Henry James</a>. <a href=\"https://standardebooks.org/ebooks/horace-walpole\">Walpole</a> made a point of creating a novel that blends supernatural elements with more realistic depictions of characters and events.</p>\n\t\t\t<p>The plot centers around Manfred, the lord of Otranto Castle, who has just witnessed the death of his son under mysterious circumstances, just as his son was about to be married. Manfred is thrust into a galloping and melodramatic series of events that lean heavily on the supernatural.</p>\n\t\t\t<p>Walpole initially published <i>The Castle of Otranto</i> under a pseudonym, claiming that his work was a translation of an ancient Italian manuscript. This framing, along with the purposely archaic writing style, gives the supernatural airs of the novel a decidedly authentic flavor. In later editions Walpole acknowledges his authorship.</p>\n\t\t\t<p><i>Otranto</i> remains a fast-paced and familiar read, thanks to the variety of recognizable tropes it introduced and made popular.</p>\n\t\t",
+  "description_text_en": "The Castle of Otranto is considered to be the first “Gothic” novel—that is, containing a combination of tropes, like hidden passages, haunted paintings, mysterious sounds, skeletal ghosts, ancestral curses, and unexplained deaths, that essentially invented the genre later made famous by authors like Edgar Allan Poe, Bram Stoker, or Henry James. Walpole made a point of creating a novel that blends supernatural elements with more realistic depictions of characters and events.\n\nThe plot centers around Manfred, the lord of Otranto Castle, who has just witnessed the death of his son under mysterious circumstances, just as his son was about to be married. Manfred is thrust into a galloping and melodramatic series of events that lean heavily on the supernatural.\n\nWalpole initially published The Castle of Otranto under a pseudonym, claiming that his work was a translation of an ancient Italian manuscript. This framing, along with the purposely archaic writing style, gives the supernatural airs of the novel a decidedly authentic flavor. In later editions Walpole acknowledges his authorship.\n\nOtranto remains a fast-paced and familiar read, thanks to the variety of recognizable tropes it introduced and made popular.",
+  "subjects": [
+    "Horror tales",
+    "Inheritance and succession--Fiction",
+    "Gothic fiction (Literary genre)"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 36798,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5884e4508085ca67/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 273167,
+    "sha256": "1be50620a5abdae055f451567d83e8844838cd4552583948f442e06cfcc7dfd6",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-5884e4508085ca67/cover.jpg",
+    "sha256": "49ca320a8b86fd5bf98de84a74864d8ada57d69749ba3ed8187c62f0e00a7876",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-5884e4508085ca67/cover-master.jpg",
+    "master_sha256": "60838d7ec9a2ba38d5691ab9d0b9640fa38488d2e1bc67c0c03dd6ddbe1c9f34",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-5884e4508085ca67/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "现代油画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-5884e4508085ca67/f2/cover-embedded.jpg",
+      "bytes": 172900,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "d87defe30818365945033adce2863d7ac83818ae63935c900b9e742ce58808aa"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/horace-walpole/the-castle-of-otranto",
+    "repository": "https://github.com/standardebooks/horace-walpole_the-castle-of-otranto",
+    "commit": "eda03e801abf925afd79bdce3e41bb0b29ac1a1c",
+    "archive_sha256": "1666d43eb5b759cbec4f4f712e1935568ceea3c603b802daba69d93d0fa6a448",
+    "license_url": "https://github.com/standardebooks/horace-walpole_the-castle-of-otranto/blob/eda03e801abf925afd79bdce3e41bb0b29ac1a1c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-5884e4508085ca67/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5884e4508085ca67/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1462457,
+    "sha256": "fee1d63d95726626ebdf46df7fe0d59219dd1122f39061d756f20b76beeb369f",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

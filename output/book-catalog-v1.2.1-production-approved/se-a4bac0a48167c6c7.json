@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "se-a4bac0a48167c6c7",
+  "title": "Winnie-the-Pooh",
+  "authors": [
+    "A. A. Milne"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "A father tells stories to his son about the son’s stuffed animals come to life.",
+  "description_html_en": "\n\t\t\t<p>Winnie-the-Pooh is a bear that likes honey perhaps a little too much and lives in the Hundred Acre Wood with his animal friends Rabbit, Piglet, Owl, Eeyore, Kanga, and Roo, as well as his people friend Christopher Robin. <i>Winnie-the-Pooh</i> contains several stories of adventures involving Pooh and his friends, including a birthday party, looking for heffalumps, finding a missing tail, and playing a trick on one of their own. Most of them, of course, also involve honey in one way or another.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/a-a-milne\">A. A. Milne</a> wrote for <i>Punch</i> magazine, authored a detective novel (<i><a href=\"https://standardebooks.org/ebooks/a-a-milne/the-red-house-mystery\">The Red House Mystery</a></i>), and published several plays, but all of them were largely forgotten after he began writing children’s books about his son’s stuffed toys. Winnie-the-Pooh and his friends captured the public’s imagination, and though Milne was only to publish four books of their adventures, they have lived on in the imagination of children ever since.</p>\n\t\t",
+  "description_text_en": "Winnie-the-Pooh is a bear that likes honey perhaps a little too much and lives in the Hundred Acre Wood with his animal friends Rabbit, Piglet, Owl, Eeyore, Kanga, and Roo, as well as his people friend Christopher Robin. Winnie-the-Pooh contains several stories of adventures involving Pooh and his friends, including a birthday party, looking for heffalumps, finding a missing tail, and playing a trick on one of their own. Most of them, of course, also involve honey in one way or another.\n\nA. A. Milne wrote for Punch magazine, authored a detective novel (The Red House Mystery), and published several plays, but all of them were largely forgotten after he began writing children’s books about his son’s stuffed toys. Winnie-the-Pooh and his friends captured the public’s imagination, and though Milne was only to publish four books of their adventures, they have lived on in the imagination of children ever since.",
+  "subjects": [
+    "Children's Books"
+  ],
+  "genres": [
+    "Children’s"
+  ],
+  "word_count": 22637,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-a4bac0a48167c6c7/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 240655,
+    "sha256": "450906e07aa8c025fb453f41123c50bf6df72dc0c95703d6016ccf378473bce4",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-a4bac0a48167c6c7/cover.jpg",
+    "sha256": "5edee18c71ecf8833cbc5ace9d467e951376fcc6ef4434b60cabef957ea2e2e7",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-a4bac0a48167c6c7/cover-master.jpg",
+    "master_sha256": "65f2fb5471224deec3b258136a21088d73ba08c50aacb8fa454b487390834ceb",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-a4bac0a48167c6c7/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "丝网印刷",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-a4bac0a48167c6c7/f2/cover-embedded.jpg",
+      "bytes": 172002,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 64,
+      "sha256": "f7af382d00988a7200d7c0021daaba0dbd448248b05c1f68310759bca37f0165"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/a-a-milne/winnie-the-pooh",
+    "repository": "https://github.com/standardebooks/a-a-milne_winnie-the-pooh",
+    "commit": "6e7092cad7361922794709b6b189ad5518018d4a",
+    "archive_sha256": "3666afa79cbe2c4aec84208a0c9697b53ee0ac7e9c4b6d8d9270dad45dbadc78",
+    "license_url": "https://github.com/standardebooks/a-a-milne_winnie-the-pooh/blob/6e7092cad7361922794709b6b189ad5518018d4a/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-a4bac0a48167c6c7/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-a4bac0a48167c6c7/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2816178,
+    "sha256": "d607e6a2509745f2200e089d6bb0daf3f159d6e8c63aa4fabd6fe1a5db76f430",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "se-0853af25f34f833c",
+  "title": "Frankenstein",
+  "authors": [
+    "Mary Shelley"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "gothic",
+  "category_zh": "哥特与奇谭",
+  "featured": false,
+  "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+  "abstract_en": "A tragic scientist creates a monster in his laboratory.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/mary-shelley\">Mary Shelley</a> (then Godwin) and Percy Bysshe Shelley were visiting their friend Lord Byron in Geneva one rainy summer. With the weather against them, they decided to spend their time writing ghost stories for each other. <i>Frankenstein</i> is Mary Shelley’s submission to their contest, later published anonymously in 1818.</p>\n\t\t\t<p>Victor Frankenstein, a strange but brilliant scientist, discovers a method of imparting life to inanimate matter. The Monster is thus born: a hideous, 8-foot-tall creature of muscle, speed, and intellect. Frankenstein’s rejection of his appalling creation sends it into a spiral of despair, and Frankenstein’s life is never the same.</p>\n\t\t\t<p>Considered by many to be the first science fiction novel, <i>Frankenstein</i> is a powerful narrative that explores complex themes of belonging, morality, and the consequences of the power over life and death. This edition is based on Shelley’s revised 1831 edition.</p>\n\t\t",
+  "description_text_en": "Mary Shelley (then Godwin) and Percy Bysshe Shelley were visiting their friend Lord Byron in Geneva one rainy summer. With the weather against them, they decided to spend their time writing ghost stories for each other. Frankenstein is Mary Shelley’s submission to their contest, later published anonymously in 1818.\n\nVictor Frankenstein, a strange but brilliant scientist, discovers a method of imparting life to inanimate matter. The Monster is thus born: a hideous, 8-foot-tall creature of muscle, speed, and intellect. Frankenstein’s rejection of his appalling creation sends it into a spiral of despair, and Frankenstein’s life is never the same.\n\nConsidered by many to be the first science fiction novel, Frankenstein is a powerful narrative that explores complex themes of belonging, morality, and the consequences of the power over life and death. This edition is based on Shelley’s revised 1831 edition.",
+  "subjects": [
+    "Science fiction",
+    "Horror tales",
+    "Gothic fiction (Literary genre)",
+    "Scientists--Fiction",
+    "Monsters--Fiction",
+    "Frankenstein, Victor (Fictitious character)--Fiction",
+    "Frankenstein's monster (Fictitious character)--Fiction"
+  ],
+  "genres": [
+    "Horror",
+    "Science Fiction"
+  ],
+  "word_count": 77898,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-0853af25f34f833c/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 399862,
+    "sha256": "e6f8ffe539cecefd7955c3d4396c84ff9a2f76b7df0a97912f8ee5d868b07eb7",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-0853af25f34f833c/cover.jpg",
+    "sha256": "99acb954310f3bcc555c4933e6c22db4a2d4025160b3b7d728f7aa3c064d0df8",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-0853af25f34f833c/cover-master.jpg",
+    "master_sha256": "4f935eb085fefdd0ddbe2ba221e0005855256410b2886bb830f793e30dc32ba4",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-0853af25f34f833c/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "透明水彩",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-0853af25f34f833c/f2/cover-embedded.jpg",
+      "bytes": 180481,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "a074f0ff4ac513a0381e0fac498574581752d24746e713e53db921c7be7db5f4"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/mary-shelley/frankenstein",
+    "repository": "https://github.com/standardebooks/mary-shelley_frankenstein",
+    "commit": "ada1de28360d7392f761c68af9fea2bc9bb4f3a5",
+    "archive_sha256": "ab39c98cf90749a252e55624802631a1b71e4ae6a303eed1f0b28c2b2fcb249a",
+    "license_url": "https://github.com/standardebooks/mary-shelley_frankenstein/blob/ada1de28360d7392f761c68af9fea2bc9bb4f3a5/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-0853af25f34f833c/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-0853af25f34f833c/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1545066,
+    "sha256": "75294a87bda3cd37cba20165ea2329114e4444c678dcf668ef13fa0d1a2af2bf",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

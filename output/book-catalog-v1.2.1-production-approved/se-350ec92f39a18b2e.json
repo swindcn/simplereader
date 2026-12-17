@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "se-350ec92f39a18b2e",
+  "title": "Little Lord Fauntleroy",
+  "authors": [
+    "Frances Hodgson Burnett"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "A poor young boy unexpectedly inherits a peerage and travels to England to live with his grandfather, an Earl.",
+  "description_html_en": "\n\t\t\t<p>In <i>Little Lord Fauntleroy</i>, an American boy named Cedric is transported from the impoverished streets of New York City to the grandeur of his ancestral home, Dorincourt Castle. Here he learns how to become an English aristocrat from the Earl of Dorincourt, his cold and cynical grandfather.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/frances-hodgson-burnett\">Frances Hodgson Burnett</a> published this, her first children’s story, in <i>St. Nicholas Magazine</i> in 1885. Because of the story’s popularity, a year later, it was published as an illustrated novel to be sold around the world and translated to 20 different languages.</p>\n\t\t",
+  "description_text_en": "In Little Lord Fauntleroy, an American boy named Cedric is transported from the impoverished streets of New York City to the grandeur of his ancestral home, Dorincourt Castle. Here he learns how to become an English aristocrat from the Earl of Dorincourt, his cold and cynical grandfather.\n\nFrances Hodgson Burnett published this, her first children’s story, in St. Nicholas Magazine in 1885. Because of the story’s popularity, a year later, it was published as an illustrated novel to be sold around the world and translated to 20 different languages.",
+  "subjects": [
+    "Conduct of life--Juvenile fiction",
+    "Children--Conduct of life--Juvenile fiction",
+    "Family--Juvenile fiction",
+    "England--Juvenile fiction",
+    "Grandparent and child--Juvenile fiction",
+    "Inheritance and succession--Juvenile fiction",
+    "Grandfathers--Juvenile fiction",
+    "Wealth--Juvenile fiction",
+    "Altruism--Juvenile fiction",
+    "Mother and child--Juvenile fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 58593,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-350ec92f39a18b2e/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 325505,
+    "sha256": "db39c981f9e481c30924946de5f02fe05c1779330e1f82cd22f026613c10ec18",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-350ec92f39a18b2e/cover.jpg",
+    "sha256": "290ab10471defd151a5d74d0baaf54b31d2da3c84b5c1649e93b94de0097e9ad",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-350ec92f39a18b2e/cover-master.jpg",
+    "master_sha256": "5b18dcdb3683d1d77f5763357a116d13fb847d47694f5408a5512bc8cfd12cd0",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-350ec92f39a18b2e/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "钢笔淡彩",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-350ec92f39a18b2e/f2/cover-embedded.jpg",
+      "bytes": 178899,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "df83a3875187997bb47b746fd1396471ba958f9f35e6b116271d38ccd4099565"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/frances-hodgson-burnett/little-lord-fauntleroy",
+    "repository": "https://github.com/standardebooks/frances-hodgson-burnett_little-lord-fauntleroy",
+    "commit": "9bc7e199e41e017620fe9ee907bedfc03d5641ed",
+    "archive_sha256": "c5f07de5d657f6356681411d0c6986aa5bb8210c1b7e57888ea7b1e0416f5999",
+    "license_url": "https://github.com/standardebooks/frances-hodgson-burnett_little-lord-fauntleroy/blob/9bc7e199e41e017620fe9ee907bedfc03d5641ed/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-350ec92f39a18b2e/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-350ec92f39a18b2e/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1725245,
+    "sha256": "064e5af72848702c1ae1b6522d210406bc9ab6896cc50e29439bc44f98b37e00",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

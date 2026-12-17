@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-831f53c4105a4d17",
+  "title": "Herland",
+  "authors": [
+    "Charlotte Perkins Gilman"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "以虚构社会探索性别与社会制度，补充早期社会科幻。",
+  "abstract_en": "Three male explorers trek into a mysterious civilization populated entirely by women.",
+  "description_html_en": "\n\t\t\t<p>Three male explorers set out to reach a legendary land where only women live, and find—to their surprise—that the legends are true. This country hidden in the mountains is a feminist utopia. There are no men, nor is there war, poverty, or crime. The residents subsist on food from cultivated forests, maintain immaculate houses and roads, and reproduce asexually through parthenogenesis. Although the main characters are men, their role is to show us how their notions about society and womanhood are humorously upturned.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/charlotte-perkins-gilman\">Charlotte Perkins Gilman</a> was an outspoken activist and suffragist, most famous nowadays for her short story “The Yellow Wallpaper.” As a writer, she was stunningly prolific. She founded <i>The Forerunner</i>, a monthly magazine for which she personally wrote every article, story, and poem. Because she chose to run no advertisements, she covered the cost of printing the magazine herself. In contrast to many women’s publications of the day, Gilman advocated for equal rights and expanded social roles for women.</p>\n\t\t\t<p>Originally published serially in <i>The Forerunner</i> in 1915, <i>Herland</i> was not republished as a standalone work until decades later. It is the second in Gilman’s <a href=\"https://standardebooks.org/collections/utopian-trilogy\">Utopian trilogy</a>, along with <i>Moving the Mountain</i> and <i>With Her in Ourland</i>.</p>\n\t\t",
+  "description_text_en": "Three male explorers set out to reach a legendary land where only women live, and find—to their surprise—that the legends are true. This country hidden in the mountains is a feminist utopia. There are no men, nor is there war, poverty, or crime. The residents subsist on food from cultivated forests, maintain immaculate houses and roads, and reproduce asexually through parthenogenesis. Although the main characters are men, their role is to show us how their notions about society and womanhood are humorously upturned.\n\nCharlotte Perkins Gilman was an outspoken activist and suffragist, most famous nowadays for her short story “The Yellow Wallpaper.” As a writer, she was stunningly prolific. She founded The Forerunner, a monthly magazine for which she personally wrote every article, story, and poem. Because she chose to run no advertisements, she covered the cost of printing the magazine herself. In contrast to many women’s publications of the day, Gilman advocated for equal rights and expanded social roles for women.\n\nOriginally published serially in The Forerunner in 1915, Herland was not republished as a standalone work until decades later. It is the second in Gilman’s Utopian trilogy, along with Moving the Mountain and With Her in Ourland.",
+  "subjects": [
+    "Utopias--Fiction",
+    "Women--Fiction",
+    "Utopian fiction",
+    "Black humor"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 53073,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-831f53c4105a4d17/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 318766,
+    "sha256": "3c530b4e20ef6faa9843ba8f42609bbbf43afe8fee38339cedd37bb4052ca0e5",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-831f53c4105a4d17/cover.jpg",
+    "sha256": "e8fa5e32cdb2f395a80364ea3e7c9150dfef0fd3ae3ee3950ef7a9dac2f25a9c",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-831f53c4105a4d17/cover-master.jpg",
+    "master_sha256": "677582fcc638f2873d8ca1f808a1ba6f6d1e66040b35e7bc8e5467b7f773624a",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-831f53c4105a4d17/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "装饰艺术",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-831f53c4105a4d17/f2/cover-embedded.jpg",
+      "bytes": 175791,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "db259f05ec8d0a96f9fb35d53278f8fb855d8368e5e6dce6da8bc50a93a8bd44"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/charlotte-perkins-gilman/herland",
+    "repository": "https://github.com/standardebooks/charlotte-perkins-gilman_herland",
+    "commit": "b76d987fe3c55e949cb04ee683fd7f061e0cbeb0",
+    "archive_sha256": "dfd12b4b791d34e2f750df7b60a118208c76cd1f197b1629cfa423a92c9e688a",
+    "license_url": "https://github.com/standardebooks/charlotte-perkins-gilman_herland/blob/b76d987fe3c55e949cb04ee683fd7f061e0cbeb0/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-831f53c4105a4d17/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-831f53c4105a4d17/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2187193,
+    "sha256": "c93179b20a28afb93f5913628b337b4ca79c1148d2dc728a651c2a5c74b53437",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

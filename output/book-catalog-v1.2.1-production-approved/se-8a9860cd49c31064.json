@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-8a9860cd49c31064",
+  "title": "Journey to the Center of the Earth",
+  "authors": [
+    "Jules Verne"
+  ],
+  "translators": [
+    "F. A. Malleson"
+  ],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "Prompted by a mysterious Icelandic manuscript, a professor and his nephew, with the aid of a local guide, adventure to the center of the earth through the crater of a dormant volcano.",
+  "description_html_en": "\n\t\t\t<p>A classic science fiction novel by French writer <a href=\"https://standardebooks.org/ebooks/jules-verne\">Jules Verne</a>, this work is one of the most well-known subterranean fictions to this day. It inspired many similar works and adaptations. First published in 1864 in French as <i lang=\"fr\">Voyage au centre de la Terre</i>, it was quickly translated to English by several different publishers in the 1870s. The current edition was based on the translation by Frederick Amadeus Malleson that was published by Ward Lock &amp; Co Ltd. in 1877.</p>\n\t\t\t<p>Our protagonist is Axel, whose overcautious and unadventurous spirit contrasts with that of his uncle Professor Otto Lidenbrock, an eccentric professor of geology. When Professor Lidenbrock obtains a mysterious runic-coded note in the manuscript of an Icelandic saga, he is determined to decipher it. Axel inadvertently solves the code and, much to his chagrin, discovers that it is a set of directions left by a sixteenth-century Icelandic alchemist to reach the center of the earth via the volcano Snæfelljökull. Reluctantly, Axel joins his uncle on a trip to Iceland, and with the aid of a local guide, Hans, begins an adventure towards the center of the earth, where they will encounter giant mushrooms and insects, an island with an enormous geyser, and battle pre-historic reptiles. One of Verne’s most well-known works, this novel is a testament to Verne’s love of geology, science, and cryptography.</p>\n\t\t",
+  "description_text_en": "A classic science fiction novel by French writer Jules Verne, this work is one of the most well-known subterranean fictions to this day. It inspired many similar works and adaptations. First published in 1864 in French as Voyage au centre de la Terre, it was quickly translated to English by several different publishers in the 1870s. The current edition was based on the translation by Frederick Amadeus Malleson that was published by Ward Lock & Co Ltd. in 1877.\n\nOur protagonist is Axel, whose overcautious and unadventurous spirit contrasts with that of his uncle Professor Otto Lidenbrock, an eccentric professor of geology. When Professor Lidenbrock obtains a mysterious runic-coded note in the manuscript of an Icelandic saga, he is determined to decipher it. Axel inadvertently solves the code and, much to his chagrin, discovers that it is a set of directions left by a sixteenth-century Icelandic alchemist to reach the center of the earth via the volcano Snæfelljökull. Reluctantly, Axel joins his uncle on a trip to Iceland, and with the aid of a local guide, Hans, begins an adventure towards the center of the earth, where they will encounter giant mushrooms and insects, an island with an enormous geyser, and battle pre-historic reptiles. One of Verne’s most well-known works, this novel is a testament to Verne’s love of geology, science, and cryptography.",
+  "subjects": [
+    "Science fiction",
+    "Adventure stories",
+    "Earth (Planet)--Core--Fiction",
+    "Voyages, Imaginary--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Science Fiction"
+  ],
+  "word_count": 72197,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-8a9860cd49c31064/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 455586,
+    "sha256": "c12fe01e509ee7daf0f335db8872c900136cb28a6fbcb79da64e5ec9b2e182cc",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-8a9860cd49c31064/cover.jpg",
+    "sha256": "9969bfb8b9b23c2527c72e9a54710d3cffcaa861b5f1f88f68282931a5556d5c",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-8a9860cd49c31064/cover-master.jpg",
+    "master_sha256": "49bb0cebfdd26f96ac467c5c3fc68622c6bf6e73ef389a7d78ea65a4239bda50",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-8a9860cd49c31064/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "纸艺浮雕",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-8a9860cd49c31064/f2/cover-embedded.jpg",
+      "bytes": 173500,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "5b655b7a23a938f269ed5db5769f7e6bfcd478efb04bf5f6c2f06094f2ad13cc"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jules-verne/journey-to-the-center-of-the-earth/f-a-malleson",
+    "repository": "https://github.com/standardebooks/jules-verne_journey-to-the-center-of-the-earth_f-a-malleson",
+    "commit": "f8e8460593266fcee3332601d0d5c892b0a288d2",
+    "archive_sha256": "c8eb8f801f5632a764bb5eca17817e0db1e12627f085bc619f5047552a355f94",
+    "license_url": "https://github.com/standardebooks/jules-verne_journey-to-the-center-of-the-earth_f-a-malleson/blob/f8e8460593266fcee3332601d0d5c892b0a288d2/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-8a9860cd49c31064/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-8a9860cd49c31064/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2129340,
+    "sha256": "ca9922bad2b3cfe3956b5a9fb4d7e57c2e94f2ffc999e21f311a3b41d1434b61",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

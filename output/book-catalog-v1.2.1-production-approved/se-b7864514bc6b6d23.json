@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-b7864514bc6b6d23",
+  "title": "Uncle Silas",
+  "authors": [
+    "J. Sheridan Le Fanu"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "gothic",
+  "category_zh": "哥特与奇谭",
+  "featured": false,
+  "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+  "abstract_en": "An heiress becomes ward to her disreputable uncle with an unsavory past, tainted by the apparent suicide of a man to whom he owed a large gambling debt, and must help clear his name.",
+  "description_html_en": "\n\t\t\t<p><i>Uncle Silas</i> is told from the account of Maud Ruthyn, an heiress living with her reclusive father, Austin Ruthyn. She learns about her uncle, Silas Ruthyn, and his past reputation marred by gambling and the apparent suicide of a man to which Silas owed a large gambling debt that occurred in a locked room in Silas’ residence.</p>\n\t\t\t<p>In order to clear the Ruthyn name of the rumors of Silas’ past, Austin names Silas as Maud’s guardian through Austin’s will upon his death. Also noted in Austin’s will, Silas would inherit the fortune left to Maud should she die while under his ward. Maud befriends her cousin Millicent and quickly adjusts to life under Silas’ care, despite his often frightening demeanor. Although Silas has proclaimed that he’s a newly reformed Christian, Maud becomes increasingly suspicious of her uncle’s motives as life for her becomes increasingly unpleasant.</p>\n\t\t\t<p>The story of Maud Ruthyn and her uncle Silas evolved through multiple iterations, beginning with the short story “A Passage in the Secret History of an Irish Countess” in 1839, before ultimately becoming the three-volume novel published in 1864. This ebook reproduces a revised, two-volume version released a year later.</p>\n\t\t",
+  "description_text_en": "Uncle Silas is told from the account of Maud Ruthyn, an heiress living with her reclusive father, Austin Ruthyn. She learns about her uncle, Silas Ruthyn, and his past reputation marred by gambling and the apparent suicide of a man to which Silas owed a large gambling debt that occurred in a locked room in Silas’ residence.\n\nIn order to clear the Ruthyn name of the rumors of Silas’ past, Austin names Silas as Maud’s guardian through Austin’s will upon his death. Also noted in Austin’s will, Silas would inherit the fortune left to Maud should she die while under his ward. Maud befriends her cousin Millicent and quickly adjusts to life under Silas’ care, despite his often frightening demeanor. Although Silas has proclaimed that he’s a newly reformed Christian, Maud becomes increasingly suspicious of her uncle’s motives as life for her becomes increasingly unpleasant.\n\nThe story of Maud Ruthyn and her uncle Silas evolved through multiple iterations, beginning with the short story “A Passage in the Secret History of an Irish Countess” in 1839, before ultimately becoming the three-volume novel published in 1864. This ebook reproduces a revised, two-volume version released a year later.",
+  "subjects": [
+    "Orphans--Fiction",
+    "Psychological fiction",
+    "Governesses--Fiction",
+    "Uncles--Fiction",
+    "Gothic fiction (Literary genre)",
+    "Murderers--Fiction"
+  ],
+  "genres": [
+    "Mystery"
+  ],
+  "word_count": 164607,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-b7864514bc6b6d23/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 652327,
+    "sha256": "a12e733d2a615df75e21b929067a3c4ba87947542e624f14a8f2d267ecc11f97",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-b7864514bc6b6d23/cover.jpg",
+    "sha256": "2a6071d25d3f7e16af4fd344682b40844aa2b32db8deb23b0008a0da4b71556b",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-b7864514bc6b6d23/cover-master.jpg",
+    "master_sha256": "91dee337c3601c0373bbb0bcf14ae33f25a45fe9737ad3918407732c37943996",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-b7864514bc6b6d23/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "钢笔淡彩",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-b7864514bc6b6d23/f2/cover-embedded.jpg",
+      "bytes": 181349,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "0ff6612b4f46a5593397d9c2f3bad3ce8998f2f23f8bde78ac91ee902322cb70"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/j-sheridan-le-fanu/uncle-silas",
+    "repository": "https://github.com/standardebooks/j-sheridan-le-fanu_uncle-silas",
+    "commit": "b48de717db345b46f93ec62d2cecc470d357f3c2",
+    "archive_sha256": "555a191bea0d13a129ec463a9a8d389eb3d415ebcd229f29caae8aac6cc4eda3",
+    "license_url": "https://github.com/standardebooks/j-sheridan-le-fanu_uncle-silas/blob/b48de717db345b46f93ec62d2cecc470d357f3c2/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-b7864514bc6b6d23/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-b7864514bc6b6d23/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1727415,
+    "sha256": "68fb0ccab9c5ff576977d2304604e4ce94b947547658140b583c95ba919b613e",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

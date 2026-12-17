@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-391f2167962c48cc",
+  "title": "The Return of Sherlock Holmes",
+  "authors": [
+    "Arthur Conan Doyle"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "The world’s first consulting detective returns to London after having faked his death some years before, and investigates a series of baffling mysteries.",
+  "description_html_en": "\n\t\t\t<p><i>The Return of Sherlock Holmes</i> is the third collection of <a href=\"https://standardebooks.org/collections/sherlock-holmes\">Holmes</a> stories by <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Arthur Conan Doyle</a>, published in 1905. It includes stories published in <i>The Strand Magazine</i> in 1903 and 1904, bringing Holmes for the first time into the twentieth century.</p>\n\t\t\t<p>Doyle had memorably “killed off” Holmes in a struggle with his nemesis Professor Moriarty in the story “The Final Problem,” which had appeared in 1893 (and which is included in the collection <i><a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle/the-memoirs-of-sherlock-holmes\">The Memoirs of Sherlock Holmes</a></i>). Intense public demand for more Holmes material after that had led to Doyle writing the novel <i><a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle/the-hound-of-the-baskervilles\">The Hound of the Baskervilles</a></i>, and then finally to return to writing Holmes short stories once more. The first story in this collection, “The Adventure of the Empty House” finds Dr. Watson united once again with his old friend Sherlock Holmes, who explains how and why he faked his death at Reichenbach Falls.</p>\n\t\t\t<p>Apart from the leading story which “resurrects” Holmes, this collection contains a number of the best-known Holmes stories. “The Adventure of the Dancing Men” has Holmes deciphering a cryptogram to solve a mystery; encountering a callous blackmailer in “The Adventure of Charles Augustus Milverton;” working out why cheap busts of Napoleon are being shattered all over London; and possibly averting a major European war in “The Adventure of the Second Stain.”</p>\n\t\t",
+  "description_text_en": "The Return of Sherlock Holmes is the third collection of Holmes stories by Arthur Conan Doyle, published in 1905. It includes stories published in The Strand Magazine in 1903 and 1904, bringing Holmes for the first time into the twentieth century.\n\nDoyle had memorably “killed off” Holmes in a struggle with his nemesis Professor Moriarty in the story “The Final Problem,” which had appeared in 1893 (and which is included in the collection The Memoirs of Sherlock Holmes). Intense public demand for more Holmes material after that had led to Doyle writing the novel The Hound of the Baskervilles, and then finally to return to writing Holmes short stories once more. The first story in this collection, “The Adventure of the Empty House” finds Dr. Watson united once again with his old friend Sherlock Holmes, who explains how and why he faked his death at Reichenbach Falls.\n\nApart from the leading story which “resurrects” Holmes, this collection contains a number of the best-known Holmes stories. “The Adventure of the Dancing Men” has Holmes deciphering a cryptogram to solve a mystery; encountering a callous blackmailer in “The Adventure of Charles Augustus Milverton;” working out why cheap busts of Napoleon are being shattered all over London; and possibly averting a major European war in “The Adventure of the Second Stain.”",
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Detective and mystery stories, English"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery",
+    "Shorts"
+  ],
+  "word_count": 112462,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-391f2167962c48cc/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1114945,
+    "sha256": "b4b1f2e8bf389ee6a0be4b1b0ec50d6a1a62b86ebbc008d4caef5297d158c908",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-391f2167962c48cc/cover.jpg",
+    "sha256": "c751a0e659f7e940c0787f8c531a6db0f62a33311d672353040e299e1369408f",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-391f2167962c48cc/cover-master.jpg",
+    "master_sha256": "f4852463fe0c3e351d5fa4588284ca3c98b6e8fb93c57fc3f71cd112a679dfed",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-391f2167962c48cc/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "悬疑空间摄影",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-391f2167962c48cc/f2/cover-embedded.jpg",
+      "bytes": 141532,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "b734cec2de536bf42ce5d38e034a0928204f6859dd2b85be25f12ce02a60b603"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-return-of-sherlock-holmes",
+    "repository": "https://github.com/standardebooks/arthur-conan-doyle_the-return-of-sherlock-holmes",
+    "commit": "82f04f867115c2cabcf64ae4854b0b2deb510963",
+    "archive_sha256": "51639a3820e1bae069feb0bd42f6735841c23e2a3470338c1af68bd01c7b5cf9",
+    "license_url": "https://github.com/standardebooks/arthur-conan-doyle_the-return-of-sherlock-holmes/blob/82f04f867115c2cabcf64ae4854b0b2deb510963/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-391f2167962c48cc/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-391f2167962c48cc/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2408769,
+    "sha256": "da0ca9faa329b4d9df7cff8b4e287e53420b0ccc2b26e77607323a2db940a8c5",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

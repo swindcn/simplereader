@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-9c61de28816ce9e1",
+  "title": "Far from the Madding Crowd",
+  "authors": [
+    "Thomas Hardy"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "A young shepherd falls in love with a young, seemingly independent and strong-willed lady farmer.",
+  "description_html_en": "\n\t\t\t<p><i>Far from the Madding Crowd</i> was <a href=\"https://standardebooks.org/ebooks/thomas-hardy\">Thomas Hardy’s</a> fourth novel and was completed in 1874. It was originally serialized in <i>Cornhill Magazine</i> and was quickly published in a successful single volume.</p>\n\t\t\t<p>Hardy described Wessex as “a merely realistic dream country” and so it is in <i>Far from the Madding Crowd</i>, where an idyllic view of the countryside is interrupted by the bitter reality of farming life. The novel is the first that Hardy sets in fictional Wessex; he quickly realised that setting novels there could be a money-earner that would subsidise his poetry-writing ambitions.</p>\n\t\t\t<p>Gabriel Oak, the faithful man and aspiring farmer; Bathsheba Everdene, the young and independent lady farmer; William Boldwood, the lonely neighbour; and Sergeant Troy, the dashing military man, all lead intertwined lives which are full of love and loss.</p>\n\t\t",
+  "description_text_en": "Far from the Madding Crowd was Thomas Hardy’s fourth novel and was completed in 1874. It was originally serialized in Cornhill Magazine and was quickly published in a successful single volume.\n\nHardy described Wessex as “a merely realistic dream country” and so it is in Far from the Madding Crowd, where an idyllic view of the countryside is interrupted by the bitter reality of farming life. The novel is the first that Hardy sets in fictional Wessex; he quickly realised that setting novels there could be a money-earner that would subsidise his poetry-writing ambitions.\n\nGabriel Oak, the faithful man and aspiring farmer; Bathsheba Everdene, the young and independent lady farmer; William Boldwood, the lonely neighbour; and Sergeant Troy, the dashing military man, all lead intertwined lives which are full of love and loss.",
+  "subjects": [
+    "Didactic fiction",
+    "Love stories",
+    "Triangles (Interpersonal relations)--Fiction",
+    "Pastoral fiction",
+    "Farm life--Fiction",
+    "Women farmers--Fiction",
+    "Wessex (England)--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 137908,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-9c61de28816ce9e1/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 571761,
+    "sha256": "c8aa0a6852eb4f6ad840d7351f648d2e14a0159b16106c483bcda2f1fde45fee",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-9c61de28816ce9e1/cover.jpg",
+    "sha256": "83974ff92fc9958c2f403ed05b60411d2c320135ab22afc22f6ec484172e9525",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-9c61de28816ce9e1/cover-master.jpg",
+    "master_sha256": "fb795347725126297c2d1cff47672278f9bb1f94ef41337a54b99f82ef284664",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-9c61de28816ce9e1/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蚀刻版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-9c61de28816ce9e1/f2/cover-embedded.jpg",
+      "bytes": 175482,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 72,
+      "sha256": "a35eafdc602cb47309c26de851c618c5f24a38ca9a4746567724f7f21bfd1255"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/thomas-hardy/far-from-the-madding-crowd",
+    "repository": "https://github.com/standardebooks/thomas-hardy_far-from-the-madding-crowd",
+    "commit": "0709d2384a1cd650c8d6b014b68b0bceef75f69a",
+    "archive_sha256": "d489fbd0bf3ae47b5c7c7325d202e82552f15d77c66a1dfd50d0172115c28e0c",
+    "license_url": "https://github.com/standardebooks/thomas-hardy_far-from-the-madding-crowd/blob/0709d2384a1cd650c8d6b014b68b0bceef75f69a/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-9c61de28816ce9e1/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-9c61de28816ce9e1/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 3048800,
+    "sha256": "eaccafff0b00181bf56ab4d03b0c890c639cb6bfa498bd6b226c6cf8e606b1a0",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

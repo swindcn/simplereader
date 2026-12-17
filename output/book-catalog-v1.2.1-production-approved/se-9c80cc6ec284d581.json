@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-9c80cc6ec284d581",
+  "title": "Children’s Stories",
+  "authors": [
+    "Oscar Wilde"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": false,
+  "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+  "abstract_en": "A collection of Oscar Wilde’s children’s stories.",
+  "description_html_en": "\n\t\t\t<p>Early in his literary career <a href=\"https://standardebooks.org/ebooks/oscar-wilde\">Oscar Wilde</a> published two collections of children’s stories and fairy tales. This edition contains the stories from both <i>The Happy Prince and Other Tales</i>, published in 1888, and <i>A House of Pomegranates</i>, published in 1891. The two books present two slightly different sensibilities, and though stories like “The Happy Prince” and “The Selfish Giant” have grown into timeless children’s classics, the darker tales told in <i>A House of Pomegranates</i> remain less well known and were, as Wilde said, “intended neither for the British child nor the British public.”</p>\n\t\t\t<p>While Wilde is best known as a playwright and celebrated for his wit and aphorisms, his early writings contain the seeds of his biting criticism of late Victorian society. And this was true no more so than in these fairy stories which explore the ideals of friendship, love, kindness and charity; the stories both celebrate these attributes and show how they are too often twisted or ignored by the very societies that espouse them.</p>\n\t\t",
+  "description_text_en": "Early in his literary career Oscar Wilde published two collections of children’s stories and fairy tales. This edition contains the stories from both The Happy Prince and Other Tales, published in 1888, and A House of Pomegranates, published in 1891. The two books present two slightly different sensibilities, and though stories like “The Happy Prince” and “The Selfish Giant” have grown into timeless children’s classics, the darker tales told in A House of Pomegranates remain less well known and were, as Wilde said, “intended neither for the British child nor the British public.”\n\nWhile Wilde is best known as a playwright and celebrated for his wit and aphorisms, his early writings contain the seeds of his biting criticism of late Victorian society. And this was true no more so than in these fairy stories which explore the ideals of friendship, love, kindness and charity; the stories both celebrate these attributes and show how they are too often twisted or ignored by the very societies that espouse them.",
+  "subjects": [
+    "Fairy tales",
+    "Children's stories, English",
+    "Short stories, English"
+  ],
+  "genres": [
+    "Children’s",
+    "Shorts"
+  ],
+  "word_count": 49273,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-9c80cc6ec284d581/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 284101,
+    "sha256": "ae6371c52406916559b6ae83bacf3018a7cd00244b9a12dc551bf65a3c3c51eb",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-9c80cc6ec284d581/cover.jpg",
+    "sha256": "b192db19e9e78d993e0dc582c405bb3a1aa6b68a506325e2447d46d0551bc27f",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-9c80cc6ec284d581/cover-master.jpg",
+    "master_sha256": "6c4fb5380520aa7493c373fc6b98db6d74e22830cc37aeec231e1ad1032b841b",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-9c80cc6ec284d581/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蓝晒",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-9c80cc6ec284d581/f2/cover-embedded.jpg",
+      "bytes": 171456,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "1db7b96c025088b05b92f4309758685d2bbaf1eb46254791a29dcc57351b5e1d"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/oscar-wilde/childrens-stories",
+    "repository": "https://github.com/standardebooks/oscar-wilde_childrens-stories",
+    "commit": "d211c56e1f751d0423b2464f4b86b13880bb9429",
+    "archive_sha256": "d8902b70465d07aa391c4ce9bbab9f5a4a185c9dbd01f93ab3eb882411126f69",
+    "license_url": "https://github.com/standardebooks/oscar-wilde_childrens-stories/blob/d211c56e1f751d0423b2464f4b86b13880bb9429/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-9c80cc6ec284d581/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-9c80cc6ec284d581/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2269514,
+    "sha256": "c5d6f50b3f76298a780871d959e1ca55af12a66f623c61797be398fc157bfb57",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}
