@@ -1,0 +1,27 @@
+LucidRead - English offline speech
+The following materials accompany the bundled voice models and native libraries.
+Third-party terms and copyright notices are included in this directory.
+For corresponding source code, download the archives below free of charge.
+
+English models: Kristin medium, John medium, LJSpeech high.
+Bryce Beattie, https://brycebeattie.com/files/tts/ (models marked public domain)
+Original models, configurations and source digests: manifest.json and *.card.
+https://huggingface.co/rhasspy/piper-voices/tree/787e2bde51f316fdd6727dbe37b765f37c766413/en/en_US
+Modifications: metadata and FP16 storage of selected weights with FP32 casts.
+
+Dictionary: CMUdict (see CMUdict.txt), primary pronunciations converted to IPA.
+https://github.com/cmusphinx/cmudict/tree/74790861f652b15e4ac49015a90074ad62a27690
+
+Native libraries (see sources.json for notice origins):
+https://github.com/k2-fsa/sherpa-onnx/tree/v2.0.4
+https://github.com/csukuangfj/onnxruntime-libs/tree/v1.28.2
+https://github.com/microsoft/onnxruntime/tree/v1.28.2
+
+Eigen source code (MPL 2.0; see Eigen-Sherpa.txt and Eigen-ORT.txt):
+Sherpa-ONNX: https://gitlab.com/libeigen/eigen/-/archive/5.0.1/eigen-5.0.1.tar.gz
+ONNX Runtime: https://github.com/eigen-mirror/eigen/archive/1d8b82b0740839c0de7f1242a3585e3390ff5f33/eigen-1d8b82b0740839c0de7f1242a3585e3390ff5f33.zip
+The ONNX Runtime build applies these two ZVector patches in order with patch -p1:
+https://raw.githubusercontent.com/microsoft/onnxruntime/v1.28.2/cmake/patches/eigen/s390x-build.patch
+https://raw.githubusercontent.com/microsoft/onnxruntime/v1.28.2/cmake/patches/eigen/s390x-build-werror.patch
+Build recipe: https://github.com/microsoft/onnxruntime/blob/v1.28.2/cmake/external/eigen.cmake
+No further modifications to Eigen are made by LucidRead.

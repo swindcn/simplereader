@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-6297066feb6e26c1",
+  "title": "The Enchanted April",
+  "authors": [
+    "Elizabeth von Arnim"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": true,
+  "selection_reason_zh": "旅行与人物关系题材，为书单提供较轻松的风格。",
+  "abstract_en": "Four women spend a month-long holiday at a medieval Italian castle, where they find themselves renewed and transformed by the beauty around them.",
+  "description_html_en": "\n\t\t\t<p>Four strangers, each enchanted by an advertisement addressed “To Those who Appreciate Wistaria and Sunshine,” impulsively pool their savings to lease a medieval Italian castle for the month of April. All are deeply dissatisfied with life and in need of escape: awkward Mrs. Wilkins, increasingly resentful of a husband who largely ignores her; proper Mrs. Arbuthnot, whose own marriage seems headed toward estrangement; beautiful and unmarried Lady Caroline Dester, tired of men constantly “grabbing” at her; and elderly Mrs. Fisher, widowed and walled off in memories of the past. As they come to know one another, each woman finds herself gradually transformed by the beauty of San Salvatore—a magical place where conflict just might turn to friendship, and even the most soured relationship has a chance of being salvaged.</p>\n\t\t\t<p>Later adapted into an Academy Award-nominated film, <i>The Enchanted April</i> was an instant bestseller upon its publication in 1922. It continues to enchant readers today as a lighthearted, often comedic exploration of friendship and romance that is steeped in vibrant, intoxicating descriptions of wisteria and sunshine.</p>\n\t\t",
+  "description_text_en": "Four strangers, each enchanted by an advertisement addressed “To Those who Appreciate Wistaria and Sunshine,” impulsively pool their savings to lease a medieval Italian castle for the month of April. All are deeply dissatisfied with life and in need of escape: awkward Mrs. Wilkins, increasingly resentful of a husband who largely ignores her; proper Mrs. Arbuthnot, whose own marriage seems headed toward estrangement; beautiful and unmarried Lady Caroline Dester, tired of men constantly “grabbing” at her; and elderly Mrs. Fisher, widowed and walled off in memories of the past. As they come to know one another, each woman finds herself gradually transformed by the beauty of San Salvatore—a magical place where conflict just might turn to friendship, and even the most soured relationship has a chance of being salvaged.\n\nLater adapted into an Academy Award-nominated film, The Enchanted April was an instant bestseller upon its publication in 1922. It continues to enchant readers today as a lighthearted, often comedic exploration of friendship and romance that is steeped in vibrant, intoxicating descriptions of wisteria and sunshine.",
+  "subjects": [
+    "Love stories",
+    "Domestic fiction",
+    "Italy--Fiction",
+    "Female friendship--Fiction",
+    "British--Italy--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 78680,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-6297066feb6e26c1/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 387098,
+    "sha256": "18a6a08a51ef57e7c19087b53e50e72b8106cbee6edd5b353e1b68d31698d3b3",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-6297066feb6e26c1/cover.jpg",
+    "sha256": "45a4e04159bf1596f0f147fedf095eab483833d952d47737460f50cefae59023",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-6297066feb6e26c1/cover-master.jpg",
+    "master_sha256": "15e28c4556dd4051a8a330c403a342215734d078d352e2a4faa337165b0ace97",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-6297066feb6e26c1/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "装饰艺术",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-6297066feb6e26c1/f2/cover-embedded.jpg",
+      "bytes": 183484,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "e88990c55232c3aeeaf243fde377d32a2df3995d9b4391c68aea097f9307ae22"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/elizabeth-von-arnim/the-enchanted-april",
+    "repository": "https://github.com/standardebooks/elizabeth-von-arnim_the-enchanted-april",
+    "commit": "136190a9089dd3822e63bb8b846e36024abfd4b4",
+    "archive_sha256": "3a9bb22f0f3be4047df27a581b310f79e929034601fceb70d0cad943b6ec3c22",
+    "license_url": "https://github.com/standardebooks/elizabeth-von-arnim_the-enchanted-april/blob/136190a9089dd3822e63bb8b846e36024abfd4b4/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-6297066feb6e26c1/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-6297066feb6e26c1/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1718785,
+    "sha256": "db8a38146e88d51b7f176c9069c859d39ee88a50b1e20add4a20ca84d6eb122e",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

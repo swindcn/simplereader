@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "se-e8c30871c05f2aca",
+  "title": "The Murder on the Links",
+  "authors": [
+    "Agatha Christie"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "A famous Belgian detective and his sidekick are summoned to France to investigate the mysterious murder of a rich businessman.",
+  "description_html_en": "\n\t\t\t<p><i>The Murder on the Links</i> is <a href=\"https://standardebooks.org/ebooks/agatha-christie\">Agatha Christie’s</a> second <a href=\"https://standardebooks.org/collections/poirot\">Poirot</a> novel, featuring the brilliant Belgian detective and his sidekick, Captain Hastings.</p>\n\t\t\t<p>In this characteristic whodunit, Poirot is summoned to a seaside town in northern France by a desperate letter from a rich businessman, who fears that he is being stalked. Poirot arrives to find the businessman already dead, his body lying facedown in an open grave on a golf course, a knife in his back—the victim of a mysterious murder. Over the coming days Poirot clashes wits with an arrogant Parisian detective, Giraud, while Hastings finds himself pining after a beautiful but shadowy American expatriate known to him only as “Cinderella.” Together, Poirot and Hastings unravel the intricate web of mystery and deceit behind the murder.</p>\n\t\t\t<p>Christie based this mystery after a real-life French murder case, and it’s believed that this is the first detective novel to use the phrase “the scene of the crime.”</p>\n\t\t",
+  "description_text_en": "The Murder on the Links is Agatha Christie’s second Poirot novel, featuring the brilliant Belgian detective and his sidekick, Captain Hastings.\n\nIn this characteristic whodunit, Poirot is summoned to a seaside town in northern France by a desperate letter from a rich businessman, who fears that he is being stalked. Poirot arrives to find the businessman already dead, his body lying facedown in an open grave on a golf course, a knife in his back—the victim of a mysterious murder. Over the coming days Poirot clashes wits with an arrogant Parisian detective, Giraud, while Hastings finds himself pining after a beautiful but shadowy American expatriate known to him only as “Cinderella.” Together, Poirot and Hastings unravel the intricate web of mystery and deceit behind the murder.\n\nChristie based this mystery after a real-life French murder case, and it’s believed that this is the first detective novel to use the phrase “the scene of the crime.”",
+  "subjects": [
+    "Poirot, Hercule (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "word_count": 64890,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e8c30871c05f2aca/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 362724,
+    "sha256": "ee58ef0e9ce36803c5edf951f32cfcaeb6077b5a668db30d371f5d57f36e4b24",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-e8c30871c05f2aca/cover.jpg",
+    "sha256": "403a8e43fa7e00e0752a64ac91ed5a044df3cf42c9bb6efa588b00c30b456171",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-e8c30871c05f2aca/cover-master.jpg",
+    "master_sha256": "3c83ef52de28fa380a65101edc3e483d7d92904c3f35b5d02f924ce71d0c1c04",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-e8c30871c05f2aca/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "炭笔",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-e8c30871c05f2aca/f2/cover-embedded.jpg",
+      "bytes": 170272,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "eafbf54a86024987074b40bf06b472c23c5fcb13617d548f8be8bdc3572392cd"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/agatha-christie/the-murder-on-the-links",
+    "repository": "https://github.com/standardebooks/agatha-christie_the-murder-on-the-links",
+    "commit": "c7a9ca1204e6561993e476fb82bdcc039a33af66",
+    "archive_sha256": "cc75982e06fa9f3044469cb0f34d55ce3e5005fac3622212cf4b43637db33518",
+    "license_url": "https://github.com/standardebooks/agatha-christie_the-murder-on-the-links/blob/c7a9ca1204e6561993e476fb82bdcc039a33af66/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-e8c30871c05f2aca/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e8c30871c05f2aca/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1496508,
+    "sha256": "4bbc8422cd411ba89df41b3cb823e499486b785bc3b929f8d50036b5822d10a9",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -8,18 +8,27 @@ struct ReaderView: View {
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.appStrings) private var strings
+    @Environment(\.analyticsService) private var analytics
     @StateObject private var viewModel: ReaderViewModel
     @StateObject private var commands = EPUBNavigatorCommands()
     @ObservedObject private var preferencesStore: PreferencesStore
     @State private var isSettingsPresented = false
+    @State private var chapterNotice: TransientNotice?
     @State private var isChromeVisible = true
     @State private var chromeHideTask: Task<Void, Never>?
+    @State private var pageSpeechTask: Task<Void, Never>?
+    @State private var isResolvingPageSpeech = false
+    @State private var browsingRevision = 0
     @AccessibilityFocusState private var isChromeFocused: Bool
 
     private let onListen: (OpenedPublication, Locator?) -> Void
+    private let onMagicTap: (OpenedPublication, Locator?) -> Void
+    private let onListenFromPage: (OpenedPublication, Locator) -> Bool
+    private let onEscape: () -> Void
     private let onSettings: () -> Void
     private let listeningReturnLocator: Locator?
     private let activeListeningLocator: Locator?
+    private let isListeningActive: Bool
 
     init(
         book: Book,
@@ -27,9 +36,13 @@ struct ReaderView: View {
         preferencesStore: PreferencesStore? = nil,
         appStateRestorer: AppStateRestorer? = nil,
         onListen: @escaping (OpenedPublication, Locator?) -> Void = { _, _ in },
+        onMagicTap: @escaping (OpenedPublication, Locator?) -> Void = { _, _ in },
+        onListenFromPage: @escaping (OpenedPublication, Locator) -> Bool = { _, _ in false },
+        onEscape: @escaping () -> Void = {},
         onSettings: @escaping () -> Void = {},
         listeningReturnLocator: Locator? = nil,
-        activeListeningLocator: Locator? = nil
+        activeListeningLocator: Locator? = nil,
+        isListeningActive: Bool = false
     ) {
         _viewModel = StateObject(wrappedValue: ReaderViewModel(
             book: book,
@@ -38,9 +51,13 @@ struct ReaderView: View {
         ))
         self.preferencesStore = preferencesStore ?? PreferencesStore()
         self.onListen = onListen
+        self.onMagicTap = onMagicTap
+        self.onListenFromPage = onListenFromPage
+        self.onEscape = onEscape
         self.onSettings = onSettings
         self.listeningReturnLocator = listeningReturnLocator
         self.activeListeningLocator = activeListeningLocator
+        self.isListeningActive = isListeningActive
     }
 
     var body: some View {
@@ -57,24 +74,36 @@ struct ReaderView: View {
             }
         }
         .background(Color(uiColor: readerAppearance.backgroundColor).ignoresSafeArea())
+        .readingGestures(isActive: viewModel.isReady && !isSettingsPresented
+            && !viewModel.isTableOfContentsPresented && viewModel.errorMessage == nil,
+            action: handleReadingGesture)
+        .transientNotice($chapterNotice)
         .preferredColorScheme(preferredColorScheme)
         .task { await viewModel.open() }
+        .onChange(of: viewModel.isReady) { ready in
+            if ready, isListeningActive, let locator = activeListeningLocator { viewModel.followListening(at: locator) }
+        }
+        .onAppear { analytics?.setReadingMode(currentPreferences.layout) }
+        .onChange(of: currentPreferences.layout) { analytics?.setReadingMode($0) }
         .onDisappear { Task { await viewModel.flushProgress() } }
-        .onDisappear { cancelChromeAutoHide() }
+        .onDisappear { cancelChromeAutoHide(); pageSpeechTask?.cancel() }
         .onChange(of: scenePhase) { phase in
             if phase != .active {
                 Task { await viewModel.flushProgress() }
             }
         }
         .onChange(of: listeningReturnLocator) { locator in
-            if let locator { viewModel.returnFromListening(at: locator) }
+            if let locator, isListeningActive { viewModel.returnFromListening(at: locator) }
         }
         .onChange(of: activeListeningLocator) { locator in
             if let locator {
                 viewModel.followListening(at: locator)
             } else {
-                viewModel.clearSpeechHighlight()
+                viewModel.finishListeningFollow()
             }
+        }
+        .onChange(of: isListeningActive) { active in
+            if !active { viewModel.finishListeningFollow() }
         }
         .onChange(of: isChromeFocused) { focused in
             if focused {
@@ -86,6 +115,7 @@ struct ReaderView: View {
         .sheet(isPresented: $viewModel.isTableOfContentsPresented) {
             tableOfContents
                 .appFontSize(preferencesStore.global.appFontSize)
+                .analyticsScreen(nil)
         }
         .sheet(isPresented: $isSettingsPresented) {
             NavigationView {
@@ -93,6 +123,7 @@ struct ReaderView: View {
             }
             .navigationViewStyle(.stack)
             .appFontSize(preferencesStore.global.appFontSize)
+            .analyticsScreen(.settings)
         }
         .alert(strings.readerNotice, isPresented: nonfatalErrorPresented) {
             Button(strings.ok, role: .cancel) { viewModel.dismissError() }
@@ -112,10 +143,13 @@ struct ReaderView: View {
                     preferences: currentPreferences,
                     dynamicTypeCategory: readerFontCategory,
                     appearance: readerAppearance,
+                    isSpeechFollowing: isListeningActive && viewModel.isFollowingListening,
                     onLocationChange: viewModel.receive(locator:),
+                    onUserNavigation: userDidBrowse,
                     onError: viewModel.reportNavigatorError
                 )
                 .accessibilityLabel(strings.readingContent)
+                .accessibilityHidden(isListeningActive)
             } else {
                 EPUBNavigatorController(
                     publication: publication,
@@ -128,11 +162,13 @@ struct ReaderView: View {
                     speechHighlightLocator: viewModel.speechHighlightLocator,
                     commands: commands,
                     onLocationChange: viewModel.receive(locator:),
+                    onUserNavigation: userDidBrowse,
                     onNavigationFailure: viewModel.reportNavigationFailure,
                     onError: viewModel.reportNavigatorError
                 )
                 .id(currentPreferences.layout)
                 .accessibilityLabel(strings.readingContent)
+                .accessibilityHidden(isListeningActive)
             }
 
             GeometryReader { proxy in
@@ -146,6 +182,7 @@ struct ReaderView: View {
                         .accessibilityAddTraits(.isButton)
                         .accessibilityLabel(isChromeVisible ? strings.hideReaderControls : strings.showReaderControls)
                         .accessibilityIdentifier(isChromeVisible ? "reader.chromeDismissArea" : "reader.contentTapArea")
+                        .accessibilityHidden(isChromeVisible)
                     Spacer(minLength: 0)
                 }
             }
@@ -170,8 +207,10 @@ struct ReaderView: View {
                 )
                     }
                     .background(Color(uiColor: readerAppearance.chromeBackgroundColor))
+                    .excludingReadingGestures()
                     .accessibilityElement(children: .contain)
                     .accessibilityFocused($isChromeFocused)
+                    .accessibilitySortPriority(10)
                     .accessibilityIdentifier("reader.chrome")
                     .transition(.move(edge: .top).combined(with: .opacity))
 
@@ -186,8 +225,10 @@ struct ReaderView: View {
                     backgroundColor: Color(uiColor: readerAppearance.chromeBackgroundColor)
                 )
                     .background(Color(uiColor: readerAppearance.chromeBackgroundColor))
+                    .excludingReadingGestures()
                     .accessibilityElement(children: .contain)
                     .accessibilityFocused($isChromeFocused)
+                    .accessibilitySortPriority(10)
                     .accessibilityIdentifier("reader.bottomToolbar")
                     .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
@@ -205,7 +246,136 @@ struct ReaderView: View {
 #endif
         }
         .animation(.easeInOut(duration: 0.2), value: isChromeVisible)
+        .overlay(alignment: .bottom) {
+            if let current = viewModel.currentLocator, publication.isCatalogNotes(current.href.string),
+               let index = publication.bodyStartIndex {
+                Button(strings.language == .chinese ? "前往正文" : "Go to text") {
+                    viewModel.selectChapter(publication.chapterIndex.entries[index])
+                }
+                .buttonStyle(.borderedProminent)
+                .padding(.bottom, isChromeVisible ? 76 : 16)
+            } else if isListeningActive && !viewModel.isFollowingListening {
+                listeningBrowseControls(publication)
+                    .padding(.bottom, isChromeVisible ? 76 : 16)
+            }
+        }
         .onAppear { scheduleChromeAutoHide() }
+        .accessibilityAction(.magicTap) {
+            AccessibilityFeedback.doubleLightPulse()
+            onMagicTap(publication, viewModel.currentLocator)
+        }
+        .accessibilityAction(.escape) {
+            AccessibilityFeedback.impact(.medium)
+            AccessibilityFeedback.announce(strings.savedAndReturnedToLibrary)
+            closeReader()
+            onEscape()
+        }
+        .accessibilityScrollAction { edge in
+            switch edge {
+            case .trailing:
+                handleChapterNavigation(.previous)
+            case .leading:
+                handleChapterNavigation(.next)
+            default:
+                break
+            }
+        }
+    }
+
+    private func handleChapterNavigation(_ direction: ReaderChapterDirection) {
+        let outcome = viewModel.navigateAdjacentChapter(direction)
+        switch outcome {
+        case let .moved(title):
+            chapterNotice = nil
+            AccessibilityFeedback.impact(.heavy)
+            switch direction {
+            case .next:
+                AccessibilityFeedback.announce(strings.nextChapterAnnouncement(title))
+            case .previous:
+                AccessibilityFeedback.announce(strings.previousChapterAnnouncement(title))
+            }
+        case let .boundary(message), let .unavailable(message):
+            let localized = strings.chapterNavigationNotice(message)
+            chapterNotice = TransientNotice(message: localized)
+            AccessibilityFeedback.notification(.warning)
+            AccessibilityFeedback.announce(localized)
+        }
+    }
+
+    private func listeningBrowseControls(_ publication: OpenedPublication) -> some View {
+        HStack(spacing: 16) {
+            Button {
+                viewModel.resumeListeningFollow()
+                AccessibilityFeedback.impact(.light)
+            } label: {
+                browseLabel(strings.originalSpeechPosition, asset: "ReturnSpeechPosition")
+            }
+            .accessibilityLabel(strings.resumeSpeechFollowLabel)
+            .accessibilityIdentifier("reader.returnToSpeech")
+            Button {
+                let revision = browsingRevision
+                let layout = currentPreferences.layout
+                let before = viewModel.currentLocator
+                isResolvingPageSpeech = true
+                pageSpeechTask?.cancel()
+                pageSpeechTask = Task { @MainActor in
+                    defer { isResolvingPageSpeech = false }
+                    let locator = layout == .scroll
+                        ? viewModel.currentLocator : await commands.visibleSpeechLocator()
+                    guard !Task.isCancelled, revision == browsingRevision, currentPreferences.layout == layout,
+                          viewModel.currentLocator == before, !isSettingsPresented,
+                          !viewModel.isTableOfContentsPresented else { return }
+                    guard let locator else {
+                        chapterNotice = TransientNotice(message: strings.cannotStartFromVisiblePage)
+                        AccessibilityFeedback.announce(strings.cannotStartFromVisiblePage)
+                        return
+                    }
+                    guard onListenFromPage(publication, locator) else { return }
+                    viewModel.followFromVisiblePage(locator)
+                    AccessibilityFeedback.impact(.light)
+                }
+            } label: {
+                browseLabel(strings.listenFromThisPage, asset: "ListenFromPage")
+            }
+            .disabled(viewModel.currentLocator == nil || isResolvingPageSpeech)
+            .accessibilityLabel(strings.listenFromPageLabel)
+            .accessibilityIdentifier("reader.listenFromPage")
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16)
+        .excludingReadingGestures()
+    }
+
+    private func userDidBrowse() {
+        browsingRevision += 1
+        viewModel.beginManualBrowsing()
+    }
+
+    private func browseLabel(_ title: String, asset: String) -> some View {
+        HStack(spacing: 8) {
+            Image(asset).resizable().scaledToFit().frame(width: 20, height: 20).accessibilityHidden(true)
+            Text(title).font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.5)
+        }
+        .foregroundStyle(Color(uiColor: readerAppearance.backgroundColor == .black ? .white : .label))
+        .padding(.horizontal, 14)
+        .frame(minHeight: 44)
+        .background(.regularMaterial, in: Capsule())
+    }
+
+    private func handleReadingGesture(_ action: ReadingGestureAction) {
+        switch action {
+        case .togglePlayback:
+            guard let publication = viewModel.openedPublication else { return }
+            AccessibilityFeedback.doubleLightPulse()
+            onMagicTap(publication, viewModel.currentLocator)
+        case .nextChapter: handleChapterNavigation(.next)
+        case .previousChapter: handleChapterNavigation(.previous)
+        case .returnToLibrary:
+            AccessibilityFeedback.impact(.medium)
+            AccessibilityFeedback.announce(strings.savedAndReturnedToLibrary)
+            closeReader()
+            onEscape()
+        }
     }
 
     private var tableOfContents: some View {
@@ -335,6 +505,34 @@ struct ReaderView: View {
 #endif
 }
 
+private struct ReaderVisibleParagraph: Equatable {
+    let id: String
+    let locator: Locator
+    let frame: CGRect
+
+    static func id(href: String, index: Int) -> String { "\(href.resourceHREF)::paragraph-\(index)" }
+
+    init?(reference: ContinuousReaderChapterReference, paragraph: String, index: Int, count: Int,
+         selector: String?, total: Int, frame: CGRect) {
+        guard let href = AnyURL(string: reference.href) else { return nil }
+        id = Self.id(href: reference.href, index: index)
+        self.frame = frame
+        let progression = Double(index) / Double(max(count, 1))
+        locator = Locator(href: href, mediaType: .xhtml, title: reference.title,
+            locations: .init(progression: progression,
+                totalProgression: (Double(reference.index) + progression) / Double(max(total, 1)),
+                otherLocations: selector.map { ["cssSelector": $0] } ?? [:]),
+            text: .init(highlight: paragraph))
+    }
+}
+
+private struct ReaderVisibleParagraphPreference: PreferenceKey {
+    static let defaultValue: [ReaderVisibleParagraph] = []
+    static func reduce(value: inout [ReaderVisibleParagraph], nextValue: () -> [ReaderVisibleParagraph]) {
+        value.append(contentsOf: nextValue())
+    }
+}
+
 private struct ContinuousReaderContentView: View {
     let publication: OpenedPublication
     let initialLocator: Locator?
@@ -343,21 +541,42 @@ private struct ContinuousReaderContentView: View {
     let preferences: ReaderPreferences
     let dynamicTypeCategory: ReaderDynamicTypeCategory
     let appearance: ReaderThemeAppearance
+    let isSpeechFollowing: Bool
     let onLocationChange: (Locator) -> Void
+    let onUserNavigation: () -> Void
     let onError: () -> Void
 
     @State private var references: [ContinuousReaderChapterReference] = []
     @State private var chapters: [String: ContinuousReaderChapter] = [:]
     @State private var loadingHREFs: Set<String> = []
     @State private var didScrollToInitialLocation = false
+    @State private var lastVisibleParagraph: String?
+    @State private var lastScrollTarget: String?
+    @State private var pendingScrollLocator: Locator?
 
     var body: some View {
+        GeometryReader { viewport in
         ScrollViewReader { proxy in
             ScrollView(.vertical) {
                 chapterList
-                .padding(.horizontal, 34)
+                .frame(maxWidth: 780)
+                .padding(.horizontal, viewport.size.width < 360 ? 6 : 14)
+                .frame(maxWidth: .infinity)
                 .padding(.top, 70)
                 .padding(.bottom, 92)
+            }
+            .coordinateSpace(name: "reader.scrollViewport")
+            .simultaneousGesture(DragGesture(minimumDistance: 8).onChanged { _ in
+                if isSpeechFollowing, lastVisibleParagraph != nil { lastVisibleParagraph = nil }
+                if lastScrollTarget != nil { lastScrollTarget = nil }
+                if pendingScrollLocator != nil { pendingScrollLocator = nil }
+                onUserNavigation()
+            })
+            .onPreferenceChange(ReaderVisibleParagraphPreference.self) { positions in
+                guard let visible = positions.filter({ $0.frame.maxY > 0 && $0.frame.minY < viewport.size.height })
+                    .min(by: { $0.frame.minY < $1.frame.minY }), visible.id != lastVisibleParagraph else { return }
+                lastVisibleParagraph = visible.id
+                onLocationChange(visible.locator)
             }
             .background(Color(uiColor: appearance.backgroundColor).ignoresSafeArea())
             .onAppear {
@@ -367,15 +586,23 @@ private struct ContinuousReaderContentView: View {
             }
             .onChange(of: navigationRequest) { request in
                 guard let request else { return }
-                scroll(to: request.href, proxy: proxy)
+                scroll(to: request.href, locator: request.locator, proxy: proxy)
             }
             .onChange(of: speechHighlightLocator) { locator in
                 guard let locator else { return }
-                scroll(to: locator.href.string, proxy: proxy)
+                scroll(to: locator.href.string, locator: locator, proxy: proxy)
+            }
+            .onChange(of: chapters.count) { _ in
+                if let locator = pendingScrollLocator {
+                    pendingScrollLocator = nil
+                    lastScrollTarget = nil
+                    scroll(to: locator.href.string, locator: locator, proxy: proxy)
+                }
             }
             .onChange(of: references) { _ in
                 scrollToInitialLocationIfNeeded(proxy: proxy)
             }
+        }
         }
     }
 
@@ -394,12 +621,12 @@ private struct ContinuousReaderContentView: View {
             isListeningChapter: isListeningChapter(reference),
             preferences: preferences,
             dynamicTypeCategory: dynamicTypeCategory,
-            appearance: appearance
+            appearance: appearance,
+            totalChapterCount: references.count
         )
         .id(reference.href)
         .onAppear {
             loadWindow(around: reference.index)
-            publishLocation(for: reference)
         }
     }
 
@@ -439,11 +666,22 @@ private struct ContinuousReaderContentView: View {
         }
     }
 
-    private func scroll(to href: String, proxy: ScrollViewProxy) {
+    private func scroll(to href: String, locator: Locator? = nil, proxy: ScrollViewProxy) {
         let target = href.resourceHREF
-        guard references.contains(where: { $0.href.resourceHREF == target }) else { return }
+        guard let reference = references.first(where: { $0.href.resourceHREF == target }) else { return }
+        loadWindow(around: reference.index)
+        var scrollTarget = target
+        if let locator, let selector = locator.locations.cssSelector {
+            if let chapter = chapters[target], let index = chapter.paragraphSelectors.firstIndex(where: {
+                $0 == selector || "html > " + $0 == selector || ":root > " + $0 == selector
+            }) {
+                scrollTarget = ReaderVisibleParagraph.id(href: target, index: index)
+            } else if chapters[target] == nil { pendingScrollLocator = locator }
+        }
+        guard lastScrollTarget != scrollTarget else { return }
+        lastScrollTarget = scrollTarget
         withAnimation(.easeInOut(duration: 0.25)) {
-            proxy.scrollTo(target, anchor: .top)
+            proxy.scrollTo(scrollTarget, anchor: .top)
         }
     }
 
@@ -454,22 +692,6 @@ private struct ContinuousReaderContentView: View {
         DispatchQueue.main.async {
             proxy.scrollTo(href, anchor: .top)
         }
-    }
-
-    private func publishLocation(for reference: ContinuousReaderChapterReference) {
-        guard let href = AnyURL(string: reference.href) else { return }
-        let denominator = max(Double(references.count), 1)
-        let locator = Locator(
-            href: href,
-            mediaType: .xhtml,
-            title: reference.title,
-            locations: .init(
-                progression: 0,
-                totalProgression: Double(reference.index) / denominator,
-                position: reference.index + 1
-            )
-        )
-        onLocationChange(locator)
     }
 
     private func index(for href: String?) -> Int? {
@@ -494,6 +716,7 @@ private struct ContinuousReaderChapterView: View {
     let preferences: ReaderPreferences
     let dynamicTypeCategory: ReaderDynamicTypeCategory
     let appearance: ReaderThemeAppearance
+    let totalChapterCount: Int
 
     private var bodyFontSize: CGFloat {
         27 * preferences.effectiveFontScale(for: dynamicTypeCategory)
@@ -524,13 +747,23 @@ private struct ContinuousReaderChapterView: View {
                 .padding(.top, reference.index == 0 ? 12 : 34)
 
             if let chapter {
-                VStack(alignment: .leading, spacing: max(14, bodyFontSize * (preferences.lineHeight - 1))) {
-                    ForEach(Array(chapter.paragraphs.enumerated()), id: \.offset) { _, paragraph in
+                LazyVStack(alignment: .leading, spacing: max(14, bodyFontSize * (preferences.lineHeight - 1))) {
+                    ForEach(Array(chapter.paragraphs.enumerated()), id: \.offset) { index, paragraph in
                         Text(paragraph)
                             .font(readerFont(size: bodyFontSize, weight: .regular))
                             .lineSpacing(max(4, bodyFontSize * (preferences.lineHeight - 1) * 0.4))
                             .foregroundStyle(textColor)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                            .id(ReaderVisibleParagraph.id(href: reference.href, index: index))
+                            .background(GeometryReader { geometry in
+                                Color.clear.preference(key: ReaderVisibleParagraphPreference.self, value: [
+                                    ReaderVisibleParagraph(reference: reference, paragraph: paragraph, index: index,
+                                        count: chapter.paragraphs.count, selector: chapter.paragraphSelectors.indices.contains(index)
+                                            ? chapter.paragraphSelectors[index] : nil,
+                                        total: totalChapterCount,
+                                        frame: geometry.frame(in: .named("reader.scrollViewport")))
+                                ].compactMap { $0 })
+                            })
                     }
                 }
             } else {
@@ -541,7 +774,7 @@ private struct ContinuousReaderChapterView: View {
             }
         }
         .padding(.vertical, 18)
-        .padding(.horizontal, isListeningChapter ? 14 : 0)
+        .padding(.horizontal, 14)
         .background(isListeningChapter ? listeningBackground : Color.clear)
         .clipShape(RoundedRectangle(cornerRadius: 8))
         .accessibilityElement(children: .contain)
@@ -607,6 +840,7 @@ private struct AccessibilityChapterHeading: UIViewRepresentable {
 }
 
 enum ChapterHeadingLabelStyle {
+    @MainActor
     static func apply(to label: UILabel) {
         label.font = .preferredFont(forTextStyle: .headline)
         label.adjustsFontForContentSizeCategory = true
@@ -617,7 +851,8 @@ enum ChapterHeadingLabelStyle {
         label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         label.setContentHuggingPriority(.required, for: .vertical)
         label.setContentCompressionResistancePriority(.required, for: .vertical)
-        label.backgroundColor = .systemBackground.withAlphaComponent(0.92)
+        label.backgroundColor = .clear
+        label.isOpaque = false
         label.isAccessibilityElement = true
         label.accessibilityTraits = .header
         label.accessibilityIdentifier = "reader.chapterHeading"

@@ -21,6 +21,83 @@ final class ImportCoordinatorTests: XCTestCase {
         temporaryDirectory = nil
     }
 
+    func testCatalogPreparationUsesReservedIDWithoutSavingOrChangingImportUI() async throws {
+        let source = try write(Data("epub".utf8), named: "catalog.epub")
+        let repository = RecordingRepository()
+        var states: [ImportState] = []
+        var notices: [String] = []
+        let coordinator = ImportCoordinator(fileStore: fileStore, detector: BookFormatDetector(),
+            converter: RecordingConverter(), publicationOpener: RecordingPublicationOpener(),
+            repository: repository, stateObserver: { states.append($0) }, announce: { notices.append($0) })
+        let reservedID = UUID()
+        let prepared = try await coordinator.prepareCatalogBook(from: source, bookID: reservedID)
+        XCTAssertEqual(prepared.id, reservedID)
+        XCTAssertEqual(prepared.canonicalFileURL, fileStore.canonicalURL(for: reservedID))
+        XCTAssertEqual(coordinator.state, .idle)
+        XCTAssertTrue(states.isEmpty)
+        XCTAssertTrue(notices.isEmpty)
+        let count = await repository.count()
+        XCTAssertEqual(count, 0)
+    }
+
+    func testCatalogPreparationDoesNotReplaceActiveLocalImportState() async throws {
+        let local = try write(Data("text".utf8), named: "active-local.txt")
+        let catalog = try write(Data("epub".utf8), named: "parallel-catalog.epub")
+        let barrier = ConversionBarrier()
+        let repository = RecordingRepository()
+        let converter = RecordingConverter { _, format, _, destination in
+            if format == .txt { await barrier.waitUntilReleased() }
+            try Data("epub".utf8).write(to: destination)
+        }
+        let coordinator = ImportCoordinator(fileStore: fileStore, detector: BookFormatDetector(),
+            converter: converter, publicationOpener: RecordingPublicationOpener(), repository: repository)
+        let localImport = Task { try await coordinator.importBook(from: local) }
+        defer { localImport.cancel(); Task { await barrier.release() } }
+        await barrier.waitUntilEntered()
+        XCTAssertEqual(coordinator.state, .converting(.txt))
+        let prepared = try await coordinator.prepareCatalogBook(from: catalog, bookID: UUID())
+        XCTAssertEqual(prepared.format, .epub)
+        XCTAssertEqual(coordinator.state, .converting(.txt))
+        await barrier.release()
+        try await localImport.value
+        guard case .completed = coordinator.state else { return XCTFail("Local import must still complete") }
+        let count = await repository.count()
+        XCTAssertEqual(count, 1)
+    }
+
+    func testCatalogPreparationRejectsExistingBookWithoutOverwritingItsFiles() async throws {
+        let source = try write(Data("epub".utf8), named: "catalog-existing.epub")
+        let repository = RecordingRepository()
+        let id = UUID()
+        try await repository.save(.fixture(id: id))
+        let coordinator = ImportCoordinator(fileStore: fileStore, detector: BookFormatDetector(),
+            converter: RecordingConverter(), publicationOpener: RecordingPublicationOpener(), repository: repository)
+        do {
+            _ = try await coordinator.prepareCatalogBook(from: source, bookID: id)
+            XCTFail("Must not replace a readable book")
+        } catch { }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fileStore.canonicalURL(for: id).path))
+        let saved = await repository.book(id: id)
+        XCTAssertNotNil(saved)
+    }
+
+    func testCatalogPreparationThrowsOpenFailureAndLeavesNoReadableBook() async throws {
+        let source = try write(Data("epub".utf8), named: "catalog-failure.epub")
+        let repository = RecordingRepository()
+        let coordinator = ImportCoordinator(fileStore: fileStore, detector: BookFormatDetector(),
+            converter: RecordingConverter(), publicationOpener: RecordingPublicationOpener(error: TestError.open), repository: repository)
+        let id = UUID()
+        do {
+            _ = try await coordinator.prepareCatalogBook(from: source, bookID: id)
+            XCTFail("Must propagate a preparation failure")
+        } catch { }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fileStore.canonicalURL(for: id).path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: fileStore.originalURL(for: id, format: .epub).path))
+        let count = await repository.count()
+        XCTAssertEqual(count, 0)
+        XCTAssertEqual(coordinator.state, .idle)
+    }
+
     func testSuccessHasStrictStateOrderAndSavesMetadataLast() async throws {
         let source = try write(Data("text".utf8), named: "source.txt")
         let repository = RecordingRepository()
@@ -162,6 +239,28 @@ final class ImportCoordinatorTests: XCTestCase {
         XCTAssertEqual(coordinator.state, .failed(.interrupted))
         XCTAssertEqual(coordinator.retrySourceURL, originalURL)
         XCTAssertEqual(states, [.failed(.interrupted)])
+    }
+
+    func testExternalDocumentImporterImportsSupportedFilesAndExposesUnsupportedFailure() async throws {
+        let supported = try write(Data("text".utf8), named: "shared.txt")
+        let unsupported = try write(Data("pdf".utf8), named: "shared.pdf")
+        let repository = RecordingRepository()
+        let coordinator = ImportCoordinator(
+            fileStore: fileStore,
+            detector: BookFormatDetector(),
+            converter: RecordingConverter(),
+            publicationOpener: RecordingPublicationOpener(),
+            repository: repository,
+            announce: { _ in }
+        )
+        let importer = ExternalDocumentImporter(importCoordinator: coordinator)
+
+        await importer.open(supported)
+        await importer.open(unsupported)
+
+        let saveCount = await repository.count()
+        XCTAssertEqual(saveCount, 1)
+        XCTAssertEqual(importer.error, UserFacingError(importFailure: .unsupported))
     }
 
     func testConversionFailurePreservesOriginalCleansCanonicalAndDoesNotSave() async throws {

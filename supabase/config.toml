@@ -5,3 +5,14 @@ verify_jwt = false
 
 [functions.transfer-cleanup]
 verify_jwt = true
+
+# The analytics handler performs its own separate device/admin/internal checks.
+[functions.analytics]
+verify_jwt = false
+
+# Bookstore verifies the per-device secret before every private operation.
+[functions.bookstore]
+verify_jwt = false
+
+[functions.purchase-sync]
+verify_jwt = false

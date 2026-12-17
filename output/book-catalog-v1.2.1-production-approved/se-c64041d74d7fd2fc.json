@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "se-c64041d74d7fd2fc",
+  "title": "Through the Looking-Glass",
+  "authors": [
+    "Lewis Carroll"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "In a follow-up to her adventures in Wonderland, Alice finds herself in a mirror image of the whimsical land where she becomes a queen in her own right.",
+  "description_html_en": "\n\t\t\t<p>Alice dreams herself into a mirror version of Wonderland, a whimsical land of talking flowers, and chess pieces, and a fighting lion and unicorn, and crosses sections of a life-size chess board. Upon reaching the Eighth Square, she is crowned a queen and the Red and White Queens throw her her very own dinner party to celebrate.</p>\n\t\t\t<p><i>Through the Looking-Glass</i> is a sequel to the wildly popular <a href=\"https://standardebooks.org/ebooks/lewis-carroll/alices-adventures-in-wonderland/john-tenniel\"><i>Alice’s Adventures in Wonderland</i></a>, where Alice finds herself in a mirror image of Wonderland, instead based on a chess board rather than a deck of cards, meeting mirror copies of her old friends.</p>\n\t\t",
+  "description_text_en": "Alice dreams herself into a mirror version of Wonderland, a whimsical land of talking flowers, and chess pieces, and a fighting lion and unicorn, and crosses sections of a life-size chess board. Upon reaching the Eighth Square, she is crowned a queen and the Red and White Queens throw her her very own dinner party to celebrate.\n\nThrough the Looking-Glass is a sequel to the wildly popular Alice’s Adventures in Wonderland, where Alice finds herself in a mirror image of Wonderland, instead based on a chess board rather than a deck of cards, meeting mirror copies of her old friends.",
+  "subjects": [
+    "Fantasy literature"
+  ],
+  "genres": [
+    "Children’s",
+    "Fantasy"
+  ],
+  "word_count": 29778,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c64041d74d7fd2fc/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 24842681,
+    "sha256": "182105c64b9ca6eb7a97945f64a349635bb58334826b02ec5c17bf4da54fa080",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-c64041d74d7fd2fc/cover.jpg",
+    "sha256": "deef12a4a1476d7791af2e5855dfcf3845cd727e203b88dfeef5a86df211c665",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-c64041d74d7fd2fc/cover-master.jpg",
+    "master_sha256": "9b5b45f6db61ac8ca3cebed8550fd0ed86ee9e413e4f0335518c09608706a24a",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-c64041d74d7fd2fc/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "丝网印刷",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-c64041d74d7fd2fc/f2/cover-embedded.jpg",
+      "bytes": 173544,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "c2924673a904c9fe74e86b007436e51dcb19283d8531aed98d92c6e528030fde"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/lewis-carroll/through-the-looking-glass/john-tenniel",
+    "repository": "https://github.com/standardebooks/lewis-carroll_through-the-looking-glass_john-tenniel",
+    "commit": "9a3cdfa780f3fb806df38414a2691f1ee8ba2458",
+    "archive_sha256": "b888bd2383ad653e73177a379ffdb2b47533032b28b0679473864738c75dc51f",
+    "license_url": "https://github.com/standardebooks/lewis-carroll_through-the-looking-glass_john-tenniel/blob/9a3cdfa780f3fb806df38414a2691f1ee8ba2458/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-c64041d74d7fd2fc/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c64041d74d7fd2fc/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 26192299,
+    "sha256": "968d0457bb2e6fa5bba608547e73a70133023fc2dce46b89b47fd19c1d69fbdd",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

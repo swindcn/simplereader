@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-6843844b16350e04",
+  "title": "The Wisdom of Father Brown",
+  "authors": [
+    "G. K. Chesterton"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "Amateur detective and Catholic priest Father Brown solves mysteries in this second collection of Father Brown short stories.",
+  "description_html_en": "\n\t\t\t<p>Father Brown, <a href=\"https://standardebooks.org/ebooks/g-k-chesterton\">G. K. Chesterton’s</a> crime-solving Catholic priest, is back in this second collection of Father Brown short stories.</p>\n\t\t\t<p>In this collection, Brown is joined by his sidekick, the former arch-criminal Flambeau. Brown is directly involved in the investigations less frequently than in <i><a href=\"https://standardebooks.org/ebooks/g-k-chesterton/the-innocence-of-father-brown\">The Innocence of Father Brown</a></i>, and several of the stories don’t even feature murder. Despite this, the shorts each feature Brown solving a mystery using his characteristic insight into human nature and morality.</p>\n\t\t\t<p>The stories in this collection were initially published in various serials, including <i>McClure’s Magazine</i> and <i>The Pall Mall Magazine</i>. Chesterton arranged them in this collection almost in order of publication.</p>\n\t\t",
+  "description_text_en": "Father Brown, G. K. Chesterton’s crime-solving Catholic priest, is back in this second collection of Father Brown short stories.\n\nIn this collection, Brown is joined by his sidekick, the former arch-criminal Flambeau. Brown is directly involved in the investigations less frequently than in The Innocence of Father Brown, and several of the stories don’t even feature murder. Despite this, the shorts each feature Brown solving a mystery using his characteristic insight into human nature and morality.\n\nThe stories in this collection were initially published in various serials, including McClure’s Magazine and The Pall Mall Magazine. Chesterton arranged them in this collection almost in order of publication.",
+  "subjects": [
+    "England--Fiction",
+    "Clergy--Fiction",
+    "Detective and mystery stories, English",
+    "Catholics--Fiction",
+    "Brown, Father (Fictitious character)--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery",
+    "Shorts"
+  ],
+  "word_count": 71793,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-6843844b16350e04/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 357908,
+    "sha256": "ca60a85dca4fc72c961439f82337a3dcde570fa23bc2246707ec424a478eff5e",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-6843844b16350e04/cover.jpg",
+    "sha256": "eafa97d439ddd9f08b9bdfba44a5ba0c6e58856b11589b9e3ef5990d72417981",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-6843844b16350e04/cover-master.jpg",
+    "master_sha256": "143221d085e8f962a3cae89b5ebb7d29103c519be5b88bd3249cbc211878fdd6",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-6843844b16350e04/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "丝网印刷",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-6843844b16350e04/f2/cover-embedded.jpg",
+      "bytes": 172361,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "2bff940532aa2c053d2e56cd9aa397f9d0df98fd2a447087123aaa59edbc544f"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/g-k-chesterton/the-wisdom-of-father-brown",
+    "repository": "https://github.com/standardebooks/g-k-chesterton_the-wisdom-of-father-brown",
+    "commit": "d99d80ba1350c91c8ecdca4201a0237f09fee175",
+    "archive_sha256": "8b20cc1e7cbf9483d4178866d0eaf17d80f7ec1b9d59384c24b186f948b47eb1",
+    "license_url": "https://github.com/standardebooks/g-k-chesterton_the-wisdom-of-father-brown/blob/d99d80ba1350c91c8ecdca4201a0237f09fee175/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-6843844b16350e04/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-6843844b16350e04/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2012785,
+    "sha256": "4fecf832b0fd362968c06bcf0152d3656c9f76e53c6dbe075b99c660312b42f1",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

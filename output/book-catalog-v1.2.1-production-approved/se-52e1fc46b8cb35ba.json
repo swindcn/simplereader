@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-52e1fc46b8cb35ba",
+  "title": "The War of the Worlds",
+  "authors": [
+    "H. G. Wells"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": true,
+  "selection_reason_zh": "外星入侵题材代表作，与时间旅行主题形成区分。",
+  "abstract_en": "The first-person narrative of the Martian invasion of 19th-century Earth.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/h-g-wells\">H. G. Wells’</a> classic tale of alien invasion has to this day never been out of print. Like many works of the era, it was originally published as a serial—though the publisher, <i>Pearson’s Magazine</i>, demanded to know the ending before committing to publication.</p>\n\t\t\t<p><i>The War of the Worlds</i>, with its matter-of-fact narrative style and deft mixture of contemporary science and fictionalized interstellar war machines, became an instant hit. Its themes of colonialism, social Darwinism, good and evil, and total war still resonate with modern-day readers, so much so that it’s been continuously adapted for screen, radio, television, comics, and print.</p>\n\t\t",
+  "description_text_en": "H. G. Wells’ classic tale of alien invasion has to this day never been out of print. Like many works of the era, it was originally published as a serial—though the publisher, Pearson’s Magazine, demanded to know the ending before committing to publication.\n\nThe War of the Worlds, with its matter-of-fact narrative style and deft mixture of contemporary science and fictionalized interstellar war machines, became an instant hit. Its themes of colonialism, social Darwinism, good and evil, and total war still resonate with modern-day readers, so much so that it’s been continuously adapted for screen, radio, television, comics, and print.",
+  "subjects": [
+    "Science fiction",
+    "War stories",
+    "Martians--Fiction",
+    "Mars (Planet)--Fiction",
+    "Space warfare--Fiction",
+    "Imaginary wars and battles--Fiction",
+    "Life on other planets--Fiction"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 60181,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-52e1fc46b8cb35ba/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 352290,
+    "sha256": "2042f581eef0ed2e6b8fa04559dbe5d0e66d9c649fab548503c59e4bbfe871bc",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-52e1fc46b8cb35ba/cover.jpg",
+    "sha256": "d378904ef17365fd3a68fea3bd6c2f1d41f3d3e3f3d7c7bfe18de56ea02dba43",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-52e1fc46b8cb35ba/cover-master.jpg",
+    "master_sha256": "a6d32bcea7d9a807370bbbe3b94ec8ed8c5bf5ff7dd48d1d3fb57c0dc5306e44",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-52e1fc46b8cb35ba/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "钢笔淡彩",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-52e1fc46b8cb35ba/f2/cover-embedded.jpg",
+      "bytes": 176861,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "c7b9bfb1f5a6b29b9ab1b64d8af0badf65f41814c35dc1934ecb65f5945ec79b"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/the-war-of-the-worlds",
+    "repository": "https://github.com/standardebooks/h-g-wells_the-war-of-the-worlds",
+    "commit": "56688235f2d25f7380e745262eac558976940da8",
+    "archive_sha256": "13cef02f1d34db96e7a131f6470948695d1dd48bf90cb6afb039da31318e35a8",
+    "license_url": "https://github.com/standardebooks/h-g-wells_the-war-of-the-worlds/blob/56688235f2d25f7380e745262eac558976940da8/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-52e1fc46b8cb35ba/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-52e1fc46b8cb35ba/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1866984,
+    "sha256": "60a609330b2a696ed980dc8aeb3f4793c2673acc9218a489e210753dcf8e783c",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

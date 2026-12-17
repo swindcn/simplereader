@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-c379f9d90aa48378",
+  "title": "The Red Thumbmark",
+  "authors": [
+    "R. Austin Freeman"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "A detective struggles to prove the innocence of a man accused of stealing jewels, in the face of overwhelming evidence.",
+  "description_html_en": "\n\t\t\t<p>Jewels are discovered stolen from a company safe, and a letter with the thumbprint of the company owner’s nephew is found at the scene of the crime. The evidence seems indisputable, and he’s quickly arrested and charged with larceny. But was it an inside job?</p>\n\t\t\t<p><a href=\"https://standardebooks.org/collections/doctor-thorndyke\">Dr. Thorndyke</a> is called to investigate the case. With his medical, scientific, and legal background, he tries to uncover novel evidence that could shed light on the crime.</p>\n\t\t\t<p>This novel is the first in the long-running series of detective stories featuring Doctor Thorndyke.</p>\n\t\t",
+  "description_text_en": "Jewels are discovered stolen from a company safe, and a letter with the thumbprint of the company owner’s nephew is found at the scene of the crime. The evidence seems indisputable, and he’s quickly arrested and charged with larceny. But was it an inside job?\n\nDr. Thorndyke is called to investigate the case. With his medical, scientific, and legal background, he tries to uncover novel evidence that could shed light on the crime.\n\nThis novel is the first in the long-running series of detective stories featuring Doctor Thorndyke.",
+  "subjects": [
+    "Detective and mystery stories",
+    "London (England)--Fiction",
+    "Thorndyke, Doctor (Fictitious character)--Fiction",
+    "Physicians--Fiction"
+  ],
+  "genres": [
+    "Mystery"
+  ],
+  "word_count": 70495,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c379f9d90aa48378/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 367464,
+    "sha256": "fc65932ebaf51aa36e4d79f5933468a2293af97c7d405b50d8bc657cfd08dbd6",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-c379f9d90aa48378/cover.jpg",
+    "sha256": "e9cc90dae484191d289ede7259bea5359af237fb3937de856e5b0d8820398aed",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-c379f9d90aa48378/cover-master.jpg",
+    "master_sha256": "0d9b50115f9c483d88b59867a46063446e8ea41a76ff500b69d014c8716c8c82",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-c379f9d90aa48378/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "木版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-c379f9d90aa48378/f2/cover-embedded.jpg",
+      "bytes": 183475,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 64,
+      "sha256": "cfb2f9c0aa5f61d286346990f96885eb3435882e0d1eb257037bd8ee9c8a7d66"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/r-austin-freeman/the-red-thumbmark",
+    "repository": "https://github.com/standardebooks/r-austin-freeman_the-red-thumbmark",
+    "commit": "2abaa964cd1f2e96f5b4a29703a4af0388fb8119",
+    "archive_sha256": "b44003bc29d03600a8940a2b3abdc1458b5da52ad1f765d7e5d28ccd5da7aa81",
+    "license_url": "https://github.com/standardebooks/r-austin-freeman_the-red-thumbmark/blob/2abaa964cd1f2e96f5b4a29703a4af0388fb8119/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-c379f9d90aa48378/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c379f9d90aa48378/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2271149,
+    "sha256": "1e8057be5fee5f0fac70cb5dd781d74af30c844afcb45cdfcd19e3685b17ad06",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

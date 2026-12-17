@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "se-97a0c649fe34ef1a",
+  "title": "The Night Land",
+  "authors": [
+    "William Hope Hodgson"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "gothic",
+  "category_zh": "哥特与奇谭",
+  "featured": false,
+  "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+  "abstract_en": "A 17th-century gentleman is reincarnated on a far-future Earth where the sun has died, and scours the hellish landscape for his lost love.",
+  "description_html_en": "\n\t\t\t<p><i>The Night Land</i> is science fiction ahead of its time. Published in 1912, the book introduces a 17th-century gentleman who loses his wife. He soon discovers himself somehow reanimated in Earth’s far future, millions of years from now, when the sun has died and the Earth has become a hellish waste. What remains of humanity lives in titanic mile-high pyramids surrounded by energy shields to protect them from the abhuman monsters lurking in the darkness.</p>\n\t\t\t<p>The human survivors soon receive a distress signal sent by a long-forgotten lesser pyramid, and the narrator embarks on a bloody quest to rescue the maiden of the pyramid—which he knows to be his lost love, somehow transcending time and space. On his journey the narrator is beset by countless horrifying monsters, many of them mutated former-humans. These depictions are so singular that <a href=\"https://standardebooks.org/ebooks/h-p-lovecraft\">H. P. Lovecraft</a> called <i>The Night Land</i> “one of the most potent pieces of macabre imagination ever written.”</p>\n\t\t\t<p>The novel is unique in its farsighted depiction of technology. The narrator has telepathic powers and is able to communicate with others over long distances. These powers are enabled by his “brain elements,” which are possibly surgically implanted. Telepathic communications may be spied upon by the monsters of the waste, but a “master word” sent by the caller may verify the integrity of the signal—a description of a kind of early public-key cryptography.</p>\n\t\t\t<p>The narrator survives on food pellets and “powdered water,” predicting a kind of astronaut food. His weapon of choice is a Diskos, a kind of whirling razor-sharp blade that shoots fire and energy. The machines and force fields of the human pyramid monument are powered by “Earth current,” which the narrator worries is slowly becoming dimmer over the years. The pyramid itself is a jewel of imagination: described as miles wide and miles high, each layer is its own city, and it continues deep underground where artificial grow chambers provide food for millions of humans.</p>\n\t\t\t<p>Though the novel maintains a sort of legendary status for its grim and imaginative depiction of a monstrous future world, critics acknowledge the work as a flawed masterpiece. The narrative is written in a highly affected style, perhaps meant to emulate 17th century speech, or perhaps meant to be a stylized form of speech used by far-future humans. In any case, it resembles no <em>real</em> style of English, past or present. While some critics praise this style as uniquely atmospheric, others point to it, along with the lack of dialog or proper names, as some of the book’s more difficult aspects. Critics also frequently cite the book’s highly repetitious nature, simplistic characterization, and inordinate length—nearly 200,000 words—as major flaws. But despite whatever flaws the novel may have, the awesome vision of <i>The Night Land</i> remains a marvel to behold.</p>\n\t\t",
+  "description_text_en": "The Night Land is science fiction ahead of its time. Published in 1912, the book introduces a 17th-century gentleman who loses his wife. He soon discovers himself somehow reanimated in Earth’s far future, millions of years from now, when the sun has died and the Earth has become a hellish waste. What remains of humanity lives in titanic mile-high pyramids surrounded by energy shields to protect them from the abhuman monsters lurking in the darkness.\n\nThe human survivors soon receive a distress signal sent by a long-forgotten lesser pyramid, and the narrator embarks on a bloody quest to rescue the maiden of the pyramid—which he knows to be his lost love, somehow transcending time and space. On his journey the narrator is beset by countless horrifying monsters, many of them mutated former-humans. These depictions are so singular that H. P. Lovecraft called The Night Land “one of the most potent pieces of macabre imagination ever written.”\n\nThe novel is unique in its farsighted depiction of technology. The narrator has telepathic powers and is able to communicate with others over long distances. These powers are enabled by his “brain elements,” which are possibly surgically implanted. Telepathic communications may be spied upon by the monsters of the waste, but a “master word” sent by the caller may verify the integrity of the signal—a description of a kind of early public-key cryptography.\n\nThe narrator survives on food pellets and “powdered water,” predicting a kind of astronaut food. His weapon of choice is a Diskos, a kind of whirling razor-sharp blade that shoots fire and energy. The machines and force fields of the human pyramid monument are powered by “Earth current,” which the narrator worries is slowly becoming dimmer over the years. The pyramid itself is a jewel of imagination: described as miles wide and miles high, each layer is its own city, and it continues deep underground where artificial grow chambers provide food for millions of humans.\n\nThough the novel maintains a sort of legendary status for its grim and imaginative depiction of a monstrous future world, critics acknowledge the work as a flawed masterpiece. The narrative is written in a highly affected style, perhaps meant to emulate 17th century speech, or perhaps meant to be a stylized form of speech used by far-future humans. In any case, it resembles no real style of English, past or present. While some critics praise this style as uniquely atmospheric, others point to it, along with the lack of dialog or proper names, as some of the book’s more difficult aspects. Critics also frequently cite the book’s highly repetitious nature, simplistic characterization, and inordinate length—nearly 200,000 words—as major flaws. But despite whatever flaws the novel may have, the awesome vision of The Night Land remains a marvel to behold.",
+  "subjects": [
+    "Science fiction"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 197154,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-97a0c649fe34ef1a/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 442903,
+    "sha256": "232535e8b0be5886cb5bfef2e0297aaec238a1ad2c796cc908cda80aacb38153",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-97a0c649fe34ef1a/cover.jpg",
+    "sha256": "93f6701d7e875bed511e268e87f9aa679782ecf1a660df37909858aba476ef43",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-97a0c649fe34ef1a/cover-master.jpg",
+    "master_sha256": "62bccbeefb9fd74fa9494ae19cbe11323ada4a2eb280f343cd5cedc7c8009eb0",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-97a0c649fe34ef1a/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "极简象征",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-97a0c649fe34ef1a/f2/cover-embedded.jpg",
+      "bytes": 95511,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "0f3e325f176dc670ddb992ddca40fe8538d37a7976c6ce73d55b1daaf74a8d13"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/william-hope-hodgson/the-night-land",
+    "repository": "https://github.com/standardebooks/william-hope-hodgson_the-night-land",
+    "commit": "f99933ea5cbfa597808df34e99a6489e33c3fc1e",
+    "archive_sha256": "9040fc0fb4e95fb2577333706eeac49847d1762d21eaaf3d8acb16b813be2b9b",
+    "license_url": "https://github.com/standardebooks/william-hope-hodgson_the-night-land/blob/f99933ea5cbfa597808df34e99a6489e33c3fc1e/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-97a0c649fe34ef1a/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-97a0c649fe34ef1a/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1023997,
+    "sha256": "ca716cffbc94f7858f61f4f2afcd1353361dc6a767f3e4895aa2e282921faa1c",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

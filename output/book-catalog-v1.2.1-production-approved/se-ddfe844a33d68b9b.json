@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-ddfe844a33d68b9b",
+  "title": "A Study in Scarlet",
+  "authors": [
+    "Arthur Conan Doyle"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "The self-declared world’s first consulting detective unravels a mysterious case of murder and revenge.",
+  "description_html_en": "\n\t\t\t<p><i>A Study in Scarlet</i> is the novel which first introduced <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Arthur Conan Doyle’s</a> iconic characters Sherlock Holmes and Dr. Watson. It was published in 1887 in a popular magazine, <i>Beeton’s Christmas Annual</i>. It attracted little public attention at the time, but interest in Holmes continued to build with the subsequent series of short stories Doyle wrote featuring the austere, analytical detective—now one of the most well-known characters in all of English literature.</p>\n\t\t\t<p><i>A Study in Scarlet</i> is told from the point of view of Dr. John Watson, a medical doctor who has recently returned to London after suffering serious injury and illness as part of the Army Medical Department deployed to Afghanistan. In precarious health and even more precarious financial straits, he’s looking for cheap lodgings when a friend introduces him to Sherlock Holmes. The pair agree to share the rent of a flat Holmes has found.</p>\n\t\t\t<p>Watson is baffled by his companion’s strange nature, his peculiar interests, his unusual breadth of knowledge in certain fields alongside his shocking ignorance in others, and his many strange visitors. Only eventually does Watson discover that Holmes has set himself up as the world’s first “consulting detective,” and it’s not long before Watson finds himself assisting Holmes in a mysterious case. The body of a man has been found in an abandoned house, without wounds or other marks of injury. But on the wall, scrawled in blood, is the word RACHE. The subsequent unravelling of the mystery takes many unexpected turns.</p>\n\t\t",
+  "description_text_en": "A Study in Scarlet is the novel which first introduced Arthur Conan Doyle’s iconic characters Sherlock Holmes and Dr. Watson. It was published in 1887 in a popular magazine, Beeton’s Christmas Annual. It attracted little public attention at the time, but interest in Holmes continued to build with the subsequent series of short stories Doyle wrote featuring the austere, analytical detective—now one of the most well-known characters in all of English literature.\n\nA Study in Scarlet is told from the point of view of Dr. John Watson, a medical doctor who has recently returned to London after suffering serious injury and illness as part of the Army Medical Department deployed to Afghanistan. In precarious health and even more precarious financial straits, he’s looking for cheap lodgings when a friend introduces him to Sherlock Holmes. The pair agree to share the rent of a flat Holmes has found.\n\nWatson is baffled by his companion’s strange nature, his peculiar interests, his unusual breadth of knowledge in certain fields alongside his shocking ignorance in others, and his many strange visitors. Only eventually does Watson discover that Holmes has set himself up as the world’s first “consulting detective,” and it’s not long before Watson finds himself assisting Holmes in a mysterious case. The body of a man has been found in an abandoned house, without wounds or other marks of injury. But on the wall, scrawled in blood, is the word RACHE. The subsequent unravelling of the mystery takes many unexpected turns.",
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories",
+    "England--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery"
+  ],
+  "word_count": 43367,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-ddfe844a33d68b9b/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 306820,
+    "sha256": "04176bb0421dc054ffee90b92c69885c798dac641571cd7758f7d5f039b1f8ad",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-ddfe844a33d68b9b/cover.jpg",
+    "sha256": "65190cbf5c556485b5ae59da822ef10fc0c36f26bc6ad6a9c06928029768fae0",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-ddfe844a33d68b9b/cover-master.jpg",
+    "master_sha256": "9ed5bf4d015dc82bd22b552d5c36395f9904c6f80fe29d8a54fac6cb7639709f",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-ddfe844a33d68b9b/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "木版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-ddfe844a33d68b9b/f2/cover-embedded.jpg",
+      "bytes": 180048,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 68,
+      "sha256": "90d875abce611b072306bb457188139abd4aba40f34be9a7df0dd46bcda2d6b1"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet",
+    "repository": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet",
+    "commit": "0b147365ae9151d5c75d9bdce96b005ec8e98edc",
+    "archive_sha256": "afd5e423f1c8cc215c36b74892656e517e59d19f8dcbb08c4b6540ece21daa71",
+    "license_url": "https://github.com/standardebooks/arthur-conan-doyle_a-study-in-scarlet/blob/0b147365ae9151d5c75d9bdce96b005ec8e98edc/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-ddfe844a33d68b9b/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-ddfe844a33d68b9b/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2747788,
+    "sha256": "da58ecd87884bf2fff070a636afc0a419062208b68e7c89d7726011ef4b1c16c",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

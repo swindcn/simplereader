@@ -6,36 +6,68 @@ struct RootTabView: View {
     @State private var readerBook: Book?
     @State private var hasRestoredLaunchState = false
     @State private var restorationNotice: UserFacingError?
+    @State private var isPaywallPresented = false
+    @State private var hasPresentedLaunchPaywall = false
+    @State private var selectedTab: AppTab = .library
+    @StateObject private var analytics: AnalyticsService
     @StateObject private var preferencesStore: PreferencesStore
     @StateObject private var speechSession: SpeechSessionCoordinator
+    @StateObject private var purchaseAccessStore: PurchaseAccessStore
+    @StateObject private var purchaseManager: StoreKitPurchaseManager
     private let repository: any BookRepository
     private let importCoordinator: ImportCoordinator?
     private let webTransferViewModel: WebTransferViewModel?
+    private let transferIdentityStore: (any TransferIdentityStoring)?
+    private let serverGrantEntitlementProvider: (any ServerGrantEntitlementProviding)?
     private let libraryRefresh: LibraryRefreshSignal
     private let appStateRestorer: AppStateRestorer?
+    private let bookstore: BookstoreViewModel?
 
     init(
         repository: any BookRepository = InMemoryBookRepository(),
         importCoordinator: ImportCoordinator? = nil,
         webTransferViewModel: WebTransferViewModel? = nil,
+        transferIdentityStore: (any TransferIdentityStoring)? = nil,
+        serverGrantEntitlementProvider: (any ServerGrantEntitlementProviding)? = nil,
         libraryRefresh: LibraryRefreshSignal = LibraryRefreshSignal(),
-        appStateRestorer: AppStateRestorer? = nil
+        appStateRestorer: AppStateRestorer? = nil,
+        analytics: AnalyticsService? = nil,
+        bookstore: BookstoreViewModel? = nil
     ) {
         self.repository = repository
+        self.bookstore = bookstore
         self.importCoordinator = importCoordinator
         self.webTransferViewModel = webTransferViewModel
+        self.transferIdentityStore = transferIdentityStore
+        self.serverGrantEntitlementProvider = serverGrantEntitlementProvider
         self.libraryRefresh = libraryRefresh
         self.appStateRestorer = appStateRestorer
-        let preferencesStore = PreferencesStore(defaults: Self.preferencesDefaults())
+        let analytics = analytics ?? .disabled()
+        _analytics = StateObject(wrappedValue: analytics)
+        let defaults = Self.preferencesDefaults()
+        let preferencesStore = PreferencesStore(defaults: defaults)
         _preferencesStore = StateObject(wrappedValue: preferencesStore)
         _speechSession = StateObject(wrappedValue: SpeechSessionCoordinator(
             repository: repository,
             preferencesStore: preferencesStore,
             appStateRestorer: appStateRestorer,
+            onVoiceChange: { _ in analytics.setVoice(.system) },
+            onPlaybackStateChange: { analytics.setPlayback(playing: $0.isPlaying, buffering: $0 == .loading) },
             onProgressSaved: {
                 libraryRefresh.refresh()
             }
         ))
+        let purchaseAccessStore = PurchaseAccessStore(defaults: defaults, serverGrantCacheKey:
+            PurchaseAccessStore.serverGrantEntitlementKey + (AppServiceEnvironment.current == .test ? ".test" : ""))
+        _purchaseAccessStore = StateObject(wrappedValue: purchaseAccessStore)
+        let syncClient = transferIdentityStore.map {
+            URLSessionAppleEntitlementSync(
+                baseURL: AppServiceEnvironment.current.purchaseSyncURL,
+                identityStore: $0,
+                registrationClient: URLSessionWebTransferClient(baseURL: AppServiceEnvironment.current.transferURL)
+            )
+        }
+        _purchaseManager = StateObject(wrappedValue: StoreKitPurchaseManager(accessStore: purchaseAccessStore, entitlementSync: syncClient))
     }
 
     private static func preferencesDefaults() -> UserDefaults {
@@ -52,23 +84,71 @@ struct RootTabView: View {
     }
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             ForEach(AppTab.allCases, id: \.self) { tab in
                 tabContent(for: tab)
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        if selectedTab == tab { rootMiniPlayer }
+                    }
+                    .tag(tab)
                     .tabItem {
                         Label(tab.title(in: appStrings), systemImage: tab.systemImage)
                     }
             }
         }
         .appLanguage(appLanguage)
+        .environment(\.analyticsService, analytics)
+        .onAppear {
+            analytics.setForeground(scenePhase == .active)
+            analytics.setBaseScreen(analyticsTabScreen)
+            bookstore?.downloads.onPhaseChanged = { [preferencesStore, speechSession] record in
+                guard UIAccessibility.isVoiceOverRunning, speechSession.viewModel?.state.isPlaying != true else { return }
+                let chinese = preferencesStore.global.appLanguage.effectiveLanguage == .chinese
+                let message: String
+                switch record.phase {
+                case .queued: message = chinese ? "已加入书架，等待下载" : "Added to Library. Download queued."
+                case .ready: message = chinese ? "下载完成，可以阅读" : "Download complete. Ready to read."
+                case .failed, .interrupted: message = chinese ? "下载未完成，可以重试" : "Download incomplete. You can retry."
+                default: return
+                }
+                UIAccessibility.post(notification: .announcement, argument: message)
+            }
+        }
+        .onChange(of: selectedTab) { _ in analytics.setBaseScreen(analyticsTabScreen) }
+        .fullScreenCover(isPresented: $analytics.requestsConsent, onDismiss: {
+            Task {
+                await restoreLaunchStateIfNeeded()
+                presentLaunchPaywallIfNeeded()
+            }
+        }) {
+            AnalyticsConsentView(service: analytics)
+                .appFontSize(preferencesStore.global.appFontSize)
+                .appLanguage(AppLanguage.system.effectiveLanguage)
+                .analyticsScreen(nil)
+                .environment(\.analyticsService, analytics)
+        }
         .fullScreenCover(item: $readerBook) { book in
             ReaderListeningHost(
                 book: book,
                 repository: repository,
                 speechSession: speechSession,
                 preferencesStore: preferencesStore,
-                appStateRestorer: appStateRestorer
+                appStateRestorer: appStateRestorer,
+                requiresPurchase: purchaseAccessStore.requiresPurchase,
+                onPurchaseRequired: { isPaywallPresented = true }
             )
+            .environment(\.analyticsService, analytics)
+        }
+        .fullScreenCover(isPresented: $isPaywallPresented) {
+            PaywallView(
+                accessStore: purchaseAccessStore,
+                purchaseManager: purchaseManager,
+                onClose: { isPaywallPresented = false }
+            )
+            .appFontSize(preferencesStore.global.appFontSize)
+            .appLanguage(appLanguage)
+            .analyticsScreen(.paywall)
+            .environment(\.analyticsService, analytics)
         }
         .fullScreenCover(isPresented: rootListeningPresented) {
             if let viewModel = speechSession.viewModel {
@@ -77,26 +157,22 @@ struct RootTabView: View {
                         _ = await viewModel.flushProgress()
                         speechSession.dismissListening(flushesProgress: false)
                     }
+                } onEscapeToLibrary: {
+                    _ = speechSession.endSession()
                 }
                 .appFontSize(preferencesStore.global.appFontSize)
                 .appLanguage(appLanguage)
-            }
-        }
-        .safeAreaInset(edge: .bottom, spacing: 0) {
-            if let viewModel = speechSession.viewModel,
-               !speechSession.isListeningPresented,
-               readerBook == nil {
-                MiniPlayerView(
-                    viewModel: viewModel,
-                    onOpen: speechSession.presentListening,
-                    onClose: { _ = speechSession.endSession() },
-                    reservesTabBarSpace: true
-                )
-                .appFontSize(preferencesStore.global.appFontSize)
-                .appLanguage(appLanguage)
+                .analyticsScreen(.listening)
+                .environment(\.analyticsService, analytics)
             }
         }
         .onChange(of: scenePhase) { phase in
+            if phase == .active {
+                analytics.setForeground(true)
+                Task { await purchaseManager.refreshEntitlements() }
+                bookstore?.downloads.retryCompletionReceipts()
+            }
+            else if phase == .background { analytics.setForeground(false) }
             guard phase != .active else { return }
             Task { await speechSession.flushProgress() }
         }
@@ -114,7 +190,12 @@ struct RootTabView: View {
             Text(restorationNoticeMessage)
         }
         .task {
-            await restoreLaunchStateIfNeeded()
+            await analytics.start()
+            if !analytics.requestsConsent { await restoreLaunchStateIfNeeded() }
+            await purchaseManager.loadProducts()
+            await purchaseManager.refreshEntitlements()
+            await refreshServerGrantEntitlement()
+            presentLaunchPaywallIfNeeded()
         }
 #if DEBUG
         .task {
@@ -130,8 +211,32 @@ struct RootTabView: View {
         preferencesStore.global.appLanguage.effectiveLanguage
     }
 
+    private var analyticsTabScreen: AnalyticsScreen? {
+        switch selectedTab {
+        case .library: .library
+        case .bookstore: nil
+        case .importBooks: .importBooks
+        case .settings: .settings
+        }
+    }
+
     private var appStrings: AppStrings {
         AppStrings(language: appLanguage)
+    }
+
+    @ViewBuilder
+    private var rootMiniPlayer: some View {
+        if let viewModel = speechSession.viewModel,
+           !speechSession.isListeningPresented, readerBook == nil {
+            MiniPlayerView(
+                viewModel: viewModel,
+                onOpen: { requestPaidAccess { speechSession.presentListening() } },
+                onTogglePlayback: { requestPaidAccess { viewModel.togglePlayback() } },
+                onClose: { _ = speechSession.endSession() }
+            )
+            .appFontSize(preferencesStore.global.appFontSize)
+            .appLanguage(appLanguage)
+        }
     }
 
     @ViewBuilder
@@ -142,7 +247,13 @@ struct RootTabView: View {
                 repository: repository,
                 libraryRefresh: libraryRefresh,
                 webTransferViewModel: webTransferViewModel,
-                onOpenBook: { readerBook = $0 }
+                bookstore: bookstore,
+                onOpenBook: { book in requestPaidAccess { readerBook = book } },
+                onMagicTapListen: { book in
+                    requestPaidAccess {
+                        Task { await speechSession.begin(book: book, presentsListening: true, startsPlayback: true) }
+                    }
+                }
             )
             .appFontSize(preferencesStore.global.appFontSize)
             .appLanguage(appLanguage)
@@ -159,9 +270,26 @@ struct RootTabView: View {
                     .appFontSize(preferencesStore.global.appFontSize)
                     .appLanguage(appLanguage)
             }
+        case .bookstore:
+            if let bookstore {
+                BookstoreView(model: bookstore, onRead: { book in requestPaidAccess { readerBook = book } },
+                    onListen: { book in requestPaidAccess {
+                        Task { await speechSession.begin(book: book, presentsListening: true, startsPlayback: true) }
+                    } }, onSubscribe: { isPaywallPresented = true })
+                    .appFontSize(preferencesStore.global.appFontSize)
+                    .appLanguage(appLanguage)
+            } else {
+                Text(appLanguage == .chinese ? "书城暂不可用" : "Bookstore Unavailable")
+            }
         case .settings:
             NavigationView {
-                SettingsView(store: preferencesStore)
+                SettingsView(
+                    store: preferencesStore,
+                    subscriptionStatus: purchaseManager.subscriptionStatus,
+                    onSubscriptionTapped: { isPaywallPresented = true },
+                    onVoiceSelectionOpened: { speechSession.viewModel?.beginVoiceSelection() },
+                    onVoiceSelectionClosed: { speechSession.viewModel?.endVoiceSelection() }
+                )
                     .appFontSize(preferencesStore.global.appFontSize)
                     .appLanguage(appLanguage)
             }
@@ -195,6 +323,33 @@ struct RootTabView: View {
         return "\(restorationNotice.message)\n\(restorationNotice.recoveryAction)"
     }
 
+    private func requestPaidAccess(_ action: @escaping () -> Void) {
+        guard purchaseAccessStore.requiresPurchase else {
+            action()
+            return
+        }
+        AccessibilityFeedback.notification(.warning)
+        isPaywallPresented = true
+    }
+
+    private func presentLaunchPaywallIfNeeded() {
+        guard analytics.consent != .unknown, !analytics.requestsConsent,
+              restorationNotice == nil, !hasPresentedLaunchPaywall, purchaseAccessStore.requiresPurchase else { return }
+        hasPresentedLaunchPaywall = true
+        isPaywallPresented = true
+    }
+
+    private func refreshServerGrantEntitlement() async {
+        guard let transferIdentityStore, let serverGrantEntitlementProvider else { return }
+        do {
+            let identity = try transferIdentityStore.identity()
+            let entitlement = try await serverGrantEntitlementProvider.entitlement(for: identity)
+            purchaseAccessStore.updateServerGrantEntitlement(entitlement)
+        } catch {
+            // Keep the cached entitlement when the server is temporarily unreachable.
+        }
+    }
+
     private func restoreLaunchStateIfNeeded() async {
         guard !hasRestoredLaunchState else { return }
         hasRestoredLaunchState = true
@@ -219,12 +374,15 @@ struct RootTabView: View {
 }
 
 private struct ReaderListeningHost: View {
+    @Environment(\.dismiss) private var dismiss
     @State private var listeningReturnLocator: Locator?
     let book: Book
     let repository: any BookRepository
     @ObservedObject var speechSession: SpeechSessionCoordinator
     @ObservedObject var preferencesStore: PreferencesStore
     let appStateRestorer: AppStateRestorer?
+    let requiresPurchase: Bool
+    let onPurchaseRequired: () -> Void
 
     var body: some View {
         ReaderView(
@@ -233,21 +391,54 @@ private struct ReaderListeningHost: View {
             preferencesStore: preferencesStore,
             appStateRestorer: appStateRestorer,
             onListen: { publication, locator in
-                speechSession.begin(book: book, publication: publication, locator: locator)
+                requestPaidAccess {
+                    speechSession.begin(book: book, publication: publication, locator: locator)
+                }
+            },
+            onMagicTap: { publication, locator in
+                requestPaidAccess {
+                    if isListeningCurrentBook, let viewModel = speechSession.viewModel {
+                        viewModel.togglePlayback()
+                    } else {
+                        speechSession.begin(book: book, publication: publication, locator: locator, startsPlayback: true)
+                    }
+                }
+            },
+            onListenFromPage: { publication, locator in
+                guard !requiresPurchase else { onPurchaseRequired(); return false }
+                return speechSession.playFromPage(book: book, publication: publication, locator: locator)
+            },
+            onEscape: {
+                if isListeningCurrentBook {
+                    _ = speechSession.endSession()
+                } else {
+                    Task { await speechSession.flushProgress() }
+                }
             },
             listeningReturnLocator: listeningReturnLocator,
-            activeListeningLocator: speechSession.viewModel == nil ? nil : speechSession.currentLocator
+            activeListeningLocator: isListeningCurrentBook && speechSession.viewModel?.isMiniPlayerVisible == true ? speechSession.currentLocator : nil,
+            isListeningActive: isListeningCurrentBook && speechSession.viewModel?.isMiniPlayerVisible == true
         )
         .appFontSize(preferencesStore.global.appFontSize)
         .appLanguage(appLanguage)
+        .analyticsScreen(.reader)
+        .speechRateRotor(title: appStrings.listeningRateRotor,
+                         isActive: isListeningCurrentBook && speechSession.viewModel?.isMiniPlayerVisible == true) {
+            speechSession.viewModel?.adjustRateFromRotor(increases: $0, strings: appStrings)
+        }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             if let viewModel = speechSession.viewModel,
                !speechSession.isListeningPresented {
                 MiniPlayerView(
                     viewModel: viewModel,
-                    onOpen: speechSession.presentListening,
+                    onOpen: { requestPaidAccess { speechSession.presentListening() } },
+                    onTogglePlayback: { requestPaidAccess { viewModel.togglePlayback() } },
                     onClose: {
-                        listeningReturnLocator = speechSession.endSession()
+                        let shouldReturnToReader = isListeningCurrentBook
+                        let returnLocator = speechSession.endSession()
+                        if shouldReturnToReader {
+                            listeningReturnLocator = returnLocator
+                        }
                     }
                 )
                 .appFontSize(preferencesStore.global.appFontSize)
@@ -260,12 +451,18 @@ private struct ReaderListeningHost: View {
                     Task {
                         let returnLocator = viewModel.currentLocator
                         _ = await viewModel.flushProgress()
-                        listeningReturnLocator = returnLocator
+                        if isListeningCurrentBook {
+                            listeningReturnLocator = returnLocator
+                        }
                         speechSession.dismissListening(flushesProgress: false)
                     }
+                } onEscapeToLibrary: {
+                    _ = speechSession.endSession()
+                    dismiss()
                 }
                 .appFontSize(preferencesStore.global.appFontSize)
                 .appLanguage(appLanguage)
+                .analyticsScreen(.listening)
             }
         }
         .alert(appStrings.listeningNotice, isPresented: sessionErrorPresented) {
@@ -286,10 +483,23 @@ private struct ReaderListeningHost: View {
         AppStrings(language: appLanguage)
     }
 
+    private var isListeningCurrentBook: Bool {
+        speechSession.currentBookID == book.id
+    }
+
     private var sessionErrorPresented: Binding<Bool> {
         Binding(
             get: { speechSession.errorMessage != nil },
             set: { if !$0 { speechSession.dismissError() } }
         )
+    }
+
+    private func requestPaidAccess(_ action: @escaping () -> Void) {
+        guard requiresPurchase else {
+            action()
+            return
+        }
+        AccessibilityFeedback.notification(.warning)
+        onPurchaseRequired()
     }
 }

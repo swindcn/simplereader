@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "se-e9643c1e3d77ef0e",
+  "title": "The Woman in White",
+  "authors": [
+    "Wilkie Collins"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "A young drawing teacher falls in love with his aristocratic pupil, who falls victim to a devious plot to acquire her considerable fortune.",
+  "description_html_en": "\n\t\t\t<p><i>The Woman in White</i> tells the story of Walter Hartright, a young and impoverished drawing teacher who falls in love with his aristocratic pupil, Laura Fairlie. He cannot hope to marry her, however, and she is married off against her will to a baronet, Sir Percival Glyde, who is seeking her fortune. The terms of her marriage settlement prevent Glyde accessing her money while she lives, so together with his deceptively charming and cunning friend, Count Fosco, they hatch an unscrupulous deception to do so nonetheless. In an early 19th Century version of “identity theft,” they contrive to fake Laura’s death and confine her to a mental asylum. Their plot is eventually uncovered and exposed by Hartright with the help of Laura’s resourceful half-sister, Marian Halcombe.</p>\n\t\t\t<p><i>The Woman in White</i> was the most popular of <a href=\"https://standardebooks.org/ebooks/wilkie-collins\">Wilkie Collins’</a> novels in the genre then known as “sensation fiction.” It has never been out of print and is frequently included in lists of the best novels of all time. Published initially in serial form in 1859–60, it achieved an early and remarkable following, probably because of the strength of its characters, in particular the smooth and charming but utterly wicked villain Count Fosco, and the intelligent and steadfast Marian Halcombe opposed to him.</p>\n\t\t",
+  "description_text_en": "The Woman in White tells the story of Walter Hartright, a young and impoverished drawing teacher who falls in love with his aristocratic pupil, Laura Fairlie. He cannot hope to marry her, however, and she is married off against her will to a baronet, Sir Percival Glyde, who is seeking her fortune. The terms of her marriage settlement prevent Glyde accessing her money while she lives, so together with his deceptively charming and cunning friend, Count Fosco, they hatch an unscrupulous deception to do so nonetheless. In an early 19th Century version of “identity theft,” they contrive to fake Laura’s death and confine her to a mental asylum. Their plot is eventually uncovered and exposed by Hartright with the help of Laura’s resourceful half-sister, Marian Halcombe.\n\nThe Woman in White was the most popular of Wilkie Collins’ novels in the genre then known as “sensation fiction.” It has never been out of print and is frequently included in lists of the best novels of all time. Published initially in serial form in 1859–60, it achieved an early and remarkable following, probably because of the strength of its characters, in particular the smooth and charming but utterly wicked villain Count Fosco, and the intelligent and steadfast Marian Halcombe opposed to him.",
+  "subjects": [
+    "Inheritance and succession--Fiction",
+    "England--Fiction",
+    "Psychological fiction",
+    "Love stories",
+    "Country homes--Fiction",
+    "Gothic fiction (Literary genre)",
+    "Nobility--Fiction",
+    "Deception--Fiction",
+    "Art teachers--Fiction",
+    "Psychiatric hospital patients--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 247378,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e9643c1e3d77ef0e/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 787554,
+    "sha256": "f2fbc2f75e0e516daa7d486cf5c866425828bb707d9113a33fdfadf913da4dda",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-e9643c1e3d77ef0e/cover.jpg",
+    "sha256": "2ba162eb5a48c07c03b7daa6c03a41f3dc3ea21751786a0be124c7b0720a458b",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-e9643c1e3d77ef0e/cover-master.jpg",
+    "master_sha256": "a634e738ed750f97bb63b3332b86216dfc8e96fa040e55104a846133c5fe1133",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-e9643c1e3d77ef0e/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "纸艺浮雕",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-e9643c1e3d77ef0e/f2/cover-embedded.jpg",
+      "bytes": 179770,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "4837bb110797201538d15451ea7a126cd9aada5e2d0bb4e112f1ad60f1710b79"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/wilkie-collins/the-woman-in-white",
+    "repository": "https://github.com/standardebooks/wilkie-collins_the-woman-in-white",
+    "commit": "c310078fda7656e47f7e97e46836f43ba6552e9b",
+    "archive_sha256": "7855face549f3262f79574900b346f470ad0e21500b3e0a3ecaaef4d693e9614",
+    "license_url": "https://github.com/standardebooks/wilkie-collins_the-woman-in-white/blob/c310078fda7656e47f7e97e46836f43ba6552e9b/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-e9643c1e3d77ef0e/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e9643c1e3d77ef0e/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2634779,
+    "sha256": "af548bf5a7f5f623e42c0951b08a608c9a6192bc0f66b035e720907bdfc13db9",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

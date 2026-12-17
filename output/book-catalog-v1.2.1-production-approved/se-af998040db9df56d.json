@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "se-af998040db9df56d",
+  "title": "King Solomon’s Mines",
+  "authors": [
+    "H. Rider Haggard"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "Allan Quatermain leads a group of adventurers into an unknown region of Africa in a search for fame and glory.",
+  "description_html_en": "\n\t\t\t<p><i>King Solomon’s Mines</i> was published in September 1885, becoming an immediate best seller by tapping into people’s excitement for the unknown: in this case, the unexplored regions of Africa.</p>\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/h-rider-haggard\">Haggard</a> wrote the novel in a very short period, between six and sixteen months, on a bet with his brother to try to match <a href=\"https://standardebooks.org/ebooks/robert-louis-stevenson\">Robert Louis Stevenson’s</a> <a href=\"https://standardebooks.org/ebooks/robert-louis-stevenson/treasure-island\"><i>Treasure Island</i></a>. In the process he created a new literary genre known as the “Lost World” genre, which would later influence other writers like <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Arthur Conan Doyle</a> and <a href=\"https://standardebooks.org/ebooks/h-p-lovecraft\">H. P. Lovecraft</a>.</p>\n\t\t\t<p>The book tells the tale of Allan Quatermain, an adventurer and hunter, who is approached by Sir Henry Curtis and Captain Good to help them find Curtis’ lost brother, who went missing while trying to find the fabled King Solomon’s Mines.</p>\n\t\t\t<p>This book has spawned multiple adaptations in the form of movies, comics, and TV shows.</p>\n\t\t",
+  "description_text_en": "King Solomon’s Mines was published in September 1885, becoming an immediate best seller by tapping into people’s excitement for the unknown: in this case, the unexplored regions of Africa.\n\nHaggard wrote the novel in a very short period, between six and sixteen months, on a bet with his brother to try to match Robert Louis Stevenson’s Treasure Island. In the process he created a new literary genre known as the “Lost World” genre, which would later influence other writers like Arthur Conan Doyle and H. P. Lovecraft.\n\nThe book tells the tale of Allan Quatermain, an adventurer and hunter, who is approached by Sir Henry Curtis and Captain Good to help them find Curtis’ lost brother, who went missing while trying to find the fabled King Solomon’s Mines.\n\nThis book has spawned multiple adaptations in the form of movies, comics, and TV shows.",
+  "subjects": [
+    "Africa--Fiction",
+    "Missing persons--Fiction",
+    "Adventure stories",
+    "Treasure troves--Fiction",
+    "Hunting guides--Fiction",
+    "Diamond mines and mining--Fiction",
+    "Quatermain, Allan (Fictitious character)--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Fiction"
+  ],
+  "word_count": 81611,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-af998040db9df56d/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 450144,
+    "sha256": "fc4697fcf7595e9309c4d4f44b63f9ad9c34a4ac6337953cfbeea662edccd898",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-af998040db9df56d/cover.jpg",
+    "sha256": "e50636ac1b7590f95add7c488ca689485566704968e26430748f66096cf17716",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-af998040db9df56d/cover-master.jpg",
+    "master_sha256": "513b271038dafef135bba7d82b64628097de9ded2acda127b1b69f4abc40f293",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-af998040db9df56d/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "超现实拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-af998040db9df56d/f2/cover-embedded.jpg",
+      "bytes": 181689,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 64,
+      "sha256": "8b17dfa59bbcd7a923fc6821dee4abff0e293c68fd73c552af97951cf9b39ad3"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-rider-haggard/king-solomons-mines",
+    "repository": "https://github.com/standardebooks/h-rider-haggard_king-solomons-mines",
+    "commit": "cd704b0dcc8892cd90f11263f064272e7ad59898",
+    "archive_sha256": "073d016c601e83d703f2c373156c2bc5f279fe4562e5e1fa52a001a3a8497055",
+    "license_url": "https://github.com/standardebooks/h-rider-haggard_king-solomons-mines/blob/cd704b0dcc8892cd90f11263f064272e7ad59898/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-af998040db9df56d/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-af998040db9df56d/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2549386,
+    "sha256": "1196fe573123289686ad68638108f9ac1611aae5dc17571655f93ff8ede66f5c",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

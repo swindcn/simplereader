@@ -1,7 +1,9 @@
 import SwiftUI
+import CoreData
 
 @main
 struct PureVoiceApp: App {
+    @UIApplicationDelegateAdaptor(CatalogDownloadAppDelegate.self) private var downloadAppDelegate
     init() {
         LibraryNavigationBarStyle.apply()
     }
@@ -10,6 +12,34 @@ struct PureVoiceApp: App {
         WindowGroup {
             AppBootstrapView()
         }
+    }
+
+    @MainActor
+    fileprivate static func makeBookstoreUITestDependenciesIfRequested() async throws -> AppDependencies? {
+#if DEBUG && targetEnvironment(simulator)
+        guard AppServiceEnvironment.current == .test,
+              let value = ProcessInfo.processInfo.environment["PUREVOICE_UI_TEST_BOOKSTORE_SUITE"],
+              let id = UUID(uuidString: value) else { return nil }
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("LucidRead-BookstoreUITests-\(id.uuidString)")
+        let identity = KeychainTransferIdentityStore(service: "com.simplevoice.reader.bookstore-uitest.\(id.uuidString)")
+        if ProcessInfo.processInfo.environment["PUREVOICE_UI_TEST_BOOKSTORE_RESET"] == "1" {
+            if FileManager.default.fileExists(atPath: directory.path) { try FileManager.default.removeItem(at: directory) }
+            try identity.reset()
+        }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        let description = NSPersistentStoreDescription(url: directory.appendingPathComponent("library.sqlite"))
+        let persistence = try await PersistenceController(storeDescription: description)
+        let fileStore = try BookFileStore(applicationSupportRoot: directory)
+        let repository = PathRelocatingBookRepository(base: CoreDataBookRepository(container: persistence.container), fileStore: fileStore)
+        let defaults = UserDefaults(suiteName: "BookstoreUITests-\(id.uuidString)")!
+        let dependencies = AppDependencies.make(repository: repository, fileStore: fileStore,
+            appStateRestorer: AppStateRestorer(defaults: defaults),
+            catalogRepository: CoreDataCatalogRepository(container: persistence.container), transferIdentityOverride: identity)
+        await dependencies.bookstore?.start()
+        return dependencies
+#else
+        return nil
+#endif
     }
 
     @MainActor
@@ -88,6 +118,8 @@ private struct AppBootstrapView: View {
     @Environment(\.appStrings) private var strings
     @State private var dependencies: AppDependencies?
     @State private var startupError: Error?
+    @State private var pendingExternalDocumentURL: URL?
+    @State private var externalImportError: UserFacingError?
 
     var body: some View {
         Group {
@@ -96,27 +128,76 @@ private struct AppBootstrapView: View {
                     repository: dependencies.repository,
                     importCoordinator: dependencies.importCoordinator,
                     webTransferViewModel: dependencies.webTransferViewModel,
+                    transferIdentityStore: dependencies.transferIdentityStore,
+                    serverGrantEntitlementProvider: dependencies.serverGrantEntitlementProvider,
                     libraryRefresh: dependencies.libraryRefresh,
-                    appStateRestorer: dependencies.appStateRestorer
+                    appStateRestorer: dependencies.appStateRestorer,
+                    analytics: dependencies.analytics,
+                    bookstore: dependencies.bookstore
                 )
             } else if let startupError {
                 FatalStartupView(error: startupError)
             } else {
-                ProgressView(strings.language == .chinese ? "正在启动 PureVoice" : "Starting PureVoice")
+                ProgressView(strings.language == .chinese ? "正在启动 LucidRead" : "Starting LucidRead")
             }
+        }
+        .onOpenURL { url in
+            Task { await openExternalDocument(url) }
+        }
+        .alert(externalImportError?.title ?? strings.cannotOpenBook, isPresented: externalImportErrorPresented) {
+            Button(strings.ok, role: .cancel) { externalImportError = nil }
+        } message: {
+            Text(externalImportErrorMessage)
         }
         .task {
             guard dependencies == nil, startupError == nil else { return }
+            do {
+                if let bookstoreDependencies = try await PureVoiceApp.makeBookstoreUITestDependenciesIfRequested() {
+                    dependencies = bookstoreDependencies
+                    await openPendingExternalDocumentIfNeeded()
+                    return
+                }
+            } catch { startupError = error; return }
             if let debugDependencies = PureVoiceApp.makeDebugDependenciesIfRequested() {
                 dependencies = debugDependencies
+                await openPendingExternalDocumentIfNeeded()
                 return
             }
             do {
                 dependencies = try await AppDependencies.makeProduction()
+                await openPendingExternalDocumentIfNeeded()
             } catch {
                 startupError = error
             }
         }
+    }
+
+    private var externalImportErrorPresented: Binding<Bool> {
+        Binding(
+            get: { externalImportError != nil },
+            set: { if !$0 { externalImportError = nil } }
+        )
+    }
+
+    private var externalImportErrorMessage: String {
+        guard let externalImportError else { return strings.unknownError }
+        return "\(externalImportError.message)\n\(externalImportError.recoveryAction)"
+    }
+
+    private func openPendingExternalDocumentIfNeeded() async {
+        guard let url = pendingExternalDocumentURL else { return }
+        pendingExternalDocumentURL = nil
+        await openExternalDocument(url)
+    }
+
+    private func openExternalDocument(_ url: URL) async {
+        guard let dependencies else {
+            pendingExternalDocumentURL = url
+            return
+        }
+        let importer = ExternalDocumentImporter(importCoordinator: dependencies.importCoordinator)
+        await importer.open(url)
+        externalImportError = importer.error
     }
 }
 
@@ -130,7 +211,7 @@ private struct FatalStartupView: View {
                 .font(.largeTitle)
                 .foregroundStyle(.orange)
                 .accessibilityHidden(true)
-            Text(strings.language == .chinese ? "无法启动 PureVoice" : "Unable to Start PureVoice")
+            Text(strings.language == .chinese ? "无法启动 LucidRead" : "Unable to Start LucidRead")
                 .font(.title3.bold())
             Text(strings.language == .chinese ? "本地书库初始化失败，请稍后重试。" : "The local library could not be initialized. Please try again later.")
                 .multilineTextAlignment(.center)

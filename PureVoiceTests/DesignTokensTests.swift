@@ -8,8 +8,8 @@ final class DesignTokensTests: XCTestCase {
     }
 
     func testAppTabsHaveStableOrderAndLabels() {
-        XCTAssertEqual(AppTab.allCases, [.library, .importBooks, .settings])
-        XCTAssertEqual(AppTab.allCases.map(\.title), ["书架", "导入", "设置"])
+        XCTAssertEqual(AppTab.allCases, [.library, .bookstore, .importBooks, .settings])
+        XCTAssertEqual(AppTab.allCases.map(\.title), ["书架", "书城", "导入", "设置"])
         XCTAssertTrue(AppTab.allCases.allSatisfy { !$0.systemImage.isEmpty })
     }
 }

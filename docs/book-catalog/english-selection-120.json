@@ -1,0 +1,1327 @@
+[
+  {
+    "source_path": "jane-austen/pride-and-prejudice",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "英文经典主书架入口，提供人物对话与社会风俗叙事。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "91ffbebc833e7e4d06730afbb81a6024dc92e7cc"
+  },
+  {
+    "source_path": "jane-austen/sense-and-sensibility",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "e6aa99ad084e9c04464657f289be38852d9641b9"
+  },
+  {
+    "source_path": "jane-austen/emma",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "68be953da29805a3f0474027f65727c917064c03"
+  },
+  {
+    "source_path": "jane-austen/persuasion",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "bfb6a80fb30d5f5925fcaffc451bb80ac18a9e07"
+  },
+  {
+    "source_path": "jane-austen/northanger-abbey",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "04dd8991635862573deae71bd05f6e8c0a06a720"
+  },
+  {
+    "source_path": "jane-austen/mansfield-park",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "e868a48f290f017e071b9c26c3ea62a7dc618e23"
+  },
+  {
+    "source_path": "charlotte-bronte/jane-eyre",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "女性成长叙事，兼具感情与哥特氛围。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "6a2cb554ef80e6fd0882dcecab4fc06ce2298526"
+  },
+  {
+    "source_path": "emily-bronte/wuthering-heights",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "69a0452a15a67f9c0f3119efe53115adb269d738"
+  },
+  {
+    "source_path": "charles-dickens/great-expectations",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "成长与阶层主题，作为 Dickens 的代表性入口。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "a2b76f6a828fa2993a10baf82473f98c7eeef76c"
+  },
+  {
+    "source_path": "charles-dickens/a-tale-of-two-cities",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "13847fec41cfe9656ebdd5d9347737b4ed1cae86"
+  },
+  {
+    "source_path": "charles-dickens/oliver-twist",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "67f11fe3c47929935889ceccd635438abf6cb9b7"
+  },
+  {
+    "source_path": "charles-dickens/david-copperfield",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "b0ee4276f9d8e9b736c2cc9d12d41c1abcd0796c"
+  },
+  {
+    "source_path": "george-eliot/silas-marner",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "相较长篇经典更短，适合先完成一本经典小说。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "15982d3197e8a06ab7f938be59529ec424e5742f"
+  },
+  {
+    "source_path": "george-eliot/middlemarch",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "06d10c22a720f019d6b1c085c298943afa0f6ea2"
+  },
+  {
+    "source_path": "thomas-hardy/far-from-the-madding-crowd",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "0709d2384a1cd650c8d6b014b68b0bceef75f69a"
+  },
+  {
+    "source_path": "thomas-hardy/tess-of-the-durbervilles",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "e18ca22e77232796dc7c693fb629dfd6d66311eb"
+  },
+  {
+    "source_path": "edith-wharton/the-age-of-innocence",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "33e101692c62d5da15dcc7bd77b2d7b54ad6d946"
+  },
+  {
+    "source_path": "edith-wharton/ethan-frome",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "f7e9b818c1b15e0186c90a39dd74a37e880cd5ca"
+  },
+  {
+    "source_path": "e-m-forster/a-room-with-a-view",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "ecca6657e1b31312426d2b12a2f97939c5835a28"
+  },
+  {
+    "source_path": "elizabeth-von-arnim/the-enchanted-april",
+    "category": "classics",
+    "category_zh": "经典小说",
+    "selection_reason_zh": "旅行与人物关系题材，为书单提供较轻松的风格。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "136190a9089dd3822e63bb8b846e36024abfd4b4"
+  },
+  {
+    "source_path": "arthur-conan-doyle/a-study-in-scarlet",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "0b147365ae9151d5c75d9bdce96b005ec8e98edc"
+  },
+  {
+    "source_path": "arthur-conan-doyle/the-sign-of-the-four",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "97386e1f494bed3c34278c7b43ce2c57d5ff3962"
+  },
+  {
+    "source_path": "arthur-conan-doyle/the-adventures-of-sherlock-holmes",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "按独立案件分次阅读，便于以一篇故事试用听书。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "c01033faf1a518ce2d24cc1bfa0f7b96c6a370a4"
+  },
+  {
+    "source_path": "arthur-conan-doyle/the-memoirs-of-sherlock-holmes",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "c71ca13457d31f6c0615421f9031932d43af5e28"
+  },
+  {
+    "source_path": "arthur-conan-doyle/the-hound-of-the-baskervilles",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "完整悬疑长案，补充短篇福尔摩斯故事之外的体验。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "fee16ecc2adbcbcfcb877ce61002c9cf7d21b45b"
+  },
+  {
+    "source_path": "arthur-conan-doyle/the-return-of-sherlock-holmes",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "82f04f867115c2cabcf64ae4854b0b2deb510963"
+  },
+  {
+    "source_path": "arthur-conan-doyle/the-valley-of-fear",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "9062649721b7708f673e9f283a65b1cf8d052cb1"
+  },
+  {
+    "source_path": "arthur-conan-doyle/his-last-bow",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "3d7fb14432903d7e78faeec3ce3aaff1dc0e1c68"
+  },
+  {
+    "source_path": "agatha-christie/the-mysterious-affair-at-styles",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "早期 Poirot 推理，作为 Christie 阅读入口。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "de6e1c05e4464e5ec94129a897d53a39321c8d58"
+  },
+  {
+    "source_path": "agatha-christie/the-secret-adversary",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "c2d0f072cbef817d114cf26bbd23a0fea40a6877"
+  },
+  {
+    "source_path": "agatha-christie/the-murder-on-the-links",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "c7a9ca1204e6561993e476fb82bdcc039a33af66"
+  },
+  {
+    "source_path": "agatha-christie/the-murder-of-roger-ackroyd",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "叙述与线索设计具有代表性的黄金时代推理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "e4578376f50d69fcb6a15a4bcf8fa9dff74433d7"
+  },
+  {
+    "source_path": "wilkie-collins/the-moonstone",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "f5d95ead09e1be3bbfdbd1de783dc5058846732a"
+  },
+  {
+    "source_path": "wilkie-collins/the-woman-in-white",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "c310078fda7656e47f7e97e46836f43ba6552e9b"
+  },
+  {
+    "source_path": "g-k-chesterton/the-innocence-of-father-brown",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "ba851874b9747da9e49af40c29d9cf733d06e17a"
+  },
+  {
+    "source_path": "g-k-chesterton/the-wisdom-of-father-brown",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "d99d80ba1350c91c8ecdca4201a0237f09fee175"
+  },
+  {
+    "source_path": "e-c-bentley/trents-last-case",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "dad1973d20cc362d39a8df925f55c4bf831a6b48"
+  },
+  {
+    "source_path": "a-a-milne/the-red-house-mystery",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "cbf2e50eac4eb0b9aee61cac07eacc423ed5d6c8"
+  },
+  {
+    "source_path": "r-austin-freeman/the-red-thumbmark",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "2abaa964cd1f2e96f5b4a29703a4af0388fb8119"
+  },
+  {
+    "source_path": "anna-katharine-green/the-leavenworth-case",
+    "category": "mystery",
+    "category_zh": "悬疑推理",
+    "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "55222a828b54f308113036dd3a50bfbb1d884104"
+  },
+  {
+    "source_path": "h-g-wells/the-time-machine",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "篇幅较短的早期科幻，以时间旅行主题引入科幻书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "fbd98543d4195ffdd8dbb90facb4309223bcb147"
+  },
+  {
+    "source_path": "h-g-wells/the-war-of-the-worlds",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "外星入侵题材代表作，与时间旅行主题形成区分。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "56688235f2d25f7380e745262eac558976940da8"
+  },
+  {
+    "source_path": "h-g-wells/the-invisible-man",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "58775131dd1a3a1f55f871d9f4a01c18b5f0b482"
+  },
+  {
+    "source_path": "h-g-wells/the-island-of-doctor-moreau",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "b0c7408dd994bee0b00c8870a089d1aa0d4bd42c"
+  },
+  {
+    "source_path": "h-g-wells/the-first-men-in-the-moon",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "cb998ef453b7e5dbda22702a39ca1312ac35fafa"
+  },
+  {
+    "source_path": "h-g-wells/the-food-of-the-gods",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "c6959811b4dc90384e9f6c7bf953957944d029bf"
+  },
+  {
+    "source_path": "h-g-wells/the-world-set-free",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "4a79b023fead88d764b46e07c545e150af002841"
+  },
+  {
+    "source_path": "arthur-conan-doyle/the-lost-world",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "探索与冒险交叉的科幻故事，补充城市推理之外的类型。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "ef05575d9889153739ef2617f12245b5ee82e12a"
+  },
+  {
+    "source_path": "h-g-wells/in-the-days-of-the-comet",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "replacement_note": "The Poison Belt source repository returned 404; replaced with a verified earlier Wells novel.",
+    "featured": false,
+    "source_commit": "94d04acbe861f50e04712b40fea28270f7e12fd5"
+  },
+  {
+    "source_path": "edgar-rice-burroughs/a-princess-of-mars",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "926737a211e632a9597bf6b874e1df34a326725c"
+  },
+  {
+    "source_path": "edgar-rice-burroughs/the-gods-of-mars",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "f8b5bdae8c2f55eb93f65f19290c77116baec8b5"
+  },
+  {
+    "source_path": "edgar-rice-burroughs/the-warlord-of-mars",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "3190f69c4c44e9c06ba80fc4cdb095d5a07c2707"
+  },
+  {
+    "source_path": "edgar-rice-burroughs/at-the-earths-core",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "4d42ec535e3e0ef1adcaced4f1496a6367502ef3"
+  },
+  {
+    "source_path": "edwin-a-abbott/flatland",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "e72b28bff92ba38145415fc51a2b541759b4b57a"
+  },
+  {
+    "source_path": "william-morris/the-wood-beyond-the-world",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "a981891ce48b6c1bc9d1dd113ee75d3105658bdb"
+  },
+  {
+    "source_path": "robert-louis-stevenson/treasure-island",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "海盗寻宝冒险，故事推进清晰。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "5fcd77dc7a3814c11d258ad2364b9303c387b687"
+  },
+  {
+    "source_path": "robert-louis-stevenson/kidnapped",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "bf2f8246d22a6220e04e05d4ca6828c9a823c45c"
+  },
+  {
+    "source_path": "robert-louis-stevenson/the-black-arrow",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "d22d69675e9118e8746dd73618a771d4b0492964"
+  },
+  {
+    "source_path": "jack-london/the-call-of-the-wild",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "动物与荒野主题，适合与人物中心的经典小说搭配。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "72ac0731dd311963f207a576fa28580e8f26640d"
+  },
+  {
+    "source_path": "jack-london/white-fang",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "6a17d530b78c1813aa37b4931c25eec9ac0cf69c"
+  },
+  {
+    "source_path": "jack-london/the-sea-wolf",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "ef7b2b6f1a60534692b7a5db730f55b4c38f126a"
+  },
+  {
+    "source_path": "jack-london/martin-eden",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "7056db521c5d8e12619e9d574749b7938d742467"
+  },
+  {
+    "source_path": "h-rider-haggard/king-solomons-mines",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "cd704b0dcc8892cd90f11263f064272e7ad59898"
+  },
+  {
+    "source_path": "h-rider-haggard/she",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "20c3f144e96a2eac121575738c6d1e62987f4af1"
+  },
+  {
+    "source_path": "mark-twain/the-adventures-of-tom-sawyer",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "ec755afdc6639a0141da9418a1b9574b73487752"
+  },
+  {
+    "source_path": "mark-twain/the-adventures-of-huckleberry-finn",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "bc5d473a5c0b7191279372c6ea87ed1a4501389c"
+  },
+  {
+    "source_path": "mark-twain/the-prince-and-the-pauper",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "c287ce48a0e9e63538942bef51dbc6e2bf877216"
+  },
+  {
+    "source_path": "daniel-defoe/the-life-and-adventures-of-robinson-crusoe",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "0e163b0669fae119cf7450aa3cfc847a978966b1"
+  },
+  {
+    "source_path": "jules-verne/around-the-world-in-eighty-days/george-makepeace-towle",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "c52a318967f40664160b9afefe0ef46160744b5b"
+  },
+  {
+    "source_path": "jules-verne/journey-to-the-center-of-the-earth/f-a-malleson",
+    "category": "adventure",
+    "category_zh": "冒险与旅行",
+    "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "f8e8460593266fcee3332601d0d5c892b0a288d2"
+  },
+  {
+    "source_path": "lewis-carroll/alices-adventures-in-wonderland/john-tenniel",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "提供童话与文字游戏；听书需检查诗歌和排版段落。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_archive_kind": "selected_files_from_pinned_git_sparse_checkout",
+    "source_commit": "22e95777836f210049106f953983af7fc13cf40a"
+  },
+  {
+    "source_path": "lewis-carroll/through-the-looking-glass/john-tenniel",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_archive_kind": "selected_files_from_pinned_git_sparse_checkout",
+    "source_commit": "9a3cdfa780f3fb806df38414a2691f1ee8ba2458"
+  },
+  {
+    "source_path": "l-frank-baum/the-wonderful-wizard-of-oz",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "系列起点，可从单本故事进入 Oz 书架。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "d302aeba0373fcef5224c12e36728c477f22fbb8"
+  },
+  {
+    "source_path": "l-frank-baum/the-marvelous-land-of-oz",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "838b206502e9d535871f3475001ca83ec54d2329"
+  },
+  {
+    "source_path": "l-frank-baum/ozma-of-oz",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "320c58c77dd947d6b8ce0938cd6840ae0808529e"
+  },
+  {
+    "source_path": "frances-hodgson-burnett/the-secret-garden",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "成长与自然主题，与纯奇幻儿童故事互补。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "092c49544e2120ebbd6f5f3a270bacb919285015"
+  },
+  {
+    "source_path": "frances-hodgson-burnett/a-little-princess",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "abc4991b27ab7410904e528705ebf39bd73a1e54"
+  },
+  {
+    "source_path": "frances-hodgson-burnett/little-lord-fauntleroy",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "9bc7e199e41e017620fe9ee907bedfc03d5641ed"
+  },
+  {
+    "source_path": "kenneth-grahame/the-wind-in-the-willows",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "719d61fdd8bc496b1ffb886f1fb759555e5e8375"
+  },
+  {
+    "source_path": "anna-sewell/black-beauty",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "4464ece37a31f6a72bab07c2ca55a1bbd38c3ad4"
+  },
+  {
+    "source_path": "louisa-may-alcott/little-women",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "279cdbb9a6885afd1b1321d8c1b687d6448199cf"
+  },
+  {
+    "source_path": "e-nesbit/the-phoenix-and-the-carpet",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "replacement_note": "Official page is a wanted/not-yet-produced title and GitHub source returned 404; replaced with another early children fantasy.",
+    "source_commit": "600641c0729234af21dd65cf1c42ff6d1f7e9dbe"
+  },
+  {
+    "source_path": "l-m-montgomery/anne-of-green-gables",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "日常生活与成长主题，作为 Anne 系列起点。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "ad1a2d7555fe1399a6ed380f7c3b4b8847b55cfc"
+  },
+  {
+    "source_path": "l-m-montgomery/anne-of-avonlea",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "a33e1bf862eb5092a072dad08da1cd90dcdca293"
+  },
+  {
+    "source_path": "l-m-montgomery/anne-of-the-island",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "658c73737c4a1708d22f444b292eeab0e7c8133e"
+  },
+  {
+    "source_path": "e-nesbit/the-railway-children",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "46d51142c180605d6e1f4d921305f7582a783184"
+  },
+  {
+    "source_path": "e-nesbit/five-children-and-it",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "9e851845448f87b1308a752aa709d6f2c3506fcf"
+  },
+  {
+    "source_path": "e-nesbit/the-enchanted-castle",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "f0b51fb981e30792720060c59751357ba3a71939"
+  },
+  {
+    "source_path": "george-macdonald/the-princess-and-the-goblin",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "e6063570d209c530c4d4c0d81ff7c693a5831129"
+  },
+  {
+    "source_path": "a-a-milne/winnie-the-pooh",
+    "category": "children",
+    "category_zh": "儿童与成长",
+    "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "6e7092cad7361922794709b6b189ad5518018d4a"
+  },
+  {
+    "source_path": "mary-shelley/frankenstein",
+    "category": "gothic",
+    "category_zh": "哥特与奇谭",
+    "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "ada1de28360d7392f761c68af9fea2bc9bb4f3a5"
+  },
+  {
+    "source_path": "bram-stoker/dracula",
+    "category": "gothic",
+    "category_zh": "哥特与奇谭",
+    "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "e12bd01d16d938f8e0889e83584226fc7d42002d"
+  },
+  {
+    "source_path": "robert-louis-stevenson/the-strange-case-of-dr-jekyll-and-mr-hyde",
+    "category": "gothic",
+    "category_zh": "哥特与奇谭",
+    "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "f20c867f2cd7cb5fc772a2760ab442d9de6e9817"
+  },
+  {
+    "source_path": "oscar-wilde/the-picture-of-dorian-gray",
+    "category": "gothic",
+    "category_zh": "哥特与奇谭",
+    "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "fddca514b83fea1926433e29546e1f814f7d1068"
+  },
+  {
+    "source_path": "henry-james/the-turn-of-the-screw",
+    "category": "gothic",
+    "category_zh": "哥特与奇谭",
+    "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "881a0bf3da13af3044fbb07252cdf080a1ee2d84"
+  },
+  {
+    "source_path": "j-sheridan-le-fanu/uncle-silas",
+    "category": "gothic",
+    "category_zh": "哥特与奇谭",
+    "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "b48de717db345b46f93ec62d2cecc470d357f3c2"
+  },
+  {
+    "source_path": "washington-irving/the-sketchbook-of-geoffrey-crayon-gent",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "包含 Sleepy Hollow 等故事的散文与短篇合集，按具体篇目展示内容提示。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "460b98b672a87dcb6bb40cffe802e83662b8b349"
+  },
+  {
+    "source_path": "horace-walpole/the-castle-of-otranto",
+    "category": "gothic",
+    "category_zh": "哥特与奇谭",
+    "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "eda03e801abf925afd79bdce3e41bb0b29ac1a1c"
+  },
+  {
+    "source_path": "william-hope-hodgson/the-house-on-the-borderland",
+    "category": "gothic",
+    "category_zh": "哥特与奇谭",
+    "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "1cd10b1b02cc9ddfa2eccfa65a7c3810c3d84672"
+  },
+  {
+    "source_path": "william-hope-hodgson/the-night-land",
+    "category": "gothic",
+    "category_zh": "哥特与奇谭",
+    "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "f99933ea5cbfa597808df34e99a6489e33c3fc1e"
+  },
+  {
+    "source_path": "charles-dickens/a-christmas-carol",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "较短的季节性经典，便于首次下载后完成阅读。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "07c401a607c99fee070f51da3e453f9c256d8b51"
+  },
+  {
+    "source_path": "oscar-wilde/childrens-stories",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "d211c56e1f751d0423b2464f4b86b13880bb9429"
+  },
+  {
+    "source_path": "saki/short-fiction",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "e5cc22ba01a9e6601a80fc3f543c9047d200b6cf"
+  },
+  {
+    "source_path": "o-henry/short-fiction",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "b95b7a591df2799b11d8d4c60891486ad499ef1d"
+  },
+  {
+    "source_path": "edgar-allan-poe/short-fiction",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "e6c92d42e9835729b12ab9ad5a822abb38c91f02"
+  },
+  {
+    "source_path": "kate-chopin/the-awakening",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "03b0c9de9b97d319b8505004c7ac4a7957e7efc6"
+  },
+  {
+    "source_path": "stephen-crane/the-red-badge-of-courage",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "d60b7a4a87bb2580c8b33789d5fb4b5ec82d6cda"
+  },
+  {
+    "source_path": "henry-james/washington-square",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "replacement_note": "Original candidate had no available official source archive; selected another early Henry James novella.",
+    "source_commit": "6a28b8ecce920078f3a90adc0f256eb1aff043a9"
+  },
+  {
+    "source_path": "herman-melville/short-fiction",
+    "category": "short-fiction",
+    "category_zh": "短篇与中篇",
+    "selection_reason_zh": "提供较易分次完成的作品；合集仍需按篇目检查内容提示。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "0b189a04150ba3973bf985c2f4b9827dda28fd58"
+  },
+  {
+    "source_path": "charlotte-perkins-gilman/herland",
+    "category": "science-fiction",
+    "category_zh": "科幻与幻想",
+    "selection_reason_zh": "以虚构社会探索性别与社会制度，补充早期社会科幻。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "b76d987fe3c55e949cb04ee683fd7f061e0cbeb0"
+  },
+  {
+    "source_path": "frederick-douglass/narrative-of-the-life-of-frederick-douglass",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "以第一人称自传补充虚构作品；涉及奴隶制与暴力内容。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": true,
+    "source_commit": "c6d67391bc74e7d685d346da5289221f22dc1da2"
+  },
+  {
+    "source_path": "booker-t-washington/up-from-slavery",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "8c2a43f371e9ebff52aaed0bfc6b7fbbbb84950c"
+  },
+  {
+    "source_path": "w-e-b-du-bois/the-souls-of-black-folk",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "8d08a952173c081c5c73486f679e479701109992"
+  },
+  {
+    "source_path": "benjamin-franklin/the-autobiography-of-benjamin-franklin",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "3c45b63bf58a3aeba58f9ab23add1f25f96b7238"
+  },
+  {
+    "source_path": "henry-david-thoreau/walden",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "0203339cfad74c11e3803a9397e77247122bb87a"
+  },
+  {
+    "source_path": "marcus-aurelius/meditations/george-long",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "a8e3ffe8052874d427f01713512837829495b5f4"
+  },
+  {
+    "source_path": "ralph-waldo-emerson/essays",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "f548b7063f2efaabd86b9f809d22f893e561aa10"
+  },
+  {
+    "source_path": "john-stuart-mill/on-liberty",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "5de96a518ab9addd11626818b8a05b742626582c"
+  },
+  {
+    "source_path": "mary-wollstonecraft/a-vindication-of-the-rights-of-woman",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "987973f20be6cf2eb7e2082ee225e6c0433b9256"
+  },
+  {
+    "source_path": "charles-darwin/the-voyage-of-the-beagle",
+    "category": "nonfiction",
+    "category_zh": "回忆录与思想",
+    "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+    "target_territories": [
+      "US"
+    ],
+    "featured": false,
+    "source_commit": "c475474cf0a2820b0a1de19b7256e8221b0406fe"
+  }
+]

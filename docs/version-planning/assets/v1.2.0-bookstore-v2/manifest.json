@@ -1,0 +1,42 @@
+{
+  "revision": "English V2",
+  "adopted_as_requirement_visual_reference": "2026-12-09",
+  "count": 5,
+  "screens": [
+    {
+      "page": "Bookstore · 书城首页",
+      "requirement_section": "2.1",
+      "file": "01-bookstore-home.png",
+      "sha256": "e49fa57954756091ccbaaee980ecedd1b25c2ee379678c29ab5c7ac1bd8703fb",
+      "bytes": 1839569
+    },
+    {
+      "page": "Mystery · 二级分类页",
+      "requirement_section": "2.1",
+      "file": "02-category-mystery.png",
+      "sha256": "1a575c35b69cd0c5fa5a4ee18abb62623a7290b1e3d3ca8344d7f6b5d37dd327",
+      "bytes": 1641449
+    },
+    {
+      "page": "Book Details · 未加入",
+      "requirement_section": "2.2",
+      "file": "03-book-detail.png",
+      "sha256": "e893e8a101896f509c38d0e8682fbb7e6e039541a6fefff5c73d13362e4ddec8",
+      "bytes": 1526695
+    },
+    {
+      "page": "Book Details · 已加入",
+      "requirement_section": "2.2 / 4.2",
+      "file": "05-detail-in-library.png",
+      "sha256": "d6517fa4e936a9580578bd16bedfc00858f36c91fb9acfe541812e92ade2a1ba",
+      "bytes": 1717612
+    },
+    {
+      "page": "Library · 下载中",
+      "requirement_section": "3.1–3.3",
+      "file": "04-library-download.png",
+      "sha256": "6f94b37468567a8a40098529bdc0b6a52d1b52fdfce2b63f6bfa29235eb704bf",
+      "bytes": 1916611
+    }
+  ]
+}

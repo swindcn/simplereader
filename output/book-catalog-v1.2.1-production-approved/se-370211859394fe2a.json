@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-370211859394fe2a",
+  "title": "Up from Slavery",
+  "authors": [
+    "Booker T. Washington"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": false,
+  "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+  "abstract_en": "The autobiography of Booker T. Washington, former slave and founder of the Tuskegee Institute.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/booker-t-washington\">Booker Taliaferro Washington</a> began life as a slave in Virginia shortly before emancipation, but rose to become one of the most celebrated leaders the African American community has ever had. His principal occupation was as president of the Tuskegee Institute, which he founded in 1881, but he earned national renown as an orator, writer and political advisor. His address at the Atlanta Exposition was a pivotal moment in race relations in America.</p>\n\t\t\t<p>Washington believed deeply in the dignity of physical labor, and that merit and talent are eventually rewarded regardless of race or class. The Tuskegee Institution was primarily a technical college, and aimed to teach industrial skills in addition to academic training. Students built many of the buildings on the campus, grew the food that was eaten there, and even made the furniture, tools and vehicles used by the school.</p>\n\t\t\t<p><i>Up from Slavery</i> was originally published as a serialized work in <i>The Outlook</i>, a Christian magazine based in New York, before being collected in a single volume in 1901. This edition includes an introduction by Walter H. Page, a future U.S. ambassador to the United Kingdom.</p>\n\t\t",
+  "description_text_en": "Booker Taliaferro Washington began life as a slave in Virginia shortly before emancipation, but rose to become one of the most celebrated leaders the African American community has ever had. His principal occupation was as president of the Tuskegee Institute, which he founded in 1881, but he earned national renown as an orator, writer and political advisor. His address at the Atlanta Exposition was a pivotal moment in race relations in America.\n\nWashington believed deeply in the dignity of physical labor, and that merit and talent are eventually rewarded regardless of race or class. The Tuskegee Institution was primarily a technical college, and aimed to teach industrial skills in addition to academic training. Students built many of the buildings on the campus, grew the food that was eaten there, and even made the furniture, tools and vehicles used by the school.\n\nUp from Slavery was originally published as a serialized work in The Outlook, a Christian magazine based in New York, before being collected in a single volume in 1901. This edition includes an introduction by Walter H. Page, a future U.S. ambassador to the United Kingdom.",
+  "subjects": [
+    "Tuskegee Institute",
+    "Washington, Booker T., 1856-1915",
+    "African Americans--Biography",
+    "Educators--United States--Biography"
+  ],
+  "genres": [
+    "Autobiography",
+    "Memoir",
+    "Nonfiction"
+  ],
+  "word_count": 76703,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-370211859394fe2a/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 354709,
+    "sha256": "f727fab0c899ac0533e6ae66864f8f373da2a4a0269df41b19ee81401623b6b7",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-370211859394fe2a/cover.jpg",
+    "sha256": "af4da37ba67524f9a60823ccff62ea72569312c159bc70df39428cf929bc3d40",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-370211859394fe2a/cover-master.jpg",
+    "master_sha256": "934a17bc0c3687214848b940d0c97de6f122d8d65aec467b511d4073529af2d2",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-370211859394fe2a/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "电影摄影",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-370211859394fe2a/f2/cover-embedded.jpg",
+      "bytes": 165058,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "048efeb2fefeb1aac3f4b5f65716dff19a609012cebcdfb61a67e75f231641fa"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/booker-t-washington/up-from-slavery",
+    "repository": "https://github.com/standardebooks/booker-t-washington_up-from-slavery",
+    "commit": "8c2a43f371e9ebff52aaed0bfc6b7fbbbb84950c",
+    "archive_sha256": "d8668219cb74345e96a50ccfc4251c16122bbbda4eea00ea9d275eea6d425c4e",
+    "license_url": "https://github.com/standardebooks/booker-t-washington_up-from-slavery/blob/8c2a43f371e9ebff52aaed0bfc6b7fbbbb84950c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-370211859394fe2a/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-370211859394fe2a/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1271306,
+    "sha256": "f2e77e62f0d574025332b3a094db1fe534a3e814ccff8c4ff05b7db1dede236a",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-33d47f040bbea57d",
+  "title": "Anne of Green Gables",
+  "authors": [
+    "L. M. Montgomery"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": true,
+  "selection_reason_zh": "日常生活与成长主题，作为 Anne 系列起点。",
+  "abstract_en": "A coming-of-age story of a young girl growing up on a farm on Prince Edward Island.",
+  "description_html_en": "\n\t\t\t<p><i>Anne of Green Gables</i> established the career of Canadian writer <a href=\"https://standardebooks.org/ebooks/l-m-montgomery\">Lucy Maude Montgomery</a>. When Matthew Cuthbert sends away for an orphan boy to help on his farm, he is surprised to instead meet the captivatingly imaginative Anne Shirley. What ensues is one of the most enduringly popular coming-of-age stories, bringing the pastoral beauty of Prince Edward Island to the world.</p>\n\t\t",
+  "description_text_en": "Anne of Green Gables established the career of Canadian writer Lucy Maude Montgomery. When Matthew Cuthbert sends away for an orphan boy to help on his farm, he is surprised to instead meet the captivatingly imaginative Anne Shirley. What ensues is one of the most enduringly popular coming-of-age stories, bringing the pastoral beauty of Prince Edward Island to the world.",
+  "subjects": [
+    "Young women--Fiction",
+    "Domestic fiction",
+    "Autobiographical fiction",
+    "Bildungsromans"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 102897,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-33d47f040bbea57d/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 429753,
+    "sha256": "157431e3a15a734213a51804ca2b31d4ec12a3651f9d22be5308ba4d2ea6fa48",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-33d47f040bbea57d/cover.jpg",
+    "sha256": "0bfca5ac4d63b5b87ad7d567edceb1f520397b51c7e547cc4c6d65b6248aeebc",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-33d47f040bbea57d/cover-master.jpg",
+    "master_sha256": "fddecf42236ad835febcd5ba45ddda2f4fc875fd73905a905cae4afe2d7317e4",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-33d47f040bbea57d/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "套色石版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-33d47f040bbea57d/f2/cover-embedded.jpg",
+      "bytes": 151722,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "c424a8dee67b86f8247bd5271ee9b3f467ee59fdc97a28dabfbe46cfdb0a735e"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/l-m-montgomery/anne-of-green-gables",
+    "repository": "https://github.com/standardebooks/l-m-montgomery_anne-of-green-gables",
+    "commit": "ad1a2d7555fe1399a6ed380f7c3b4b8847b55cfc",
+    "archive_sha256": "73bcdc9131b1f81ba5ee309763a9afe077dcc1850038fe57fb3807948c5c22eb",
+    "license_url": "https://github.com/standardebooks/l-m-montgomery_anne-of-green-gables/blob/ad1a2d7555fe1399a6ed380f7c3b4b8847b55cfc/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-33d47f040bbea57d/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-33d47f040bbea57d/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1783083,
+    "sha256": "525baac8a82e236e10653c9d0b01fc6e1f7d4c4eb7c23e66b021fc48dcb52011",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

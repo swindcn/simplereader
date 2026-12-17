@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "id": "se-dd9bb254e590580c",
+  "title": "The Wood Beyond the World",
+  "authors": [
+    "William Morris"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "An adventurer comes to an enchanted castle, where he must rescue a fair maiden from the clutches of an enchantress.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/william-morris\">William Morris</a> is famous in no small part for his contributions to defining the genre of modern fantasy literature, and <i>The Wood Beyond the World</i> is a classic example of that influence. Written in a purposefully antiquated prose style reminiscent of Sir Thomas Malory or other aged fairy tales, <i>The Wood Beyond the World</i> can be difficult for some readers; but those who follow through will enjoy a charming and influential series of picaresque adventures.</p>\n\t\t\t<p>The book follows Golden Walter, a man leaving home who finds himself swept away to an enchanted land. He encounters a fair maiden who is trapped by an enchantress and her consort. Walter must, like all good heroes, save the maiden and see if they can make it to happily ever after.</p>\n\t\t",
+  "description_text_en": "William Morris is famous in no small part for his contributions to defining the genre of modern fantasy literature, and The Wood Beyond the World is a classic example of that influence. Written in a purposefully antiquated prose style reminiscent of Sir Thomas Malory or other aged fairy tales, The Wood Beyond the World can be difficult for some readers; but those who follow through will enjoy a charming and influential series of picaresque adventures.\n\nThe book follows Golden Walter, a man leaving home who finds himself swept away to an enchanted land. He encounters a fair maiden who is trapped by an enchantress and her consort. Walter must, like all good heroes, save the maiden and see if they can make it to happily ever after.",
+  "subjects": [
+    "Fantasy fiction"
+  ],
+  "genres": [
+    "Fantasy"
+  ],
+  "word_count": 49863,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-dd9bb254e590580c/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 313626,
+    "sha256": "bfaeaac74f9ca064c6e9137fc768c1475949298a16294736dc3819fc14a2eb62",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-dd9bb254e590580c/cover.jpg",
+    "sha256": "e8cdc823a7ffba40a0a7613fe2dd6cbc6a5cf207899e551e42c9332fd4ae2ebe",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-dd9bb254e590580c/cover-master.jpg",
+    "master_sha256": "aadd260df803b17680ca75cc7f7803a9adf178c675fd05d4318b50aa8a99a0c9",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-dd9bb254e590580c/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "透明水彩",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-dd9bb254e590580c/f2/cover-embedded.jpg",
+      "bytes": 172876,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "b8d06c72f9b71ef2e720a777ed71a18056f4db839ce29f86dbf79ac030c9df66"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/william-morris/the-wood-beyond-the-world",
+    "repository": "https://github.com/standardebooks/william-morris_the-wood-beyond-the-world",
+    "commit": "a981891ce48b6c1bc9d1dd113ee75d3105658bdb",
+    "archive_sha256": "68afeb67aebfdd5def1cbf29fa408d3951976771eae9ab92c31ef5e07cb0c85c",
+    "license_url": "https://github.com/standardebooks/william-morris_the-wood-beyond-the-world/blob/a981891ce48b6c1bc9d1dd113ee75d3105658bdb/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-dd9bb254e590580c/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-dd9bb254e590580c/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1664237,
+    "sha256": "f830bd2376c2396733624ecad7864c80b3d8814a998ed8c27454686d1618a9bd",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

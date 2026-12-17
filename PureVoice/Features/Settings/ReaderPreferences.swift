@@ -106,7 +106,7 @@ enum ReaderTheme: String, Codable, CaseIterable, Sendable {
     func readerAppearance(usesDarkSystemTheme: Bool) -> ReaderThemeAppearance {
         switch self {
         case .system:
-            return usesDarkSystemTheme ? .dark : .light
+            return usesDarkSystemTheme ? .dark : .sepia
         case .light:
             return .light
         case .sepia:
@@ -195,7 +195,7 @@ enum ReaderDynamicTypeCategory: Sendable {
 }
 
 struct ReaderPreferences: Codable, Equatable, Sendable {
-    static let defaults = ReaderPreferences()
+    static let defaults = ReaderPreferences(voiceIdentifier: PiperVoiceProvider.defaultVoiceIdentifier)
 
     var fontFamily: ReaderFontFamily
     var fontScale: Double
@@ -213,7 +213,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable {
         lineHeight: Double = 1.5,
         theme: ReaderTheme = .sepia,
         layout: ReaderLayout = .paginated,
-        appFontSize: AppFontSize = .extraLarge,
+        appFontSize: AppFontSize = .medium,
         appLanguage: AppLanguage = .system,
         voiceIdentifier: String? = nil,
         speechRate: Double = 1
@@ -249,7 +249,7 @@ struct ReaderPreferences: Codable, Equatable, Sendable {
             lineHeight: try container.decode(Double.self, forKey: .lineHeight),
             theme: try container.decode(ReaderTheme.self, forKey: .theme),
             layout: try container.decode(ReaderLayout.self, forKey: .layout),
-            appFontSize: try container.decodeIfPresent(AppFontSize.self, forKey: .appFontSize) ?? .extraLarge,
+            appFontSize: try container.decodeIfPresent(AppFontSize.self, forKey: .appFontSize) ?? .medium,
             appLanguage: try container.decodeIfPresent(AppLanguage.self, forKey: .appLanguage) ?? .system,
             voiceIdentifier: try container.decodeIfPresent(String.self, forKey: .voiceIdentifier),
             speechRate: try container.decode(Double.self, forKey: .speechRate)
@@ -278,7 +278,8 @@ struct ReaderPreferences: Codable, Equatable, Sendable {
         copy.fontScale = Self.validated(fontScale, fallback: 1, range: 0.8 ... 2)
         copy.lineHeight = Self.validated(lineHeight, fallback: 1.5, range: 1 ... 2.2)
         copy.speechRate = Self.validated(speechRate, fallback: 1, range: 0.5 ... 2)
-        if copy.voiceIdentifier?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == true {
+        if copy.voiceIdentifier?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == true
+            || SystemVoiceMigration.isRetired(copy.voiceIdentifier) {
             copy.voiceIdentifier = nil
         }
         return copy
@@ -350,13 +351,17 @@ struct ReaderPreferencesOverride: Codable, Equatable, Sendable {
 
     func sanitized() -> ReaderPreferencesOverride {
         let resolved = resolving(.defaults)
+        var migratedVoice = voice
+        if case let .identifier(identifier) = voice, SystemVoiceMigration.isRetired(identifier) {
+            migratedVoice = .systemDefault
+        }
         return ReaderPreferencesOverride(
             fontFamily: fontFamily,
             fontScale: fontScale == nil ? nil : resolved.fontScale,
             lineHeight: lineHeight == nil ? nil : resolved.lineHeight,
             theme: theme,
             layout: layout,
-            voice: voice,
+            voice: migratedVoice,
             speechRate: speechRate == nil ? nil : resolved.speechRate
         )
     }

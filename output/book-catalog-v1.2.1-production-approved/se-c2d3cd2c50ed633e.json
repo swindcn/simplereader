@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-c2d3cd2c50ed633e",
+  "title": "The Lost World",
+  "authors": [
+    "Arthur Conan Doyle"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": true,
+  "selection_reason_zh": "探索与冒险交叉的科幻故事，补充城市推理之外的类型。",
+  "abstract_en": "A team of scientists and adventurers explores a prehistoric land.",
+  "description_html_en": "\n\t\t\t<p>Even though <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Doyle</a> is most famous for his <a href=\"https://standardebooks.org/collections/sherlock-holmes\">Sherlock</a> stories, he was also a prolific novelist, and <i>The Lost World</i> is one of his more famous non-Sherlock novels. Like many novels of the day, it was first published serially.</p>\n\t\t\t<p>In it we meet a group of adventurers who head to a deep South American jungle to explore rumors of long-lost dinosaurs. The plot is driven by their journey, discoveries, and subsequent narrow escape. Notably, <i>The Lost World</i> is the novel in which Doyle’s popular recurring character, <a href=\"https://standardebooks.org/collections/professor-challenger\">Professor Challenger</a>, is introduced.</p>\n\t\t\t<p>Doyle based many of the characters and locations on people and places he was familiar with: the journalist Ed Malone was modeled on E. D. Morel, and Lord John Roxton on Roger Casement; the Lost World itself was based on descriptions of Bolivia in letters sent to Doyle by his friend Percy Harrison Fawcett.</p>\n\t\t\t<p>The novel remains hugely influential and widely adapted today. The title might even remind modern readers of a certain very famous movie franchise about dinosaur theme parks!</p>\n\t\t",
+  "description_text_en": "Even though Doyle is most famous for his Sherlock stories, he was also a prolific novelist, and The Lost World is one of his more famous non-Sherlock novels. Like many novels of the day, it was first published serially.\n\nIn it we meet a group of adventurers who head to a deep South American jungle to explore rumors of long-lost dinosaurs. The plot is driven by their journey, discoveries, and subsequent narrow escape. Notably, The Lost World is the novel in which Doyle’s popular recurring character, Professor Challenger, is introduced.\n\nDoyle based many of the characters and locations on people and places he was familiar with: the journalist Ed Malone was modeled on E. D. Morel, and Lord John Roxton on Roger Casement; the Lost World itself was based on descriptions of Bolivia in letters sent to Doyle by his friend Percy Harrison Fawcett.\n\nThe novel remains hugely influential and widely adapted today. The title might even remind modern readers of a certain very famous movie franchise about dinosaur theme parks!",
+  "subjects": [
+    "Challenger, Professor (Fictitious character)--Fiction",
+    "Fantasy fiction",
+    "South America--Fiction",
+    "Prehistoric peoples--Fiction",
+    "Dinosaurs--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Fantasy"
+  ],
+  "word_count": 75964,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c2d3cd2c50ed633e/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 387653,
+    "sha256": "340d411cbae3123881134722064ce1b60a21db764d95cfa01a7ea9171a57956e",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-c2d3cd2c50ed633e/cover.jpg",
+    "sha256": "c32c6f30cc242d6babaddacb0d860f1bb3c0c8ad6e694b11c3bc9c3162b62234",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-c2d3cd2c50ed633e/cover-master.jpg",
+    "master_sha256": "548a2fa3fe80b18a0c14812f172bd74a9a76e623e7efa5311ca3170c3092d6f7",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-c2d3cd2c50ed633e/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蓝晒",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-c2d3cd2c50ed633e/f2/cover-embedded.jpg",
+      "bytes": 180930,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 72,
+      "sha256": "dc8ce94306ae993dd19f4978d8105067ee38bc62b4c626d417dac406c471c932"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-lost-world",
+    "repository": "https://github.com/standardebooks/arthur-conan-doyle_the-lost-world",
+    "commit": "ef05575d9889153739ef2617f12245b5ee82e12a",
+    "archive_sha256": "61498b132a734110a057d3f33a3646d5ce02a5da917d607f0f6bc3cf5fea757c",
+    "license_url": "https://github.com/standardebooks/arthur-conan-doyle_the-lost-world/blob/ef05575d9889153739ef2617f12245b5ee82e12a/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-c2d3cd2c50ed633e/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-c2d3cd2c50ed633e/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1890245,
+    "sha256": "3c1ecce0b92f1127e8dc51251f2f07fc9bae575b87c7d26f4eb79956df162470",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

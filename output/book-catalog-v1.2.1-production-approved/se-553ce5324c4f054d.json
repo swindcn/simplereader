@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-553ce5324c4f054d",
+  "title": "The Food of the Gods",
+  "authors": [
+    "H. G. Wells"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "Two scientists discover a substance which promotes rapid and extreme growth in plants, animals, and humans, leading to unexpected and alarming consequences.",
+  "description_html_en": "\n\t\t\t<p>In the early twentieth century, two scientists develop a substance to promote continuous growth in plants and animals. In testing it on poultry at an experimental farm, the “Food of the Gods” is carelessly scattered about, resulting in giant insects, giant rats, and so on. When anxious parents give it to sickly children, it creates a race of giant humans.</p>\n\t\t\t<p>Though there are many touches of humor in this somewhat satirical look at society and how one invention or discovery could overturn it, the book ends on a much more serious and thoughtful note, and includes a warning against unchecked technology in the hands of capitalism. It also points out how easily a rabble-rousing politician can incite hatred towards those who are different.</p>\n\t\t\t<p>The book was published under its full title, <i>The Food of the Gods and How It Came to Earth</i>, in 1904, and has since been used as the basis for a number of movies and comic books.</p>\n\t\t",
+  "description_text_en": "In the early twentieth century, two scientists develop a substance to promote continuous growth in plants and animals. In testing it on poultry at an experimental farm, the “Food of the Gods” is carelessly scattered about, resulting in giant insects, giant rats, and so on. When anxious parents give it to sickly children, it creates a race of giant humans.\n\nThough there are many touches of humor in this somewhat satirical look at society and how one invention or discovery could overturn it, the book ends on a much more serious and thoughtful note, and includes a warning against unchecked technology in the hands of capitalism. It also points out how easily a rabble-rousing politician can incite hatred towards those who are different.\n\nThe book was published under its full title, The Food of the Gods and How It Came to Earth, in 1904, and has since been used as the basis for a number of movies and comic books.",
+  "subjects": [
+    "Science fiction",
+    "Giants--Fiction",
+    "Food supply",
+    "Growth factors",
+    "Agriculture"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 74720,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-553ce5324c4f054d/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 355760,
+    "sha256": "dd1c3a5a8482fdf857b12cab9b0ef90996eb9bbc0a50f975b3233e4a601a465c",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-553ce5324c4f054d/cover.jpg",
+    "sha256": "58edbd0a1312791b8a8a5a1d466ac42b341e9e6db2fb91c77b64c9c976e0e055",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-553ce5324c4f054d/cover-master.jpg",
+    "master_sha256": "8c5638c1cc5ba5b90d43be49ce83079c7577567f68099ace130c825bfdca197a",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-553ce5324c4f054d/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "极简象征",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-553ce5324c4f054d/f2/cover-embedded.jpg",
+      "bytes": 153825,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "8955b85b259ffce58a92894660eadc9e69048c99e9e6fdee9923db49cc769dfb"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/the-food-of-the-gods",
+    "repository": "https://github.com/standardebooks/h-g-wells_the-food-of-the-gods",
+    "commit": "c6959811b4dc90384e9f6c7bf953957944d029bf",
+    "archive_sha256": "fff493a06706e57e21b7a9af0ac408bbaca95bedd0f5ef3aff4f074abdc80ae4",
+    "license_url": "https://github.com/standardebooks/h-g-wells_the-food-of-the-gods/blob/c6959811b4dc90384e9f6c7bf953957944d029bf/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-553ce5324c4f054d/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-553ce5324c4f054d/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2134914,
+    "sha256": "5550f3a30d6abf4cdae4b60f6e97ace14fb9d800d2d3cbc0cc48833bfa99681e",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

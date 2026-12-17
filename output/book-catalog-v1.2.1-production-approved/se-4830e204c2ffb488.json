@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "se-4830e204c2ffb488",
+  "title": "Emma",
+  "authors": [
+    "Jane Austen"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "A wealthy young woman decides to take on the role of patroness and matchmaker to a young protégé, with considerably less than successful results.",
+  "description_html_en": "\n\t\t\t<p><i>Emma</i> is one of <a href=\"https://standardebooks.org/ebooks/jane-austen\">Jane Austen’s</a> best-loved novels. Its eponymous heroine, Emma Woodhouse, has lived a pampered, protected life and consequently is somewhat unrealistic when she sets her sights on becoming a matchmaker for a young friend.</p>\n\t\t\t<p>The novel provides a light-hearted insight into the distinctions of the rigid class structure of England in the Regency period, and the social barriers to marriage between persons considered to be of superior and inferior rank.</p>\n\t\t\t<p><i>Emma</i> was published in 1815, the last of Austen’s novels to be published while she still lived. It received a generally very positive reception, and was well reviewed (though anonymously) by Sir Walter Scott. Criticisms of the novel, such as they were, centered around its supposed lack of plot, though its treatment of character was recognized and applauded. Today it is regarded as one of Austen’s best works. The novel has been adapted many times for theater, movies and television.</p>\n\t\t",
+  "description_text_en": "Emma is one of Jane Austen’s best-loved novels. Its eponymous heroine, Emma Woodhouse, has lived a pampered, protected life and consequently is somewhat unrealistic when she sets her sights on becoming a matchmaker for a young friend.\n\nThe novel provides a light-hearted insight into the distinctions of the rigid class structure of England in the Regency period, and the social barriers to marriage between persons considered to be of superior and inferior rank.\n\nEmma was published in 1815, the last of Austen’s novels to be published while she still lived. It received a generally very positive reception, and was well reviewed (though anonymously) by Sir Walter Scott. Criticisms of the novel, such as they were, centered around its supposed lack of plot, though its treatment of character was recognized and applauded. Today it is regarded as one of Austen’s best works. The novel has been adapted many times for theater, movies and television.",
+  "subjects": [
+    "Humorous stories",
+    "England--Fiction",
+    "Young women--Fiction",
+    "Love stories",
+    "Fathers and daughters--Fiction",
+    "Bildungsromans",
+    "Mate selection--Fiction",
+    "Female friendship--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 159862,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-4830e204c2ffb488/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 596601,
+    "sha256": "4a27c4957a7f212aea50da2d09cd1fa6a80bcc77080149c9b2b8bad1d26843b6",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-4830e204c2ffb488/cover.jpg",
+    "sha256": "9d039b49a8cb861f24e757419276f6b40f7ad7c09be8dc3011a2350ec00fc028",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-4830e204c2ffb488/cover-master.jpg",
+    "master_sha256": "f3369cd41c6b2fada01c45f12832b145f480d80cdbb7d23cad3e23dfbc553792",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-4830e204c2ffb488/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "木版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-4830e204c2ffb488/f2/cover-embedded.jpg",
+      "bytes": 176811,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 64,
+      "sha256": "38757b076235a497ecc0f264df5fd3aae95f2a72d581156889f4a77d703a1f65"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jane-austen/emma",
+    "repository": "https://github.com/standardebooks/jane-austen_emma",
+    "commit": "68be953da29805a3f0474027f65727c917064c03",
+    "archive_sha256": "ea9dcf3272ae1b7bb69b4a538f92d87b329e86c22da1c36ef793b326bf43d251",
+    "license_url": "https://github.com/standardebooks/jane-austen_emma/blob/68be953da29805a3f0474027f65727c917064c03/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-4830e204c2ffb488/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-4830e204c2ffb488/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2768154,
+    "sha256": "d7ccabedf7c4e8707c74497f0a038e388dabea7a1bc41d54336c5b2809a1ff54",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

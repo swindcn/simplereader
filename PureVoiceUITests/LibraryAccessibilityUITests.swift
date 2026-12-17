@@ -2,6 +2,24 @@ import XCTest
 
 @MainActor
 final class LibraryAccessibilityUITests: XCTestCase {
+    func testLongPressDeleteUsesSystemAlertWithCancelAndConfirm() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-uiTesting"]
+        app.launchEnvironment["PUREVOICE_UI_TEST_LIBRARY_SEED"] = "1"
+        app.launch()
+        let book = app.buttons["library.shelf.book.22222222-2222-2222-2222-222222222222"]
+        XCTAssertTrue(book.waitForExistence(timeout: 5))
+        book.press(forDuration: 0.8)
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 3))
+        alert.buttons["library.delete.cancel"].firstMatch.tap()
+        XCTAssertTrue(book.exists)
+        book.press(forDuration: 0.8)
+        XCTAssertTrue(alert.waitForExistence(timeout: 3))
+        alert.buttons["library.delete.confirm"].firstMatch.tap()
+        XCTAssertTrue(book.waitForNonExistence(timeout: 3))
+    }
+
     func testSeededLibraryExposesCombinedBookActionsAndFixedTabs() {
         assertSeededLibrary(contentSizeCategory: "UICTContentSizeCategoryL")
     }

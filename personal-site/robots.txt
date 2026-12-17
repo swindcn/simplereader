@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin-production
+Disallow: /transfer-test
+Allow: /
+
+Sitemap: https://wildgrassx.com/sitemap.xml

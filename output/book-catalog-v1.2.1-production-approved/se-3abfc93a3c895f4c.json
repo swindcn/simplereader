@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "se-3abfc93a3c895f4c",
+  "title": "Tess of the d’Urbervilles",
+  "authors": [
+    "Thomas Hardy"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "A young woman of poor and uneducated parents is driven by guilt to try to redeem her family’s fortunes.",
+  "description_html_en": "\n\t\t\t<p><i>Tess of the d’Urbervilles</i> is said to be <a href=\"https://standardebooks.org/ebooks/thomas-hardy\">Thomas Hardy’s</a> fictional masterpiece and is considered to be an important nineteenth century novel. It explores themes of love, sex, class and morality in an aching love story.</p>\n\t\t\t<p>It initially appeared in a censored, serialised version in <i>The Graphic</i> in 1891 and was published in a single volume the following year. Early reviews were mixed, partly because of its challenge to Victorian sexual morals—it is now looked upon much more favorably.</p>\n\t\t\t<p>Tess Durbeyfield is the oldest child of uneducated peasants who are given the impression that they may have noble blood, as their surname is a corruption of that of an extinct Norman family. When Tess participates in the village May Dance, she meets Angel, who stops to join the dance but notices Tess too late to dance with her. That night, Tess’s father gets too drunk to drive to the market, so she undertakes the journey herself. However, she falls asleep at the reins, and the family’s only horse encounters a speeding wagon and is fatally wounded. Tess feels so guilty over the consequences for the family that she agrees to try to claim kin with a rich widow who lives in a neighbouring town. The story traces Tess’s life through the following years.</p>\n\t\t\t<p>The novel has been adapted for the stage, theatre, opera, cinema and television numerous times since its publication.</p>\n\t\t",
+  "description_text_en": "Tess of the d’Urbervilles is said to be Thomas Hardy’s fictional masterpiece and is considered to be an important nineteenth century novel. It explores themes of love, sex, class and morality in an aching love story.\n\nIt initially appeared in a censored, serialised version in The Graphic in 1891 and was published in a single volume the following year. Early reviews were mixed, partly because of its challenge to Victorian sexual morals—it is now looked upon much more favorably.\n\nTess Durbeyfield is the oldest child of uneducated peasants who are given the impression that they may have noble blood, as their surname is a corruption of that of an extinct Norman family. When Tess participates in the village May Dance, she meets Angel, who stops to join the dance but notices Tess too late to dance with her. That night, Tess’s father gets too drunk to drive to the market, so she undertakes the journey herself. However, she falls asleep at the reins, and the family’s only horse encounters a speeding wagon and is fatally wounded. Tess feels so guilty over the consequences for the family that she agrees to try to claim kin with a rich widow who lives in a neighbouring town. The story traces Tess’s life through the following years.\n\nThe novel has been adapted for the stage, theatre, opera, cinema and television numerous times since its publication.",
+  "subjects": [
+    "Didactic fiction",
+    "Poor families--Fiction",
+    "Children of the rich--Fiction",
+    "Triangles (Interpersonal relations)--Fiction",
+    "Pastoral fiction",
+    "Children of clergy--Fiction",
+    "Wessex (England)--Fiction",
+    "Man-woman relationships--Fiction",
+    "Women murderers--Fiction",
+    "Rape victims--Fiction",
+    "Women household employees--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 149816,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3abfc93a3c895f4c/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 603438,
+    "sha256": "c43f1154f9e57dc38579fabc2e7a1fb090c6f669b2a022c51b8fe9e738d6382d",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-3abfc93a3c895f4c/cover.jpg",
+    "sha256": "cb5358f68ed3cf22d649a1809a1624ee3907967c5127829a082bcca7b3ea2046",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-3abfc93a3c895f4c/cover-master.jpg",
+    "master_sha256": "ddb7338ab4f4448e76578c3f8686b25b4f021dab04fc972e8550d7e7df6afb73",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-3abfc93a3c895f4c/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "纸艺浮雕",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-3abfc93a3c895f4c/f2/cover-embedded.jpg",
+      "bytes": 173157,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "1721fe148da32db68be03d6a6c8cc2762ecba355ef23d0028d0afbfef0912e62"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/thomas-hardy/tess-of-the-durbervilles",
+    "repository": "https://github.com/standardebooks/thomas-hardy_tess-of-the-durbervilles",
+    "commit": "e18ca22e77232796dc7c693fb629dfd6d66311eb",
+    "archive_sha256": "2cf6648a3997a293746651a7dbdd9e17e249ab366e38b9f99ca5b60299663fa2",
+    "license_url": "https://github.com/standardebooks/thomas-hardy_tess-of-the-durbervilles/blob/e18ca22e77232796dc7c693fb629dfd6d66311eb/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-3abfc93a3c895f4c/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-3abfc93a3c895f4c/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2771054,
+    "sha256": "8d47a2a034b6f1a6b99ced07ad3cc639bede5294d2846b2ed854831dee781402",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

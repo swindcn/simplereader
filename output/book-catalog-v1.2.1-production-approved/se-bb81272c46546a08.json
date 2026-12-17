@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-bb81272c46546a08",
+  "title": "Dracula",
+  "authors": [
+    "Bram Stoker"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "gothic",
+  "category_zh": "哥特与奇谭",
+  "featured": false,
+  "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+  "abstract_en": "An ancient undead monster terrorizes Victorian London.",
+  "description_html_en": "\n\t\t\t<p><i>Dracula</i> is one of the most famous horror novels, responsible not just for introducing the eponymous Count Dracula, but for laying the foundations for many of the common tropes we see in modern horror fiction.</p>\n\t\t\t<p>Count Dracula isn’t the first vampire to have graced the pages of Western literature—that honor belongs to Lord Ruthven in “<a href=\"https://standardebooks.org/ebooks/john-william-polidori/the-vampire\">The Vampire</a>,” a short story by <a href=\"https://standardebooks.org/ebooks/john-william-polidori\">John William Polidori</a>—but Dracula is the vampire on which the modern vampire trope is based.</p>\n\t\t\t<p><i>Dracula</i> wasn’t as famous in its day as it is today; readers of the time seemed to enjoy it as nothing more than a good story, and <a href=\"https://standardebooks.org/ebooks/bram-stoker\">Stoker</a> died nearly penniless. But its long-lasting influence is undeniable, and for all its age <i>Dracula</i> remains a gripping, fast-paced, and enjoyable read.</p>\n\t\t",
+  "description_text_en": "Dracula is one of the most famous horror novels, responsible not just for introducing the eponymous Count Dracula, but for laying the foundations for many of the common tropes we see in modern horror fiction.\n\nCount Dracula isn’t the first vampire to have graced the pages of Western literature—that honor belongs to Lord Ruthven in “The Vampire,” a short story by John William Polidori—but Dracula is the vampire on which the modern vampire trope is based.\n\nDracula wasn’t as famous in its day as it is today; readers of the time seemed to enjoy it as nothing more than a good story, and Stoker died nearly penniless. But its long-lasting influence is undeniable, and for all its age Dracula remains a gripping, fast-paced, and enjoyable read.",
+  "subjects": [
+    "Dracula, Count (Fictitious character)--Fiction",
+    "Transylvania (Romania)--Fiction",
+    "Vampires--Fiction",
+    "Whitby (England)--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Horror"
+  ],
+  "word_count": 161102,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-bb81272c46546a08/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 557132,
+    "sha256": "ecc991997b3234c809edd0ae34fde84ce57ff81ca88747410aa737544a2213e5",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-bb81272c46546a08/cover.jpg",
+    "sha256": "12f3c739585a50ce294a80634436a21d185f234ba2fc854acaf31a21eab51707",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-bb81272c46546a08/cover-master.jpg",
+    "master_sha256": "f32204069e0c33849d0ae6f412f9ce77f68d2f27670c1239b6562ccdd945f293",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-bb81272c46546a08/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "装饰艺术",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-bb81272c46546a08/f2/cover-embedded.jpg",
+      "bytes": 181325,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "59c18f3338299dcdd2acbb187551e88d57e943b8783cd6d904ab9544b308470f"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/bram-stoker/dracula",
+    "repository": "https://github.com/standardebooks/bram-stoker_dracula",
+    "commit": "e12bd01d16d938f8e0889e83584226fc7d42002d",
+    "archive_sha256": "7059521b7570bb347cadb4f7291e39515da7358f98ddefbf88ab17393c813c92",
+    "license_url": "https://github.com/standardebooks/bram-stoker_dracula/blob/e12bd01d16d938f8e0889e83584226fc7d42002d/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-bb81272c46546a08/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-bb81272c46546a08/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1414182,
+    "sha256": "95c3f56267841ddec82db6b84b980289a75fc5dfe4f520a5857eaa382d1e841b",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

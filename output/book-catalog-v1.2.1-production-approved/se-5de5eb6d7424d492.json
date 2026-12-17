@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "se-5de5eb6d7424d492",
+  "title": "The Wind in the Willows",
+  "authors": [
+    "Kenneth Grahame"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "Four animals adventure through the bucolic English countryside.",
+  "description_html_en": "\n\t\t\t<p><i>The Wind in the Willows</i>, the story of four animals and their adventures in the idyllic English countryside, started out as bedtime stories <a href=\"https://standardebooks.org/ebooks/kenneth-grahame\">Grahame</a> would tell his son. He eventually started writing them down, and finally produced this much-loved childrens classic.</p>\n\t\t\t<p>In continuous print since 1908, <i>The Wind in the Willows</i> has been illustrated countless times and adapted to stage, radio, and screen.</p>\n\t\t",
+  "description_text_en": "The Wind in the Willows, the story of four animals and their adventures in the idyllic English countryside, started out as bedtime stories Grahame would tell his son. He eventually started writing them down, and finally produced this much-loved childrens classic.\n\nIn continuous print since 1908, The Wind in the Willows has been illustrated countless times and adapted to stage, radio, and screen.",
+  "subjects": [
+    "Fantasy fiction",
+    "Animals--Fiction",
+    "Humorous stories",
+    "England--Fiction",
+    "Friendship--Fiction",
+    "Pastoral fiction",
+    "Country life--Fiction",
+    "River life--Fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 58768,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5de5eb6d7424d492/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 327461,
+    "sha256": "6d3bbd1e56ac1b88e314f48a037753dc5767f4cf8dffe4d69c486dd0c3fb10f3",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-5de5eb6d7424d492/cover.jpg",
+    "sha256": "b65b0495cc3855be795a84edda358e0187761106f35970c8c2dfc416b2ffef9d",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-5de5eb6d7424d492/cover-master.jpg",
+    "master_sha256": "cdf704782eb29349748886c25b7782cb8695f489302e80559db3623cd861b503",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-5de5eb6d7424d492/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "粉彩风景",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-5de5eb6d7424d492/f2/cover-embedded.jpg",
+      "bytes": 170692,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "b6c296123a819366ae509ccce87bdd69498c1ff4b8464ee82c1b422532d91d5e"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/kenneth-grahame/the-wind-in-the-willows",
+    "repository": "https://github.com/standardebooks/kenneth-grahame_the-wind-in-the-willows",
+    "commit": "719d61fdd8bc496b1ffb886f1fb759555e5e8375",
+    "archive_sha256": "fb81761ea48c7a988175adb7fb0ebc1507ee9328da24ccb79caaa30f58ba8323",
+    "license_url": "https://github.com/standardebooks/kenneth-grahame_the-wind-in-the-willows/blob/719d61fdd8bc496b1ffb886f1fb759555e5e8375/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-5de5eb6d7424d492/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-5de5eb6d7424d492/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1857633,
+    "sha256": "91b1f850f0fe13e4b6bcadec0fcba0c703bc653e2ab254f0d1aee2d2f4e437f2",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

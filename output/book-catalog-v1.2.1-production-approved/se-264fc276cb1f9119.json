@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-264fc276cb1f9119",
+  "title": "The Gods of Mars",
+  "authors": [
+    "Edgar Rice Burroughs"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "John Carter returns to Mars to try and determine the fate of his lost love Dejah Thoris.",
+  "description_html_en": "\n\t\t\t<p><i>The Gods of Mars</i> is <a href=\"https://standardebooks.org/ebooks/edgar-rice-burroughs\">Burroughs’</a> sequel to <i><a href=\"https://standardebooks.org/ebooks/edgar-rice-burroughs/a-princess-of-mars\">A Princess of Mars</a></i>. After ten long years, John Carter is again transported to Mars to try and determine the fate of his wife Dejah Thoris, but finds himself in the forbidden Valley Dor, from which no man may return. Published serially in five parts between January and May 1913, this sequel appeared a year after the initial serialization of its predecessor. It was eventually published in its full novel form in 1918.</p>\n\t\t\t<p>Although the <a href=\"https://standardebooks.org/collections/martian\">Martian series</a> contains ten books in total, the first three—of which <i>The Gods of Mars</i> is the second—are often considered a stand-alone trilogy. Throughout the series, Burroughs’ imagination and sense of adventure shine through, and his extravagant prose and innovative vocabulary raise the works up above run-of-the-mill pulp fiction.</p>\n\t\t",
+  "description_text_en": "The Gods of Mars is Burroughs’ sequel to A Princess of Mars. After ten long years, John Carter is again transported to Mars to try and determine the fate of his wife Dejah Thoris, but finds himself in the forbidden Valley Dor, from which no man may return. Published serially in five parts between January and May 1913, this sequel appeared a year after the initial serialization of its predecessor. It was eventually published in its full novel form in 1918.\n\nAlthough the Martian series contains ten books in total, the first three—of which The Gods of Mars is the second—are often considered a stand-alone trilogy. Throughout the series, Burroughs’ imagination and sense of adventure shine through, and his extravagant prose and innovative vocabulary raise the works up above run-of-the-mill pulp fiction.",
+  "subjects": [
+    "Carter, John (Fictitious character)--Fiction",
+    "Dejah Thoris (Fictitious character)--Fiction",
+    "Life on other planets--Fiction",
+    "Mars (Planet)--Fiction",
+    "Science fiction"
+  ],
+  "genres": [
+    "Fantasy"
+  ],
+  "word_count": 82472,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-264fc276cb1f9119/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 383665,
+    "sha256": "99d28c64ff3453b1ebc0409ede16ba40a97bed83c1d569cfaf7459a5421a6316",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-264fc276cb1f9119/cover.jpg",
+    "sha256": "2ae1bb5192431e9a2204f692a5944469cd923e40bc720aa6923d7473690b0fb9",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-264fc276cb1f9119/cover-master.jpg",
+    "master_sha256": "08dd6ed912681a7ca9df09d66ca3427af05926075fae5c614d9f262ec4237a37",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-264fc276cb1f9119/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蚀刻版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-264fc276cb1f9119/f2/cover-embedded.jpg",
+      "bytes": 172015,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 68,
+      "sha256": "ac350a55b1e027e2582e5e5208815f057240330ca2b07b96818dccc79fe1e239"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/edgar-rice-burroughs/the-gods-of-mars",
+    "repository": "https://github.com/standardebooks/edgar-rice-burroughs_the-gods-of-mars",
+    "commit": "f8b5bdae8c2f55eb93f65f19290c77116baec8b5",
+    "archive_sha256": "0ce19685bf2ee4b8f66ef4cb7c3523c3d0ce3aef90b56bad36254a74599eb3e7",
+    "license_url": "https://github.com/standardebooks/edgar-rice-burroughs_the-gods-of-mars/blob/f8b5bdae8c2f55eb93f65f19290c77116baec8b5/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-264fc276cb1f9119/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-264fc276cb1f9119/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2419192,
+    "sha256": "06e87e9fffa9ceae8deaff22c236f662582548dcd6784200c982de9862412172",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

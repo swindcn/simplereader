@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-8ef21a6ea10a5383",
+  "title": "A Vindication of the Rights of Woman",
+  "authors": [
+    "Mary Wollstonecraft"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": false,
+  "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+  "abstract_en": "Wollstonecraft argues for equal treatment of women in society, especially in matters of education.",
+  "description_html_en": "\n\t\t\t<p>Written in the midst of the French Revolution and the British pamphlet war surrounding it, <a href=\"https://standardebooks.org/ebooks/mary-wollstonecraft\">Mary Wollstonecraft</a> wrote <i>A Vindication of the Rights of Woman</i> as an answer to a report by Charles Maurice de Talleyrand-Périgord, to whom her essay is dedicated. Talleyrand had reported to the French National Assembly on the topic of public education, and noted that women needed only enough education to suit them for the “paternal home.”</p>\n\t\t\t<p>Wollstonecraft objected to this recommendation and, in this book, argues for the equal treatment of women in society, while still highlighting the differences between the sexes. Her argument touches on many topics, focusing extensively on the needs of educating women the same as men. She argues against either sex viewing women as mere ornamentation, and advocates for the substantive contributions educated women could make to society.</p>\n\t\t\t<p>Though initially well-received, Wollstonecraft’s essay suffered in reputation after her husband, William Godwin, published a biography of her after her death. His details of her private life conflicted with the orthodoxy of the time, and cast a pall on her writing for nearly a century. Still, her work is viewed as having been influential on the women’s suffrage movement in the U.S. that began in the mid-19th century, and as a precursor to modern feminist philosophy.</p>\n\t\t",
+  "description_text_en": "Written in the midst of the French Revolution and the British pamphlet war surrounding it, Mary Wollstonecraft wrote A Vindication of the Rights of Woman as an answer to a report by Charles Maurice de Talleyrand-Périgord, to whom her essay is dedicated. Talleyrand had reported to the French National Assembly on the topic of public education, and noted that women needed only enough education to suit them for the “paternal home.”\n\nWollstonecraft objected to this recommendation and, in this book, argues for the equal treatment of women in society, while still highlighting the differences between the sexes. Her argument touches on many topics, focusing extensively on the needs of educating women the same as men. She argues against either sex viewing women as mere ornamentation, and advocates for the substantive contributions educated women could make to society.\n\nThough initially well-received, Wollstonecraft’s essay suffered in reputation after her husband, William Godwin, published a biography of her after her death. His details of her private life conflicted with the orthodoxy of the time, and cast a pall on her writing for nearly a century. Still, her work is viewed as having been influential on the women’s suffrage movement in the U.S. that began in the mid-19th century, and as a precursor to modern feminist philosophy.",
+  "subjects": [
+    "Feminism",
+    "Women's rights--Great Britain",
+    "Women--Education--Great Britain",
+    "Women--History--19th century"
+  ],
+  "genres": [
+    "Nonfiction",
+    "Philosophy"
+  ],
+  "word_count": 83264,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-8ef21a6ea10a5383/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 402281,
+    "sha256": "b62da541906dc8334dec2522a593326794ee1f5a1119bd5ca1a8893860e906ff",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-8ef21a6ea10a5383/cover.jpg",
+    "sha256": "46d6540662332351708d1b43c0111d3dcf104eba8f32b700f2c3ffff9922e7ee",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-8ef21a6ea10a5383/cover-master.jpg",
+    "master_sha256": "de099051169d11dac79680cf2add93367d03049169e325cef8ae4a47307a471f",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-8ef21a6ea10a5383/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "套色石版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-8ef21a6ea10a5383/f2/cover-embedded.jpg",
+      "bytes": 182152,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "5b0ad248020f598e2ed88ae2319ed9909b0c47628d03c15c0e58dc02a479804f"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/mary-wollstonecraft/a-vindication-of-the-rights-of-woman",
+    "repository": "https://github.com/standardebooks/mary-wollstonecraft_a-vindication-of-the-rights-of-woman",
+    "commit": "987973f20be6cf2eb7e2082ee225e6c0433b9256",
+    "archive_sha256": "ddd82066bac9cfd8e40fae6629f169c5415d766fd37af9cfccbb5cdc4f82d775",
+    "license_url": "https://github.com/standardebooks/mary-wollstonecraft_a-vindication-of-the-rights-of-woman/blob/987973f20be6cf2eb7e2082ee225e6c0433b9256/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-8ef21a6ea10a5383/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-8ef21a6ea10a5383/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1289702,
+    "sha256": "b80c70f2dd8f97eb6ad13b64c3d36bc31d39249e2c087e1cb671935f5f3daeee",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

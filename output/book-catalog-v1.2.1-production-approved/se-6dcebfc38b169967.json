@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-6dcebfc38b169967",
+  "title": "The Memoirs of Sherlock Holmes",
+  "authors": [
+    "Arthur Conan Doyle"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": false,
+  "selection_reason_zh": "以案件和线索推动情节，补充连续听书的故事类型。",
+  "abstract_en": "The world’s first consulting detective and his companion investigate further crimes and mysteries, culminating in a life-or-death struggle with an evil nemesis.",
+  "description_html_en": "\n\t\t\t<p><i>The Memoirs of Sherlock Holmes</i>, published in 1894, is the second collection of <a href=\"https://standardebooks.org/collections/sherlock-holmes\">Sherlock Holmes</a> stories published in book form. All of the stories included in the collection previously appeared in <i>The Strand Magazine</i> between 1892 and 1893. They purport to be the accounts given by Dr. John Watson of the more remarkable cases in which his friend Mr. Sherlock Holmes becomes involved in his role as a consulting detective.</p>\n\t\t\t<p>This collection has several memorable features. The first British edition omitted the story “The Adventure of the Cardboard Box” which appeared in <i>The Strand</i> in 1893. This story did appear in the very first American edition of the collection, immediately following “Silver Blaze,” but it was quickly replaced by a revised edition which omitted it. Apparently these omissions were at the specific request of the author, who was concerned that its inclusion of the theme of adultery would make it unsuitable for younger readers. The story was, however, eventually included in the later collection <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle/his-last-bow\"><i>His Last Bow</i></a>, but it is out of chronological position there. In this Standard Ebooks edition (as in most modern British editions), we have included this story to restore it to its correct chronological place in the Holmes canon.</p>\n\t\t\t<p><i>The Memoirs of Sherlock Holmes</i> is also notable because by this time <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Doyle</a> had tired of the Holmes character and decided to kill him off, so that this was intended to be the last Holmes collection ever to be published. It contains several of the best-known Holmes stories, including “Silver Blaze,” “The Musgrave Ritual,” and “The Greek Interpreter,” which introduces Sherlock’s brother Mycroft; and of course “The Final Problem” in which Holmes struggles with his nemesis Professor Moriarty.</p>\n\t\t",
+  "description_text_en": "The Memoirs of Sherlock Holmes, published in 1894, is the second collection of Sherlock Holmes stories published in book form. All of the stories included in the collection previously appeared in The Strand Magazine between 1892 and 1893. They purport to be the accounts given by Dr. John Watson of the more remarkable cases in which his friend Mr. Sherlock Holmes becomes involved in his role as a consulting detective.\n\nThis collection has several memorable features. The first British edition omitted the story “The Adventure of the Cardboard Box” which appeared in The Strand in 1893. This story did appear in the very first American edition of the collection, immediately following “Silver Blaze,” but it was quickly replaced by a revised edition which omitted it. Apparently these omissions were at the specific request of the author, who was concerned that its inclusion of the theme of adultery would make it unsuitable for younger readers. The story was, however, eventually included in the later collection His Last Bow, but it is out of chronological position there. In this Standard Ebooks edition (as in most modern British editions), we have included this story to restore it to its correct chronological place in the Holmes canon.\n\nThe Memoirs of Sherlock Holmes is also notable because by this time Doyle had tired of the Holmes character and decided to kill him off, so that this was intended to be the last Holmes collection ever to be published. It contains several of the best-known Holmes stories, including “Silver Blaze,” “The Musgrave Ritual,” and “The Greek Interpreter,” which introduces Sherlock’s brother Mycroft; and of course “The Final Problem” in which Holmes struggles with his nemesis Professor Moriarty.",
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories, English"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery",
+    "Shorts"
+  ],
+  "word_count": 95478,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-6dcebfc38b169967/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 403323,
+    "sha256": "025fe8d341275892cc5cccb75c2a9e4fbf5ca3b7071bd4e84271c82103d8c69d",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-6dcebfc38b169967/cover.jpg",
+    "sha256": "1f5d14746dab134501a7a7e9db0c239a1957e7329b9573a84b7240b9acf728fe",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-6dcebfc38b169967/cover-master.jpg",
+    "master_sha256": "f9c9b03d6dadeba65446368b82557079a43c4f39f7092f6092ee819439f4fb57",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-6dcebfc38b169967/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "侦探手稿钢笔画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-6dcebfc38b169967/f2/cover-embedded.jpg",
+      "bytes": 178398,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "4896e76abf76572522cfa7ac91abf401252966b548f7f9c338cd6b0dff4e4e4a"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-memoirs-of-sherlock-holmes",
+    "repository": "https://github.com/standardebooks/arthur-conan-doyle_the-memoirs-of-sherlock-holmes",
+    "commit": "c71ca13457d31f6c0615421f9031932d43af5e28",
+    "archive_sha256": "ddeb715860377377404260cd3de0466488e6dfd810490b00596a23c99a4b8d33",
+    "license_url": "https://github.com/standardebooks/arthur-conan-doyle_the-memoirs-of-sherlock-holmes/blob/c71ca13457d31f6c0615421f9031932d43af5e28/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-6dcebfc38b169967/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-6dcebfc38b169967/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2142082,
+    "sha256": "603a6f0d504dc11523665ab2bd0800302ae7e315431d1da3e9a22e299f7053d5",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

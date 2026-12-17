@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-8f78ce2b2e72bff8",
+  "title": "The Turn of the Screw",
+  "authors": [
+    "Henry James"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "gothic",
+  "category_zh": "哥特与奇谭",
+  "featured": false,
+  "selection_reason_zh": "悬念、心理及超自然题材，作为成人阅读选项而非儿童推荐。",
+  "abstract_en": "A governess moves in to a haunted manor.",
+  "description_html_en": "\n\t\t\t<p>One of the most famous ghost stories in literature, <i>The Turn of the Screw</i> earned its place in the annals of influential English novellas not for its qualities as a gothic ghost story, but rather for the many complex and subtle ways the reader can come to opposing conclusions as to tale’s very nature. Are the ghosts the governess sees real, or are they figments of her quiet insanity?</p>\n\t\t\t<p><i>The Turn of the Screw</i> was originally published as a serial, and later went through many revisions by <a href=\"https://standardebooks.org/ebooks/henry-james\">James</a> himself. Though there aren’t any overt suggestion that James intended his novella to be anything but a simple ghost story, the ambiguity in the narrative has captured the imagination of generations of readers and critics.</p>\n\t\t",
+  "description_text_en": "One of the most famous ghost stories in literature, The Turn of the Screw earned its place in the annals of influential English novellas not for its qualities as a gothic ghost story, but rather for the many complex and subtle ways the reader can come to opposing conclusions as to tale’s very nature. Are the ghosts the governess sees real, or are they figments of her quiet insanity?\n\nThe Turn of the Screw was originally published as a serial, and later went through many revisions by James himself. Though there aren’t any overt suggestion that James intended his novella to be anything but a simple ghost story, the ambiguity in the narrative has captured the imagination of generations of readers and critics.",
+  "subjects": [
+    "Governesses--Fiction",
+    "Children--Fiction",
+    "England--Fiction"
+  ],
+  "genres": [
+    "Fiction",
+    "Horror"
+  ],
+  "word_count": 42795,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-8f78ce2b2e72bff8/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 311891,
+    "sha256": "ad5d9064ec8a0960358fbaf75e3a50c14625dcede4e54171b4d0289e2a09fe81",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-8f78ce2b2e72bff8/cover.jpg",
+    "sha256": "9557fa307b5ccd38414a7141c4ea32367b1398aea575dfe714a8a899165a0bcb",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-8f78ce2b2e72bff8/cover-master.jpg",
+    "master_sha256": "7c2b90e72b658dbd278e3ec36eb3cfec4e35cc72250b627d9f65260750b7aeb9",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-8f78ce2b2e72bff8/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "剪纸拼贴",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-8f78ce2b2e72bff8/f2/cover-embedded.jpg",
+      "bytes": 182198,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "1df5b2ee9ccd836a69dbfa7e0d31e2a0328a230a8c3c9ac6947972be53cef2f1"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/henry-james/the-turn-of-the-screw",
+    "repository": "https://github.com/standardebooks/henry-james_the-turn-of-the-screw",
+    "commit": "881a0bf3da13af3044fbb07252cdf080a1ee2d84",
+    "archive_sha256": "07a700d12f0312238d532f3c8e5ba89bbe8ab521a8990110065dde8da47d1178",
+    "license_url": "https://github.com/standardebooks/henry-james_the-turn-of-the-screw/blob/881a0bf3da13af3044fbb07252cdf080a1ee2d84/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-8f78ce2b2e72bff8/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-8f78ce2b2e72bff8/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1493585,
+    "sha256": "bb110c19a9eb6b3edce5367f7cb4b2b974cccb1be5045ba1731ed2788d67b7db",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

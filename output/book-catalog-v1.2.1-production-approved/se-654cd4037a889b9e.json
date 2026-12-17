@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-654cd4037a889b9e",
+  "title": "The Island of Doctor Moreau",
+  "authors": [
+    "H. G. Wells"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "science-fiction",
+  "category_zh": "科幻与幻想",
+  "featured": false,
+  "selection_reason_zh": "早期科幻及幻想叙事，覆盖时间旅行、异世界和社会想象。",
+  "abstract_en": "A shipwrecked man is rescued by a boat and left on a strange island owned by a physiologist who experiments in vivisection.",
+  "description_html_en": "\n\t\t\t<p><i>The Island of Doctor Moreau</i> is the narration of Edward Prendick, a shipwrecked man who finds himself on a mysterious island full of humanoid animal creatures. He comes to find that these creatures are the work of Dr. Moreau, a man who experiments in vivisection, and his assistant Montgomery.</p>\n\t\t\t<p>The story of Dr. Moreau’s island began as an article in the January, 1895 issue of <i>Saturday Review</i>. It was later adapted into a novel. Its themes reflect concerns growing in the society of the day, like the cruelty of vivisection, degenerationism, and the theory of evolution.</p>\n\t\t",
+  "description_text_en": "The Island of Doctor Moreau is the narration of Edward Prendick, a shipwrecked man who finds himself on a mysterious island full of humanoid animal creatures. He comes to find that these creatures are the work of Dr. Moreau, a man who experiments in vivisection, and his assistant Montgomery.\n\nThe story of Dr. Moreau’s island began as an article in the January, 1895 issue of Saturday Review. It was later adapted into a novel. Its themes reflect concerns growing in the society of the day, like the cruelty of vivisection, degenerationism, and the theory of evolution.",
+  "subjects": [
+    "Science fiction",
+    "Shipwreck survival--Fiction",
+    "Animal experimentation--Fiction",
+    "Islands--Fiction"
+  ],
+  "genres": [
+    "Science Fiction"
+  ],
+  "word_count": 43618,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-654cd4037a889b9e/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 308060,
+    "sha256": "7fb7b85277b995c05a7c0b529d176a7eba0a3ba8ebb5211f38e1932885345353",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-654cd4037a889b9e/cover.jpg",
+    "sha256": "1cb68f36313a1c183a17b90751978ae2b13ba2211ab6a83f901693b6e18c446c",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-654cd4037a889b9e/cover-master.jpg",
+    "master_sha256": "07efea31e5b675a60427965d1aa72ca3c7987ca78b371e5520afd49742cd357c",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-654cd4037a889b9e/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "现代油画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-654cd4037a889b9e/f2/cover-embedded.jpg",
+      "bytes": 177587,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "851114d03d43f83a387a2e4750c1dd283847734d90daa4bb1146f57a5e864032"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/h-g-wells/the-island-of-doctor-moreau",
+    "repository": "https://github.com/standardebooks/h-g-wells_the-island-of-doctor-moreau",
+    "commit": "b0c7408dd994bee0b00c8870a089d1aa0d4bd42c",
+    "archive_sha256": "eb97ef06a2d3a09676bb007ab880309aff2df56b8676a4d7418a1ab89b35b150",
+    "license_url": "https://github.com/standardebooks/h-g-wells_the-island-of-doctor-moreau/blob/b0c7408dd994bee0b00c8870a089d1aa0d4bd42c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-654cd4037a889b9e/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-654cd4037a889b9e/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1495588,
+    "sha256": "95400d6592bbde70ba50c717a016322dae91b9b1d5fab1061cd2456a9106ca02",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

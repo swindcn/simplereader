@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-60efa6522f2b1bfe",
+  "title": "The Railway Children",
+  "authors": [
+    "E. Nesbit"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "After their father is forced to leave them, three children and their mother must live in near-poverty in the country, where their lives are enlivened by the nearby presence of a railway line.",
+  "description_html_en": "\n\t\t\t<p><i>The Railway Children</i> is <a href=\"https://standardebooks.org/ebooks/e-nesbit\">Edith Nesbit’s</a> most well-known and well-loved book for young readers. Since its first book publication in 1906, it has been made into movies, radio plays and television series several times, dramatised in the theatre, performed in actual railway stations, and even turned into a musical.</p>\n\t\t\t<p>It tells the story of three children: Roberta, Peter and Phyllis, who with their mother are forced to leave their comfortable suburban home and go to live in a small cottage in the country, after their father is taken away from them for what at first seem inexplicable reasons. They live there very quietly, not going to school, whilst their mother writes stories and poems to earn a small income. The children’s lives, however, are greatly enlivened by their proximity to a nearby railway line and station, in which they take great interest. They befriend the railway staff and have several adventures in which they demonstrate considerable initiative and courage.</p>\n\t\t\t<p>One unusual topic touched on by the book is the then-current Russia-Japan war, which divided opinion in England. Nesbit was clearly opposed to the actions of the Tsarist government of Russia, and she introduces into the story a <a href=\"https://standardebooks.org/ebooks/leo-tolstoy\">Tolstoy</a>-like Russian writer who has escaped from a prison camp in Siberia, to which he was condemned for publishing a book espousing his liberal views.</p>\n\t\t",
+  "description_text_en": "The Railway Children is Edith Nesbit’s most well-known and well-loved book for young readers. Since its first book publication in 1906, it has been made into movies, radio plays and television series several times, dramatised in the theatre, performed in actual railway stations, and even turned into a musical.\n\nIt tells the story of three children: Roberta, Peter and Phyllis, who with their mother are forced to leave their comfortable suburban home and go to live in a small cottage in the country, after their father is taken away from them for what at first seem inexplicable reasons. They live there very quietly, not going to school, whilst their mother writes stories and poems to earn a small income. The children’s lives, however, are greatly enlivened by their proximity to a nearby railway line and station, in which they take great interest. They befriend the railway staff and have several adventures in which they demonstrate considerable initiative and courage.\n\nOne unusual topic touched on by the book is the then-current Russia-Japan war, which divided opinion in England. Nesbit was clearly opposed to the actions of the Tsarist government of Russia, and she introduces into the story a Tolstoy-like Russian writer who has escaped from a prison camp in Siberia, to which he was condemned for publishing a book espousing his liberal views.",
+  "subjects": [
+    "Railroads--Fiction",
+    "Country life--England--Fiction",
+    "England--Fiction",
+    "Family life--Fiction",
+    "Brothers and sisters--Fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 59703,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-60efa6522f2b1bfe/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 332165,
+    "sha256": "cd1e6127b37e1e5571c994e64754d0f09f013957ac6d95a62f88eca1eb0dd90c",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-60efa6522f2b1bfe/cover.jpg",
+    "sha256": "4f65ebf9e5f23fbb1fb337b8caddf336597a03a9cb35f12cd5956eed93f46881",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-60efa6522f2b1bfe/cover-master.jpg",
+    "master_sha256": "0c5de5f815e43706655a39132072711ea97d2107e40752bc5dfb512dfd547ed0",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-60efa6522f2b1bfe/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "织物刺绣",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-60efa6522f2b1bfe/f2/cover-embedded.jpg",
+      "bytes": 176392,
+      "dimensions": [
+        640,
+        960
+      ],
+      "quality": 64,
+      "sha256": "99cfa892f0ab89377a4f763a47ea9a9e0fbf89404ff67203698fa566f5a2c7aa"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/e-nesbit/the-railway-children",
+    "repository": "https://github.com/standardebooks/e-nesbit_the-railway-children",
+    "commit": "46d51142c180605d6e1f4d921305f7582a783184",
+    "archive_sha256": "125b7187a61b730692d00e24d21eea995900f128e40f6545436a4f070f5bee96",
+    "license_url": "https://github.com/standardebooks/e-nesbit_the-railway-children/blob/46d51142c180605d6e1f4d921305f7582a783184/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-60efa6522f2b1bfe/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-60efa6522f2b1bfe/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2957815,
+    "sha256": "22d6228bfb6683221c61f4074b9d4b9d294b2bee8d00b0cfe39137d42f08508b",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

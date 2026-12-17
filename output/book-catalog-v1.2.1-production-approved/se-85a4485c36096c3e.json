@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-85a4485c36096c3e",
+  "title": "The Voyage of the Beagle",
+  "authors": [
+    "Charles Darwin"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": false,
+  "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+  "abstract_en": "Darwin’s personal account of his 1831 voyage around the world investigating the geology, botany, and zoology of various lands.",
+  "description_html_en": "\n\t\t\t<p>In 1831, the twenty-two-year old <a href=\"https://standardebooks.org/ebooks/charles-darwin\">Charles Darwin</a> embarked on the Royal Navy ship H.M.S. <i>Beagle</i> as it set off on what was to be a five-year-long surveying expedition around South America and across the Pacific. Darwin was employed officially as a naturalist and geologist to assist in the survey, but unofficially as a companion to the captain, Robert Fitz Roy.</p>\n\t\t\t<p>Darwin was a keen and intelligent observer, and made a number of discoveries on the journey, including the observations at the Galapagos Archipelago which eventually led him to his theory of evolution (later outlined in <i><a href=\"https://standardebooks.org/ebooks/charles-darwin/the-origin-of-species\">The Origin of Species</a></i>). His voyage across the Pacific also led him to propose a now largely accepted theory of the formation of coral atolls.</p>\n\t\t\t<p>Darwin submitted his journal and notes as part of the official report of the expedition, but in 1839 he published a more readable account of his experiences in this book, initially titled <i>Journal of Researches Into the Natural History and Geology of the Countries Visited During the Voyage of H.M.S. Beagle Round the World Under the Command of Capt. Fitz Roy, R.N.</i>. The book quickly became very popular, and the publisher had to release a second edition later the same year. The revised and much simpler title <i>The Voyage of the Beagle</i> was only given to the work in 1905.</p>\n\t\t\t<p>Adding to the interest of Darwin’s detailed and thorough observations of nature and geology are his deeply critical remarks on the institution of slavery, which he witnessed during his time in Brazil. This of course was three decades before the Civil War in the United States which was fought over that issue.</p>\n\t\t",
+  "description_text_en": "In 1831, the twenty-two-year old Charles Darwin embarked on the Royal Navy ship H.M.S. Beagle as it set off on what was to be a five-year-long surveying expedition around South America and across the Pacific. Darwin was employed officially as a naturalist and geologist to assist in the survey, but unofficially as a companion to the captain, Robert Fitz Roy.\n\nDarwin was a keen and intelligent observer, and made a number of discoveries on the journey, including the observations at the Galapagos Archipelago which eventually led him to his theory of evolution (later outlined in The Origin of Species). His voyage across the Pacific also led him to propose a now largely accepted theory of the formation of coral atolls.\n\nDarwin submitted his journal and notes as part of the official report of the expedition, but in 1839 he published a more readable account of his experiences in this book, initially titled Journal of Researches Into the Natural History and Geology of the Countries Visited During the Voyage of H.M.S. Beagle Round the World Under the Command of Capt. Fitz Roy, R.N.. The book quickly became very popular, and the publisher had to release a second edition later the same year. The revised and much simpler title The Voyage of the Beagle was only given to the work in 1905.\n\nAdding to the interest of Darwin’s detailed and thorough observations of nature and geology are his deeply critical remarks on the institution of slavery, which he witnessed during his time in Brazil. This of course was three decades before the Civil War in the United States which was fought over that issue.",
+  "subjects": [
+    "Natural history",
+    "Beagle Expedition (1831-1836)",
+    "Geology",
+    "Voyages around the world--History--19th century",
+    "South America--Discovery and exploration"
+  ],
+  "genres": [
+    "Nonfiction"
+  ],
+  "word_count": 198529,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-85a4485c36096c3e/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 3089670,
+    "sha256": "d229ef493ef26d2d5dade8fa867e1aa1a4fe15c3007c94b18d23b591e47a3146",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-85a4485c36096c3e/cover.jpg",
+    "sha256": "f9047c842625b23485cf55dc44943ded31c574f9048e6cd5335b329535f30980",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-85a4485c36096c3e/cover-master.jpg",
+    "master_sha256": "f4a993f166755a12329b76b7178eb4d910051c6488e86f6a81d0e95885a2aff7",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-85a4485c36096c3e/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "蓝晒",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-85a4485c36096c3e/f2/cover-embedded.jpg",
+      "bytes": 184301,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "e280e203e1155d2b8460136b9f39d5be00cbf00a0e911acfce92dd24b167ef64"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/charles-darwin/the-voyage-of-the-beagle",
+    "repository": "https://github.com/standardebooks/charles-darwin_the-voyage-of-the-beagle",
+    "commit": "c475474cf0a2820b0a1de19b7256e8221b0406fe",
+    "archive_sha256": "e6f3654798bd593f953d528146859c304f3f0b33f288fc026b995e33507f4fcf",
+    "license_url": "https://github.com/standardebooks/charles-darwin_the-voyage-of-the-beagle/blob/c475474cf0a2820b0a1de19b7256e8221b0406fe/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-85a4485c36096c3e/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-85a4485c36096c3e/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 5487732,
+    "sha256": "1071482a394b3b4ee881b0af3d9657b424ab2fd868951abe3fd13de7cd678706",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

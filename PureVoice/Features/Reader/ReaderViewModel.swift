@@ -19,6 +19,119 @@ struct ReaderNavigationRequest: Equatable, Identifiable {
         self.locator = locator
         self.reportsFailure = reportsFailure
     }
+
+    func resolvedLink(in publication: Publication) -> Link? {
+        guard let url = AnyURL(string: href), var link = publication.linkWithHREF(url) else { return nil }
+        // Manifest lookup may strip fragments when falling back to its resource.
+        link.href = href
+        return link
+    }
+}
+
+enum ReaderChapterDirection: Equatable {
+    case previous
+    case next
+}
+
+enum ReaderChapterNavigationOutcome: Equatable {
+    case moved(title: String)
+    case boundary(message: String)
+    case unavailable(message: String)
+}
+
+enum PublicationReadingFilter {
+    static func isPublicationNotes(_ href: String) -> Bool {
+        href.resourceHREF.split(separator: "/").last == "publication-notes.xhtml"
+    }
+
+    static func readableTopLevelChapters(in entries: [ReaderTOCEntry]) -> [ReaderTOCEntry] {
+        var seen = Set<String>()
+        var result: [ReaderTOCEntry] = []
+        for entry in entries.reversed() {
+            guard !isLikelyNavigationEntry(title: entry.title, href: entry.href),
+                  seen.insert(entry.href).inserted else { continue }
+            result.append(entry)
+        }
+        return result.reversed()
+    }
+
+    static func navigationResourceHREFs(in entries: [ReaderTOCEntry]) -> Set<String> {
+        var bodyResources = PublicationResourceLookup<Bool>()
+        for entry in entries where !isLikelyNavigationEntry(title: entry.title, href: entry.href) {
+            bodyResources.insert(true, for: entry.href)
+        }
+        return Set(entries.filter {
+            isLikelyNavigationEntry(title: $0.title, href: $0.href) && !bodyResources.containsMatch(for: $0.href)
+        }.map { $0.href.resourceHREF })
+    }
+
+    static func targetChapterIndex(
+        for direction: ReaderChapterDirection,
+        currentResource: String?,
+        in chapters: [ReaderTOCEntry]
+    ) -> Int? {
+        guard !chapters.isEmpty else { return nil }
+        let currentResource = currentResource?.resourceHREF
+
+        if let currentResource, isLikelyNavigationResource(currentResource) {
+            return direction == .next ? chapters.startIndex : nil
+        }
+
+        guard let currentIndex = currentResource.flatMap({ resource in
+            chapters.lastIndex { resourceHREFsMatch($0.href, resource) }
+        }) else {
+            return direction == .next ? chapters.startIndex : nil
+        }
+
+        switch direction {
+        case .previous:
+            return currentIndex - 1
+        case .next:
+            return currentIndex + 1
+        }
+    }
+
+    static func isLikelyNavigationResource(_ href: String) -> Bool {
+        let resource = href.resourceHREF
+            .removingPercentEncoding?
+            .lowercased()
+            ?? href.resourceHREF.lowercased()
+        let filename = resource.split(separator: "/").last.map(String.init) ?? resource
+        let basename = filename.split(separator: ".").first.map(String.init) ?? filename
+        return ["nav", "toc", "contents", "table-of-contents"].contains(basename)
+    }
+
+    static func isLikelyNavigationEntry(title: String?, href: String) -> Bool {
+        isLikelyNavigationResource(href) || isLikelyNavigationTitle(title)
+            || (isPublicationNotes(href) && (href.contains("#lucidread-note-") ||
+                href.hasSuffix("#source") || title == "Publication Information" || title == "Source & License"))
+    }
+
+    static func resourceHREFsMatch(_ lhs: String, _ rhs: String) -> Bool {
+        let lhs = normalizedResourceHREF(lhs)
+        let rhs = normalizedResourceHREF(rhs)
+        guard !lhs.isEmpty, !rhs.isEmpty else { return false }
+        return lhs == rhs
+            || lhs.hasSuffix("/\(rhs)")
+            || rhs.hasSuffix("/\(lhs)")
+    }
+
+    private static func isLikelyNavigationTitle(_ title: String?) -> Bool {
+        guard let title else { return false }
+        let normalized = title
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+            .lowercased()
+            .filter { !$0.isWhitespace && $0 != "-" && $0 != "_" }
+
+        return ["目录", "目錄", "toc", "contents", "tableofcontents"].contains(normalized)
+    }
+
+    static func normalizedResourceHREF(_ href: String) -> String {
+        let decoded = href.resourceHREF.removingPercentEncoding ?? href.resourceHREF
+        return decoded
+            .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            .lowercased()
+    }
 }
 
 @MainActor
@@ -33,6 +146,8 @@ final class ReaderViewModel: ObservableObject {
     @Published var isTableOfContentsPresented = false
     @Published private(set) var navigationRequest: ReaderNavigationRequest?
     @Published private(set) var speechHighlightLocator: Locator?
+    @Published private(set) var isFollowingListening = true
+    private(set) var latestListeningLocator: Locator?
     @Published private(set) var errorMessage: String?
 
     var isReady: Bool { openedPublication != nil && !isLoading }
@@ -101,6 +216,9 @@ final class ReaderViewModel: ObservableObject {
         currentLocator = locator
         updateChapter(for: locator.href.string)
 
+        // Visual browsing is temporary while the speech session owns saved progress.
+        guard latestListeningLocator == nil else { return }
+
         do {
             pendingPosition = try publication.readingPosition(from: locator)
             schedulePersistence()
@@ -116,6 +234,7 @@ final class ReaderViewModel: ObservableObject {
             errorMessage = "无法打开所选章节。"
             return
         }
+        beginManualBrowsing()
         navigationRequest = ReaderNavigationRequest(href: entry.href)
         isTableOfContentsPresented = false
     }
@@ -125,16 +244,20 @@ final class ReaderViewModel: ObservableObject {
             errorMessage = "无法返回到当前听书位置。"
             return
         }
+        recordListeningCheckpoint(locator)
+        guard isFollowingListening else { return }
         currentLocator = locator
         updateChapter(for: locator.href.string)
-        navigationRequest = ReaderNavigationRequest(href: locator.href.string, locator: locator)
+        navigationRequest = ReaderNavigationRequest(href: locator.href.string, locator: locator, reportsFailure: false)
     }
 
     func followListening(at locator: Locator) {
         guard openedPublication?.readiumPublication.linkWithHREF(locator.href) != nil else {
-            errorMessage = "无法跟随当前听书位置。"
+            clearSpeechHighlight()
             return
         }
+        recordListeningCheckpoint(locator)
+        guard isFollowingListening else { return }
         currentLocator = locator
         updateChapter(for: locator.href.string)
         speechHighlightLocator = locator
@@ -147,6 +270,79 @@ final class ReaderViewModel: ObservableObject {
 
     func clearSpeechHighlight() {
         speechHighlightLocator = nil
+    }
+
+    private func recordListeningCheckpoint(_ locator: Locator) {
+        if latestListeningLocator == nil {
+            persistenceTask?.cancel()
+            pendingPosition = nil
+        }
+        latestListeningLocator = locator
+    }
+
+    func beginManualBrowsing() {
+        guard latestListeningLocator != nil, isFollowingListening else { return }
+        isFollowingListening = false
+        navigationRequest = nil
+        clearSpeechHighlight()
+    }
+
+    func resumeListeningFollow() {
+        guard let locator = latestListeningLocator else { return }
+        isFollowingListening = true
+        followListening(at: locator)
+    }
+
+    func followFromVisiblePage(_ locator: Locator) {
+        recordListeningCheckpoint(locator)
+        isFollowingListening = true
+        speechHighlightLocator = locator
+        navigationRequest = nil
+    }
+
+    func finishListeningFollow() {
+        latestListeningLocator = nil
+        isFollowingListening = true
+        clearSpeechHighlight()
+    }
+
+    func navigateAdjacentChapter(_ direction: ReaderChapterDirection) -> ReaderChapterNavigationOutcome {
+        guard let index = openedPublication?.chapterIndex else {
+            return .unavailable(message: "没有可用章节")
+        }
+        let chapters = index.entries
+        guard !chapters.isEmpty else {
+            return .unavailable(message: "没有可用章节")
+        }
+
+        let boundaryMessage: String
+
+        switch direction {
+        case .previous:
+            boundaryMessage = "已经是第一章"
+        case .next:
+            boundaryMessage = "已经是最后一章"
+        }
+
+        guard let targetIndex = index.targetIndex(
+            for: direction,
+            locator: currentLocator ?? initialLocator
+        ) else {
+            return .boundary(message: boundaryMessage)
+        }
+        guard chapters.indices.contains(targetIndex) else {
+            return .boundary(message: boundaryMessage)
+        }
+
+        let entry = chapters[targetIndex]
+        guard let locator = index.locator(at: targetIndex) else {
+            return .unavailable(message: "无法定位章节")
+        }
+        beginManualBrowsing()
+        navigationRequest = ReaderNavigationRequest(href: entry.href, locator: locator)
+        currentLocator = locator
+        updateChapter(for: entry.href)
+        return .moved(title: entry.title)
     }
 
     func reportNavigationFailure() {
@@ -225,11 +421,17 @@ final class ReaderViewModel: ObservableObject {
 
     private func updateChapter(for href: String?) {
         guard let href,
-              let title = Self.chapterTitle(containing: href, in: tableOfContents),
+              let title = logicalChapterTitle() ?? Self.chapterTitle(containing: href, in: tableOfContents),
               title != chapterTitle
         else { return }
         chapterTitle = title
         chapterFocusGeneration += 1
+    }
+
+    private func logicalChapterTitle() -> String? {
+        guard let index = openedPublication?.chapterIndex,
+              let current = index.currentIndex(for: currentLocator ?? initialLocator) else { return nil }
+        return index.entries[current].title
     }
 
     private static func chapterTitle(containing href: String, in entries: [ReaderTOCEntry]) -> String? {

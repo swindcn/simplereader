@@ -1,0 +1,56 @@
+name: PiperLab
+options:
+  deploymentTarget:
+    iOS: "16.0"
+packages:
+  Sherpa:
+    url: https://github.com/k2-fsa/sherpa-onnx
+    exactVersion: 2.0.4
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: 76BHMG6ZQS
+    CODE_SIGN_STYLE: Automatic
+targets:
+  PiperLab:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: Resources/Voice
+        type: folder
+        buildPhase: resources
+      - path: Resources/Notices.md
+        buildPhase: resources
+      - path: Resources/long-reading.txt
+        buildPhase: resources
+    dependencies:
+      - package: Sherpa
+        product: sherpa-onnx
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.simplevoice.piperlab
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Piper Lab
+        INFOPLIST_KEY_UIBackgroundModes: [audio]
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        TARGETED_DEVICE_FAMILY: "1,2"
+  PiperLabTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: PiperLab
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.simplevoice.piperlab.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  PiperLab:
+    build:
+      targets:
+        PiperLab: all
+    test:
+      targets: [PiperLabTests]

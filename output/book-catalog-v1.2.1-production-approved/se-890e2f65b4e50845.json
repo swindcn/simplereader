@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "se-890e2f65b4e50845",
+  "title": "Mansfield Park",
+  "authors": [
+    "Jane Austen"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "classics",
+  "category_zh": "经典小说",
+  "featured": false,
+  "selection_reason_zh": "以人物与社会叙事为主，构成英文经典阅读主书架。",
+  "abstract_en": "A young girl is sent to live with her wealthy relatives at a country estate, where she must navigate adolescence and young adulthood.",
+  "description_html_en": "\n\t\t\t<p>At the age of 10, Fanny Price, the daughter of a poor Portsmouth family, is sent to live with her wealthy uncle’s family, the Bertrams, at the country estate of Mansfield Park. The Bertrams treat her cruelly at first, and Fanny has trouble fitting in. Her female cousins, Maria and Julia, are fashionable and vapid, and her elder male cousin, Tom, is a drunk. The only family member she feels a connection to is the younger Edmund, who is preparing for life in the clergy.</p>\n\t\t\t<p>When her uncle leaves to manage business in Antigua, Henry and Mary Crawford, siblings from the region, come to live at Mansfield Park as well. Their arrival begins a series of romantic engagements that strains the entire family’s relationships.</p>\n\t\t\t<p><i>Mansfield Park</i> is unusual in that despite it being a great public success, with the first edition selling out in six months and a second edition selling out two years later, it wasn’t publicly reviewed until 1821, seven years after it was first published. Contemporary reviews were generally good, praising the novel’s morality. Modern reviews are more mixed, making it one of <a href=\"https://standardebooks.org/ebooks/jane-austen\">Austen’s</a> more controversial works. Modern critics have called it everything from eccentric and difficult to thoughtful and profound, with any number of interpretations possible depending on the lens one views the work through.</p>\n\t\t",
+  "description_text_en": "At the age of 10, Fanny Price, the daughter of a poor Portsmouth family, is sent to live with her wealthy uncle’s family, the Bertrams, at the country estate of Mansfield Park. The Bertrams treat her cruelly at first, and Fanny has trouble fitting in. Her female cousins, Maria and Julia, are fashionable and vapid, and her elder male cousin, Tom, is a drunk. The only family member she feels a connection to is the younger Edmund, who is preparing for life in the clergy.\n\nWhen her uncle leaves to manage business in Antigua, Henry and Mary Crawford, siblings from the region, come to live at Mansfield Park as well. Their arrival begins a series of romantic engagements that strains the entire family’s relationships.\n\nMansfield Park is unusual in that despite it being a great public success, with the first edition selling out in six months and a second edition selling out two years later, it wasn’t publicly reviewed until 1821, seven years after it was first published. Contemporary reviews were generally good, praising the novel’s morality. Modern reviews are more mixed, making it one of Austen’s more controversial works. Modern critics have called it everything from eccentric and difficult to thoughtful and profound, with any number of interpretations possible depending on the lens one views the work through.",
+  "subjects": [
+    "England--Fiction",
+    "Young women--Fiction",
+    "Love stories",
+    "Domestic fiction",
+    "Country homes--Fiction",
+    "Adoptees--Fiction",
+    "Children of the rich--Fiction",
+    "Cousins--Fiction",
+    "Uncles--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 159867,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-890e2f65b4e50845/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 583730,
+    "sha256": "e5e51eefa43870896799daddd41843c2c4938a5a128bdb262cb14adb29759ee3",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-890e2f65b4e50845/cover.jpg",
+    "sha256": "6bb0d9a31d525ea9f70715c43e6d4f90aaa553f67bb04af0fb0d0bee857c7342",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-890e2f65b4e50845/cover-master.jpg",
+    "master_sha256": "9d6cb317bf4a69015b7dc2618d33c839c9b2c8d68e23207284e097c861339b62",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-890e2f65b4e50845/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "钢笔淡彩",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-890e2f65b4e50845/f2/cover-embedded.jpg",
+      "bytes": 172695,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "11ba7d665ad7a0931856ea4d5bf7c2eaf54b941f0391eebb9e2a3f1f458f0ec1"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/jane-austen/mansfield-park",
+    "repository": "https://github.com/standardebooks/jane-austen_mansfield-park",
+    "commit": "e868a48f290f017e071b9c26c3ea62a7dc618e23",
+    "archive_sha256": "d5b38f85c5555eb629c181956e8ffa2633ea79cd5d96f9091311ee943a61f19f",
+    "license_url": "https://github.com/standardebooks/jane-austen_mansfield-park/blob/e868a48f290f017e071b9c26c3ea62a7dc618e23/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-890e2f65b4e50845/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-890e2f65b4e50845/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1784170,
+    "sha256": "768e2c5b75830f74c89bfb492832d6aa2632dafb7e353951e2a5cc9a4ef927bf",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

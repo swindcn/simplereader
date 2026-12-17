@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-fb72a79994abb358",
+  "title": "The Sketchbook of Geoffrey Crayon, Gent.",
+  "authors": [
+    "Washington Irving"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "short-fiction",
+  "category_zh": "短篇与中篇",
+  "featured": false,
+  "selection_reason_zh": "包含 Sleepy Hollow 等故事的散文与短篇合集，按具体篇目展示内容提示。",
+  "abstract_en": "A collection of 34 essays and short stories, including “The Legend of Sleepy Hollow” and “Rip Van Winkle.”",
+  "description_html_en": "\n\t\t\t<p>Initially published throughout 1819 and 1820, <i>The Sketchbook</i> is a collection of 34 essays and short stories, collected and ordered according to the Author’s Revised Edition published in 1848. <i>The Sketchbook</i> is the first publication to use <a href=\"https://standardebooks.org/ebooks/washington-irving\">Irving’s</a> pseudonym Geoffrey Crayon, which he would carry into later works.</p>\n\t\t\t<p>The stories vary in nature, from the comical “The Mutability of Literature” to the eerie and seemingly supernatural “The Legend of Sleepy Hollow,” but the personality of their narrator, Geoffrey Crayon, connects the stories and attracts their readers. Some stories are written on American topics, forming the need for separate American and English editions, and others consist of English life and landscape, written from the perspective of living in England for a time.</p>\n\t\t\t<p>Two of the stories, “The Legend of Sleepy Hollow” and “Rip Van Winkle,” are Irving’s most well-known works, and are presented as posthumous writings of fictional Dutch historian Diedrich Knickerbocker. From these stories came the iconic characters Rip Van Winkle, Ichabod Crane, and the Headless Horseman.</p>\n\t\t",
+  "description_text_en": "Initially published throughout 1819 and 1820, The Sketchbook is a collection of 34 essays and short stories, collected and ordered according to the Author’s Revised Edition published in 1848. The Sketchbook is the first publication to use Irving’s pseudonym Geoffrey Crayon, which he would carry into later works.\n\nThe stories vary in nature, from the comical “The Mutability of Literature” to the eerie and seemingly supernatural “The Legend of Sleepy Hollow,” but the personality of their narrator, Geoffrey Crayon, connects the stories and attracts their readers. Some stories are written on American topics, forming the need for separate American and English editions, and others consist of English life and landscape, written from the perspective of living in England for a time.\n\nTwo of the stories, “The Legend of Sleepy Hollow” and “Rip Van Winkle,” are Irving’s most well-known works, and are presented as posthumous writings of fictional Dutch historian Diedrich Knickerbocker. From these stories came the iconic characters Rip Van Winkle, Ichabod Crane, and the Headless Horseman.",
+  "subjects": [
+    "Irving, Washington, 1783-1859--Travel--England",
+    "England--Social life and customs--19th century",
+    "Fantasy fiction, American",
+    "Hudson River Valley (N.Y. and N.J.)--Fiction",
+    "Americans--England--History--19th century",
+    "Catskill Mountains Region (N.Y.)--Fiction"
+  ],
+  "genres": [
+    "Fantasy",
+    "Shorts"
+  ],
+  "word_count": 125153,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-fb72a79994abb358/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 537857,
+    "sha256": "10fb3541e71f44f4ab5bad4a64e8ad095601f4749f041cb497d86c43061ca1f7",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-fb72a79994abb358/cover.jpg",
+    "sha256": "7f4860413aeb2eb7b357d5dbbafc86158ffe5de5fad8d075ea12469595588738",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-fb72a79994abb358/cover-master.jpg",
+    "master_sha256": "b415975f35e40b35197f6c24107686c959c6c3d336de4519f0527f33a70089db",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-fb72a79994abb358/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "粉彩风景",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-fb72a79994abb358/f2/cover-embedded.jpg",
+      "bytes": 178086,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "bf8ef05d7401e471f3dc955b5c46951fcad52103ec1b2f5b083bf88c2baf48d9"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/washington-irving/the-sketchbook-of-geoffrey-crayon-gent",
+    "repository": "https://github.com/standardebooks/washington-irving_the-sketchbook-of-geoffrey-crayon-gent",
+    "commit": "460b98b672a87dcb6bb40cffe802e83662b8b349",
+    "archive_sha256": "d6d62f46e2a6440f63d022445432941d8d0e09cd4631ebb0dbb8336f4554b2db",
+    "license_url": "https://github.com/standardebooks/washington-irving_the-sketchbook-of-geoffrey-crayon-gent/blob/460b98b672a87dcb6bb40cffe802e83662b8b349/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-fb72a79994abb358/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-fb72a79994abb358/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1859044,
+    "sha256": "dfc5bde714d48f7473cbf1a862c74f80e4bd6ef92b730d0e8925aae944878db9",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

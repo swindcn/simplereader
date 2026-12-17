@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "id": "se-1875bad69bf33209",
+  "title": "The Adventures of Tom Sawyer",
+  "authors": [
+    "Mark Twain"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "A young boy growing up in Missouri gets into all sorts of trouble and, with his friend, stumbles on a treasure.",
+  "description_html_en": "\n\t\t\t<p>The irrepressible Tom Sawyer drives his Aunt Polly to distraction; she can’t decide whether to cry or laugh at his antics. He fights, falls in love, and finds adventure with two of his friends, one of whom will later become famous in his own right. Along the way he attends his own funeral, wins the girl by falsely confessing to something she did, and, most famously, convinces most of the boys in town to pay him for the privilege of painting his aunt’s fence.</p>\n\t\t\t<p><i>The Adventures of Tom Sawyer</i> was <a href=\"https://standardebooks.org/ebooks/mark-twain\">Mark Twain’s</a> first novel written solely by himself. Although he was already a well-known author, it was for autobiographical sketches (<i>The Innocents Abroad</i>) and novels written with others (<i>The Gilded Age</i>). In writing about Tom, Twain drew on his childhood growing up in Hannibal, Missouri, infusing the story with his usual biting satire and social commentary. In Tom Sawyer and his friends, Twain created young men who would long outlive him. Not without controversy over the years due to its language and negative depiction of a Native American, <i>The Adventures of Tom Sawyer</i> is arguably Twain’s most endearing, and enduring, work.</p>\n\t\t",
+  "description_text_en": "The irrepressible Tom Sawyer drives his Aunt Polly to distraction; she can’t decide whether to cry or laugh at his antics. He fights, falls in love, and finds adventure with two of his friends, one of whom will later become famous in his own right. Along the way he attends his own funeral, wins the girl by falsely confessing to something she did, and, most famously, convinces most of the boys in town to pay him for the privilege of painting his aunt’s fence.\n\nThe Adventures of Tom Sawyer was Mark Twain’s first novel written solely by himself. Although he was already a well-known author, it was for autobiographical sketches (The Innocents Abroad) and novels written with others (The Gilded Age). In writing about Tom, Twain drew on his childhood growing up in Hannibal, Missouri, infusing the story with his usual biting satire and social commentary. In Tom Sawyer and his friends, Twain created young men who would long outlive him. Not without controversy over the years due to its language and negative depiction of a Native American, The Adventures of Tom Sawyer is arguably Twain’s most endearing, and enduring, work.",
+  "subjects": [
+    "Humorous stories",
+    "Bildungsromans",
+    "Boys--Fiction",
+    "Male friendship--Fiction",
+    "Adventure stories",
+    "Missouri--Fiction",
+    "Sawyer, Tom (Fictitious character)--Fiction",
+    "Child witnesses--Fiction",
+    "Runaway children--Fiction",
+    "Mississippi River Valley--Fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 70812,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-1875bad69bf33209/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 386863,
+    "sha256": "96a0d12cd4a95a0be88149432e96af841f9e0bd32cc0a4e35c68dd33c45f9b5e",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-1875bad69bf33209/cover.jpg",
+    "sha256": "78bbaa553d0c55e1cd13a47964d39dd327c9128286e0692813cdd40d01e36601",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-1875bad69bf33209/cover-master.jpg",
+    "master_sha256": "d3dbc3b4d280a3a4cf6d50ae54dd3430b6ee1e2a1dcf1384348978de5698b3ea",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-1875bad69bf33209/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "套色石版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-1875bad69bf33209/f2/cover-embedded.jpg",
+      "bytes": 177841,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 72,
+      "sha256": "b2e4b1899b8e060a865962476122f6dcbc5cbdde63d51a60fa508aa1f0b8c306"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/mark-twain/the-adventures-of-tom-sawyer",
+    "repository": "https://github.com/standardebooks/mark-twain_the-adventures-of-tom-sawyer",
+    "commit": "ec755afdc6639a0141da9418a1b9574b73487752",
+    "archive_sha256": "331d74227bec62ea7b342edcb7d4f2f734a208910e09fdfd17ecdb8af281d510",
+    "license_url": "https://github.com/standardebooks/mark-twain_the-adventures-of-tom-sawyer/blob/ec755afdc6639a0141da9418a1b9574b73487752/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-1875bad69bf33209/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-1875bad69bf33209/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1957655,
+    "sha256": "098b315827efc9c9665dea297457508a0d5af829a8eb991a12ffe5d7fe48926d",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

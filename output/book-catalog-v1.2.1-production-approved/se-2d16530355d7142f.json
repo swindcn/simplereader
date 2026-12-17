@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "se-2d16530355d7142f",
+  "title": "The Adventures of Sherlock Holmes",
+  "authors": [
+    "Arthur Conan Doyle"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "mystery",
+  "category_zh": "悬疑推理",
+  "featured": true,
+  "selection_reason_zh": "按独立案件分次阅读，便于以一篇故事试用听书。",
+  "abstract_en": "The world’s first consulting detective investigates a variety of intriguing cases in the first Holmes short story collection.",
+  "description_html_en": "\n\t\t\t<p><i>The Adventures of Sherlock Holmes</i> was the first collection of <a href=\"https://standardebooks.org/collections/sherlock-holmes\">Sherlock Holmes</a> short stories <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Conan Doyle</a> published in book form, following the popular success of the novels <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle/a-study-in-scarlet\"><i>A Study in Scarlet</i></a> and <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle/the-sign-of-the-four\"><i>The Sign of the Four</i></a>, which introduced the characters of Dr. John Watson and the austere analytical detective Sherlock Holmes.</p>\n\t\t\t<p>The collection contains twelve stories, all originally published in <i>The Strand Magazine</i> between July 1891 and June 1892. Narrated by the first-person voice of Dr. Watson, they involve him and Holmes solving a series of mysterious cases.</p>\n\t\t\t<p>Some of the more well-known stories in this collection are “A Scandal in Bohemia,” in which Holmes comes up against a worthy opponent in the form of Irene Adler, whom Holmes forever after admiringly refers to as <em>the</em> woman; “The Redheaded League,” involving a bizarre scheme offering a well-paid sinecure to redheaded men; and “The Speckled Band,” in which Holmes and Watson save a young woman from a terrible death.</p>\n\t\t",
+  "description_text_en": "The Adventures of Sherlock Holmes was the first collection of Sherlock Holmes short stories Conan Doyle published in book form, following the popular success of the novels A Study in Scarlet and The Sign of the Four, which introduced the characters of Dr. John Watson and the austere analytical detective Sherlock Holmes.\n\nThe collection contains twelve stories, all originally published in The Strand Magazine between July 1891 and June 1892. Narrated by the first-person voice of Dr. Watson, they involve him and Holmes solving a series of mysterious cases.\n\nSome of the more well-known stories in this collection are “A Scandal in Bohemia,” in which Holmes comes up against a worthy opponent in the form of Irene Adler, whom Holmes forever after admiringly refers to as the woman; “The Redheaded League,” involving a bizarre scheme offering a well-paid sinecure to redheaded men; and “The Speckled Band,” in which Holmes and Watson save a young woman from a terrible death.",
+  "subjects": [
+    "Holmes, Sherlock (Fictitious character)--Fiction",
+    "Private investigators--England--Fiction",
+    "Detective and mystery stories, English"
+  ],
+  "genres": [
+    "Fiction",
+    "Mystery",
+    "Shorts"
+  ],
+  "word_count": 104582,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2d16530355d7142f/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 413270,
+    "sha256": "8c7e4c58630889c539089414ece1446ee702a1236a47537c1914b2d34f1ddfb7",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-2d16530355d7142f/cover.jpg",
+    "sha256": "e737d58272fc1e469da5dc62f2d5f5c1e7d66521d2872fcb8419387948694f7b",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-2d16530355d7142f/cover-master.jpg",
+    "master_sha256": "71c8077a726b40e12fd492ca24073c52491e01cfbf8eb8849cc144536d0b1d65",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-2d16530355d7142f/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "电影黑色悬疑",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-2d16530355d7142f/f2/cover-embedded.jpg",
+      "bytes": 167177,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "9a52b32de7e3258907fdf017160865880cb110f8ea1510a060dc95505cd859f3"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/arthur-conan-doyle/the-adventures-of-sherlock-holmes",
+    "repository": "https://github.com/standardebooks/arthur-conan-doyle_the-adventures-of-sherlock-holmes",
+    "commit": "c01033faf1a518ce2d24cc1bfa0f7b96c6a370a4",
+    "archive_sha256": "1a5d104545e7a00b7f3d9605bef19524b63ed56df4d4ae3d7a0b91721e052a00",
+    "license_url": "https://github.com/standardebooks/arthur-conan-doyle_the-adventures-of-sherlock-holmes/blob/c01033faf1a518ce2d24cc1bfa0f7b96c6a370a4/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-2d16530355d7142f/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2d16530355d7142f/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2209232,
+    "sha256": "ebe4ab7d1acc847bb5ba2510f913dc8e6c27ab7e06c0e4dfe4776e4ac9ace0d2",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

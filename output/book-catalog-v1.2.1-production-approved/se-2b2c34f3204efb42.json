@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "id": "se-2b2c34f3204efb42",
+  "title": "The Enchanted Castle",
+  "authors": [
+    "E. Nesbit"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "Three children discover a wonderful garden and castle, and come into possession of a magic ring which entangles them in many strange adventures.",
+  "description_html_en": "\n\t\t\t<p><i>The Enchanted Castle</i> is a novel for young readers by <a href=\"https://standardebooks.org/ebooks/e-nesbit\">Edith Nesbit</a>, who was writing in the late Victorian and early Edwardian era in Britain. As in her other children’s books, it begins in the everyday world but quickly brings in the fantastical and magical. A large part of the delight of Nesbit’s books is that her children behave in quite ordinary ways, getting into scrapes, getting dirty and their clothes torn, making decisions which seem right to them at the time but which are generally wrong-headed. It’s the contrast between the ordinariness of the children and the magical adventures they become involved in which makes the books so charming.</p>\n\t\t\t<p><i>The Enchanted Castle</i> was originally serialized in <i>The Strand Magazine</i> alongside stories by <a href=\"https://standardebooks.org/ebooks/rudyard-kipling\">Rudyard Kipling</a> and <a href=\"https://standardebooks.org/ebooks/arthur-conan-doyle\">Arthur Conan Doyle</a>. The first book edition was published in 1907.</p>\n\t\t\t<p>In the story, Kathleen and her brothers Gerald and Jimmy find a way into a remarkable garden designed to create a Palladian landscape, full of statues and pseudo-Classical temples and buildings. It is not long before they come across a sleeping Princess. They wake her, and she introduces them to an item of real magical value, a ring which makes its wearer invisible. But once on, the ring won’t come off! “Those of my readers who have gone about much with an invisible companion will not need to be told how awkward the whole business is,” comments the author, which is indicative of the simple and direct language she uses, and the humor of the books. Even the invisibility ring, however, is not quite as simple as it seems; and many interesting and amusing adventures follow.</p>\n\t\t",
+  "description_text_en": "The Enchanted Castle is a novel for young readers by Edith Nesbit, who was writing in the late Victorian and early Edwardian era in Britain. As in her other children’s books, it begins in the everyday world but quickly brings in the fantastical and magical. A large part of the delight of Nesbit’s books is that her children behave in quite ordinary ways, getting into scrapes, getting dirty and their clothes torn, making decisions which seem right to them at the time but which are generally wrong-headed. It’s the contrast between the ordinariness of the children and the magical adventures they become involved in which makes the books so charming.\n\nThe Enchanted Castle was originally serialized in The Strand Magazine alongside stories by Rudyard Kipling and Arthur Conan Doyle. The first book edition was published in 1907.\n\nIn the story, Kathleen and her brothers Gerald and Jimmy find a way into a remarkable garden designed to create a Palladian landscape, full of statues and pseudo-Classical temples and buildings. It is not long before they come across a sleeping Princess. They wake her, and she introduces them to an item of real magical value, a ring which makes its wearer invisible. But once on, the ring won’t come off! “Those of my readers who have gone about much with an invisible companion will not need to be told how awkward the whole business is,” comments the author, which is indicative of the simple and direct language she uses, and the humor of the books. Even the invisibility ring, however, is not quite as simple as it seems; and many interesting and amusing adventures follow.",
+  "subjects": [
+    "Fantasy fiction, English",
+    "Friendship--Juvenile fiction",
+    "Brothers and sisters--Juvenile fiction",
+    "Magic--Juvenile fiction",
+    "Wishes--Juvenile fiction",
+    "Castles--Juvenile fiction",
+    "Rings--Juvenile fiction",
+    "Great Britain--History--Edward VII, 1901-1910--Juvenile fiction"
+  ],
+  "genres": [
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 68238,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2b2c34f3204efb42/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 355109,
+    "sha256": "c222626d0af9637bb4a2888b1881b6b36585a3f82eda7b760aefc2dec74aaa84",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-2b2c34f3204efb42/cover.jpg",
+    "sha256": "321f07c4ad61747e62c652603015f0b8f453148c234a450fbef066560e55e808",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-2b2c34f3204efb42/cover-master.jpg",
+    "master_sha256": "e2131df255f7dc51bad04348f8a6bb0c5782bc82b8e6d811220c0d30c574cba0",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-2b2c34f3204efb42/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "纸艺浮雕",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-2b2c34f3204efb42/f2/cover-embedded.jpg",
+      "bytes": 178677,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 64,
+      "sha256": "9c5de3466677d6e9eb44e9c45f9edd28f938b655a788ed9a27e8ae7b07eec06e"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/e-nesbit/the-enchanted-castle",
+    "repository": "https://github.com/standardebooks/e-nesbit_the-enchanted-castle",
+    "commit": "f0b51fb981e30792720060c59751357ba3a71939",
+    "archive_sha256": "39c2bf493a352fbd099b79ff7148561db7c173c463bbf622a3261c73fa62d9dc",
+    "license_url": "https://github.com/standardebooks/e-nesbit_the-enchanted-castle/blob/f0b51fb981e30792720060c59751357ba3a71939/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-2b2c34f3204efb42/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2b2c34f3204efb42/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1880527,
+    "sha256": "26820f7ba0bbb52d5ed6d80358edd562ed901dd4ec02455c372fbcb4442e0c4b",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

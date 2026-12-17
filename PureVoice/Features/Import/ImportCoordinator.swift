@@ -5,9 +5,16 @@ protocol ImportFileStoring: Sendable {
     func importOriginal(from sourceURL: URL, bookID: UUID) throws -> URL
     func canonicalURL(for bookID: UUID) -> URL
     func removeCanonicalFile(bookID: UUID) throws
+    func removeUncommittedFiles(bookID: UUID) throws
 }
 
-extension BookFileStore: ImportFileStoring {}
+extension ImportFileStoring {
+    func removeUncommittedFiles(bookID: UUID) throws { try removeCanonicalFile(bookID: bookID) }
+}
+
+extension BookFileStore: ImportFileStoring {
+    func removeUncommittedFiles(bookID: UUID) throws { try deleteBookFiles(bookID: bookID) }
+}
 
 actor ImportIO {
     private let fileStore: any ImportFileStoring
@@ -32,6 +39,10 @@ actor ImportIO {
 
     func removeCanonicalFile(bookID: UUID) throws {
         try fileStore.removeCanonicalFile(bookID: bookID)
+    }
+
+    func removeUncommittedFiles(bookID: UUID) throws {
+        try fileStore.removeUncommittedFiles(bookID: bookID)
     }
 }
 
@@ -67,6 +78,7 @@ final class ImportCoordinator: ObservableObject {
     private let importRecoveryRecorder: @MainActor (Book.ID, URL?, ImportState) -> Void
     private let announce: @MainActor (String) -> Void
     private var isImporting = false
+    private var catalogPreparationIDs: Set<UUID> = []
 
     init(
         fileStore: any ImportFileStoring,
@@ -96,53 +108,17 @@ final class ImportCoordinator: ObservableObject {
         retrySourceURL = nil
 
         let bookID = UUID()
-        let suggestedTitle = sourceURL.deletingPathExtension().lastPathComponent
         var copiedOriginalURL: URL?
         var phase = ImportPhase.copy
 
         do {
-            try Task.checkCancellation()
-            transition(to: .copying, bookID: bookID, originalFileURL: copiedOriginalURL)
-            let originalURL = try await importIO.copyOriginal(from: sourceURL, bookID: bookID)
-            copiedOriginalURL = originalURL
-
-            try Task.checkCancellation()
-            phase = .detect
-            transition(to: .detecting, bookID: bookID, originalFileURL: copiedOriginalURL)
-            let format = try await importIO.detect(at: originalURL)
-
-            try Task.checkCancellation()
-            phase = .convert
-            transition(to: .converting(format), bookID: bookID, originalFileURL: copiedOriginalURL)
-            let canonicalURL = await importIO.canonicalURL(for: bookID)
-            try await converter.convert(
-                originalURL: originalURL,
-                format: format,
-                suggestedTitle: suggestedTitle,
-                destinationURL: canonicalURL
-            )
-            try Task.checkCancellation()
-
-            phase = .open
-            transition(to: .openingPublication, bookID: bookID, originalFileURL: copiedOriginalURL)
-            let metadata = try await publicationOpener.openPublication(at: canonicalURL)
-            try Task.checkCancellation()
-
+            let book = try await preparePublication(from: sourceURL, bookID: bookID,
+                onCopied: { copiedOriginalURL = $0 },
+                onPhase: { nextPhase, state in
+                    phase = nextPhase
+                    transition(to: state, bookID: bookID, originalFileURL: copiedOriginalURL)
+                })
             phase = .save
-            let title = metadata.title.trimmingCharacters(in: .whitespacesAndNewlines)
-            let author = metadata.author?.trimmingCharacters(in: .whitespacesAndNewlines)
-            let book = Book(
-                id: bookID,
-                title: title.isEmpty ? sourceURL.deletingPathExtension().lastPathComponent : title,
-                author: author.flatMap { $0.isEmpty ? nil : $0 } ?? "未知作者",
-                format: format,
-                originalFileURL: originalURL,
-                canonicalFileURL: canonicalURL,
-                coverFileURL: metadata.coverURL,
-                position: nil,
-                lastOpenedAt: nil,
-                createdAt: Date()
-            )
             try await repository.save(book)
             try Task.checkCancellation()
             transition(to: .completed(bookID), bookID: bookID, originalFileURL: copiedOriginalURL)
@@ -155,6 +131,56 @@ final class ImportCoordinator: ObservableObject {
             )
             transition(to: .failed(failure), bookID: bookID, originalFileURL: copiedOriginalURL)
         }
+    }
+
+    /// Prepares files only. The catalog repository commits Book/binding/task atomically.
+    func prepareCatalogBook(from sourceURL: URL, bookID: UUID) async throws -> Book {
+        guard catalogPreparationIDs.insert(bookID).inserted else { throw ImportCoordinatorError.importInProgress }
+        defer { catalogPreparationIDs.remove(bookID) }
+        guard try await repository.book(id: bookID) == nil else { throw CatalogImportError.existingBook }
+        do {
+            return try await preparePublication(from: sourceURL, bookID: bookID, requiredFormat: .epub)
+        } catch {
+            try await importIO.removeUncommittedFiles(bookID: bookID)
+            throw error
+        }
+    }
+
+    func discardPreparedCatalogBook(bookID: UUID) async throws {
+        guard !catalogPreparationIDs.contains(bookID) else { throw ImportCoordinatorError.importInProgress }
+        guard try await repository.book(id: bookID) == nil else { return }
+        try await importIO.removeUncommittedFiles(bookID: bookID)
+    }
+
+    private func preparePublication(
+        from sourceURL: URL, bookID: UUID, requiredFormat: BookFormat? = nil,
+        onCopied: (URL) -> Void = { _ in },
+        onPhase: (ImportPhase, ImportState) -> Void = { _, _ in }
+    ) async throws -> Book {
+        try Task.checkCancellation()
+        onPhase(.copy, .copying)
+        let originalURL = try await importIO.copyOriginal(from: sourceURL, bookID: bookID)
+        onCopied(originalURL)
+        try Task.checkCancellation()
+        onPhase(.detect, .detecting)
+        let format = try await importIO.detect(at: originalURL)
+        if let requiredFormat, format != requiredFormat { throw CatalogImportError.unsupportedFormat }
+        try Task.checkCancellation()
+        onPhase(.convert, .converting(format))
+        let canonicalURL = await importIO.canonicalURL(for: bookID)
+        try await converter.convert(originalURL: originalURL, format: format,
+            suggestedTitle: sourceURL.deletingPathExtension().lastPathComponent, destinationURL: canonicalURL)
+        try Task.checkCancellation()
+        onPhase(.open, .openingPublication)
+        let metadata = try await publicationOpener.openPublication(at: canonicalURL)
+        try Task.checkCancellation()
+        let title = metadata.title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let author = metadata.author?.trimmingCharacters(in: .whitespacesAndNewlines)
+        return Book(id: bookID,
+            title: title.isEmpty ? sourceURL.deletingPathExtension().lastPathComponent : title,
+            author: author.flatMap { $0.isEmpty ? nil : $0 } ?? "未知作者", format: format,
+            originalFileURL: originalURL, canonicalFileURL: canonicalURL, coverFileURL: metadata.coverURL,
+            position: nil, lastOpenedAt: nil, createdAt: Date())
     }
 
     func restoreInterruptedImport(bookID: Book.ID, originalFileURL: URL) {
@@ -279,3 +305,5 @@ private enum ImportPhase: Equatable {
     case open
     case save
 }
+
+enum CatalogImportError: Error { case existingBook, unsupportedFormat }

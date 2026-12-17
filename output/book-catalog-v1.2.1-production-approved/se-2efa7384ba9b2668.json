@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "se-2efa7384ba9b2668",
+  "title": "Walden",
+  "authors": [
+    "Henry David Thoreau"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": false,
+  "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+  "abstract_en": "Thoreau’s report on his social experiment of solitude, simplicity, and self-reliance.",
+  "description_html_en": "\n\t\t\t<p><i>Walden</i> is one of the more famous transcendentalist tracts in modern American literature. First published in 1854, <i>Walden</i> is an account of <a href=\"https://standardebooks.org/ebooks/henry-david-thoreau\">Thoreau’s</a> famous experiment in solitude: spending over two years alone in a cabin near the wilderness.</p>\n\t\t\t<p><i>Walden</i> is broken into sections that meditate on single themes: economy, reading, sounds, solitude, visitors, and so on. The style is complex, weaving back and forth between simple, home-spun prose and complex allegory, metaphor, and allusion. This makes <i>Walden</i> an interesting read because while it may seem accessible on the surface, it’s a book that requires deep and repeated reading to fully appreciate its many complexities.</p>\n\t\t",
+  "description_text_en": "Walden is one of the more famous transcendentalist tracts in modern American literature. First published in 1854, Walden is an account of Thoreau’s famous experiment in solitude: spending over two years alone in a cabin near the wilderness.\n\nWalden is broken into sections that meditate on single themes: economy, reading, sounds, solitude, visitors, and so on. The style is complex, weaving back and forth between simple, home-spun prose and complex allegory, metaphor, and allusion. This makes Walden an interesting read because while it may seem accessible on the surface, it’s a book that requires deep and repeated reading to fully appreciate its many complexities.",
+  "subjects": [
+    "Authors, American--19th century--Biography",
+    "Thoreau, Henry David, 1817-1862--Homes and haunts--Massachusetts--Walden Woods",
+    "Wilderness areas--Massachusetts--Walden Woods",
+    "Natural history--Massachusetts--Walden Woods",
+    "Solitude",
+    "Walden Woods (Mass.)--Social life and customs"
+  ],
+  "genres": [
+    "Nonfiction",
+    "Philosophy"
+  ],
+  "word_count": 106677,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2efa7384ba9b2668/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 444505,
+    "sha256": "1bc00407721ad028f1940941d2bcd57a438ecf5c1551082ff0692a86c1f94fb1",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-2efa7384ba9b2668/cover.jpg",
+    "sha256": "ccdf3f62ac8e6de24fb4925e69227a662930e0adee30021c4c71b2dacb534d26",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-2efa7384ba9b2668/cover-master.jpg",
+    "master_sha256": "0b476669c0bc6a99b8de799c2640f0b41c6e50c5bcbd6c7b4061cd90bedd9303",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-2efa7384ba9b2668/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "粉彩风景",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-2efa7384ba9b2668/f2/cover-embedded.jpg",
+      "bytes": 177180,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 76,
+      "sha256": "e1e275d1f2ff618c803a9a6c8e55633a80ef58ac0fb4f1bccd7918d063490cde"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/henry-david-thoreau/walden",
+    "repository": "https://github.com/standardebooks/henry-david-thoreau_walden",
+    "commit": "0203339cfad74c11e3803a9397e77247122bb87a",
+    "archive_sha256": "a2a6b4238f65b4362af2254f61f597af3f2f20fa88bb595559ccf39f96f857e9",
+    "license_url": "https://github.com/standardebooks/henry-david-thoreau_walden/blob/0203339cfad74c11e3803a9397e77247122bb87a/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-2efa7384ba9b2668/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-2efa7384ba9b2668/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2052427,
+    "sha256": "5263611c5994b298a6d0da1fa567e24e336f888efa0dd4e8903cc8a59296ff62",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

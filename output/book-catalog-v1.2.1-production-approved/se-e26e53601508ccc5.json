@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "id": "se-e26e53601508ccc5",
+  "title": "Meditations",
+  "authors": [
+    "Marcus Aurelius"
+  ],
+  "translators": [
+    "George Long"
+  ],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": false,
+  "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+  "abstract_en": "The personal diary of the Roman Emperor, in which he lays out his thoughts and philosophical musings on the Stoic philosophy and way of life.",
+  "description_html_en": "\n\t\t\t<p>Roman Emperor <a href=\"https://standardebooks.org/ebooks/marcus-aurelius\">Marcus Aurelius Antoninus Augustus</a> was the model of what we call a philosopher-king. Though his rule was troubled by war and conflict, he remained a thoughtful and even-handed ruler.</p>\n\t\t\t<p><i>Meditations</i> isn’t a complete book, but rather a collection of his personal diary entries written over a ten-year campaign in Greece. The entries were never meant to be published; instead, they were a reminder to himself of how to remain calm, tranquil, and kind, even in the worst of situations. In them we see the emperor working out how to deal with the everyday problems all of us face: annoying coworkers, difficult family members, the expectations of others, unrealized goals and achievements, and, ultimately, happiness.</p>\n\t\t\t<p>The episodic nature of <i>Meditations</i> makes it hard to follow at times, but in exchange we get a deeply personal window into the life of one of Rome’s most unique emperors, and more importantly, a handbook of thoughtful advice on how to live a tranquil, satisfied, and productive life.</p>\n\t\t",
+  "description_text_en": "Roman Emperor Marcus Aurelius Antoninus Augustus was the model of what we call a philosopher-king. Though his rule was troubled by war and conflict, he remained a thoughtful and even-handed ruler.\n\nMeditations isn’t a complete book, but rather a collection of his personal diary entries written over a ten-year campaign in Greece. The entries were never meant to be published; instead, they were a reminder to himself of how to remain calm, tranquil, and kind, even in the worst of situations. In them we see the emperor working out how to deal with the everyday problems all of us face: annoying coworkers, difficult family members, the expectations of others, unrealized goals and achievements, and, ultimately, happiness.\n\nThe episodic nature of Meditations makes it hard to follow at times, but in exchange we get a deeply personal window into the life of one of Rome’s most unique emperors, and more importantly, a handbook of thoughtful advice on how to live a tranquil, satisfied, and productive life.",
+  "subjects": [
+    "Ethics--Early works to 1800",
+    "Stoics--Early works to 1800"
+  ],
+  "genres": [
+    "Philosophy"
+  ],
+  "word_count": 45608,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e26e53601508ccc5/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 263735,
+    "sha256": "57f0f49ec38a56a1212aa3a1fdf4da2f84bf680ca023c906cc93e1af170bdffc",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-e26e53601508ccc5/cover.jpg",
+    "sha256": "5074d5631310e1bc212bb2c79bbfa2ecc3b9687e5100fe08aeb0bfdd3db738cf",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-e26e53601508ccc5/cover-master.jpg",
+    "master_sha256": "f897e87d1681d847350ae2282ba086da38bac44039b49edc0482775b1fa3067c",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-e26e53601508ccc5/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "极简几何",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-e26e53601508ccc5/f2/cover-embedded.jpg",
+      "bytes": 135381,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 80,
+      "sha256": "81607af562511782c17fc2d3d23f11ed842c220e962e751e9256b9704d69ecc2"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/marcus-aurelius/meditations/george-long",
+    "repository": "https://github.com/standardebooks/marcus-aurelius_meditations_george-long",
+    "commit": "a8e3ffe8052874d427f01713512837829495b5f4",
+    "archive_sha256": "c3010ca69c8f6a80648c7c6742d639f3687a9f5625ae7caf06c2ca2a4add751f",
+    "license_url": "https://github.com/standardebooks/marcus-aurelius_meditations_george-long/blob/a8e3ffe8052874d427f01713512837829495b5f4/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-e26e53601508ccc5/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-e26e53601508ccc5/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1411395,
+    "sha256": "1cff1b5ffff8801b16dbdf70540673fb32dbf80d5331c26ea4e5e061ccad6a82",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

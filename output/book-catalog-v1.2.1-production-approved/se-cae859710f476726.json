@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "id": "se-cae859710f476726",
+  "title": "Kidnapped",
+  "authors": [
+    "Robert Louis Stevenson"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "adventure",
+  "category_zh": "冒险与旅行",
+  "featured": false,
+  "selection_reason_zh": "事件驱动的冒险及旅行故事，扩充自然、航海和探索主题。",
+  "abstract_en": "After his parents die, a young Scottish man travels to see his only remaining relative, expecting to be welcomed, but instead finds his life and liberty in grave danger.",
+  "description_html_en": "\n\t\t\t<p>Written in 1886, <i>Kidnapped</i> is an adventure novel set in Scotland in the mid-1700s, not long after the Jacobite rebellion in the Highlands which had attempted to set Bonnie Prince Charlie on the throne. This rebellion was put down brutally and afterwards the Government imposed strict controls on Highlanders, outlawing many clan leaders.</p>\n\t\t\t<p>The protagonist of <a href=\"https://standardebooks.org/ebooks/robert-louis-stevenson\">Stevenson’s</a> novel is young David Balfour, who is in his late teens. David sets off from his hometown after the death of both of his parents to seek out his sole remaining relative, his uncle Ebenezer. Expecting to be welcomed, he is shocked by the hostile reception he is given by the old man, who is a hermit much despised by his neighbours. Ebenezer tricks young David and arranges for him to be kidnapped and taken to be sold into slavery. A series of unexpected events occur, however, and David finds himself at large in the Highlands, seeking the help of the outlaw Alan Breck Stewart, who entangles him in further complications.</p>\n\t\t\t<p><i>Kidnapped</i> is one of Stevenson’s most popular novels for young people, and has been adapted several times for movies and television.</p>\n\t\t",
+  "description_text_en": "Written in 1886, Kidnapped is an adventure novel set in Scotland in the mid-1700s, not long after the Jacobite rebellion in the Highlands which had attempted to set Bonnie Prince Charlie on the throne. This rebellion was put down brutally and afterwards the Government imposed strict controls on Highlanders, outlawing many clan leaders.\n\nThe protagonist of Stevenson’s novel is young David Balfour, who is in his late teens. David sets off from his hometown after the death of both of his parents to seek out his sole remaining relative, his uncle Ebenezer. Expecting to be welcomed, he is shocked by the hostile reception he is given by the old man, who is a hermit much despised by his neighbours. Ebenezer tricks young David and arranges for him to be kidnapped and taken to be sold into slavery. A series of unexpected events occur, however, and David finds himself at large in the Highlands, seeking the help of the outlaw Alan Breck Stewart, who entangles him in further complications.\n\nKidnapped is one of Stevenson’s most popular novels for young people, and has been adapted several times for movies and television.",
+  "subjects": [
+    "Historical fiction",
+    "Scotland--History--18th century--Fiction",
+    "Adventure and adventurers--Fiction",
+    "Kidnapping--Fiction"
+  ],
+  "genres": [
+    "Adventure",
+    "Children’s",
+    "Fiction"
+  ],
+  "word_count": 80628,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-cae859710f476726/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 392158,
+    "sha256": "bd53e06fcfd9a4923a1a635a467fe730a63bb99285e5e0051d9329aa9c41935a",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-cae859710f476726/cover.jpg",
+    "sha256": "42e096eea7b8d9080bfcf995dc7c2d83c1c6113714a44523fed0d54ec1320ed8",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-cae859710f476726/cover-master.jpg",
+    "master_sha256": "4f9a355ea22d560a8c93aa2a615e7bba176aa0d6f05d331eeea2bac18733016d",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-cae859710f476726/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "木版画",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-cae859710f476726/f2/cover-embedded.jpg",
+      "bytes": 177023,
+      "dimensions": [
+        600,
+        900
+      ],
+      "quality": 68,
+      "sha256": "a2ce6299643166a1a1993e7964e5761430eb43a24ea782648ea31de2fbcc2566"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/robert-louis-stevenson/kidnapped",
+    "repository": "https://github.com/standardebooks/robert-louis-stevenson_kidnapped",
+    "commit": "bf2f8246d22a6220e04e05d4ca6828c9a823c45c",
+    "archive_sha256": "da6e7a81b08918d12d93f4f223b8c07d934864f4dfa3bd1e766c846f4a17c697",
+    "license_url": "https://github.com/standardebooks/robert-louis-stevenson_kidnapped/blob/bf2f8246d22a6220e04e05d4ca6828c9a823c45c/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-cae859710f476726/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-cae859710f476726/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 2658052,
+    "sha256": "a0fdc3e51c54744e2c25d928cebdc59a6337ed193dc6a29df7ca75f5bb92673b",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

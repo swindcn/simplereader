@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "id": "se-d9887860107d20cd",
+  "title": "The Autobiography of Benjamin Franklin",
+  "authors": [
+    "Benjamin Franklin"
+  ],
+  "translators": [],
+  "languages": [
+    "en-GB"
+  ],
+  "category": "nonfiction",
+  "category_zh": "回忆录与思想",
+  "featured": false,
+  "selection_reason_zh": "补充自传、自然写作与思想类文本；朗读需特别检查注释处理。",
+  "abstract_en": "Benjamin Franklin writes about his youth, adventures, and achievements.",
+  "description_html_en": "\n\t\t\t<p><a href=\"https://standardebooks.org/ebooks/benjamin-franklin\">Benjamin Franklin</a> is a man who needs little introduction. He wore many hats over the course of his fascinating life, from that of a printer, to an inventor, to a scientist, to a politician, a founding father and statesman, and even a postmaster-general. He was famous for all of these things in his day, but he was also famed for his keen insight into people and human nature, and his sparkling talent as a conversationalist.</p>\n\t\t\t<p>Despite his accomplishments, Franklin seemed to keep a down-to-earth demeanor, favoring home-spun sayings and simple, direct, honest prose—the kind of prose that shines in this autobiography.</p>\n\t\t\t<p>The autobiography itself has a long and complex publication history. Franklin composed it in fits and spurts between 1771 and 1790, and never had a chance to complete it, let alone publish it, in his lifetime. It was first published as a poor French translation of an unrevised edition of the manuscript, and then as a heavily editorialized and inaccurate English edition by Franklin’s son, William Temple Franklin. In 1868 John Bigelow purchased the original copy of the autobiography and published the first accurate edition, which is what subsequent publications, including this one, are based on.</p>\n\t\t\t<p>Though incomplete, this autobiography is a highly readable and fascinating insight into the legendary life of the man some people call the “First American.”</p>\n\t\t",
+  "description_text_en": "Benjamin Franklin is a man who needs little introduction. He wore many hats over the course of his fascinating life, from that of a printer, to an inventor, to a scientist, to a politician, a founding father and statesman, and even a postmaster-general. He was famous for all of these things in his day, but he was also famed for his keen insight into people and human nature, and his sparkling talent as a conversationalist.\n\nDespite his accomplishments, Franklin seemed to keep a down-to-earth demeanor, favoring home-spun sayings and simple, direct, honest prose—the kind of prose that shines in this autobiography.\n\nThe autobiography itself has a long and complex publication history. Franklin composed it in fits and spurts between 1771 and 1790, and never had a chance to complete it, let alone publish it, in his lifetime. It was first published as a poor French translation of an unrevised edition of the manuscript, and then as a heavily editorialized and inaccurate English edition by Franklin’s son, William Temple Franklin. In 1868 John Bigelow purchased the original copy of the autobiography and published the first accurate edition, which is what subsequent publications, including this one, are based on.\n\nThough incomplete, this autobiography is a highly readable and fascinating insight into the legendary life of the man some people call the “First American.”",
+  "subjects": [
+    "Franklin, Benjamin, 1706-1790",
+    "Statesmen--United States--Biography"
+  ],
+  "genres": [
+    "Autobiography",
+    "Nonfiction"
+  ],
+  "word_count": 64545,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-d9887860107d20cd/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 373696,
+    "sha256": "52a7dbb981cc90483c01eeccdd3619d2dc49b467b46591d3273cb699a3a714ea",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-d9887860107d20cd/cover.jpg",
+    "sha256": "84c9055fb36f4faa1df0533e79588340de212cf7fde423c4bdac81a6c3ee827f",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-d9887860107d20cd/cover-master.jpg",
+    "master_sha256": "b861c77669340673b7035e422df00d7760f6efe9815dee8d6bb93a257921a84c",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-d9887860107d20cd/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "钢笔淡彩",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-d9887860107d20cd/f2/cover-embedded.jpg",
+      "bytes": 182555,
+      "dimensions": [
+        800,
+        1200
+      ],
+      "quality": 68,
+      "sha256": "64cad9a2045a98b35482cb33aa33d668f8e6f1a563a4e3afebef0a06cabbaf2a"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/benjamin-franklin/the-autobiography-of-benjamin-franklin",
+    "repository": "https://github.com/standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin",
+    "commit": "3c45b63bf58a3aeba58f9ab23add1f25f96b7238",
+    "archive_sha256": "94e4aac7c6f1130a4757fea06782eb801c23323806d2f6f6146fc165b88cc349",
+    "license_url": "https://github.com/standardebooks/benjamin-franklin_the-autobiography-of-benjamin-franklin/blob/3c45b63bf58a3aeba58f9ab23add1f25f96b7238/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-d9887860107d20cd/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-d9887860107d20cd/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1505699,
+    "sha256": "4eb56437c46f5750a99abe3369688189a45bc1f21eb9b6a93a6c43b0e79d27b1",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}

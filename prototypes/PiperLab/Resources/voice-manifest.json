@@ -1,0 +1,25 @@
+{
+  "voice": "en_US-kristin-medium",
+  "modelSHA256": "f9a5c375c70ddc33ccdb3969c76a4d7cc5255ac08119a312b0034a1d07041be6",
+  "tokensSHA256": "ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d",
+  "lexiconSHA256": "8b67ae549a465eee78f92ecb74644ad90c3c58ce65f19c68baf85878a10ef73a",
+  "additionalVoices": [
+    {
+      "voice": "en_US-john-medium",
+      "modelSHA256": "4fb0dd1c34ec1add55e71a1ea84166f798922867bd4609e0a094ce4a285f940e",
+      "tokensSHA256": "ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d",
+      "modelCard": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/john/medium/MODEL_CARD"
+    },
+    {
+      "voice": "en_US-ljspeech-high",
+      "modelSHA256": "fea8faae21240174e972568a004f1d7afb01a93dbc7b3a58c36ecdc1bae82e33",
+      "tokensSHA256": "ef3a7e4a8d1af0c9d4dc45aaae1a6242ebe24a7ed6f3d025a49eb29682784c6d",
+      "modelCard": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/high/MODEL_CARD"
+    }
+  ],
+  "sherpaVersion": "2.0.4",
+  "onnxRuntimeVersion": "1.28.2",
+  "modelSource": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-en_US-kristin-medium.tar.bz2",
+  "modelCard": "https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/kristin/medium/MODEL_CARD",
+  "lexiconSource": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/lexicon-en-us.txt"
+}

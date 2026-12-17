@@ -1,0 +1,19 @@
+{
+  "name": "wildgrassx-site",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "build": "node scripts/build-arrow-site.mjs && node scripts/build-admin-config.mjs && node scripts/build-production-admin.mjs && node scripts/build-test-transfer-page.mjs",
+    "test": "node seo.test.mjs && node js/i18n.test.mjs && node privacy-policy.test.mjs && node arrow-site.test.mjs && node admin/admin.test.mjs && node admin/mfa.test.mjs && node admin/production.test.mjs && node js/transfer.test.mjs && node transfer-test.test.mjs && node --test server/apple-verification/service.test.ts"
+  },
+  "devDependencies": {
+    "marked": "15.0.12",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "@apple/app-store-server-library": "3.1.0"
+  }
+}

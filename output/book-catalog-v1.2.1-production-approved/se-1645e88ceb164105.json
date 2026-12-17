@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "id": "se-1645e88ceb164105",
+  "title": "The Marvelous Land of Oz",
+  "authors": [
+    "L. Frank Baum"
+  ],
+  "translators": [],
+  "languages": [
+    "en-US"
+  ],
+  "category": "children",
+  "category_zh": "儿童与成长",
+  "featured": false,
+  "selection_reason_zh": "童话、动物与成长叙事；分类不代表已通过年龄适宜性审查。",
+  "abstract_en": "A boy named Tip embarks on adventures in the magical land of Oz after he runs away from a witch.",
+  "description_html_en": "\n\t\t\t<p>Four years after writing his immensely popular <a href=\"https://standardebooks.org/ebooks/l-frank-baum/the-wonderful-wizard-of-oz\"><i>The Wonderful Wizard of Oz</i></a>, <a href=\"https://standardebooks.org/ebooks/l-frank-baum\">L. Frank Baum</a> returned to the Land of Oz in this second book of fourteen he wrote about the magical country. Like its predecessor, <i>The Marvelous Land of Oz</i> has delighted children through the years, and has been adapted into stage plays, films, and comics.</p>\n\t\t\t<p>A young boy named Tip lives in Gillikin Country in Oz with an old witch named Mombi. When Mombi threatens to turn Tip into a statue, he escapes with his friend Jack, a wooden man with a pumpkin for a head who has been brought to life through magic. He then journeys to the Emerald City, where he embarks upon an exciting adventure, meeting new quirky characters and returning favorites from the first book.</p>\n\t\t",
+  "description_text_en": "Four years after writing his immensely popular The Wonderful Wizard of Oz, L. Frank Baum returned to the Land of Oz in this second book of fourteen he wrote about the magical country. Like its predecessor, The Marvelous Land of Oz has delighted children through the years, and has been adapted into stage plays, films, and comics.\n\nA young boy named Tip lives in Gillikin Country in Oz with an old witch named Mombi. When Mombi threatens to turn Tip into a statue, he escapes with his friend Jack, a wooden man with a pumpkin for a head who has been brought to life through magic. He then journeys to the Emerald City, where he embarks upon an exciting adventure, meeting new quirky characters and returning favorites from the first book.",
+  "subjects": [
+    "Oz (Imaginary place)--Juvenile fiction",
+    "Fantasy literature",
+    "Conduct of life--Juvenile fiction",
+    "Friendship--Juvenile fiction",
+    "Voyages and travels--Juvenile fiction",
+    "Magic--Juvenile fiction",
+    "Practical jokes--Juvenile fiction",
+    "Youth--Conduct of life--Juvenile fiction",
+    "Queens--Juvenile fiction",
+    "Kings and rulers--Juvenile fiction",
+    "Witches--Juvenile fiction",
+    "Women soldiers--Juvenile fiction"
+  ],
+  "genres": [
+    "Fiction"
+  ],
+  "word_count": 41609,
+  "file": {
+    "path": "output/book-catalog-v1.2.0/books/se-1645e88ceb164105/f2/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 301089,
+    "sha256": "00fe8edca4c6fed6de65eb5d1ee6571f97b2f908e1acd31a5ec932d8e354c935",
+    "build_kind": "lucidread-epub-f-2.0.0"
+  },
+  "cover": {
+    "path": "output/book-catalog-v1.2.0/books/se-1645e88ceb164105/cover.jpg",
+    "sha256": "b9c63f9d8b6ab81454f2cfb1bfb2f9e91e335c533e81932b6abf7ec60891e9de",
+    "dimensions": [
+      700,
+      1050
+    ],
+    "master": "output/book-catalog-v1.2.0/books/se-1645e88ceb164105/cover-master.jpg",
+    "master_sha256": "f97c6d863b871b7cbcab57ee3186fa7ff0bd3ef7f159818f13c60181ec2671f8",
+    "master_dimensions": [
+      1024,
+      1536
+    ],
+    "thumbnail": "output/book-catalog-v1.2.0/books/se-1645e88ceb164105/cover-thumb.jpg",
+    "thumbnail_dimensions": [
+      280,
+      420
+    ],
+    "style": "装饰艺术",
+    "ai_generated": true,
+    "embedded_matches_master": false,
+    "embedded": {
+      "path": "output/book-catalog-v1.2.0/books/se-1645e88ceb164105/f2/cover-embedded.jpg",
+      "bytes": 176336,
+      "dimensions": [
+        720,
+        1080
+      ],
+      "quality": 68,
+      "sha256": "933984954e06b9c831ba789c80fdcde4efbede5c843aab3c93ef32ff56f59747"
+    }
+  },
+  "edition": {
+    "profile": "lucidread-epub-f-2.0.0",
+    "version": 2,
+    "automatic_update_existing_books": false,
+    "replaces_source_file": false
+  },
+  "source": {
+    "name": "Standard Ebooks",
+    "url": "https://standardebooks.org/ebooks/l-frank-baum/the-marvelous-land-of-oz",
+    "repository": "https://github.com/standardebooks/l-frank-baum_the-marvelous-land-of-oz",
+    "commit": "838b206502e9d535871f3475001ca83ec54d2329",
+    "archive_sha256": "46b232fb34c4498c75e027e3c73905c35ffcdf4e91aa26f768663a58495c375b",
+    "license_url": "https://github.com/standardebooks/l-frank-baum_the-marvelous-land-of-oz/blob/838b206502e9d535871f3475001ca83ec54d2329/LICENSE.md"
+  },
+  "rights": {
+    "territory": "US",
+    "basis": "publisher_asserts_US_public_domain_and_CC0_contributions",
+    "statement": "The source text and artwork in this ebook are believed to be in the United States public domain; that is, they are believed to be free of copyright restrictions in the United States. They may still be copyrighted in other countries, so users located outside of the United States must check their local laws before using this ebook. The creators of, and contributors to, this ebook dedicate their contributions to the worldwide public domain via the terms in the [CC0 1.0 Universal Public Domain Dedication](https://creativecommons.org/publicdomain/zero/1.0/).",
+    "license": "CC0-1.0 (SE contributions)",
+    "license_file": "output/book-catalog-v1.2.0/books/se-1645e88ceb164105/LICENSE.md",
+    "review_status": "approved",
+    "global_distribution_approved": false,
+    "release_decision": {
+      "date": "2026-12-16",
+      "authority": "project_owner_explicit_publication_instruction",
+      "statement": "Owner selected these works as public domain and instructed publication of all 123 titles.",
+      "scope": "Publication decision, not an independent worldwide rights opinion.",
+      "geography_verified": [
+        "US"
+      ],
+      "pg164_packaging_review": "Residual review item disclosed; owner instructed publication."
+    }
+  },
+  "target_territories": [
+    "US"
+  ],
+  "access": {
+    "content_price": 0,
+    "feature_access": "existing_app_trial_and_subscription",
+    "trial_days": 3
+  },
+  "publication_status": "published",
+  "download_url": null,
+  "app_qa": {
+    "readium": "not_run",
+    "voiceover": "not_run",
+    "tts": "not_run"
+  },
+  "previous_file": {
+    "path": "output/book-catalog-v1.2.0/books/se-1645e88ceb164105/book.epub",
+    "format": "application/epub+zip",
+    "bytes": 1652167,
+    "sha256": "ab836b4841f3cc08dda9d41026023fc1fbe99aafa400c9639d0da8c0f1ea380d",
+    "build_kind": "lucidread-epub-f-1.0.0"
+  }
+}
